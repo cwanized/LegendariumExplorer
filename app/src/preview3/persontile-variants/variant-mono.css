@@ -1,0 +1,35 @@
+.preview3-person-card.variant-mono {
+  --tile-ink: #ece7de;
+  --tile-muted: rgba(223, 214, 199, 0.76);
+  --tile-border: rgba(103, 98, 89, 0.58);
+  --tile-label-bg: rgba(44, 42, 38, 0.56);
+  --tile-label-border: rgba(165, 152, 130, 0.4);
+  --tile-icon-opacity: 0.62;
+  --tile-watermark-opacity: 0.18;
+  --tile-padding: clamp(11px, 3.4cqw, 18px);
+  --tile-radius: clamp(12px, 1.8vw, 20px);
+  --tile-border-width: 2px;
+  --tile-inner-inset: 8px;
+  --tile-inner-border-width: 1px;
+  --tile-inner-radius: clamp(8px, 1.2vw, 14px);
+  background:
+    linear-gradient(170deg, rgba(46, 44, 40, 0.95), rgba(31, 30, 28, 0.92)),
+    radial-gradient(700px 420px at 25% 24%, rgba(154, 143, 120, 0.16), transparent 70%),
+    #282622;
+}
+
+.preview3-person-card.variant-mono .preview3-person-card-meta-top,
+.preview3-person-card.variant-mono .preview3-person-card-facts dd {
+  font-family: 'Franklin Gothic Medium', 'Trebuchet MS', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.preview3-person-card.variant-mono h2 {
+  font-family: 'Rockwell', 'Arial Black', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.preview3-person-card.variant-mono .preview3-person-card-subtitle {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-style: italic;
+}

@@ -1,0 +1,53 @@
+.preview3-person-card.variant-hybrid-a {
+  --tile-ink: #15251f;
+  --tile-muted: rgba(33, 60, 50, 0.76);
+  --tile-border: rgba(63, 108, 91, 0.48);
+  --tile-label-bg: rgba(236, 252, 247, 0.8);
+  --tile-label-border: rgba(63, 108, 91, 0.34);
+  --tile-icon-opacity: 0.6;
+  --tile-watermark-opacity: 0.19;
+  --tile-padding: clamp(9px, 2.8cqw, 14px);
+  --tile-radius: clamp(8px, 1.2vw, 12px);
+  --tile-border-width: 2px;
+  --tile-inner-inset: 7px;
+  --tile-inner-border-width: 1px;
+  --tile-inner-radius: clamp(6px, 1vw, 10px);
+  --tile-cut-size: 0px;
+  --tile-clip: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(160deg, rgba(229, 246, 236, 0.95), rgba(205, 229, 217, 0.9)),
+    radial-gradient(700px 420px at 26% 22%, rgba(86, 137, 115, 0.17), transparent 70%),
+    #d3e8da;
+}
+
+.preview3-person-card.variant-hybrid-a .preview3-person-card-meta-top,
+.preview3-person-card.variant-hybrid-a .preview3-person-card-facts dd {
+  font-family: 'Corbel', 'Calibri', sans-serif;
+  letter-spacing: 0.015em;
+}
+
+.preview3-person-card.variant-hybrid-a h2 {
+  font-family: 'Candara', 'Trebuchet MS', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.preview3-person-card.variant-hybrid-a .preview3-person-card-subtitle {
+  font-family: 'Gill Sans MT', 'Segoe UI', sans-serif;
+  font-style: italic;
+}
+
+.preview3-person-card.variant-hybrid-a .preview3-person-card-watermark {
+  filter: sepia(0.42) saturate(0.5) contrast(0.94) brightness(1.05);
+  mix-blend-mode: normal;
+}
+
+.preview3-person-card.variant-hybrid-a::before {
+  clip-path: none;
+}
+
+.preview3-person-card.variant-hybrid-a::after {
+  opacity: 0.22;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.24), transparent 34%),
+    linear-gradient(315deg, rgba(18, 52, 43, 0.1), transparent 44%);
+}

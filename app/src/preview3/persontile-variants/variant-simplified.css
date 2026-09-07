@@ -1,0 +1,34 @@
+.preview3-person-card.variant-simplified {
+  --tile-ink: #14202a;
+  --tile-muted: rgba(29, 45, 57, 0.74);
+  --tile-border: rgba(74, 106, 130, 0.46);
+  --tile-label-bg: rgba(236, 248, 255, 0.8);
+  --tile-label-border: rgba(74, 106, 130, 0.34);
+  --tile-icon-opacity: 0.58;
+  --tile-watermark-opacity: 0.18;
+  --tile-padding: clamp(10px, 3cqw, 16px);
+  --tile-radius: clamp(14px, 1.9vw, 24px);
+  --tile-border-width: 2px;
+  --tile-inner-inset: 9px;
+  --tile-inner-border-width: 1.1px;
+  --tile-inner-radius: clamp(10px, 1.6vw, 18px);
+  background:
+    linear-gradient(165deg, rgba(238, 247, 251, 0.94), rgba(217, 232, 241, 0.9)),
+    radial-gradient(680px 420px at 28% 26%, rgba(109, 151, 178, 0.16), transparent 70%),
+    #dbe9f1;
+}
+
+.preview3-person-card.variant-simplified .preview3-person-card-meta-top,
+.preview3-person-card.variant-simplified .preview3-person-card-facts dd {
+  font-family: 'Segoe UI', 'Aptos', sans-serif;
+}
+
+.preview3-person-card.variant-simplified h2 {
+  font-family: 'Cambria', 'Constantia', serif;
+  letter-spacing: -0.015em;
+}
+
+.preview3-person-card.variant-simplified .preview3-person-card-subtitle {
+  font-family: 'Calibri', 'Segoe UI', sans-serif;
+  font-style: italic;
+}

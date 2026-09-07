@@ -1,0 +1,111 @@
+.preview3-person-card.variant-hybrid-b {
+  --tile-ink: #f5f9ff;
+  --tile-muted: rgba(210, 222, 255, 0.8);
+  --tile-border: rgba(86, 145, 255, 0.56);
+  --tile-label-bg: rgba(11, 18, 31, 0.74);
+  --tile-label-border: rgba(92, 168, 255, 0.46);
+  --tile-icon-opacity: 0.76;
+  --tile-watermark-opacity: 0.22;
+  --tile-padding: clamp(8px, 2.4cqw, 12px);
+  --tile-radius: clamp(8px, 1.2vw, 12px);
+  --tile-border-width: 2px;
+  --tile-inner-inset: 6px;
+  --tile-inner-border-width: 1px;
+  --tile-inner-radius: clamp(5px, 0.8vw, 8px);
+  --tile-cut-size: clamp(10px, 2.4cqw, 18px);
+  --tile-clip: polygon(
+    var(--tile-cut-size) 0,
+    100% 0,
+    100% calc(100% - var(--tile-cut-size)),
+    calc(100% - var(--tile-cut-size)) 100%,
+    0 100%,
+    0 var(--tile-cut-size)
+  );
+  background:
+    radial-gradient(140% 120% at -10% -10%, rgba(60, 132, 255, 0.4), transparent 54%),
+    radial-gradient(110% 100% at 115% 0%, rgba(65, 224, 255, 0.28), transparent 52%),
+    linear-gradient(146deg, #0a1020 0%, #111f3a 36%, #121828 100%);
+}
+
+.preview3-person-card.variant-hybrid-b {
+  box-shadow:
+    inset 0 0 0 1px rgba(110, 178, 255, 0.55),
+    inset 0 22px 40px rgba(112, 183, 255, 0.12),
+    0 18px 50px rgba(8, 18, 40, 0.58);
+}
+
+.preview3-person-card.variant-hybrid-b::before {
+  border-color: rgba(122, 194, 255, 0.42);
+  clip-path: inherit;
+}
+
+.preview3-person-card.variant-hybrid-b::after {
+  opacity: 0.58;
+  background:
+    linear-gradient(128deg, rgba(130, 205, 255, 0.22), transparent 34%),
+    repeating-linear-gradient(
+      -54deg,
+      rgba(67, 165, 255, 0.17) 0,
+      rgba(67, 165, 255, 0.17) 6px,
+      transparent 6px,
+      transparent 13px
+    );
+  animation: tileNeoScan 5.4s linear infinite;
+}
+
+.preview3-person-card.variant-hybrid-b .preview3-variant-label {
+  letter-spacing: 0.16em;
+  color: #a3ddff;
+  text-shadow: 0 0 14px rgba(109, 208, 255, 0.62);
+}
+
+.preview3-person-card.variant-hybrid-b .preview3-person-card-meta-top {
+  font-family: 'Bahnschrift', 'Aptos Narrow', 'Segoe UI Variable', sans-serif;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.preview3-person-card.variant-hybrid-b h2 {
+  font-family: 'Arial Black', 'Bahnschrift', 'Aptos', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 0.86;
+  color: #f2f8ff;
+  text-shadow:
+    0 0 18px rgba(90, 199, 255, 0.44),
+    0 0 2px rgba(255, 255, 255, 0.9);
+}
+
+.preview3-person-card.variant-hybrid-b .preview3-person-card-subtitle {
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: rgba(168, 217, 255, 0.92);
+}
+
+.preview3-person-card.variant-hybrid-b .preview3-person-card-facts dd {
+  font-family: 'Bahnschrift', 'Segoe UI Variable', sans-serif;
+  letter-spacing: 0.05em;
+  color: #d9ebff;
+}
+
+.preview3-person-card.variant-hybrid-b .preview3-person-card-watermark {
+  filter: grayscale(1) brightness(1.5) contrast(1.1);
+  mix-blend-mode: screen;
+}
+
+@keyframes tileNeoScan {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 0 0, 160px 0;
+  }
+}
+
+.preview3-person-card.variant-hybrid-b .preview3-person-card-icon-pair img,
+.preview3-person-card.variant-hybrid-b .preview3-person-card-facts dt img {
+  filter: saturate(0) brightness(1.8) contrast(1.05);
+  mix-blend-mode: screen;
+}
