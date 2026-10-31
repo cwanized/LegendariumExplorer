@@ -408,7 +408,7 @@ export function Preview3TreeCanvas({
             if (parentAnchors.length === 0) {
               return null
             }
-            const connectorModel = modeDefinition.id === 'modeR3'
+            const connectorModel = modeDefinition.id === 'modeR3' || modeDefinition.id === 'modeR3C'
               ? (r3ConnectorModelByKey.get(group.key) ?? null)
               : null
 

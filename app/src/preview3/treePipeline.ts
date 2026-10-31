@@ -34,6 +34,14 @@ import {
   buildModeR3BParentAnchorsByKey,
   buildModeR3BSpouseProjectionState,
 } from './r3b/renderModel'
+import { buildModeR3CLayout, transferModeR3CLayoutArtifacts } from './r3c/placement'
+import {
+  buildModeR3CBiologicalChildGroups,
+  buildModeR3CConnectorModel,
+  buildModeR3CHouseAnchors,
+  buildModeR3CParentAnchorsByKey,
+  buildModeR3CSpouseProjectionState,
+} from './r3c/renderModel'
 import {
   R2_RASTER_COLUMN_SIZE,
   R2_RASTER_OUTER_PADDING,
@@ -103,11 +111,12 @@ export async function buildPreview3TreePipeline(
 ): Promise<Preview3TreePipelineResult> {
   const followRulerLine = options?.followRulerLine ?? false
   const validation = validateDataset(dataset)
-  const useVirtualGridLayout = modeDefinition.id === 'modeR' || modeDefinition.id === 'modeR2' || modeDefinition.id === 'modeR3' || modeDefinition.id === 'modeR3B'
+  const useVirtualGridLayout = modeDefinition.id === 'modeR' || modeDefinition.id === 'modeR2' || modeDefinition.id === 'modeR3' || modeDefinition.id === 'modeR3B' || modeDefinition.id === 'modeR3C'
   const useModeRLayout = modeDefinition.id === 'modeR'
   const useModeR2Layout = modeDefinition.id === 'modeR2'
   const useModeR3Layout = modeDefinition.id === 'modeR3'
   const useModeR3BLayout = modeDefinition.id === 'modeR3B'
+  const useModeR3CLayout = modeDefinition.id === 'modeR3C'
   const marriagePairMaxCenterYDelta = useModeR2Layout ? 220 : 28
   const useElkFirstLayoutPasses = modeDefinition.id === 'modeC'
   const useExperimentalLayoutPasses = modeDefinition.id === 'modeD'
@@ -115,6 +124,8 @@ export async function buildPreview3TreePipeline(
     ? buildModeR3Layout(validation, dataset.houseDefinitions, { followRulerLine })
     : useModeR3BLayout
     ? buildModeR3BLayout(validation, dataset.houseDefinitions, { followRulerLine })
+    : useModeR3CLayout
+    ? buildModeR3CLayout(validation, dataset.houseDefinitions)
     : useModeR2Layout
     ? buildModeR2Layout(validation, dataset.houseDefinitions)
     : useVirtualGridLayout
@@ -174,6 +185,9 @@ export async function buildPreview3TreePipeline(
   if (useModeR3BLayout && subtreeAdjustedLayout !== personOffsetLayout) {
     transferModeR3BLayoutArtifacts(personOffsetLayout, subtreeAdjustedLayout)
   }
+  if (useModeR3CLayout && subtreeAdjustedLayout !== personOffsetLayout) {
+    transferModeR3CLayoutArtifacts(personOffsetLayout, subtreeAdjustedLayout)
+  }
   const subtreeCompletedLayout = useModeR3BLayout && subtreeAdjustedLayout !== personOffsetLayout
     ? completeModeR3BLayoutAfterHouseSubtreeOffsets(validation, dataset.houseDefinitions, subtreeAdjustedLayout)
     : subtreeAdjustedLayout
@@ -185,11 +199,17 @@ export async function buildPreview3TreePipeline(
   if (useModeR3BLayout && orderResolvedLayout !== subtreeCompletedLayout) {
     transferModeR3BLayoutArtifacts(subtreeCompletedLayout, orderResolvedLayout)
   }
+  if (useModeR3CLayout && orderResolvedLayout !== subtreeCompletedLayout) {
+    transferModeR3CLayoutArtifacts(subtreeCompletedLayout, orderResolvedLayout)
+  }
   const packedLayout = modeDefinition.pipeline.applyDisconnectedComponentPacking
     ? packDisconnectedComponents(orderResolvedLayout, validation.validBiologicalRelations)
     : orderResolvedLayout
   if (useModeR3BLayout && packedLayout !== orderResolvedLayout) {
     transferModeR3BLayoutArtifacts(orderResolvedLayout, packedLayout)
+  }
+  if (useModeR3CLayout && packedLayout !== orderResolvedLayout) {
+    transferModeR3CLayoutArtifacts(orderResolvedLayout, packedLayout)
   }
   const preAnchorLayout = useExperimentalLayoutPasses
     ? (() => {
@@ -307,6 +327,9 @@ export async function buildPreview3TreePipeline(
         if (useModeR3BLayout && scaledLayout !== packedLayout) {
           transferModeR3BLayoutArtifacts(packedLayout, scaledLayout)
         }
+        if (useModeR3CLayout && scaledLayout !== packedLayout) {
+          transferModeR3CLayoutArtifacts(packedLayout, scaledLayout)
+        }
 
         return scaledLayout
       })()
@@ -324,6 +347,8 @@ export async function buildPreview3TreePipeline(
     ? buildModeR3HouseAnchors(validation, layout, dataset.houseDefinitions, { allowFallback: false })
     : modeDefinition.id === 'modeR3B'
     ? buildModeR3BHouseAnchors(validation, layout, dataset.houseDefinitions, { allowFallback: false })
+    : modeDefinition.id === 'modeR3C'
+    ? buildModeR3CHouseAnchors(validation, layout, dataset.houseDefinitions)
     : buildHouseAnchors(validation, layout, dataset.houseDefinitions, {
         strategy: modeDefinition.pipeline.houseAnchorStrategy,
         applyHouseLayoutYOffset: modeDefinition.pipeline.applyHouseAnchorYOffset,
@@ -414,6 +439,8 @@ export function buildPreview3RenderedTree({
         duplicateBothPartners: spouseProjectionPolicy.duplicateStrategy === 'double-sided',
         preferSameRowPlacement: spouseProjectionPolicy.preferSameRowPlacement,
       })
+    : modeDefinition.id === 'modeR3C'
+    ? buildModeR3CSpouseProjectionState(layout)
     : spouseProjectionPolicy.enabled
     ? buildSpouseProjectionState(validation, layout, selectedIds, spouseOwnerOverrides, {
         collapseChildEdges: spouseProjectionPolicy.collapseChildEdges,
@@ -430,6 +457,8 @@ export function buildPreview3RenderedTree({
     ? buildModeR3HouseAnchors(validation, layout, houseDefinitions, { allowFallback: false })
     : modeDefinition.id === 'modeR3B'
     ? buildModeR3BHouseAnchors(validation, layout, houseDefinitions, { allowFallback: false })
+    : modeDefinition.id === 'modeR3C'
+    ? buildModeR3CHouseAnchors(validation, layout, houseDefinitions)
     : buildHouseAnchors(validation, layout, houseDefinitions, {
         strategy: modeDefinition.pipeline.houseAnchorStrategy,
         applyHouseLayoutYOffset: modeDefinition.pipeline.applyHouseAnchorYOffset,
@@ -452,6 +481,8 @@ export function buildPreview3RenderedTree({
     ? buildModeR3BiologicalChildGroups(validation, biologicalRelations, layout, { allowFallback: false })
     : modeDefinition.id === 'modeR3B'
     ? buildModeR3BBiologicalChildGroups(validation, biologicalRelations, layout, { allowFallback: false })
+    : modeDefinition.id === 'modeR3C'
+    ? buildModeR3CBiologicalChildGroups(biologicalRelations, layout)
     : buildBiologicalChildGroups(biologicalRelations, layout)
   const groupParentAnchorsByKey = modeDefinition.id === 'modeR3B'
     ? buildModeR3BParentAnchorsByKey({
@@ -462,6 +493,8 @@ export function buildPreview3RenderedTree({
         validation,
         spouseOwnerOverrides,
       })
+    : modeDefinition.id === 'modeR3C'
+    ? buildModeR3CParentAnchorsByKey({ biologicalChildGroups, layout, overlayEnabled })
     : buildGroupParentAnchorsByKey({
         biologicalChildGroups,
         layout,
@@ -474,6 +507,8 @@ export function buildPreview3RenderedTree({
     ? buildModeR3ConnectorModel(biologicalChildGroups, groupParentAnchorsByKey)
     : modeDefinition.id === 'modeR3B'
     ? buildModeR3BConnectorModel(biologicalChildGroups, groupParentAnchorsByKey)
+    : modeDefinition.id === 'modeR3C'
+    ? buildModeR3CConnectorModel(biologicalChildGroups, groupParentAnchorsByKey)
     : new Map<string, R3ConnectorGroupModel>()
 
   return {

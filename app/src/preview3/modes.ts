@@ -5,6 +5,7 @@ import { createModeRDefinition } from './modeR'
 import { createModeR2Definition } from './modeR2'
 import { createModeR3Definition } from './modeR3'
 import { createModeR3BDefinition } from './modeR3B'
+import { createModeR3CDefinition } from './modeR3C'
 
 export type Preview3PipelineStage =
   | 'validate-dataset'
@@ -77,6 +78,7 @@ const preview3ModeDefinitions: Preview3ModeDefinition[] = [
   createModeR2Definition(),
   createModeR3Definition(),
   createModeR3BDefinition(),
+  createModeR3CDefinition(),
   createModeRDefinition(),
   createModeCDefinition(),
   createModeDDefinition(),
