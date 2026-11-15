@@ -8,15 +8,19 @@
   },
   "death": null,
   "houses": [
-    "Hador"
+    "House of Hador"
   ],
-  "metadata": {
-    "description": null
-  },
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
       "url": "https://tolkiengateway.net/wiki/Special:Search?search=E%C3%A4rendil"
     }
-  ]
+  ],
+  "portraitUrl": "https://tolkiengateway.net/w/images/e/e8/Jenny_Dolfen_-_Earendil_the_Mariner.jpg",
+  "portraitSourceLabel": "Tolkien Gateway image by Jenny Dolfen",
+  "portraitSourceUrl": "https://tolkiengateway.net/wiki/E%C3%A4rendil#/media/File:Jenny_Dolfen_-_Earendil_the_Mariner.jpg",
+  "metadata": {
+    "description": null
+  },
+  "species": "Half-elf"
 }

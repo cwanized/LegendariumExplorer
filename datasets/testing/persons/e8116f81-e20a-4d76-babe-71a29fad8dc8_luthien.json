@@ -4,19 +4,20 @@
   "gender": "female",
   "birth": {
     "era": "First Age",
-    "year": 1200
+    "year": 1
   },
   "death": null,
   "houses": [
     "Teleri"
   ],
-  "metadata": {
-    "description": null
-  },
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
       "url": "https://tolkiengateway.net/wiki/Special:Search?search=Luthien"
     }
-  ]
+  ],
+  "metadata": {
+    "description": null
+  },
+  "species": "Half-elf"
 }

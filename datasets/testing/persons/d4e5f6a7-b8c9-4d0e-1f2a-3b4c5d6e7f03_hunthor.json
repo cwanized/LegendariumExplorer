@@ -1,0 +1,24 @@
+{
+  "id": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f03",
+  "name": "Hunthor",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 467
+  },
+  "death": {
+    "era": "First Age",
+    "year": 499
+  },
+  "houses": [
+    "House of Haleth"
+  ],
+  "description": "Hunthor was a Man of the House of Haleth, son of Agathor and Meleth, and a kinsman of Brandir the Lame. He accompanied T├║rin to the slaying of Glaurung but was drowned in the Ravines of Taeglin.",
+  "sourceLinks": [
+    {
+      "url": "https://tolkiengateway.net/wiki/Hunthor",
+      "title": "Hunthor - Tolkien Gateway"
+    }
+  ]
+}

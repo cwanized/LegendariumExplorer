@@ -8,13 +8,13 @@
   "houses": [
     "Teleri"
   ],
-  "metadata": {
-    "description": "Queen of Doriath"
-  },
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
       "url": "https://tolkiengateway.net/wiki/Special:Search?search=Melian"
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Queen of Doriath"
+  }
 }

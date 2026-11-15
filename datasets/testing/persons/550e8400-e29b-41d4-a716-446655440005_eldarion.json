@@ -7,13 +7,17 @@
     "year": 1
   },
   "death": null,
-  "metadata": {
-    "description": "Heir of Aragorn and Arwen"
-  },
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
       "url": "https://tolkiengateway.net/wiki/Special:Search?search=Eldarion"
     }
+  ],
+  "metadata": {
+    "description": "Heir of Aragorn and Arwen"
+  },
+  "species": "Man",
+  "houses": [
+    "Dunedain"
   ]
 }

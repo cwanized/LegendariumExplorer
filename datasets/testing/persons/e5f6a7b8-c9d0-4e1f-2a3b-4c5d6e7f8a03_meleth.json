@@ -1,0 +1,21 @@
+{
+  "id": "e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a03",
+  "name": "Meleth",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "House of Haleth"
+  ],
+  "description": "Meleth was the wife of Agathor and mother of Hunthor and Manthor. She was the daughter of Hiril and Enthor.",
+  "sourceLinks": [
+    {
+      "url": "https://tolkiengateway.net/wiki/Meleth",
+      "title": "Meleth - Tolkien Gateway"
+    }
+  ]
+}

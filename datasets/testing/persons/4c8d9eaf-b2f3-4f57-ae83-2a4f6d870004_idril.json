@@ -4,13 +4,18 @@
   "gender": "female",
   "birth": null,
   "death": null,
-  "metadata": {
-    "description": "Mother of Eärendil"
-  },
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
       "url": "https://tolkiengateway.net/wiki/Special:Search?search=Idril"
     }
+  ],
+  "metadata": {
+    "description": "Mother of Eärendil"
+  },
+  "species": "Elf",
+  "houses": [
+    "Noldor",
+    "Teleri"
   ]
 }

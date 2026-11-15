@@ -1,0 +1,26 @@
+{
+  "id": "cbc086fe-16db-40ea-a1c7-77e0f782115f",
+  "name": "Primula Baggins",
+  "gender": "female",
+  "species": "Hobbit",
+  "birth": {
+    "era": "Third Age",
+    "year": 1320
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1380
+  },
+  "houses": [
+    "House of Baggins"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Primula_Baggins"
+    }
+  ],
+  "metadata": {
+    "description": "Mother of Frodo Baggins, n├®e Brandybuck. Daughter of Gorbadoc Brandybuck and Mirabella Took. Married Drogo Baggins."
+  }
+}

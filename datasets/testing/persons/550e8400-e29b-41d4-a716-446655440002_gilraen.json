@@ -13,13 +13,14 @@
   "houses": [
     "Dunedain"
   ],
-  "metadata": {
-    "description": "Mother of Aragorn"
-  },
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
       "url": "https://tolkiengateway.net/wiki/Special:Search?search=Gilraen"
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Mother of Aragorn"
+  },
+  "species": "Man"
 }

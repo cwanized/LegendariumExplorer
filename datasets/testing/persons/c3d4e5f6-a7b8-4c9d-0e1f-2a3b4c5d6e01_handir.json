@@ -1,0 +1,24 @@
+{
+  "id": "c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e01",
+  "name": "Handir",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 441
+  },
+  "death": {
+    "era": "First Age",
+    "year": 495
+  },
+  "houses": [
+    "House of Haleth"
+  ],
+  "description": "Handir was the fifth leader of the Haladin. He was the son of Haldir and Gl├│redhel, and father of Brandir the Lame. He was slain when attempting to resist the incursion of Orcs that were gathering to assault Nargothrond.",
+  "sourceLinks": [
+    {
+      "url": "https://tolkiengateway.net/wiki/Handir",
+      "title": "Handir - Tolkien Gateway"
+    }
+  ]
+}
