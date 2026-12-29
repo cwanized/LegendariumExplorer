@@ -1,6 +1,6 @@
 # Current State
 
-**Last Updated: 31 October 2026**
+**Last Updated: 29 December 2026 (source/variant design only; executable baseline unchanged)**
 
 ## Handover and Next Slices (31 October 2026)
 
@@ -35,69 +35,35 @@ R3B behavior to retain as initial-placement goals includes visible parent axes, 
 
 ## Source Evidence Concept (Design Only)
 
-The design below supersedes earlier proposals to store work names in `canonicity`, use `posthumous` as a filter class, or put every external page in a central source catalog. No catalog, sourceRefs editor, or source-profile filter has been implemented.
+The current design is documented in [Canonicity: sources and person variants](docs/diagramms/canoncity.md), based on the recovered [latest discussion notes](docs/notes/canoncity-notes.md) and the subsequent user decisions. It supersedes the earlier `sourceRefs` / `workId` / central `source-catalog.json` proposal. This is documentation only: no source-head loader, variant resolver, source GUI, schema migration, or editor integration has been implemented.
 
 ### Catalog and Record Shape
 
-- Proposed new `datasets/source-catalog.json`: shared literary-work IDs, display labels, classification, and default selection. Class values: `core`, `supplementary`, `secondary`, `fan`. Core includes The Hobbit, The Lord of the Rings, and The Silmarillion; supplementary includes Unfinished Tales, History of Middle-earth, and The Nature of Middle-earth. Silmarillion is Core by project policy, irrespective of publication date.
-- No `publication` field is needed for this feature. No per-person Tolkien Gateway URLs belong in the work catalog. Series/band granularity for History of Middle-earth remains to be finalized.
-- Person records use top-level `sourceRefs`; relation records use `attributes.sourceRefs`. A literary reference has `workId` and optional free-text `locator` (chapter/section/page). There is no redundant `kind: work` or duplicated work classification on the record.
-- Secondary/fan evidence can be entered inline with `sourceClass`, `label`, and optional URL/locator, without a catalog entry. It is evidence for that specific record, not a further-reading link.
-- Existing `sourceLinks` remain unchanged as further-reading links. They must never automatically imply a literary source or a canonicity category.
-
-Proposed **new catalog file** `datasets/source-catalog.json` (illustrative subset):
-
-```json
-{
-	"version": 1,
-	"works": [
-		{ "id": "the-hobbit", "label": "The Hobbit", "class": "core", "defaultEnabled": true },
-		{ "id": "the-lord-of-the-rings", "label": "The Lord of the Rings", "class": "core", "defaultEnabled": true },
-		{ "id": "the-silmarillion", "label": "The Silmarillion", "class": "core", "defaultEnabled": true },
-		{ "id": "unfinished-tales", "label": "Unfinished Tales", "class": "supplementary", "defaultEnabled": false }
-	]
-}
-```
-
-Proposed **person JSON field** (existing record fields omitted):
-
-```json
-{
-	"sourceLinks": [{ "label": "Tolkien Gateway", "url": "https://tolkiengateway.net/wiki/Elmo" }],
-	"sourceRefs": [{ "workId": "unfinished-tales", "locator": "The History of Galadriel and Celeborn" }]
-}
-```
-
-Proposed **relation JSON fields** (illustrative evidence; verify the actual passage before tagging):
-
-```json
-{
-	"type": "sibling",
-	"attributes": {
-		"sourceRefs": [
-			{ "workId": "unfinished-tales", "locator": "The History of Galadriel and Celeborn" },
-			{ "sourceClass": "secondary", "label": "Tolkien Gateway: Elmo", "url": "https://tolkiengateway.net/wiki/Elmo" }
-		]
-	}
-}
-```
+- Sources have GUIDs and individual head files under `datasets/sources`, plus an index. A head contains `id`, `label`, `class`, curated `priority`, `defaultActive`, and optional `date`, `publications`, and `sets`. Source classes remain `core`, `supplementary`, `secondary`, and `fan`; Silmarillion is Core by project policy.
+- For HoME, a specific chapter or essay is an independently referenceable/selectable source. Series/volume supply bibliographic context, not blanket support for mutually contradictory claims.
+- Persons, relations, and retractions remain separate files. Top-level `sourceId` identifies exactly one source; absence means Core. Unknown, empty, or null explicit IDs are errors, not a Core fallback. There is no parallel `sourceRefs` model.
+- Person variants have a unique file `id` and `extends` referencing the original person identity. No variant chains. Missing attributes inherit, objects merge recursively, arrays replace completely, and null explicitly removes optional values or represents a schema-allowed unknown value. Required values cannot be deleted.
+- Relations use original person identities in `from` / `to`, never variant file IDs. A changed relationship requires an explicit source-local retraction of the basis relation plus a new relation; no automatic slot replacement.
+- Source, variant, relation, and retraction examples, filename/index conventions, identity handling, and validation rules are in the concept document. `sourceLinks` remain separate further-reading links and never imply a source automatically.
 
 ### Interpretation and Filters
 
-- Derive display canonicity from evidence; do not store a second authoritative canonicity value. Precedence: `canonical` (Core) > `supplementary` > `secondary` > `fan`. A Core-supported statement remains canonical even with supplementary citations. This is a project classification, not a universal verdict about Tolkien canon.
-- Person existence evidence never automatically supplies evidence for all its relations. Contradictory variants and confidence are separate from source class; the highest class does not resolve conflicting claims automatically.
-- Checkbox filtering is work-specific, with Core works selected by default. Supplementary works are optional. Records with absent/unresolved provenance stay visible and unresolved; unknown catalog IDs must be exposed rather than silently discarded.
-- Elmo must remain visible when Unfinished Tales is off, but attributed UT sibling relations may be filtered. Confirm the general person-visibility policy before implementation: this explicit Elmo choice differs from the earlier broader request to filter both persons and relations.
-- Define how inline secondary/fan evidence is selectable (class checkbox versus individual source) before building UI. For multiple references, a relation is visible if at least one selected source supports it. Filtering structural edges must feed interpretation and initial layout, not just hide lines after placement.
+- Core is the default basis/view; users enable additional sources. Source-only new persons require their source to be active. Existing Core persons such as Elmo remain when an alternative source is disabled.
+- Display modes: Replace and Compare. Replace selects the complete Core-plus-source context of the highest-priority active additional source. Compare shows all selected source contexts separately, labelled, with a shared original identity and no extra Core card for a person shown as an alternative. No separate manual main-source selector was approved.
+- `priority` is a required curated integer in each source head, globally unique across all source heads. Higher wins in Replace. Duplicate or missing priorities are dataset errors, not ties resolved by date, GUID, or silent defaults. Priority does not affect truth, source class, or visibility in Compare.
+- Resolve each context independently: original persons plus source deltas; basis relations minus that source's retractions plus that source's relations. Never blend attributes or parent relationships from competing sources.
+- Validation and interpretation of structural edges precede initial placement. Render/selection keys must distinguish original identity from displayed context. Partner projections are not literary variants.
+- Source class labels the authored source context; inherited fields/relations retain their provenance. No highest-class rule selects a literary winner and no duplicate authoritative canonicity is stored.
+- URL source selection may use unique eight-character GUID prefixes; full GUIDs remain in JSON. Unknown or colliding prefixes are explicit errors.
 
 ### Source and HTML Editor Slices
 
-1. Finalize the minimal work catalog, inline-evidence validation, unknown-ID behavior, person visibility, and handling of conflicting versions. No automatic attribution from a website host.
-2. Add the shared types/schema contract and derived classification helper. Audit legacy `metadata.canonicity` / `attributes.canonicity`: `unfinished_tales` is a migration hint; `canonical` cannot establish a particular work. Do not blindly tag existing records.
-3. Research and migrate a small explicit fixture (person evidence and separate relation evidence), then add source filter controls, persistence/default handling, and pre-placement filtering tests.
-4. Extend HTML Editor person editing and existing relation editing with catalog-backed work selection, optional locator, inline secondary/fan references, and read-only derived canonicity. Preserve unrelated metadata/attributes on save; current person save reconstructs metadata and can drop existing fields.
-5. Update `HTMLEditor/Update-HtmlEditorData.ps1` to include the shared catalog and correct dataset loading in the generated bundle. `HTMLEditor/data.js` is generated and must not be edited manually. Verify person/relation JSON export round trips and unknown-ID preservation. Existing sourceLinks remain a separate editor section.
-6. Update the handover/English docs and validate backward compatibility for source-less records. Get explicit file-change approval before each implementation slice.
+1. Implement shared source-head, original-person, delta, relation, retraction, and context contracts; load indices and validate references/priorities.
+2. Implement direct-base merge and source-local relationship replacement; test the synthetic Core/A/B fixture from the concept.
+3. Integrate context-safe initial placement, connectors, and selection; then source controls, Replace/Compare, and URL profiles.
+4. Extend the HTML Editor with source heads, partial variants, retractions, and resolved previews. Preserve unrelated metadata/attributes; never save a materialized variant as a new original person.
+5. Extend `HTMLEditor/Update-HtmlEditorData.ps1` and verify JSON round trips. `HTMLEditor/data.js` is generated and must not be edited manually.
+6. Research and migrate real records only after the synthetic contract works. Do not infer GUID sources from legacy canonicity, filenames, or websites. Get explicit file-change approval before each implementation slice.
 
 ### Local Run Reference
 
@@ -111,6 +77,8 @@ npm run dev -- --host 127.0.0.1 --port 4173 --strictPort
 Open `http://127.0.0.1:4173/preview3` and select Mode R3C. Keep the terminal running. Vite preview requires a fresh `npm run build` and serves the built bundle rather than live source. Playwright R3B/R3C configs start their own temporary preview servers on ports 4174/4175; passing tests do not mean port 4173 is running. The existing preview task previously ran from the wrong directory; do not assume it works without checking its cwd. This handover does not assert a server is currently running.
 
 ## Source Provenance Audit (28 October 2026)
+
+Historical audit and then-current proposal: the facts below are not revalidated, and its unknown-provenance/source-filter design is superseded by the December sourceId/Core and variant-context contract above.
 
 - `datasets/demo`: 181 persons, 177 with external `sourceLinks`; the most common host is Tolkien Gateway (175 links). These are page citations, not structured work identifiers, and a page may summarize multiple sources.
 - `datasets/demo`: 219 relations; none currently has `attributes.source`, `attributes.canonicity`, or structured work provenance.
