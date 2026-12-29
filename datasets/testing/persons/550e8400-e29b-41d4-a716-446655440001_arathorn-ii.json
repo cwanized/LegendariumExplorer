@@ -13,13 +13,14 @@
   "houses": [
     "Dunedain"
   ],
-  "metadata": {
-    "description": "Chieftain of the Dunedain"
-  },
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
       "url": "https://tolkiengateway.net/wiki/Special:Search?search=Arathorn%20II"
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Chieftain of the Dunedain"
+  },
+  "species": "Man"
 }

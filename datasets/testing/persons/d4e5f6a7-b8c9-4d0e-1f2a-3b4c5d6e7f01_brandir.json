@@ -1,0 +1,24 @@
+{
+  "id": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f01",
+  "name": "Brandir",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 465
+  },
+  "death": {
+    "era": "First Age",
+    "year": 499
+  },
+  "houses": [
+    "House of Haleth"
+  ],
+  "description": "Brandir the Lame was the sixth Chieftain of the Haladin, son of Handir and Beldis. He became lame due to a childhood mishap. He loved N├¡niel unreturned and was unjustly slain by T├║rin after the death of Glaurung.",
+  "sourceLinks": [
+    {
+      "url": "https://tolkiengateway.net/wiki/Brandir",
+      "title": "Brandir - Tolkien Gateway"
+    }
+  ]
+}

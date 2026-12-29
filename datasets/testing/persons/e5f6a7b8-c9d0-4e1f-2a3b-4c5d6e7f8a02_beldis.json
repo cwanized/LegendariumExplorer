@@ -1,0 +1,21 @@
+{
+  "id": "e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a02",
+  "name": "Beldis",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 411
+  },
+  "death": null,
+  "houses": [
+    "House of B├½or"
+  ],
+  "description": "Beldis was the second child of Arachon and Bregil of the House of B├½or. She married Handir of the Haladin and they had a son Brandir the Lame (whom she named after her brother).",
+  "sourceLinks": [
+    {
+      "url": "https://tolkiengateway.net/wiki/Beldis",
+      "title": "Beldis - Tolkien Gateway"
+    }
+  ]
+}

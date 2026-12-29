@@ -11,15 +11,16 @@
     "year": 472
   },
   "houses": [
-    "Hador"
+    "House of Hador"
   ],
-  "metadata": {
-    "description": "Father of Tuor"
-  },
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
       "url": "https://tolkiengateway.net/wiki/Special:Search?search=Huor"
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Father of Tuor"
+  },
+  "species": "Man"
 }

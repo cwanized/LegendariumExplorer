@@ -1,4 +1,4 @@
-import { startTransition, useEffect, useId, useRef, useState } from 'react'
+import { startTransition, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react'
 import { Rnd } from 'react-rnd'
 import './Preview3App.css'
@@ -10,6 +10,7 @@ import type {
   CameraView,
   DatasetName,
   GraphMvpState,
+  LoadedDataset,
   Person,
   UUID,
 } from './graph'
@@ -19,8 +20,10 @@ import {
 import {
   buildPreview3RenderedTree,
   buildPreview3TreePipeline,
+  type Preview3TreeDebugData,
 } from './preview3/treePipeline'
 import { buildPreview3ViewState } from './preview3/analysis'
+import { getPreview3ModeDefinition, preview3ModeOptions } from './preview3/modes'
 import {
   defaultLeftPanel,
   defaultPageTheme,
@@ -34,6 +37,7 @@ import {
   type PanelSide,
   type PanelState,
   type PersistedState,
+  type PreviewTreeMode,
   type ThemeMode,
   type ThemePalette,
   type ThemePreset,
@@ -71,6 +75,9 @@ type PanState = {
 
 const STORAGE_KEY = 'legendarium.preview3.preferences.v1'
 const COMPACT_BREAKPOINT = 1024
+const PNG_EXPORT_SCALE = 4
+const PNG_EXPORT_MAX_EDGE = 6400
+const PNG_EXPORT_MIN_EDGE = 1800
 
 const fontOptions = [
   'Aptos, Segoe UI Variable, Trebuchet MS, sans-serif',
@@ -238,6 +245,10 @@ function isFadeMode(value: unknown): value is FadeMode {
   return value === 'dim' || value === 'hide'
 }
 
+function isPreviewTreeMode(value: unknown): value is PreviewTreeMode {
+  return value === 'mode0' || value === 'mode1' || value === 'mode2' || value === 'modeA' || value === 'modeC' || value === 'modeD' || value === 'modeR' || value === 'modeR2' || value === 'modeR3' || value === 'modeR3B' || value === 'modeR3C'
+}
+
 function sanitizeThemeState(input: unknown, fallback: ThemeState): ThemeState {
   if (!input || typeof input !== 'object') {
     return fallback
@@ -299,6 +310,10 @@ function normalizePersistedState(input: PersistedState): PersistedState {
     version: 1,
     datasetName,
     activePage,
+    treeMode: isPreviewTreeMode(input.treeMode) ? input.treeMode : 'mode0',
+    followRulerLine: typeof input.followRulerLine === 'boolean' ? input.followRulerLine : false,
+    overlayEnabled: typeof input.overlayEnabled === 'boolean' ? input.overlayEnabled : true,
+    debugOverlaysEnabled: Boolean(input.debugOverlaysEnabled),
     pageTheme: sanitizeThemeState(input.pageTheme, defaultPageTheme),
     treeTheme: sanitizeThemeState(input.treeTheme, defaultTreeTheme),
     leftPanel: sanitizePanelState(input.leftPanel, defaultLeftPanel),
@@ -356,8 +371,11 @@ async function exportSvgAsPng(svgElement: SVGSVGElement, filename: string) {
   await new Promise<void>((resolve, reject) => {
     const image = new Image()
     image.onload = () => {
-      const width = svgElement.clientWidth || 1600
-      const height = svgElement.clientHeight || 900
+      const baseWidth = svgElement.clientWidth || 1600
+      const baseHeight = svgElement.clientHeight || 900
+      const scale = Math.min(PNG_EXPORT_SCALE, PNG_EXPORT_MAX_EDGE / Math.max(baseWidth, baseHeight))
+      const width = Math.max(1, Math.round(baseWidth * scale))
+      const height = Math.max(1, Math.round(baseHeight * scale))
       const canvas = document.createElement('canvas')
       canvas.width = width
       canvas.height = height
@@ -396,11 +414,12 @@ async function exportSvgAsPng(svgElement: SVGSVGElement, filename: string) {
 }
 
 async function exportSvgWithViewBoxAsPng(svgElement: SVGSVGElement, filename: string, viewBox: string) {
+  const { width: exportWidth, height: exportHeight } = getHighResExportDimensions(viewBox)
   const clone = svgElement.cloneNode(true) as SVGSVGElement
   clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
   clone.setAttribute('viewBox', viewBox)
-  clone.setAttribute('width', '2200')
-  clone.setAttribute('height', '1400')
+  clone.setAttribute('width', String(exportWidth))
+  clone.setAttribute('height', String(exportHeight))
   clone.setAttribute('style', collectSvgThemeVariables(svgElement))
 
   const serialized = new XMLSerializer().serializeToString(clone)
@@ -411,8 +430,8 @@ async function exportSvgWithViewBoxAsPng(svgElement: SVGSVGElement, filename: st
     const image = new Image()
     image.onload = () => {
       const canvas = document.createElement('canvas')
-      canvas.width = 2200
-      canvas.height = 1400
+      canvas.width = exportWidth
+      canvas.height = exportHeight
       const context = canvas.getContext('2d')
 
       if (!context) {
@@ -447,6 +466,35 @@ async function exportSvgWithViewBoxAsPng(svgElement: SVGSVGElement, filename: st
   })
 }
 
+function getHighResExportDimensions(viewBox: string) {
+  const [, , widthToken = '2200', heightToken = '1400'] = viewBox.trim().split(/\s+/)
+  const viewBoxWidth = Math.max(1, Number(widthToken) || 2200)
+  const viewBoxHeight = Math.max(1, Number(heightToken) || 1400)
+  const longestSide = Math.max(viewBoxWidth, viewBoxHeight)
+  const scale = Math.min(PNG_EXPORT_SCALE, PNG_EXPORT_MAX_EDGE / longestSide)
+  const scaledWidth = Math.round(viewBoxWidth * scale)
+  const scaledHeight = Math.round(viewBoxHeight * scale)
+
+  if (scaledWidth >= PNG_EXPORT_MIN_EDGE || scaledHeight >= PNG_EXPORT_MIN_EDGE) {
+    return {
+      width: Math.min(PNG_EXPORT_MAX_EDGE, Math.max(1, scaledWidth)),
+      height: Math.min(PNG_EXPORT_MAX_EDGE, Math.max(1, scaledHeight)),
+    }
+  }
+
+  if (viewBoxWidth >= viewBoxHeight) {
+    return {
+      width: PNG_EXPORT_MIN_EDGE,
+      height: Math.max(1, Math.round((viewBoxHeight / viewBoxWidth) * PNG_EXPORT_MIN_EDGE)),
+    }
+  }
+
+  return {
+    width: Math.max(1, Math.round((viewBoxWidth / viewBoxHeight) * PNG_EXPORT_MIN_EDGE)),
+    height: PNG_EXPORT_MIN_EDGE,
+  }
+}
+
 function collectSvgThemeVariables(svgElement: SVGSVGElement) {
   const computed = window.getComputedStyle(svgElement)
   const names = [
@@ -469,6 +517,60 @@ function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max)
 }
 
+function clampCameraToBounds(camera: CameraView, bounds: CameraView): CameraView {
+  const x = bounds.width <= camera.width
+    ? bounds.x + (bounds.width - camera.width) / 2
+    : clamp(camera.x, bounds.x, bounds.x + bounds.width - camera.width)
+  const y = bounds.height <= camera.height
+    ? bounds.y + (bounds.height - camera.height) / 2
+    : clamp(camera.y, bounds.y, bounds.y + bounds.height - camera.height)
+
+  return {
+    ...camera,
+    x,
+    y,
+  }
+}
+
+function preserveCameraForTreeRebuild({
+  previousCamera,
+  preferredPersonId,
+  nextLayout,
+  bounds,
+}: {
+  previousCamera: CameraView | null
+  preferredPersonId: UUID | null
+  nextLayout: GraphMvpState['layout']
+  bounds: CameraView
+}): CameraView {
+  if (!previousCamera) {
+    return bounds
+  }
+
+  if (preferredPersonId) {
+    const focusedNode = nextLayout.nodes.get(preferredPersonId)
+
+    if (focusedNode) {
+      return clampCameraToBounds({
+        x: focusedNode.x + focusedNode.width / 2 - previousCamera.width / 2,
+        y: focusedNode.y + focusedNode.height / 2 - previousCamera.height / 2,
+        width: previousCamera.width,
+        height: previousCamera.height,
+      }, bounds)
+    }
+  }
+
+  const previousCenterX = previousCamera.x + previousCamera.width / 2
+  const previousCenterY = previousCamera.y + previousCamera.height / 2
+
+  return clampCameraToBounds({
+    x: previousCenterX - previousCamera.width / 2,
+    y: previousCenterY - previousCamera.height / 2,
+    width: previousCamera.width,
+    height: previousCamera.height,
+  }, bounds)
+}
+
 function isFilterActive(filters: FilterState) {
   return filters.houses.length > 0 || filters.species.length > 0 || filters.genders.length > 0 || filters.eras.length > 0
 }
@@ -478,6 +580,10 @@ export default function Preview3App() {
   const [activePage, setActivePage] = useState<PageKey>(storedState?.activePage ?? 'family-tree')
   const [menuOpen, setMenuOpen] = useState(false)
   const [datasetName, setDatasetName] = useState<DatasetName>(storedState?.datasetName ?? 'demo')
+  const [treeMode, setTreeMode] = useState<PreviewTreeMode>(storedState?.treeMode ?? 'mode0')
+  const [followRulerLine, setFollowRulerLine] = useState(storedState?.followRulerLine ?? false)
+  const [overlayEnabled, setOverlayEnabled] = useState(storedState?.overlayEnabled ?? true)
+  const [debugOverlaysEnabled, setDebugOverlaysEnabled] = useState(Boolean(storedState?.debugOverlaysEnabled))
   const [pageTheme, setPageTheme] = useState<ThemeState>(storedState?.pageTheme ?? defaultPageTheme)
   const [treeTheme, setTreeTheme] = useState<ThemeState>(storedState?.treeTheme ?? defaultTreeTheme)
   const [leftPanel, setLeftPanel] = useState<PanelState>(storedState?.leftPanel ?? defaultLeftPanel)
@@ -491,7 +597,9 @@ export default function Preview3App() {
   const [fadeMode, setFadeMode] = useState<FadeMode>(storedState?.fadeMode ?? 'dim')
   const [filters, setFilters] = useState<FilterState>(storedState?.filters ?? emptyFilters)
   const [searchQuery, setSearchQuery] = useState(storedState?.searchQuery ?? '')
+  const [loadedDataset, setLoadedDataset] = useState<LoadedDataset | null>(null)
   const [graphState, setGraphState] = useState<GraphMvpState | null>(null)
+  const [treeDebugData, setTreeDebugData] = useState<Preview3TreeDebugData | null>(null)
   const [camera, setCamera] = useState<CameraView | null>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -511,12 +619,38 @@ export default function Preview3App() {
   const svgRef = useRef<SVGSVGElement | null>(null)
   const pinchDistanceRef = useRef<number | null>(null)
   const searchInputRef = useRef<HTMLInputElement | null>(null)
+  const latestCameraRef = useRef<CameraView | null>(null)
+  const preferredFocusIdRef = useRef<UUID | null>(null)
   const panelId = useId().replace(/:/g, '-')
+  const activeModeDefinition = useMemo(() => getPreview3ModeDefinition(treeMode), [treeMode])
+  const viewState = useMemo(() => {
+    if (!graphState) {
+      return null
+    }
+
+    return buildPreview3ViewState({
+      validation: graphState.validation,
+      filters,
+      filterLogic,
+      searchQuery,
+      selectionA,
+      selectionB,
+      fadeMode,
+    })
+  }, [fadeMode, filterLogic, filters, graphState, searchQuery, selectionA, selectionB])
+
+  useEffect(() => {
+    latestCameraRef.current = camera
+  }, [camera])
+
+  useEffect(() => {
+    preferredFocusIdRef.current = focusedPersonId ?? inspectedPersonId ?? selectionA ?? selectionB
+  }, [focusedPersonId, inspectedPersonId, selectionA, selectionB])
 
   useEffect(() => {
     let isMounted = true
 
-    async function initialize() {
+    async function loadCurrentDataset() {
       setIsLoading(true)
       setErrorMessage(null)
       setSelectionA(null)
@@ -527,14 +661,58 @@ export default function Preview3App() {
 
       try {
         const dataset = await loadDataset(datasetName)
-        const { graphState: nextGraphState, initialCamera } = await buildPreview3TreePipeline(dataset)
+
+        if (!isMounted) {
+          return
+        }
+
+        setLoadedDataset(dataset)
+      } catch (error) {
+        if (!isMounted) {
+          return
+        }
+
+        setErrorMessage(error instanceof Error ? error.message : String(error))
+        setIsLoading(false)
+      }
+    }
+
+    void loadCurrentDataset()
+
+    return () => {
+      isMounted = false
+    }
+  }, [datasetName])
+
+  useEffect(() => {
+    let isMounted = true
+
+    async function rebuildTree() {
+      if (!loadedDataset) {
+        return
+      }
+
+      setErrorMessage(null)
+
+      try {
+        const { graphState: nextGraphState, initialCamera, debugData } = await buildPreview3TreePipeline(loadedDataset, activeModeDefinition, {
+          followRulerLine,
+        })
 
         if (!isMounted) {
           return
         }
 
         setGraphState(nextGraphState)
-        setCamera(initialCamera)
+        setTreeDebugData(debugData)
+        setCamera(
+          preserveCameraForTreeRebuild({
+            previousCamera: latestCameraRef.current,
+            preferredPersonId: preferredFocusIdRef.current,
+            nextLayout: nextGraphState.layout,
+            bounds: initialCamera,
+          }),
+        )
         setIsLoading(false)
       } catch (error) {
         if (!isMounted) {
@@ -546,12 +724,12 @@ export default function Preview3App() {
       }
     }
 
-    void initialize()
+    void rebuildTree()
 
     return () => {
       isMounted = false
     }
-  }, [datasetName])
+  }, [activeModeDefinition, followRulerLine, loadedDataset])
 
   useEffect(() => {
     const handleResize = () => {
@@ -633,6 +811,10 @@ export default function Preview3App() {
         version: 1,
         datasetName,
         activePage,
+        treeMode,
+        followRulerLine,
+        overlayEnabled,
+        debugOverlaysEnabled,
         pageTheme,
         treeTheme,
         leftPanel,
@@ -646,7 +828,7 @@ export default function Preview3App() {
         searchQuery,
       } satisfies PersistedState),
     )
-  }, [activePage, datasetName, fadeMode, filterLogic, filters, leftPanel, legendMinimized, pageTheme, rightPanel, searchQuery, showInTree, treeTheme, wideMode])
+  }, [activePage, datasetName, debugOverlaysEnabled, fadeMode, filterLogic, filters, followRulerLine, leftPanel, legendMinimized, overlayEnabled, pageTheme, rightPanel, searchQuery, showInTree, treeMode, treeTheme, wideMode])
 
   useEffect(() => {
     if (!dragState) {
@@ -837,29 +1019,9 @@ export default function Preview3App() {
     }
   }, [activePage, isLoading])
 
-  useEffect(() => {
-    if (!graphState || !showInTree || activePage !== 'family-tree') {
-      return
-    }
-
-    const matchedNodes = new Map(
-      searchResults
-        .flatMap((person) => {
-          const node = graphState.layout.nodes.get(person.id)
-          return node ? [[person.id, node] as const] : []
-        }),
-    )
-
-    if (matchedNodes.size === 0) {
-      return
-    }
-
-    setCamera(getGraphBounds(matchedNodes))
-  }, [activePage, filterLogic, filters, graphState, searchQuery, showInTree])
-
   const pagePalette = getActivePalette('page', pageTheme)
   const treePalette = getActivePalette('tree', treeTheme)
-  const rootStyle = {
+  const rootStyle = useMemo(() => ({
     '--preview3-page-bg': pagePalette.background,
     '--preview3-page-surface': pagePalette.surface,
     '--preview3-page-surface-strong': pagePalette.surfaceStrong,
@@ -883,7 +1045,7 @@ export default function Preview3App() {
     '--preview3-tree-shadow': treePalette.shadow ?? 'rgba(0, 0, 0, 0.16)',
     '--preview3-font-body': activePage === 'family-tree' ? treeTheme.fontBody : pageTheme.fontBody,
     '--preview3-font-display': activePage === 'family-tree' ? treeTheme.fontDisplay : pageTheme.fontDisplay,
-  } as CSSProperties
+  } as CSSProperties), [activePage, pagePalette.accent, pagePalette.accentSoft, pagePalette.background, pagePalette.border, pagePalette.muted, pagePalette.shadow, pagePalette.surface, pagePalette.surfaceStrong, pagePalette.text, pageTheme.fontBody, pageTheme.fontDisplay, treePalette.accent, treePalette.accentSoft, treePalette.background, treePalette.border, treePalette.edge, treePalette.muted, treePalette.nodeFill, treePalette.overlay, treePalette.shadow, treePalette.surface, treePalette.surfaceStrong, treePalette.text, treeTheme.fontBody, treeTheme.fontDisplay])
 
   useEffect(() => {
     const root = document.documentElement
@@ -905,6 +1067,26 @@ export default function Preview3App() {
       })
     }
   }, [rootStyle])
+
+  useEffect(() => {
+    if (!graphState || !viewState || !showInTree || activePage !== 'family-tree') {
+      return
+    }
+
+    const matchedNodes = new Map(
+      viewState.searchResults
+        .flatMap((person) => {
+          const node = graphState.layout.nodes.get(person.id)
+          return node ? [[person.id, node] as const] : []
+        }),
+    )
+
+    if (matchedNodes.size === 0) {
+      return
+    }
+
+    setCamera(getGraphBounds(matchedNodes))
+  }, [activePage, graphState, showInTree, viewState])
 
   if (errorMessage) {
     return (
@@ -932,21 +1114,14 @@ export default function Preview3App() {
 
   const cameraView = camera
   const { validation, layout } = graphState
+  const resolvedViewState = viewState!
   const houseOptions = Array.from(new Set(validation.persons.flatMap((person) => person.houses ?? []))).sort((left, right) => left.localeCompare(right))
   const speciesOptions = Array.from(new Set(validation.persons.map((person) => person.species).filter((value): value is string => Boolean(value)))).sort((left, right) => left.localeCompare(right))
   const genderOptions = Array.from(new Set(validation.persons.map((person) => person.gender).filter((value): value is string => Boolean(value)))).sort((left, right) => left.localeCompare(right))
   const eraOptions = Array.from(new Set(validation.persons.flatMap((person) => [person.birth?.era, person.death?.era].filter((value): value is string => Boolean(value))))).sort((left, right) => left.localeCompare(right))
   const hasActiveFilters = isFilterActive(filters)
-  const viewState = buildPreview3ViewState({
-    validation,
-    filters,
-    filterLogic,
-    searchQuery,
-    selectionA,
-    selectionB,
-    fadeMode,
-  })
-  const { filteredPeople, searchResults, matchingNodeIds, selectedIds, selectedSet, lcaAnalysis, highlightedEdgeIds, filteredOutNodeIds, shouldHideNode, shouldDimNode, hasBothSelections, lcaState } = viewState
+  const { filteredPeople, searchResults, matchingNodeIds, selectedIds, selectedSet, lcaAnalysis, highlightedEdgeIds, filteredOutNodeIds, shouldHideNode, shouldDimNode, hasBothSelections, lcaState } = resolvedViewState
+
   const renderedTree = buildPreview3RenderedTree({
     validation,
     layout,
@@ -954,12 +1129,16 @@ export default function Preview3App() {
     selectedIds,
     spouseOwnerOverrides,
     shouldHideNode,
+    modeDefinition: activeModeDefinition,
+    overlayEnabled,
   })
   const {
     spouseProjection,
     houseAnchors,
     overlayRelations,
     biologicalChildGroups,
+    groupParentAnchorsByKey,
+    r3ConnectorModelByKey,
   } = renderedTree
   const selectedCount = selectedIds.length
   const rightPanelShift = !rightPanel.collapsed && !rightPanel.undocked && !wideMode && !compactLayout ? rightPanel.width + 28 : 0
@@ -1277,6 +1456,9 @@ export default function Preview3App() {
     window.localStorage.removeItem(STORAGE_KEY)
     setActivePage('family-tree')
     setDatasetName('demo')
+    setTreeMode('mode0')
+    setFollowRulerLine(false)
+    setOverlayEnabled(true)
     setPageTheme(defaultPageTheme)
     setTreeTheme(defaultTreeTheme)
     setLeftPanel(defaultLeftPanel)
@@ -1289,6 +1471,7 @@ export default function Preview3App() {
     setFadeMode('dim')
     setFilters(emptyFilters)
     setSearchQuery('')
+    setDebugOverlaysEnabled(false)
     setSelectionA(null)
     setSelectionB(null)
     setFocusedPersonId(null)
@@ -1719,6 +1902,8 @@ export default function Preview3App() {
         filteredOutNodeIds={filteredOutNodeIds}
         highlightedEdgeIds={highlightedEdgeIds}
         houseAnchors={houseAnchors}
+        debugData={treeDebugData}
+        debugOverlaysEnabled={debugOverlaysEnabled}
         cameraView={cameraView}
         layout={layout}
         lcaAnalysis={lcaAnalysis}
@@ -1735,16 +1920,23 @@ export default function Preview3App() {
         shouldHideNode={shouldHideNode}
         startCanvasPan={startCanvasPan}
         treeTheme={treeTheme}
+        treeMode={treeMode}
+        modeDefinition={activeModeDefinition}
+        modeOptions={preview3ModeOptions}
+        followRulerLine={followRulerLine}
+        overlayEnabled={overlayEnabled}
         validation={validation}
         wideMode={wideMode}
         canvasViewportRef={canvasViewportRef}
         svgRef={svgRef}
         biologicalChildGroups={biologicalChildGroups}
+        groupParentAnchorsByKey={groupParentAnchorsByKey}
+        r3ConnectorModelByKey={r3ConnectorModelByKey}
         overlayRelations={overlayRelations}
         spouseProjection={spouseProjection}
         renderPrimaryPanel={renderPrimaryPanel}
         renderThemeModeToggle={renderThemeModeToggle}
-        onResetView={() => setCamera(expandCameraBounds(getGraphBounds(layout.nodes), spouseProjection.nodes, houseAnchors))}
+        onResetView={() => setCamera(expandCameraBounds(getGraphBounds(layout.nodes), overlayEnabled ? spouseProjection.nodes : [], houseAnchors))}
         onBrowserFullscreenToggle={toggleBrowserFullscreen}
         onContentFullscreenToggle={() => setContentFullscreen((current) => !current)}
         onContentFullscreenClose={() => setContentFullscreen(false)}
@@ -1755,6 +1947,9 @@ export default function Preview3App() {
         onPanelCollapse={togglePanelCollapse}
         onTreeThemeEditorToggle={() => setThemeEditorScope(themeEditorScope === 'tree' ? null : 'tree')}
         onTreeThemePresetChange={(preset: ThemePreset) => updateThemePreset('tree', preset)}
+        onTreeModeChange={setTreeMode}
+        onFollowRulerLineToggle={() => setFollowRulerLine((current) => !current)}
+        onOverlayToggle={() => setOverlayEnabled((current) => !current)}
         onWideModeToggle={() => setWideMode((current) => !current)}
         onClearSelection={clearSelection}
         onNodeSelect={handleNodeSelect}
@@ -1813,6 +2008,60 @@ export default function Preview3App() {
             <span>Reset settings</span>
           </button>
         </section>
+        {treeDebugData ? (
+          <section className="preview3-page-card-block stats">
+            <div className="preview3-section-heading">
+              <h3>Debug</h3>
+              <span>{treeDebugData.modeId}</span>
+            </div>
+            <label className="preview3-debug-toggle">
+              <input
+                type="checkbox"
+                checked={debugOverlaysEnabled}
+                onChange={(event) => setDebugOverlaysEnabled(event.target.checked)}
+              />
+              <span>Show debug overlays in tree and PNG export</span>
+            </label>
+            <div className="preview3-debug-summary">
+              <p><strong>{treeDebugData.modeLabel}</strong></p>
+              <p className="preview3-helper-text">{treeDebugData.modeSummary}</p>
+            </div>
+            <div className="preview3-debug-group">
+              <h4>Strategy summary</h4>
+              <ul className="preview3-inline-list">
+                {treeDebugData.strategySummary.map((entry) => <li key={entry}>{entry}</li>)}
+              </ul>
+            </div>
+            <div className="preview3-debug-group">
+              <h4>Active stages</h4>
+              <ul className="preview3-inline-list">
+                {treeDebugData.activeStages.map((stage) => <li key={stage}>{stage}</li>)}
+              </ul>
+            </div>
+            <div className="preview3-debug-group">
+              <h4>House anchors</h4>
+              <div className="preview3-debug-house-list">
+                {treeDebugData.houseAnchors.map((entry) => (
+                  <article key={entry.houseId} className="preview3-debug-house-card">
+                    <div className="preview3-section-heading compact">
+                      <h4>{entry.displayName}</h4>
+                      <span>{entry.rootNodeIds.length} roots</span>
+                    </div>
+                    <p>Ideal / placed / drift: {Math.round(entry.idealCenterX)} / {Math.round(entry.placedCenterX)} / {Math.round(entry.driftX)}</p>
+                    <p>Reserved span / cluster width: {Math.round(entry.reservedSpan)} / {Math.round(entry.clusterWidth)}</p>
+                    <p>House yOffset: {entry.houseYOffset}</p>
+                    <p>Root nodes: {entry.rootNodeIds.map((nodeId) => validation.personById.get(nodeId)?.name ?? nodeId).join(', ')}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+            <div className="preview3-debug-group">
+              <h4>Applied offsets</h4>
+              <p>House offsets: {treeDebugData.appliedHouseOffsets.length === 0 ? 'none' : treeDebugData.appliedHouseOffsets.map((entry) => `${entry.displayName} (${entry.yOffset})`).join(', ')}</p>
+              <p>Person offsets: {treeDebugData.appliedPersonOffsets.length === 0 ? 'none' : treeDebugData.appliedPersonOffsets.map((entry) => `${entry.name} (${entry.yOffset})`).join(', ')}</p>
+            </div>
+          </section>
+        ) : null}
         <section className="preview3-page-card-block stats">
           <div className="preview3-section-heading">
             <h3>Warnings</h3>

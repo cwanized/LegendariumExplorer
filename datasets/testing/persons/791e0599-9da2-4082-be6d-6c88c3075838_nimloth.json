@@ -4,19 +4,20 @@
   "gender": "female",
   "birth": {
     "era": "First Age",
-    "year": 506
+    "year": 485
   },
   "death": null,
   "houses": [
     "Teleri"
   ],
-  "metadata": {
-    "description": null
-  },
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
       "url": "https://tolkiengateway.net/wiki/Special:Search?search=Nimloth"
     }
-  ]
+  ],
+  "metadata": {
+    "description": null
+  },
+  "species": "Elf"
 }

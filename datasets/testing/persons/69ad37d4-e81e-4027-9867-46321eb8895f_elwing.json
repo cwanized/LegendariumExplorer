@@ -10,13 +10,14 @@
   "houses": [
     "Teleri"
   ],
-  "metadata": {
-    "description": null
-  },
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
       "url": "https://tolkiengateway.net/wiki/Special:Search?search=Elwing"
     }
-  ]
+  ],
+  "metadata": {
+    "description": null
+  },
+  "species": "Half-elf"
 }

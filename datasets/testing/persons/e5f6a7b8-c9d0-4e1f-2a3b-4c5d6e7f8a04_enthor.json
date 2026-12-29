@@ -1,0 +1,21 @@
+{
+  "id": "e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a04",
+  "name": "Enthor",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "House of Haleth"
+  ],
+  "description": "Enthor was the husband of Hiril, daughter of Halmir, and father of Meleth. It is likely that either Enthor or his son-in-law Agathor were descended from the House of Hador.",
+  "sourceLinks": [
+    {
+      "url": "https://tolkiengateway.net/wiki/Enthor",
+      "title": "Enthor - Tolkien Gateway"
+    }
+  ]
+}

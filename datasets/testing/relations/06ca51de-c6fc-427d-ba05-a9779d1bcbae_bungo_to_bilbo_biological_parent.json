@@ -1,0 +1,12 @@
+{
+  "id": "06ca51de-c6fc-427d-ba05-a9779d1bcbae",
+  "type": "biological_parent",
+  "from": "751bb6c4-9a92-4a06-9b14-04ef35526f94",
+  "to": "f6b7197a-5e8f-4da0-be6d-39c1432c8450",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 1290
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "65f57122-6b14-429e-b05b-34e0b76e2a37",
+  "name": "Frodo Baggins",
+  "gender": "male",
+  "species": "Hobbit",
+  "birth": {
+    "era": "Third Age",
+    "year": 1368
+  },
+  "death": null,
+  "houses": [
+    "House of Baggins"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Frodo_Baggins"
+    }
+  ],
+  "metadata": {
+    "description": "Bearer of the One Ring, adoptive son of Bilbo Baggins. Son of Drogo and Primula Baggins."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "b7c4a2f1-6d9e-4b31-8f72-1a9c5e440101",
+  "name": "Morwen",
+  "gender": "female",
+  "birth": {
+    "era": "First Age",
+    "year": 443
+  },
+  "death": {
+    "era": "First Age",
+    "year": 499
+  },
+  "houses": [
+    "House of Bëor",
+    "House of Hador"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Morwen"
+    }
+  ],
+  "metadata": {
+    "description": "Morwen Eledhwen, daughter of Baragund, wife of Húrin, mother of Túrin Turambar, Urwen, and Nienor. Died in grief after finding her children.",
+    "yOffset": 72
+  },
+  "species": "Man"
+}

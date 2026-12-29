@@ -1,6 +1,433 @@
 # Current State
 
-**Last Updated: 05. August 2026**
+**Last Updated: 29 December 2026 (source/variant design only; executable baseline unchanged)**
+
+## Handover and Next Slices (31 October 2026)
+
+This section is the current continuation guide. Older dated sections below are historical context, not a claim that every earlier proposed slice has been completed.
+
+### Verified Baseline
+
+- Last executable verification was on 28 October 2026: app build passed, R3C smoke suite passed 16/16, and the last R3B comparison run passed 16/16 on the updated demo dataset. Tests were not rerun for this documentation update.
+- R3C is selectable in Preview3 and has its own placement, projection artifacts, and connector model. The Canvas/UI is shared; R3B repair passes must not be copied into R3C.
+- Implemented and covered by focused scenarios: parentless real spouse placement, marriage-only context with exactly one lineage-bearing spouse, Eol/Aredhel/Maeglin, visible child-band centering, vertical centered child ingress, Minyar founder selection using final tile Y, isolated-person stacks, and demo tile collision checks.
+- Passing smoke tests are not proof of general layout correctness. The non-transitive relation test checks a predicate, not a complete overlapping-family layout. The isolated-stack fixture does not yet fully cover multiple Houses, primary-House aliases, name/UUID ties, or exceptional eras.
+- No commit or clean-worktree claim is made here. Review `git status` before continuing; preserve existing user changes.
+
+### Prioritized R3C Work
+
+1. **House footprint contract:** model the complete reserved House block around the topmost visible primary-House founder/person pair, including partner/projection slots and descendants. Current root reservations and anchor centering are partial; the Tata/Tatie test checks anchor and child-band axes, not symmetric bounds of the entire House block. Cover multiple roots, later-House membership, House order, and seeded `layout.yOffset`. Do not enable late House shifting as a shortcut.
+2. **Marriage-context completeness:** verify first-left, second-right, further-right policy against R3B and handle dense three-or-more-marriage cases. Current marriage-only fallback covers exactly one lineage-bearing spouse; marriages without shared biological children where both or neither partner has parents remain outside that fallback. Reserve every visible context before node coordinates are finalized; never infer biological parenthood from marriage.
+3. **Asymmetric descendant branches:** preserve the new visible child-card axis while packing heavy/light sibling branches. Translate the intent of R3B two-child continuation spacing into measured, relative reservations rather than copying its fixed 640px correction. Add one-parent/one-child and unequal multi-child footprint fixtures.
+4. **Full projection and connector invariants:** test both directions with exact local pair gaps, dense companion/owner projections, connected segment endpoints, all children's vertical top-center ingress, and routing corridors that do not cross tiles. Demo box collision freedom alone does not cover connector continuity or crossing quality.
+5. **Shared dimensions and ruler behavior:** R3C still uses fixed tile width/height, row height, and partner gap. Introduce a shared measured/configured geometry contract for placement and rendering before claiming CSS-size adaptability. `followRulerLine` is not consumed by the R3C placement entry; implement its intended behavior or explicitly disable the control for R3C after agreement.
+6. **Explicit sibling/ancestry semantics:** Elmo has sibling overlays to Elwe and Olwe but no biological parents; the biological generation planner therefore places him as a separate root. Research does not establish Enel/Enelye as his direct parents. Decide how explicit sibling and non-immediate ancestry evidence influences initial layout without manufacturing parent edges. Keep this separate from source-profile filtering.
+7. **Isolated stacks and general QA:** test exact first-House selection, Houses whose connected members are descendants rather than roots, late fallback nodes after house-less stacks, actual global first tile row under House offsets, era/year/name/UUID sorting, reload determinism, testing/empty prod, and desktop/mobile visuals. Then compare R3B/R3C on identical inputs and tune spacing.
+
+R3B behavior to retain as initial-placement goals includes visible parent axes, compact siblings, cousin separation, stable local spouse corridors, parentless pairs, House geometry, and deterministic ordering. Its repeated row clearance, recentering, collision shifts, and global repair loops are mechanisms to retire, not features to port. The previous Finarfin/Earwen 888px failure disappeared after the Eol parent-edge data update without a R3B code repair; treat that as a green current scenario, not proof the underlying architecture is fixed.
+
+### Data Research Follow-up
+
+- Elmo's Tolkien Gateway entry describes unknown parents, descent from Enel/Enelye, and younger-brother relations to Elwe/Olwe. Do not equate non-immediate descent with direct biological parenthood or invent unnamed generations.
+- Existing demo Enel/Enelye -> Elwe/Olwe biological edges should be audited too: their current direct-parent representation may compress an ancestral chain. Research and select a consistent textual variant before changing data.
+- Elmo's recorded birth year 1050 conflicts with the researched 1105-1150 range; Galathil is currently also directly linked to Elmo despite the Galadhon branch. These are audit candidates, not approved corrections. Do not mix incompatible Celeborn/Elmo literary variants.
+- Indis' ancestry is textually ambiguous; no parents were added. Her Minyar membership does not make her a House founder once she is placed on Finwe's spouse row.
+
+## Source Evidence Concept (Design Only)
+
+The current design is documented in [Canonicity: sources and person variants](docs/diagramms/canoncity.md), based on the recovered [latest discussion notes](docs/notes/canoncity-notes.md) and the subsequent user decisions. It supersedes the earlier `sourceRefs` / `workId` / central `source-catalog.json` proposal. This is documentation only: no source-head loader, variant resolver, source GUI, schema migration, or editor integration has been implemented.
+
+### Catalog and Record Shape
+
+- Sources have GUIDs and individual head files under `datasets/sources`, plus an index. A head contains `id`, `label`, `class`, curated `priority`, `defaultActive`, and optional `date`, `publications`, and `sets`. Source classes remain `core`, `supplementary`, `secondary`, and `fan`; Silmarillion is Core by project policy.
+- For HoME, a specific chapter or essay is an independently referenceable/selectable source. Series/volume supply bibliographic context, not blanket support for mutually contradictory claims.
+- Persons, relations, and retractions remain separate files. Top-level `sourceId` identifies exactly one source; absence means Core. Unknown, empty, or null explicit IDs are errors, not a Core fallback. There is no parallel `sourceRefs` model.
+- Person variants have a unique file `id` and `extends` referencing the original person identity. No variant chains. Missing attributes inherit, objects merge recursively, arrays replace completely, and null explicitly removes optional values or represents a schema-allowed unknown value. Required values cannot be deleted.
+- Relations use original person identities in `from` / `to`, never variant file IDs. A changed relationship requires an explicit source-local retraction of the basis relation plus a new relation; no automatic slot replacement.
+- Source, variant, relation, and retraction examples, filename/index conventions, identity handling, and validation rules are in the concept document. `sourceLinks` remain separate further-reading links and never imply a source automatically.
+
+### Interpretation and Filters
+
+- Core is the default basis/view; users enable additional sources. Source-only new persons require their source to be active. Existing Core persons such as Elmo remain when an alternative source is disabled.
+- Display modes: Replace and Compare. Replace selects the complete Core-plus-source context of the highest-priority active additional source. Compare shows all selected source contexts separately, labelled, with a shared original identity and no extra Core card for a person shown as an alternative. No separate manual main-source selector was approved.
+- `priority` is a required curated integer in each source head, globally unique across all source heads. Higher wins in Replace. Duplicate or missing priorities are dataset errors, not ties resolved by date, GUID, or silent defaults. Priority does not affect truth, source class, or visibility in Compare.
+- Resolve each context independently: original persons plus source deltas; basis relations minus that source's retractions plus that source's relations. Never blend attributes or parent relationships from competing sources.
+- Validation and interpretation of structural edges precede initial placement. Render/selection keys must distinguish original identity from displayed context. Partner projections are not literary variants.
+- Source class labels the authored source context; inherited fields/relations retain their provenance. No highest-class rule selects a literary winner and no duplicate authoritative canonicity is stored.
+- URL source selection may use unique eight-character GUID prefixes; full GUIDs remain in JSON. Unknown or colliding prefixes are explicit errors.
+
+### Source and HTML Editor Slices
+
+1. Implement shared source-head, original-person, delta, relation, retraction, and context contracts; load indices and validate references/priorities.
+2. Implement direct-base merge and source-local relationship replacement; test the synthetic Core/A/B fixture from the concept.
+3. Integrate context-safe initial placement, connectors, and selection; then source controls, Replace/Compare, and URL profiles.
+4. Extend the HTML Editor with source heads, partial variants, retractions, and resolved previews. Preserve unrelated metadata/attributes; never save a materialized variant as a new original person.
+5. Extend `HTMLEditor/Update-HtmlEditorData.ps1` and verify JSON round trips. `HTMLEditor/data.js` is generated and must not be edited manually.
+6. Research and migrate real records only after the synthetic contract works. Do not infer GUID sources from legacy canonicity, filenames, or websites. Get explicit file-change approval before each implementation slice.
+
+### Local Run Reference
+
+From the repository root in CMD:
+
+```cmd
+cd /d "C:\Users\TZHWACH5\_repos\github.com\LegendariumExplorer\app"
+npm run dev -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+Open `http://127.0.0.1:4173/preview3` and select Mode R3C. Keep the terminal running. Vite preview requires a fresh `npm run build` and serves the built bundle rather than live source. Playwright R3B/R3C configs start their own temporary preview servers on ports 4174/4175; passing tests do not mean port 4173 is running. The existing preview task previously ran from the wrong directory; do not assume it works without checking its cwd. This handover does not assert a server is currently running.
+
+## Source Provenance Audit (28 October 2026)
+
+Historical audit and then-current proposal: the facts below are not revalidated, and its unknown-provenance/source-filter design is superseded by the December sourceId/Core and variant-context contract above.
+
+- `datasets/demo`: 181 persons, 177 with external `sourceLinks`; the most common host is Tolkien Gateway (175 links). These are page citations, not structured work identifiers, and a page may summarize multiple sources.
+- `datasets/demo`: 219 relations; none currently has `attributes.source`, `attributes.canonicity`, or structured work provenance.
+- `datasets/testing`: 42 persons, 34 with external `sourceLinks`; 53 relations and no relation-level source/canonicity metadata. `datasets/prod` is empty.
+- `person-schema.json` models external URLs and a separate canonicity status. Existing person values `unfinished_tales` and `secondary` are outside the schema's canonicity enum (`canonical`, `uncertain`, `non-canonical`, `fanon`). The enum does not encode source works.
+- Source-profile filtering by work is not reliable until work provenance is modeled on both persons and relations. Current decision: Core default includes Hobbit, Lord of the Rings, and Silmarillion; Unfinished Tales is optional; records with unknown provenance remain visible/marked unresolved. Elmo remains visible in Core, while source-filtered sibling claims can remain hidden until their provenance is attributed.
+
+## Current R3C Status (Initial Comparison Core, 27 October 2026)
+
+R3C is now a selectable Preview3 mode intended for direct comparison with R3B. R3B remains unchanged.
+
+Implemented:
+
+- R3C has a separate mode definition and dispatch path under `app/src/preview3/modeR3C.ts` and `app/src/preview3/r3c/`.
+- R3C owns its initial placement, visible parent-slot artifacts, spouse projection planning, child-group derivation, parent-anchor selection, and connector-model entry point. The Preview3 canvas remains shared.
+- Partner tiles and projections use the same tile geometry and are included in the initial family-context footprint. When one spouse is parentless, the lineage-bearing partner owns the family context and the parentless canonical Realnode appears once beside them; no second projection is created for that marriage. Secondary and mirrored spouse contexts receive separately addressable projection slots; mirrored slots are reserved in the canonical partner's branch footprint.
+- Marriage-only contexts with exactly one lineage-bearing spouse are also planned independently of biological child families. The primary parentless spouse is placed as a canonical Realnode beside the lineage-bearing partner; a non-primary context can use a projection. These marriage-only slots do not create biological parent anchors or child connectors.
+- Truly isolated persons (no biological edges and no valid overlay relation) are placed in vertical initial-generation stacks. Primary-House members are placed immediately after their House root block in anchor order; house-less people are stacked at the far right. Stack order is known birth era/year, then name, then UUID; unknown birth data follows known dates. Isolated tiles are excluded from House founder-anchor selection.
+- The demo data now records Eöl -> Maeglin as a biological-parent relation, so the Eöl/Aredhel family has both biological parents while Eöl remains parentless in the ancestor direction.
+- Siblings in one exact biological parent family use the compact relative gap (`0.25 * tile width`). Direct first-cousin family contexts, including half-sibling parents and one-child families, reserve a larger relative gap during initial footprint planning. The relationship is pairwise and non-transitive; there is no post-placement shift.
+- Each visible sibling-card band is centered on its visible parent-pair axis during initial placement. Per-child asymmetric left/right subtree footprints are included in row reservation, and the connector trunk meets the sibling bar at that axis.
+- Start-House anchors use the topmost visible members of their primary House based on final placed tile Y, not the pre-spouse `rowByPersonId`. Founder pairs define the anchor axis, and biological root footprints have symmetric reservations. Full House-block symmetry across multiple roots and descendants remains unverified and incomplete. Indis remains a Minyar House member but is not treated as a founder connector after being placed beside Finwë.
+- R3C uses its own orthogonal connector model. Parent routes may bend before the child, but the final segment enters vertically at the center of the child's top edge.
+- An R3C whole-scene browser invariant checks same-row collisions across canonical and projected tiles in the demo dataset; the current tested scene has no overlaps.
+- R3C has an isolated Playwright config and smoke suite in `app/playwright.r3c.config.ts` and `app/tests/r3c-smoke.spec.ts`.
+
+Last validation (28 October 2026; not rerun on 31 October):
+
+- `npm run build` in `app/`: passed.
+- `npx playwright test -c playwright.r3c.config.ts`: 16 passed.
+- `npx playwright test -c playwright.r3b.config.ts`: 16 passed.
+- The former Finarfin/Eärwen 888px-versus-28px R3B failure passes with the current demo relation set. R3B placement code was not changed; adding the Eöl -> Maeglin parent edge changes the dataset geometry, so the exact causal contribution is not isolated.
+
+Known R3C limitations and next work:
+
+- Parentless Elatan/Silmariën and Eöl/Aredhel representation, a marriage-only spouse context without a shared child family, isolated House/house-less placement and chronological sorting, Tata/Tatië child-band centering, Minyar anchor founder selection without spouse-placed Indis, Gidlis/Hador-to-Galdor vertical connector ingress, cousin spacing including a one-child family, non-transitive sibling relations, both Elrond/Celebrian projection directions, and global same-row collision freedom are covered by focused tests.
+- Broader cross-root and overlapping multi-marriage arrangements still need fixtures. Compare R3B and R3C visually on the same fixtures, expand collision checks beyond the demo dataset, and verify House-root symmetry across more start Houses before tuning relative spacing.
+- Do not add post-placement node/slot shifting to make these cases pass; expand the initial family-context planning instead.
+
+## Current R3B Status (28 October 2026)
+
+Current branch and local baseline:
+
+- Active branch: `fb/r3b-core`
+- Current HEAD: `970fa49`
+- The worktree contains the uncommitted R3C comparison implementation and demo data update.
+
+Implemented projection-aware R3B architecture:
+
+- R3B now has an early projection plan in `app/src/preview3/r3b/projectionPlan.ts`.
+- Biological visible-parent slots remain keyed by family and drive biological child axes.
+- Final projection slots are additionally keyed by `relationId:ownerId:companionId` so double-sided marriage contexts can be addressed independently.
+- The projection plan, R3B placement artifacts, render model, and connector preparation now share explicit slot metadata instead of independently selecting an owner/companion pair.
+- Parentless partner handling is generic and data-driven. A parentless partner is rendered once as a canonical main node beside the deterministic primary spouse; no person-specific exceptions are used.
+- A pair of parentless shared start-house roots with shared biological children is rendered as `real + real`, without duplicate projections. House-anchor and child-axis behavior remain tied to the two canonical roots.
+- R3B Playwright uses a fresh build and an isolated preview server before each run; it no longer reuses a potentially stale preview bundle.
+
+Current validation status (verified on this HEAD):
+
+- `npm run build` in `app/`: passed.
+- `npx playwright test -c playwright.r3b.config.ts`: 16 passed.
+- The previously failing `keeps both final Finarfin and Earwen projection contexts independently addressable` contract now passes on the current demo dataset. R3B source was unchanged; the dataset now includes Eöl -> Maeglin as a second biological parent relation.
+- Vite reports an existing bundle-size warning: the minified main chunk is approximately 2.1 MB (637 kB gzip), above the 500 kB warning threshold.
+
+Current projection architecture follow-up:
+
+- Do not add another targeted clearance or person-specific placement rule.
+- The directional-slot migration is only partially complete: the reverse double-sided projection context is addressable but its final reserved geometry is not yet guaranteed through placement to rendering.
+- First perform a single contract-level diagnosis of the mirrored context across projection plan, placement reservation, final layout artifacts, render geometry, and connector anchors.
+- Any future repair must make both visible contexts of a double-sided marriage real placement reservations before final geometry. A collision must move the generic conflicting local layout block, never detach a reserved context tile from its owner.
+- Keep late collision clearance only for explicitly unplanned supplemental projections.
+- The current R3B smoke suite is green, but both directions of the double-sided marriage still require continued visual and geometry scrutiny on broader fixtures.
+
+Locked R3B policy decisions:
+
+- R3B projections are a normal marriage-context mechanism, not person-specific render hacks.
+- Double-sided marriages keep both visible contexts; each context needs its own deterministic reservation.
+- No code may special-case names, UUIDs, or curated people. Regression examples are tests only.
+- The R3B FRS remains the binding specification; `genealogytree.pdf` is technical reference material only.
+
+## Historical R3B Handover Snapshot (19 September 2026)
+
+Current active branch:
+
+- `fb/r3b-core`
+
+Relevant recent branch/commit state:
+
+- `fb/r3b-core` contains:
+	- `97ad298` `docs(r3b): add frs v1 and implementation plan`
+	- `8ea1987` `feat(r3b): add initial mode and layout slices`
+- `preview3-hard-grid-raster` remains the pre-R3B baseline at `5b81373` (`after clean up, stable`)
+- `fb/person-tile-styles-preview3` contains the separate person-tile demo/style work
+- One stash still exists on the person-tile branch:
+	- `stash@{0}`: `person-tile-preview3-split`
+
+Current R3B document anchors:
+
+- `PRD/TREE_LOGIKUPDATE/R3B-FRS-V1.md`
+- `PRD/TREE_LOGIKUPDATE/R3B-implementation-plan.md`
+
+What is already implemented on `fb/r3b-core`:
+
+- R3B exists as a separate selectable Preview3 mode.
+- R3B has its own namespace under `app/src/preview3/r3b/`.
+- Slice 1 is in place: separate mode wiring and separate pipeline entry.
+- Slice 2 is in place: separate R3B spouse-projection handling and parent-anchor selection.
+- Slice 3 is in place: separate R3B layout path with asymmetric multi-marriage placement (`first left`, `second right`, `further right`) and intentionally reduced post-layout correction budget.
+- Slice 4 progressed substantially: R3B-specific render derivation for house anchors and biological child groups now consumes R3B artifacts instead of reconstructing them loosely from generic render state.
+- House-subtree offsets are now active in modeR3B, but without double-applying vertical house `yOffset`; generation seeding remains the source of the vertical house offset behavior.
+- R3B now keeps a central projection-placement resolver under `app/src/preview3/r3b/projections.ts` and explicit projection-placement decision metadata under `app/src/preview3/r3b/types.ts`.
+- R3B now carries early `visibleParentSlotsByFamily` artifacts in placement state. These slots are already used in the placement core for visible family midpoint / child-axis decisions.
+- Several targeted local core rules are now in place and green-validated:
+	- Hurin / Morwen child-band and Hurin / Huor projection corridor stabilization
+	- Elrond / Elros spacing plus Elros -> Vardame vertical alignment
+	- Aragorn / Arwen projection no longer overlapping Vardame
+	- final same-row de-overlap after later horizontal family passes
+	- dense same-row cousin separation for the Finwe / Feanor / Fingolfin / Finarfin descendant class via local subtree compaction + local cousin-gap enforcement
+	- Feanor descendant row now reads as a compact sibling cohort with a larger first-cousin gap instead of interleaving with Fingolfin descendants
+	- parentless partner projections (current verified examples: Celeborn / Galadriel, Eol / Aredhel, Elenwe / Turgon) now stay local to the anchored branch instead of drifting far outward on the same horizontal lane
+
+Current uncommitted work on `fb/r3b-core`:
+
+- modified: `currentState.md`
+- modified: `app/src/App.tsx`
+- modified: `app/src/preview3/r3b/placement.ts`
+- modified: `app/src/preview3/r3b/projections.ts`
+- modified: `app/src/preview3/r3b/renderModel.ts`
+- modified: `app/src/preview3/r3b/types.ts`
+- modified: `app/tests/r3b-smoke.spec.ts`
+
+Current validation status:
+
+- `npm run build` in `app/` is green on the current local R3B core state.
+- `npx playwright test -c playwright.r3b.config.ts` is green with 11/11 tests on the current local R3B smoke suite.
+- Important workflow note: for manual browser review on `http://127.0.0.1:4173/preview3`, rebuild first; otherwise Vite preview can still serve an older bundle than the last Playwright run.
+
+Important current product/architecture decisions for the next agent:
+
+- `genealogytree.pdf` is a technical reference for family-tree representation patterns, but the R3B FRS is the binding project-specific source of truth.
+- In R3B, spouse projection is the default for marriage contexts.
+- Projection suppression is allowed only for explicit special cases, notably local clean inline cases such as Silmarien/Elatan.
+- R3B is intended to become a separate implementation, not just a permanent alias of R3.
+- Current architecture assessment: projection as a concept is still considered correct, but its placement is too late in the pipeline. The next larger intended direction is to move from `projection derived after layout` toward `projection-aware family placement`, where visible partner slots are part of early placement rather than mostly repaired later.
+
+Most important current finding about visual quality:
+
+- The current R3B overall appearance is materially improved over the earlier `fb/r3b-core` checkpoint, and the former dense same-generation Feanor/Fingolfin/Finarfin interleaving problem is now locally controlled.
+- The hard overlap problem in R3B is largely reduced. The current remaining spacing issue has shifted one level upward: some upper-family reservations are still wider than visually ideal, especially the gap before the leftmost Finarfin child block (`Aredhel -> Finrod`) even though both local sibling cohorts are now compact.
+- A broad same-row family-gap pass was tried and explicitly rejected because it reopened already-green Hurin/Rian and Elrond/Celebrian cases.
+- The preferred direction remains: local explicit core rules, not global post-filters.
+- The former major projection-drift class is now improved locally: current verified projection gaps for Turgon/Elenwe, Aredhel/Eol, and Galadriel/Celeborn are back down to a local 28px class instead of large same-row outward drift.
+- New current projection-quality note: the local projection fix trades large horizontal drift for a denser local packing pattern. In visually busy zones (current screenshot class around Fingolfin / Earwen / Luthien / projected Beren and projected Finarfin) projections can now remain semantically local but still feel too tightly stacked.
+- This means the primary open projection issue is no longer `drift too far away`, but `local projection packing is too dense / not distributed intelligently enough`.
+
+What R3B currently already respects versus not yet:
+
+- already respected:
+	- person ordering through shared R3 ordering helpers
+	- house `anchor.order` through shared cluster helpers
+	- house `layout.yOffset` as seeded generation/row input through shared generation helpers
+- already newly respected:
+	- visible family midpoint from early `visibleParentSlotsByFamily` artifacts in placement
+	- projection-first local spouse corridors for the validated Hurin / Huor and Aragorn / Arwen classes
+	- Elros / Vardame local vertical single-parent alignment
+	- compact same-row sibling cohorts with explicit larger cousin gap in the Feanor descendant row class
+	- local partner-projection locality for the current Celeborn / Eol / Elenwe regression class
+- not yet active in modeR3B:
+	- `applyHouseSubtreeVerticalOffset`
+	- `applyHouseOrderXResolution`
+	- broader disconnected-component or global stabilization passes
+	- a broader generic upper-family span tightening rule for visually oversized inter-family reservations
+	- a smarter local projection-packing rule that can spread nearby projections in a small local search area instead of only stacking them tightly in a narrow vertical lane cluster
+
+Recommended next working mode:
+
+- Keep working from concrete visual examples and classify whether the issue is:
+	- sibling spread
+	- child-band centering
+	- cluster spacing
+	- house-anchor/house-cluster positioning
+	- projection/suppression policy
+- The former primary dense-row sibling/cousin cohort issue is improved locally and should now be treated as green for the Feanor-row regression case.
+- The current primary unresolved categories are:
+	- upper-family / family-span reservation being wider than visually ideal (`Aredhel -> Finrod` class)
+	- overly dense local projection packing in busy branches even when projection locality is correct (`Fingolfin / Earwen / Luthien / projected Beren` screenshot class)
+	- broader architectural mismatch: projection need is known from tree semantics early, but final projection placement is still partly deferred until after main node placement
+
+Recommended next implementation priorities after visual feedback:
+
+1. Keep the current green R3B baseline stable and avoid broad new global end-passes.
+2. Continue using early `visibleParentSlotsByFamily` in the placement core before expanding their direct render-model authority again.
+3. Next preferred spacing slice: tighten oversized upper-family reservations in the initial R3B family-span/child-span heuristics rather than adding another broad same-row pass. The current concrete class to follow is the large `Aredhel -> Finrod` gap, which appears to come from upstream family/subtree span reservation, not from the new cousin-gap pass.
+4. Next preferred projection-quality slice: improve local projection packing so nearby projections can choose among several local candidate slots instead of only a narrow vertical lane stack. The current concrete screenshot class to follow is Fingolfin / Earwen / Luthien with projected Finarfin and projected Beren.
+5. Next larger handover-ready architecture adjustment to pursue: move from `projection derived after layout` toward `projection-aware family placement`, where the need for projection and its visible slot are treated as first-class placement artifacts earlier in the R3B pipeline rather than primarily post-placement render heuristics.
+6. If that larger adjustment is pursued, the expected optimization targets in the same conversion are:
+	- shrink or remove most of the current projection-collision clearance logic in `app/src/preview3/r3b/projections.ts`
+	- reduce the need for projected corridor / projected row cleanup passes in `app/src/preview3/r3b/placement.ts`
+	- make `visibleParentSlotsByFamily` the authoritative placement/render contract instead of a partly heuristic intermediate
+	- stabilize child-band centering against the final visible parent geometry so later re-centering passes can become smaller
+	- keep only narrow fallback heuristics for true exceptional collisions instead of using them as the primary slot-finding mechanism
+7. Only after those local slices or the larger projection-aware conversion reconsider whether any former R3 stabilization behavior should return as an explicit, local R3B core rule.
+
+Handover-ready multi-slice migration plan for the projection-aware conversion (the 10-point direction should be treated as intended scope, even if execution is split across more than 3 slices):
+
+1. Slice A - projection requirement model:
+	- introduce an explicit early artifact for `projection requirements` / `visible partner slots` per family or marriage
+	- each requirement should at least encode: owner, companion, preferred side, slot class, policy / reason, and whether the slot is mandatory for visible family geometry
+	- primary covered goals:
+		- visible partner slots as first-class artifacts
+		- projection demand decided early per relationship
+		- special cases moved into explicit policy rather than scattered late heuristics
+
+2. Slice B - authoritative visible parent slot contract:
+	- replace the current partly heuristic `visibleParentSlotsByFamily` role with an authoritative placement/render contract
+	- placement, render-model derivation, and connector preparation should all consume the same slot artifact instead of recomputing similar projection geometry independently
+	- primary covered goals:
+		- placement/render artifact convergence
+		- visible slot contract becomes stable input rather than a derived convenience value
+
+3. Slice C - family-axis and child-band placement on visible slots:
+	- compute family midpoints and child-band anchor decisions directly from the authoritative visible parent slots
+	- use these slots during initial placement instead of relying on later recentering to compensate for post-hoc projection movement
+	- primary covered goals:
+		- family axes derived from final visible parent geometry
+		- child placement becomes projection-aware from the start
+
+4. Slice D - sibling / cousin spacing on projection-aware families:
+	- refit the current local sibling-compaction and cousin-gap rules to operate on families whose visible parent geometry already includes projection slots
+	- verify that compact sibling cohorts and cousin separation still work once projection-aware placement is introduced earlier
+	- primary covered goals:
+		- sibling/cousin rules stay compatible with projection-aware family placement
+		- partner locality no longer fights later spacing passes
+
+5. Slice E - upper-family span tightening:
+	- revisit family-span and child-span reservation once visible partner slots are authoritative
+	- the current concrete class to follow remains the upstream oversized reservation around `Aredhel -> Finrod`
+	- primary covered goals:
+		- reduce oversized upper-family reservation
+		- let visible slot geometry inform subtree span more directly
+
+6. Slice F - local projection packing search:
+	- replace the current narrow vertical-lane local fallback with a small local candidate search / scoring strategy
+	- goal is to keep projections local without creating visually cramped stacks in busy zones
+	- current concrete screenshot class remains Fingolfin / Earwen / Luthien with projected Finarfin and projected Beren
+	- primary covered goals:
+		- local projection packing becomes deliberate, not just first-free vertical stacking
+		- projection density is optimized without reintroducing far drift
+
+7. Slice G - projected corridor / row cleanup reduction:
+	- once authoritative projection-aware placement exists, shrink or remove the current projected corridor / projected row cleanup passes that were mainly compensating for late projection placement
+	- primary covered goals:
+		- reduce placement repair passes
+		- keep only narrow explicit guardrails where still needed
+
+8. Slice H - projection resolver reduction in render stage:
+	- reduce `app/src/preview3/r3b/projections.ts` from a primary slot-finding system to a fallback / finalization layer
+	- any remaining collision handling should be treated as an exception path rather than the normal projection-placement path
+	- primary covered goals:
+		- collapse late projection repair complexity
+		- keep render-time resolution narrow and deterministic
+
+9. Slice I - connector-model simplification:
+	- once visible slots and parent anchors are stable earlier, simplify parent-anchor selection and connector derivation to trust those artifacts directly
+	- primary covered goals:
+		- connector preparation becomes simpler and more deterministic
+		- less duplication between placement-time visible geometry and render-time connector logic
+
+10. Slice J - final cleanup and policy audit:
+	- after the migration, audit which earlier local heuristics are now obsolete, which remain valid as guardrails, and which R3 carryovers should still stay out of R3B
+	- primary covered goals:
+		- retain only intentional narrow fallbacks
+		- prevent the new projection-aware model from accreting legacy repair logic again
+
+Current recommended execution order:
+
+1. Start with slices A-C to establish the early projection-aware data contract and use it in initial family placement.
+2. Follow with slices D-E so sibling/cousin behavior and upper-family reservation are re-tuned against the new slot model.
+3. Use slice F for the current dense local screenshot class once the earlier slot contract is in place.
+4. Only after that perform slices G-I to retire redundant late repair logic and converge placement/render behavior.
+5. Finish with slice J as a policy/cleanup pass.
+
+Concrete handover-ready definition for Slice A (recommended first architecture slice):
+
+- Purpose:
+	- introduce the first early `projection-aware` data contract without yet rewriting the full R3B placement behavior
+	- establish a single early truth for `whether` a projection is needed, `why` it is needed, and `what visible slot intent` it should carry into later placement/render stages
+
+- Scope of Slice A:
+	- add explicit early projection requirement / visible slot plan types under `app/src/preview3/r3b/types.ts`
+	- add a dedicated early builder module (recommended new file: `app/src/preview3/r3b/projectionPlan.ts`)
+	- build these artifacts before or alongside the R3B placement plan instead of letting late render/projection code remain the first real owner of projection semantics
+	- thread the resulting artifact into R3B placement artifacts in a read-only / preparatory role first
+
+- Recommended core data concepts for Slice A:
+	- `projection requirement`:
+		- one entry per relationship / family context that may need a visible projected partner slot
+		- should minimally carry: relation or family key, owner, companion, preferred side, policy reason, slot class, suppression state/reason, and whether the slot must be respected in placement
+	- `visible partner slot plan`:
+		- a placement-oriented semantic plan for the visible projection slot before final pixel geometry is chosen
+		- should minimally carry: anchor family key, owner, companion, preferred side, slot class, reserve-in-placement flag
+
+- Architectural intent of Slice A:
+	- keep projection as a valid core concept
+	- stop treating final projection placement heuristics as the first place where projection semantics become concrete
+	- prepare for later slices where family axis, child-band geometry, sibling/cousin spacing, and connector preparation consume the same early slot contract
+
+- What Slice A should explicitly NOT do yet:
+	- do not fully rewrite child placement
+	- do not remove current projection fallbacks yet
+	- do not attempt the full connector-model simplification yet
+	- do not force a big visual rewrite in the same slice
+
+- Success criteria for Slice A:
+	- for every current R3B projection class, the system can answer early and explicitly:
+		- is a projection required?
+		- who is the owner / anchored partner?
+		- on which side is the intended visible slot?
+		- which policy caused the projection or suppression?
+		- is the slot later required to participate in placement geometry?
+	- these answers exist as explicit R3B artifacts rather than only as late implicit logic in `projections.ts`
+
+- Files most likely involved first:
+	- `app/src/preview3/r3b/types.ts`
+	- `app/src/preview3/r3b/projectionPlan.ts` (recommended new module)
+	- `app/src/preview3/r3b/placement.ts`
+	- later slices will likely touch `app/src/preview3/r3b/projections.ts` and `app/src/preview3/r3b/renderModel.ts` more heavily, but Slice A should keep them mostly behavior-stable where possible
+
+## Preview3 Cleanup Checkpoint (Deferred, 09. August 2026)
+
+This is intentionally parked for later continuation.
+
+Current stable checkpoint before pause:
+
+- Build is green (`npm run build` in `app/`).
+- R2 invariants remain stable in Playwright checks:
+	- Arwen/Aragorn each render as `base=1` and `projection=1`.
+	- Silmarien/Elatan projection suppression is active (`projection=0`).
+	- Elrond/Celebrian vertical alignment remains stable (`dy=0`).
+- R2 pair-placement cleanup was progressed without changing the validated behavior:
+	- explicit local pair-placement API is in place,
+	- compatibility wrapper still exists,
+	- pipeline uses the explicit post-layout flow.
+
+Deferred follow-up (do later):
+
+1. Continue semantic cleanup to reduce legacy overlap around pair-placement APIs.
+2. Keep deterministic R2 flow explicit (`family cohesion -> local pair placement -> final geometry`).
+3. Maintain the same guard loop per slice (`build -> Playwright invariants -> continue`).
 
 ## Step 5 Closure (05. August 2026)
 

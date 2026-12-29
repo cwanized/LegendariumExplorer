@@ -1,0 +1,12 @@
+{
+  "id": "79e60b88-1bdf-4e1a-901c-001144a3be7a",
+  "type": "biological_parent",
+  "from": "f2d59c75-349b-4fdf-820a-4b7209c1e716",
+  "to": "fc07bbf5-3b32-405e-94ba-ded330df6d11",
+  "attributes": {
+    "date": {
+      "era": "First Age",
+      "year": 400
+    }
+  }
+}

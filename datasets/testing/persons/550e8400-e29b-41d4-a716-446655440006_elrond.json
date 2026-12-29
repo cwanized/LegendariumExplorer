@@ -2,15 +2,12 @@
   "id": "550e8400-e29b-41d4-a716-446655440006",
   "name": "Elrond",
   "gender": "male",
-  "species": "Half-elven",
+  "species": "Half-elf",
   "birth": {
     "era": "First Age",
     "year": 532
   },
   "death": null,
-  "metadata": {
-    "description": "Loremaster of Rivendell"
-  },
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
@@ -20,5 +17,14 @@
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Elrond"
     }
+  ],
+  "portraitUrl": "https://en.wikipedia.org/wiki/Special:Redirect/file/File:Elrond11.jpg",
+  "portraitSourceLabel": "Wikipedia article image",
+  "portraitSourceUrl": "https://en.wikipedia.org/wiki/Elrond",
+  "metadata": {
+    "description": "Loremaster of Rivendell"
+  },
+  "houses": [
+    "Dunedain"
   ]
 }
