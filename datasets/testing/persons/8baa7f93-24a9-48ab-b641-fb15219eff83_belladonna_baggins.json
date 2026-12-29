@@ -1,0 +1,26 @@
+{
+  "id": "8baa7f93-24a9-48ab-b641-fb15219eff83",
+  "name": "Belladonna Baggins",
+  "gender": "female",
+  "species": "Hobbit",
+  "birth": {
+    "era": "Third Age",
+    "year": 1252
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1334
+  },
+  "houses": [
+    "House of Baggins"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Belladonna_Baggins"
+    }
+  ],
+  "metadata": {
+    "description": "Mother of Bilbo Baggins, n├®e Took. Daughter of Gerontius Took (the Old Took). Known for her adventurous nature."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "f6a7b8c9-d0e1-4f2a-3b4c-5d6e7f8a9b01",
+  "name": "Agathor",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "House of Haleth"
+  ],
+  "description": "Agathor was the husband of Meleth and father of Hunthor and Manthor.",
+  "sourceLinks": [
+    {
+      "url": "https://tolkiengateway.net/wiki/Agathor",
+      "title": "Agathor - Tolkien Gateway"
+    }
+  ]
+}

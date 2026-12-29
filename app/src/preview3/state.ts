@@ -8,6 +8,7 @@ export type FilterLogic = 'and' | 'or'
 export type FadeMode = 'dim' | 'hide'
 export type PanelSide = 'left' | 'right'
 export type ExportScope = 'current' | 'all'
+export type PreviewTreeMode = 'mode0' | 'mode1' | 'mode2' | 'modeA' | 'modeC' | 'modeD' | 'modeR' | 'modeR2' | 'modeR3' | 'modeR3B' | 'modeR3C'
 
 export type ThemePalette = {
   background: string
@@ -52,6 +53,10 @@ export type PersistedState = {
   version: number
   datasetName: DatasetName
   activePage: PageKey
+  treeMode: PreviewTreeMode
+  followRulerLine?: boolean
+  overlayEnabled?: boolean
+  debugOverlaysEnabled?: boolean
   pageTheme: ThemeState
   treeTheme: ThemeState
   leftPanel: PanelState

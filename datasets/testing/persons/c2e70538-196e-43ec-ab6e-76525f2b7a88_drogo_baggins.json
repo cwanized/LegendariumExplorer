@@ -1,0 +1,26 @@
+{
+  "id": "c2e70538-196e-43ec-ab6e-76525f2b7a88",
+  "name": "Drogo Baggins",
+  "gender": "male",
+  "species": "Hobbit",
+  "birth": {
+    "era": "Third Age",
+    "year": 1308
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1380
+  },
+  "houses": [
+    "House of Baggins"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Drogo_Baggins"
+    }
+  ],
+  "metadata": {
+    "description": "Father of Frodo Baggins. Son of Fosco Baggins and Ruby Baggins. Married Primula Brandybuck."
+  }
+}

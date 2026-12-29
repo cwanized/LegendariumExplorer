@@ -8,15 +8,16 @@
   },
   "death": null,
   "houses": [
-    "House of Beor"
+    "House of Bëor"
   ],
-  "metadata": {
-    "description": "Son of Barahir, also known as Beren Erchamion"
-  },
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
       "url": "https://tolkiengateway.net/wiki/Special:Search?search=Beren"
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Son of Barahir, also known as Beren Erchamion"
+  },
+  "species": "Man"
 }

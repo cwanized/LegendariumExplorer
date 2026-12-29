@@ -1,0 +1,26 @@
+{
+  "id": "751bb6c4-9a92-4a06-9b14-04ef35526f94",
+  "name": "Bungo Baggins",
+  "gender": "male",
+  "species": "Hobbit",
+  "birth": {
+    "era": "Third Age",
+    "year": 1246
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1348
+  },
+  "houses": [
+    "House of Baggins"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Bungo_Baggins"
+    }
+  ],
+  "metadata": {
+    "description": "Father of Bilbo Baggins. Son of Mungo Baggins and Laura Grubb. Married Belladonna Took."
+  }
+}

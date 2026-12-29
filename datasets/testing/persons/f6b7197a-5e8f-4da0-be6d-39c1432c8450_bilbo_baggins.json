@@ -1,0 +1,23 @@
+{
+  "id": "f6b7197a-5e8f-4da0-be6d-39c1432c8450",
+  "name": "Bilbo Baggins",
+  "gender": "male",
+  "species": "Hobbit",
+  "birth": {
+    "era": "Third Age",
+    "year": 1290
+  },
+  "death": null,
+  "houses": [
+    "House of Baggins"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Bilbo_Baggins"
+    }
+  ],
+  "metadata": {
+    "description": "The Hobbit, bearer of the One Ring, adoptive father of Frodo Baggins. Son of Bungo and Belladonna Baggins."
+  }
+}

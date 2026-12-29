@@ -1,0 +1,24 @@
+{
+  "id": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f05",
+  "name": "H├║rin",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 441
+  },
+  "death": {
+    "era": "First Age",
+    "year": 502
+  },
+  "houses": [
+    "House of Hador"
+  ],
+  "description": "H├║rin Thalion was the eldest son of Galdor and Hareth, elder brother of Huor, and father of T├║rin and Ni├½nor. He was captured by Morgoth after the Nirnaeth Arnoediad and cursed.",
+  "sourceLinks": [
+    {
+      "url": "https://tolkiengateway.net/wiki/H%C3%BArin",
+      "title": "H├║rin - Tolkien Gateway"
+    }
+  ]
+}

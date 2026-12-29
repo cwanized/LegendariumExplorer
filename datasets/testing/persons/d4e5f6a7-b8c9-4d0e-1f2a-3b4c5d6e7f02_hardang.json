@@ -1,0 +1,24 @@
+{
+  "id": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f02",
+  "name": "Hardang",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 470
+  },
+  "death": {
+    "era": "First Age",
+    "year": 501
+  },
+  "houses": [
+    "House of Haleth"
+  ],
+  "description": "Hardang was the son of Hundad and the last Chieftain of the Haladin (F.A. 499-501). He was slain in a rebellion by his own people after accusing H├║rin of attempted murder.",
+  "sourceLinks": [
+    {
+      "url": "https://tolkiengateway.net/wiki/Hardang",
+      "title": "Hardang - Tolkien Gateway"
+    }
+  ]
+}
