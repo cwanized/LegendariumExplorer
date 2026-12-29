@@ -1,4 +1,4 @@
-import { startTransition, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { startTransition, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react'
 import { Rnd } from 'react-rnd'
 import './Preview3App.css'
@@ -25,10 +25,7 @@ import {
 import { buildPreview3ViewState } from './preview3/analysis'
 import { getPreview3ModeDefinition, preview3ModeOptions } from './preview3/modes'
 import {
-  defaultLeftPanel,
-  defaultPageTheme,
-  defaultRightPanel,
-  defaultTreeTheme,
+  defaultWorkspace,
   emptyFilters,
   type FadeMode,
   type FilterLogic,
@@ -44,11 +41,19 @@ import {
   type ThemeScope,
   type ThemeState,
   type ExportScope,
+  type WorkspaceDefaults,
 } from './preview3/state'
 import { AppSelect, IconButton, Preview3Icon } from './preview3/ui'
+import { Preview4ThemeScope } from './preview3/uiThemeScope'
 import { Preview3TreeCanvas } from './preview3/components/Preview3TreeCanvas'
 import { Preview3Header } from './preview3/components/Preview3Header'
 import { Preview3FamilyPage } from './preview3/components/Preview3FamilyPage'
+import { preview4Defaults, preview4StorageKey, getPreview4DisplayFont, formatPreview4FontFamily } from './preview4/defaults'
+import { Preview4Header } from './preview4/Preview4Header'
+import { Preview4Toolbar } from './preview4/Preview4Toolbar'
+import { Preview4Appearance } from './preview4/Preview4Appearance'
+import { Preview4Dialog } from './preview4/Preview4Dialog'
+import { cloneWorkspaceSvg } from './preview4/svgExport'
 
 type DragState = {
   side: PanelSide
@@ -302,7 +307,7 @@ function sanitizeFilterState(input: unknown): FilterState {
   }
 }
 
-function normalizePersistedState(input: PersistedState): PersistedState {
+function normalizePersistedState(input: PersistedState, defaults: WorkspaceDefaults): PersistedState {
   const datasetName: DatasetName = input.datasetName === 'demo' || input.datasetName === 'testing' || input.datasetName === 'prod' ? input.datasetName : 'demo'
   const activePage: PageKey = input.activePage === 'family-tree' || input.activePage === 'impressum' || input.activePage === 'disclaimer' ? input.activePage : 'family-tree'
 
@@ -310,15 +315,15 @@ function normalizePersistedState(input: PersistedState): PersistedState {
     version: 1,
     datasetName,
     activePage,
-    treeMode: isPreviewTreeMode(input.treeMode) ? input.treeMode : 'mode0',
+    treeMode: isPreviewTreeMode(input.treeMode) ? input.treeMode : defaults.treeMode,
     followRulerLine: typeof input.followRulerLine === 'boolean' ? input.followRulerLine : false,
     overlayEnabled: typeof input.overlayEnabled === 'boolean' ? input.overlayEnabled : true,
     debugOverlaysEnabled: Boolean(input.debugOverlaysEnabled),
-    pageTheme: sanitizeThemeState(input.pageTheme, defaultPageTheme),
-    treeTheme: sanitizeThemeState(input.treeTheme, defaultTreeTheme),
-    leftPanel: sanitizePanelState(input.leftPanel, defaultLeftPanel),
-    rightPanel: sanitizePanelState(input.rightPanel, defaultRightPanel),
-    legendMinimized: Boolean(input.legendMinimized),
+    pageTheme: sanitizeThemeState(input.pageTheme, defaults.pageTheme),
+    treeTheme: sanitizeThemeState(input.treeTheme, defaults.treeTheme),
+    leftPanel: sanitizePanelState(input.leftPanel, defaults.leftPanel),
+    rightPanel: sanitizePanelState(input.rightPanel, defaults.rightPanel),
+    legendMinimized: typeof input.legendMinimized === 'boolean' ? input.legendMinimized : defaults.legendMinimized,
     wideMode: Boolean(input.wideMode),
     filterLogic: isFilterLogic(input.filterLogic) ? input.filterLogic : 'and',
     showInTree: typeof input.showInTree === 'boolean' ? input.showInTree : true,
@@ -328,20 +333,21 @@ function normalizePersistedState(input: PersistedState): PersistedState {
   }
 }
 
-function readStoredState(): PersistedState | null {
+function readStoredState(storageKey: string, defaults: WorkspaceDefaults): PersistedState | null {
   if (typeof window === 'undefined') {
     return null
   }
 
   try {
-    const rawValue = window.localStorage.getItem(STORAGE_KEY)
+    const rawValue = window.localStorage.getItem(storageKey)
     if (!rawValue) {
       return null
     }
 
     const parsed = JSON.parse(rawValue) as PersistedState
-    return parsed.version === 1 ? normalizePersistedState(parsed) : null
-  } catch {
+    return parsed.version === 1 ? normalizePersistedState(parsed, defaults) : null
+  } catch (error) {
+    console.warn(`Could not restore preferences from ${storageKey}.`, error)
     return null
   }
 }
@@ -361,7 +367,7 @@ function downloadText(filename: string, content: string, type: string) {
 }
 
 async function exportSvgAsPng(svgElement: SVGSVGElement, filename: string) {
-  const clone = svgElement.cloneNode(true) as SVGSVGElement
+  const clone = cloneWorkspaceSvg(svgElement)
   clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
   clone.setAttribute('style', collectSvgThemeVariables(svgElement))
   const serialized = new XMLSerializer().serializeToString(clone)
@@ -415,7 +421,7 @@ async function exportSvgAsPng(svgElement: SVGSVGElement, filename: string) {
 
 async function exportSvgWithViewBoxAsPng(svgElement: SVGSVGElement, filename: string, viewBox: string) {
   const { width: exportWidth, height: exportHeight } = getHighResExportDimensions(viewBox)
-  const clone = svgElement.cloneNode(true) as SVGSVGElement
+  const clone = cloneWorkspaceSvg(svgElement)
   clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
   clone.setAttribute('viewBox', viewBox)
   clone.setAttribute('width', String(exportWidth))
@@ -505,6 +511,7 @@ function collectSvgThemeVariables(svgElement: SVGSVGElement) {
     '--preview3-tree-edge',
     '--preview3-tree-overlay',
     '--preview3-tree-accent',
+    '--preview3-tree-accent-soft',
     '--preview3-tree-bg',
   ]
 
@@ -515,6 +522,14 @@ function collectSvgThemeVariables(svgElement: SVGSVGElement) {
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max)
+}
+
+function getPannedCamera(pan: PanState, clientX: number, clientY: number, viewport: Pick<DOMRect, 'width' | 'height'>): CameraView {
+  return {
+    ...pan.origin,
+    x: pan.origin.x - ((clientX - pan.startX) / viewport.width) * pan.origin.width,
+    y: pan.origin.y - ((clientY - pan.startY) / viewport.height) * pan.origin.height,
+  }
 }
 
 function clampCameraToBounds(camera: CameraView, bounds: CameraView): CameraView {
@@ -575,20 +590,23 @@ function isFilterActive(filters: FilterState) {
   return filters.houses.length > 0 || filters.species.length > 0 || filters.genders.length > 0 || filters.eras.length > 0
 }
 
-export default function Preview3App() {
-  const storedState = readStoredState()
+export default function Preview3App({ variant = 'preview3' }: { variant?: 'preview3' | 'preview4' }) {
+  const isPreview4 = variant === 'preview4'
+  const storageKey = isPreview4 ? preview4StorageKey : STORAGE_KEY
+  const defaults = isPreview4 ? preview4Defaults : defaultWorkspace
+  const [storedState] = useState(() => readStoredState(storageKey, defaults))
   const [activePage, setActivePage] = useState<PageKey>(storedState?.activePage ?? 'family-tree')
   const [menuOpen, setMenuOpen] = useState(false)
   const [datasetName, setDatasetName] = useState<DatasetName>(storedState?.datasetName ?? 'demo')
-  const [treeMode, setTreeMode] = useState<PreviewTreeMode>(storedState?.treeMode ?? 'mode0')
+  const [treeMode, setTreeMode] = useState<PreviewTreeMode>(storedState?.treeMode ?? defaults.treeMode)
   const [followRulerLine, setFollowRulerLine] = useState(storedState?.followRulerLine ?? false)
   const [overlayEnabled, setOverlayEnabled] = useState(storedState?.overlayEnabled ?? true)
   const [debugOverlaysEnabled, setDebugOverlaysEnabled] = useState(Boolean(storedState?.debugOverlaysEnabled))
-  const [pageTheme, setPageTheme] = useState<ThemeState>(storedState?.pageTheme ?? defaultPageTheme)
-  const [treeTheme, setTreeTheme] = useState<ThemeState>(storedState?.treeTheme ?? defaultTreeTheme)
-  const [leftPanel, setLeftPanel] = useState<PanelState>(storedState?.leftPanel ?? defaultLeftPanel)
-  const [rightPanel, setRightPanel] = useState<PanelState>(storedState?.rightPanel ?? defaultRightPanel)
-  const [legendMinimized, setLegendMinimized] = useState(storedState?.legendMinimized ?? false)
+  const [pageTheme, setPageTheme] = useState<ThemeState>(storedState?.pageTheme ?? defaults.pageTheme)
+  const [treeTheme, setTreeTheme] = useState<ThemeState>(storedState?.treeTheme ?? defaults.treeTheme)
+  const [leftPanel, setLeftPanel] = useState<PanelState>(storedState?.leftPanel ?? defaults.leftPanel)
+  const [rightPanel, setRightPanel] = useState<PanelState>(storedState?.rightPanel ?? defaults.rightPanel)
+  const [legendMinimized, setLegendMinimized] = useState(storedState?.legendMinimized ?? defaults.legendMinimized)
   const [wideMode, setWideMode] = useState(storedState?.wideMode ?? false)
   const [contentFullscreen, setContentFullscreen] = useState(false)
   const [browserFullscreen, setBrowserFullscreen] = useState(false)
@@ -609,6 +627,7 @@ export default function Preview3App() {
   const [focusedPersonId, setFocusedPersonId] = useState<UUID | null>(null)
   const [inspectedPersonId, setInspectedPersonId] = useState<UUID | null>(null)
   const [themeEditorScope, setThemeEditorScope] = useState<ThemeScope | null>(null)
+  const [toolsOpen, setToolsOpen] = useState(false)
   const [compactLayout, setCompactLayout] = useState(typeof window !== 'undefined' ? window.innerWidth < COMPACT_BREAKPOINT : false)
   const [dragState, setDragState] = useState<DragState | null>(null)
   const [panState, setPanState] = useState<PanState | null>(null)
@@ -618,11 +637,20 @@ export default function Preview3App() {
   const canvasViewportRef = useRef<HTMLDivElement | null>(null)
   const svgRef = useRef<SVGSVGElement | null>(null)
   const pinchDistanceRef = useRef<number | null>(null)
+  const touchPanRef = useRef<PanState | null>(null)
   const searchInputRef = useRef<HTMLInputElement | null>(null)
   const latestCameraRef = useRef<CameraView | null>(null)
   const preferredFocusIdRef = useRef<UUID | null>(null)
   const panelId = useId().replace(/:/g, '-')
   const activeModeDefinition = useMemo(() => getPreview3ModeDefinition(treeMode), [treeMode])
+  const rootClassName = `preview3-root${isPreview4 ? ' preview4-root' : ''}`
+
+  useEffect(() => {
+    if (!isPreview4) return
+    const previousTitle = document.title
+    document.title = 'Legendarium Explorer | Preview4'
+    return () => { document.title = previousTitle }
+  }, [isPreview4])
   const viewState = useMemo(() => {
     if (!graphState) {
       return null
@@ -638,6 +666,32 @@ export default function Preview3App() {
       fadeMode,
     })
   }, [fadeMode, filterLogic, filters, graphState, searchQuery, selectionA, selectionB])
+
+  const zoomCanvasWithFactor = useCallback((factor: number, clientX: number, clientY: number) => {
+    const rect = (isPreview4 ? svgRef.current : canvasViewportRef.current)?.getBoundingClientRect()
+    if (!rect) return
+
+    const ratioX = (clientX - rect.left) / rect.width
+    const ratioY = (clientY - rect.top) / rect.height
+
+    setCamera((current) => {
+      if (!current) return current
+      const nextWidth = clamp(current.width * factor, 420, 5000)
+      const nextHeight = clamp(current.height * factor, 320, 4200)
+      const focusX = current.x + current.width * ratioX
+      const focusY = current.y + current.height * ratioY
+      return {
+        width: nextWidth,
+        height: nextHeight,
+        x: focusX - nextWidth * ratioX,
+        y: focusY - nextHeight * ratioY,
+      }
+    })
+  }, [isPreview4])
+
+  const zoomCanvas = useCallback((delta: number, clientX: number, clientY: number) => {
+    zoomCanvasWithFactor(delta > 0 ? 1.08 : 0.92, clientX, clientY)
+  }, [zoomCanvasWithFactor])
 
   useEffect(() => {
     latestCameraRef.current = camera
@@ -764,6 +818,10 @@ export default function Preview3App() {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (isPreview4 && document.querySelector('.preview4-dialog[open]')) return
+      const editing = event.target instanceof HTMLElement && (event.target.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName))
+      if (isPreview4 && editing && event.key !== 'Escape' && !(event.ctrlKey && event.key.toLowerCase() === 'f')) return
+
       if (event.key === 'Escape') {
         setMenuOpen(false)
         setThemeEditorScope(null)
@@ -778,8 +836,16 @@ export default function Preview3App() {
       }
 
       if (((event.ctrlKey && event.key.toLocaleLowerCase() === 'f') || (!event.ctrlKey && event.key.toLocaleLowerCase() === 'f' && activePage === 'family-tree'))) {
+        if (isPreview4 && activePage !== 'family-tree') return
         event.preventDefault()
-        searchInputRef.current?.focus()
+        if (isPreview4) {
+          setWideMode(false)
+          setLeftPanel((current) => ({ ...current, collapsed: false }))
+          if (compactLayout) setRightPanel((current) => ({ ...current, collapsed: true }))
+          requestAnimationFrame(() => searchInputRef.current?.focus())
+        } else {
+          searchInputRef.current?.focus()
+        }
       }
 
       if (event.ctrlKey && event.key === '0' && graphState) {
@@ -798,7 +864,7 @@ export default function Preview3App() {
     return () => {
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [activePage, graphState, selectionA, selectionB])
+  }, [activePage, compactLayout, graphState, isPreview4, selectionA, selectionB])
 
   useEffect(() => {
     if (typeof window === 'undefined') {
@@ -806,7 +872,7 @@ export default function Preview3App() {
     }
 
     window.localStorage.setItem(
-      STORAGE_KEY,
+      storageKey,
       JSON.stringify({
         version: 1,
         datasetName,
@@ -828,7 +894,7 @@ export default function Preview3App() {
         searchQuery,
       } satisfies PersistedState),
     )
-  }, [activePage, datasetName, debugOverlaysEnabled, fadeMode, filterLogic, filters, followRulerLine, leftPanel, legendMinimized, overlayEnabled, pageTheme, rightPanel, searchQuery, showInTree, treeMode, treeTheme, wideMode])
+  }, [activePage, datasetName, debugOverlaysEnabled, fadeMode, filterLogic, filters, followRulerLine, leftPanel, legendMinimized, overlayEnabled, pageTheme, rightPanel, searchQuery, showInTree, storageKey, treeMode, treeTheme, wideMode])
 
   useEffect(() => {
     if (!dragState) {
@@ -908,19 +974,12 @@ export default function Preview3App() {
     }
 
     const handlePointerMove = (event: PointerEvent) => {
-      const rect = canvasViewportRef.current?.getBoundingClientRect()
+      const rect = (isPreview4 ? svgRef.current : canvasViewportRef.current)?.getBoundingClientRect()
       if (!rect) {
         return
       }
 
-      const deltaX = ((event.clientX - panState.startX) / rect.width) * panState.origin.width
-      const deltaY = ((event.clientY - panState.startY) / rect.height) * panState.origin.height
-
-      setCamera({
-        ...panState.origin,
-        x: panState.origin.x - deltaX,
-        y: panState.origin.y - deltaY,
-      })
+      setCamera(getPannedCamera(panState, event.clientX, event.clientY, rect))
     }
 
     const stopPanning = () => {
@@ -934,7 +993,7 @@ export default function Preview3App() {
       window.removeEventListener('pointermove', handlePointerMove)
       window.removeEventListener('pointerup', stopPanning)
     }
-  }, [panState])
+  }, [isPreview4, panState])
 
   useEffect(() => {
     if (isLoading || activePage !== 'family-tree') {
@@ -951,11 +1010,12 @@ export default function Preview3App() {
         return false
       }
 
-      return Boolean(target.closest('.preview3-panel-body, .preview3-stats-panel, .preview3-theme-editor'))
+      return Boolean(target.closest(isPreview4 ? '.preview3-primary-panel, .preview3-legend, .preview4-dialog' : '.preview3-panel-body, .preview3-stats-panel, .preview3-theme-editor'))
     }
 
     const isInsideTreeShell = (clientX: number, clientY: number) => {
-      const rect = shell.getBoundingClientRect()
+      const rect = (isPreview4 ? svgRef.current : shell)?.getBoundingClientRect()
+      if (!rect) return false
       return clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom
     }
 
@@ -969,10 +1029,21 @@ export default function Preview3App() {
     }
 
     const handleTouchMove = (event: TouchEvent) => {
-      if (event.touches.length < 2 || isPanelInteraction(event.target)) {
+      if (isPanelInteraction(event.target)) {
         return
       }
 
+      if (isPreview4 && event.touches.length === 1 && touchPanRef.current) {
+        const rect = svgRef.current?.getBoundingClientRect()
+        if (rect) {
+          event.preventDefault()
+          setCamera(getPannedCamera(touchPanRef.current, event.touches[0].clientX, event.touches[0].clientY, rect))
+        }
+        return
+      }
+
+      if (event.touches.length < 2) return
+      touchPanRef.current = null
       const first = event.touches[0]
       const second = event.touches[1]
       const distance = Math.hypot(first.clientX - second.clientX, first.clientY - second.clientY)
@@ -1004,20 +1075,31 @@ export default function Preview3App() {
 
     const resetPinch = () => {
       pinchDistanceRef.current = null
+      touchPanRef.current = null
+    }
+
+    const handleTouchStart = (event: TouchEvent) => {
+      if (!isPreview4) return
+      const touch = event.touches[0]
+      touchPanRef.current = event.touches.length === 1 && latestCameraRef.current && !isPanelInteraction(event.target) && isInsideTreeShell(touch.clientX, touch.clientY)
+        ? { startX: touch.clientX, startY: touch.clientY, origin: latestCameraRef.current }
+        : null
     }
 
     window.addEventListener('wheel', handleWheel, { passive: false, capture: true })
     shell.addEventListener('touchmove', handleTouchMove, { passive: false })
+    shell.addEventListener('touchstart', handleTouchStart, { passive: true })
     shell.addEventListener('touchend', resetPinch)
     shell.addEventListener('touchcancel', resetPinch)
 
     return () => {
       window.removeEventListener('wheel', handleWheel, { capture: true })
       shell.removeEventListener('touchmove', handleTouchMove)
+      shell.removeEventListener('touchstart', handleTouchStart)
       shell.removeEventListener('touchend', resetPinch)
       shell.removeEventListener('touchcancel', resetPinch)
     }
-  }, [activePage, isLoading])
+  }, [activePage, isLoading, isPreview4, zoomCanvas, zoomCanvasWithFactor])
 
   const pagePalette = getActivePalette('page', pageTheme)
   const treePalette = getActivePalette('tree', treeTheme)
@@ -1045,7 +1127,11 @@ export default function Preview3App() {
     '--preview3-tree-shadow': treePalette.shadow ?? 'rgba(0, 0, 0, 0.16)',
     '--preview3-font-body': activePage === 'family-tree' ? treeTheme.fontBody : pageTheme.fontBody,
     '--preview3-font-display': activePage === 'family-tree' ? treeTheme.fontDisplay : pageTheme.fontDisplay,
-  } as CSSProperties), [activePage, pagePalette.accent, pagePalette.accentSoft, pagePalette.background, pagePalette.border, pagePalette.muted, pagePalette.shadow, pagePalette.surface, pagePalette.surfaceStrong, pagePalette.text, pageTheme.fontBody, pageTheme.fontDisplay, treePalette.accent, treePalette.accentSoft, treePalette.background, treePalette.border, treePalette.edge, treePalette.muted, treePalette.nodeFill, treePalette.overlay, treePalette.shadow, treePalette.surface, treePalette.surfaceStrong, treePalette.text, treeTheme.fontBody, treeTheme.fontDisplay])
+    '--preview4-page-font-body': formatPreview4FontFamily(pageTheme.fontBody),
+    '--preview4-page-font-display': getPreview4DisplayFont(pageTheme),
+    '--preview4-tree-font-body': formatPreview4FontFamily(treeTheme.fontBody),
+    '--preview4-tree-font-display': getPreview4DisplayFont(treeTheme),
+  } as CSSProperties), [activePage, pagePalette.accent, pagePalette.accentSoft, pagePalette.background, pagePalette.border, pagePalette.muted, pagePalette.shadow, pagePalette.surface, pagePalette.surfaceStrong, pagePalette.text, pageTheme, treePalette.accent, treePalette.accentSoft, treePalette.background, treePalette.border, treePalette.edge, treePalette.muted, treePalette.nodeFill, treePalette.overlay, treePalette.shadow, treePalette.surface, treePalette.surfaceStrong, treePalette.text, treeTheme])
 
   useEffect(() => {
     const root = document.documentElement
@@ -1090,10 +1176,10 @@ export default function Preview3App() {
 
   if (errorMessage) {
     return (
-      <main className="preview3-root preview3-loading" style={rootStyle}>
+      <main className={`${rootClassName} preview3-loading`} style={rootStyle}>
         <section className="preview3-loading-card">
           <p className="preview3-kicker">Legendarium Explorer</p>
-          <h1>Preview3 could not start</h1>
+          <h1>{isPreview4 ? 'Preview4' : 'Preview3'} could not start</h1>
           <p>{errorMessage}</p>
         </section>
       </main>
@@ -1102,10 +1188,10 @@ export default function Preview3App() {
 
   if (isLoading || !graphState || !camera) {
     return (
-      <main className="preview3-root preview3-loading" style={rootStyle}>
+      <main className={`${rootClassName} preview3-loading`} style={rootStyle}>
         <section className="preview3-loading-card">
           <p className="preview3-kicker">Legendarium Explorer</p>
-          <h1>Preparing Preview3</h1>
+          <h1>Preparing {isPreview4 ? 'Preview4' : 'Preview3'}</h1>
           <p>Loading the dataset, validating biological relations, and building a deterministic first layout.</p>
         </section>
       </main>
@@ -1151,12 +1237,12 @@ export default function Preview3App() {
   function updateThemePreset(scope: ThemeScope, preset: ThemePreset) {
     if (scope === 'page') {
       setPageTheme((current) => ({ ...current, preset, mode: preset === 'custom' ? current.mode : 'thematic' }))
-      if (preset !== 'custom' && themeEditorScope === 'page') {
+      if (!isPreview4 && preset !== 'custom' && themeEditorScope === 'page') {
         setThemeEditorScope(null)
       }
     } else {
       setTreeTheme((current) => ({ ...current, preset, mode: preset === 'custom' ? current.mode : 'thematic' }))
-      if (preset !== 'custom' && themeEditorScope === 'tree') {
+      if (!isPreview4 && preset !== 'custom' && themeEditorScope === 'tree') {
         setThemeEditorScope(null)
       }
     }
@@ -1205,6 +1291,7 @@ export default function Preview3App() {
     setFocusedPersonId(personId)
     if (shouldInspect) {
       setInspectedPersonId(personId)
+      revealInspector()
     }
 
     setCamera((current) => {
@@ -1212,10 +1299,15 @@ export default function Preview3App() {
         return current
       }
 
+      const width = isPreview4 ? Math.min(current.width, Math.max(node.width * 3, 600)) : current.width
+      const viewport = svgRef.current?.getBoundingClientRect()
+      const height = isPreview4 && viewport?.width ? width * viewport.height / viewport.width : current.height
       return {
         ...current,
-        x: node.x + node.width / 2 - current.width / 2,
-        y: node.y + node.height / 2 - current.height / 2,
+        width,
+        height,
+        x: node.x + node.width / 2 - width / 2,
+        y: node.y + node.height / 2 - height / 2,
       }
     })
   }
@@ -1223,6 +1315,7 @@ export default function Preview3App() {
   function assignSelection(slot: 'a' | 'b', personId: UUID) {
     setFocusedPersonId(personId)
     setInspectedPersonId(personId)
+    revealInspector()
     startTransition(() => {
       if (slot === 'a') {
         setSelectionA(personId)
@@ -1252,7 +1345,7 @@ export default function Preview3App() {
     assignSelection(slot, personId)
   }
 
-  function handleNodeSelect(event: ReactMouseEvent<SVGGElement>, personId: UUID) {
+  function handleNodeSelect(event: Pick<ReactMouseEvent<SVGGElement>, 'stopPropagation' | 'shiftKey'>, personId: UUID) {
     event.stopPropagation()
     startTransition(() => {
       if (event.shiftKey) {
@@ -1266,6 +1359,7 @@ export default function Preview3App() {
 
     setFocusedPersonId(personId)
     setInspectedPersonId(personId)
+    revealInspector()
   }
 
   function clearSelection() {
@@ -1314,11 +1408,25 @@ export default function Preview3App() {
   }
 
   function togglePanelCollapse(side: PanelSide) {
-    if (side === 'left') {
-      setLeftPanel((current) => ({ ...current, collapsed: !current.collapsed }))
-    } else {
-      setRightPanel((current) => ({ ...current, collapsed: !current.collapsed }))
+    if (isPreview4) {
+      setWideMode(false)
+      if (compactLayout) {
+        if (side === 'left') setRightPanel((current) => ({ ...current, collapsed: true }))
+        else setLeftPanel((current) => ({ ...current, collapsed: true }))
+      }
     }
+    if (side === 'left') {
+      setLeftPanel((current) => ({ ...current, collapsed: isPreview4 && wideMode ? false : !current.collapsed }))
+    } else {
+      setRightPanel((current) => ({ ...current, collapsed: isPreview4 && wideMode ? false : !current.collapsed }))
+    }
+  }
+
+  function revealInspector() {
+    if (!isPreview4) return
+    setWideMode(false)
+    setRightPanel((current) => ({ ...current, collapsed: false }))
+    if (compactLayout) setLeftPanel((current) => ({ ...current, collapsed: true }))
   }
 
   function togglePanelDock(side: PanelSide) {
@@ -1351,39 +1459,6 @@ export default function Preview3App() {
     setPanState({ startX: event.clientX, startY: event.clientY, origin: cameraView })
   }
 
-  function zoomCanvas(delta: number, clientX: number, clientY: number) {
-    const factor = delta > 0 ? 1.08 : 0.92
-    zoomCanvasWithFactor(factor, clientX, clientY)
-  }
-
-  function zoomCanvasWithFactor(factor: number, clientX: number, clientY: number) {
-    const rect = canvasViewportRef.current?.getBoundingClientRect()
-    if (!rect) {
-      return
-    }
-
-    const ratioX = (clientX - rect.left) / rect.width
-    const ratioY = (clientY - rect.top) / rect.height
-
-    setCamera((current) => {
-      if (!current) {
-        return current
-      }
-
-      const nextWidth = clamp(current.width * factor, 420, 5000)
-      const nextHeight = clamp(current.height * factor, 320, 4200)
-      const focusX = current.x + current.width * ratioX
-      const focusY = current.y + current.height * ratioY
-
-      return {
-        width: nextWidth,
-        height: nextHeight,
-        x: focusX - nextWidth * ratioX,
-        y: focusY - nextHeight * ratioY,
-      }
-    })
-  }
-
   async function toggleBrowserFullscreen() {
     if (!document.fullscreenElement) {
       await document.documentElement.requestFullscreen()
@@ -1401,7 +1476,7 @@ export default function Preview3App() {
       setExportState('working')
       setExportMessage('')
       if (scope === 'current') {
-        await exportSvgAsPng(svgRef.current, `legendarium-preview3-${datasetName}-current.png`)
+        await exportSvgAsPng(svgRef.current, `legendarium-${variant}-${datasetName}-current.png`)
       } else {
         const visibleNodes = new Map(
           validation.persons
@@ -1414,7 +1489,7 @@ export default function Preview3App() {
         const bounds = getGraphBounds(visibleNodes)
         await exportSvgWithViewBoxAsPng(
           svgRef.current,
-          `legendarium-preview3-${datasetName}-all.png`,
+          `legendarium-${variant}-${datasetName}-all.png`,
           `${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`,
         )
       }
@@ -1427,7 +1502,7 @@ export default function Preview3App() {
 
   function handleJsonExport() {
     downloadText(
-      `legendarium-preview3-${datasetName}.json`,
+      `legendarium-${variant}-${datasetName}.json`,
       JSON.stringify({ datasetName, selected: { a: selectionA, b: selectionB }, filters, filterLogic, warnings: validation.warnings, ignoredRelations: validation.ignoredRelations }, null, 2),
       'application/json',
     )
@@ -1448,22 +1523,23 @@ export default function Preview3App() {
   }
 
   function resetPreview3Settings() {
-    const confirmed = window.confirm('Reset all Preview3 settings? This only clears local Preview3 preferences.')
+    const previewName = isPreview4 ? 'Preview4' : 'Preview3'
+    const confirmed = window.confirm(`Reset all ${previewName} settings? This only clears local ${previewName} preferences.`)
     if (!confirmed) {
       return
     }
 
-    window.localStorage.removeItem(STORAGE_KEY)
+    window.localStorage.removeItem(storageKey)
     setActivePage('family-tree')
     setDatasetName('demo')
-    setTreeMode('mode0')
+    setTreeMode(defaults.treeMode)
     setFollowRulerLine(false)
     setOverlayEnabled(true)
-    setPageTheme(defaultPageTheme)
-    setTreeTheme(defaultTreeTheme)
-    setLeftPanel(defaultLeftPanel)
-    setRightPanel(defaultRightPanel)
-    setLegendMinimized(false)
+    setPageTheme(defaults.pageTheme)
+    setTreeTheme(defaults.treeTheme)
+    setLeftPanel(defaults.leftPanel)
+    setRightPanel(defaults.rightPanel)
+    setLegendMinimized(defaults.legendMinimized)
     setWideMode(false)
     setContentFullscreen(false)
     setFilterLogic('and')
@@ -1477,6 +1553,7 @@ export default function Preview3App() {
     setFocusedPersonId(null)
     setInspectedPersonId(null)
     setThemeEditorScope(null)
+    setToolsOpen(false)
     setExportState('idle')
     setExportMessage('')
     setCamera(getGraphBounds(layout.nodes))
@@ -1491,7 +1568,7 @@ export default function Preview3App() {
         </div>
         <div className="preview3-chip-grid">
           {options.map((option) => (
-            <button key={option} type="button" className={`preview3-chip ${active.includes(option) ? 'active' : ''}`} onClick={() => toggleFilterValue(key, option)}>
+            <button key={option} type="button" className={`preview3-chip ${active.includes(option) ? 'active' : ''}`} aria-pressed={isPreview4 ? active.includes(option) : undefined} onClick={() => toggleFilterValue(key, option)}>
               {option}
             </button>
           ))}
@@ -1523,12 +1600,12 @@ export default function Preview3App() {
           <p className="preview3-helper-text">{filteredPeople.length} matches in the current filter scope.</p>
         </section>
 
-        <section className="preview3-card-block">
+        <section className={`preview3-card-block${isPreview4 ? ' preview4-search-section' : ''}`}>
           <div className="preview3-section-heading">
             <h3>Search</h3>
             <span>{searchResults.length}</span>
           </div>
-          <input ref={searchInputRef} className="preview3-search-input" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search by name, house, species, era..." />
+          <input ref={searchInputRef} className="preview3-search-input" aria-label={isPreview4 ? 'Search people' : undefined} value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search by name, house, species, era..." />
           <div className="preview3-search-results">
             {searchResults.map((person) => (
               <article key={person.id} className="preview3-result-card">
@@ -1681,12 +1758,12 @@ export default function Preview3App() {
 
   function renderPrimaryPanel(side: PanelSide) {
     const state = side === 'left' ? leftPanel : rightPanel
-    const title = side === 'left' ? 'Filter, Search & Selection' : 'Inspector & LCA'
+    const title = side === 'left' ? (isPreview4 ? 'Find & filter' : 'Filter, Search & Selection') : 'Inspector & LCA'
     const panelStyle = state.undocked
       ? ({ left: state.x, top: state.y, width: state.width, height: state.height } as CSSProperties)
       : ({ width: state.width } as CSSProperties)
 
-    if (state.collapsed) {
+    if (state.collapsed || (isPreview4 && wideMode)) {
       return null
     }
 
@@ -1723,7 +1800,7 @@ export default function Preview3App() {
           <section className={`preview3-primary-panel preview3-primary-panel-${side} is-undocked`} style={{ width: state.width, height: state.height } as CSSProperties}>
             <div className="preview3-panel-header">
               <div className="preview3-panel-title">
-                <p className="preview3-panel-kicker">Primary Panel</p>
+                {!isPreview4 ? <p className="preview3-panel-kicker">Primary Panel</p> : null}
                 <h2>{title}</h2>
               </div>
               <div className="preview3-panel-actions">
@@ -1741,11 +1818,11 @@ export default function Preview3App() {
       <section className={`preview3-primary-panel preview3-primary-panel-${side}`} style={panelStyle}>
         <div className="preview3-panel-header">
           <div className="preview3-panel-title">
-            <p className="preview3-panel-kicker">Primary Panel</p>
+            {!isPreview4 ? <p className="preview3-panel-kicker">Primary Panel</p> : null}
             <h2>{title}</h2>
           </div>
           <div className="preview3-panel-actions">
-            <IconButton icon="float" label="Float" subtle onClick={() => togglePanelDock(side)} />
+            <IconButton icon="float" label="Float" subtle disabled={isPreview4 && compactLayout} onClick={() => togglePanelDock(side)} />
             <IconButton icon="minimize" label="Minimize" subtle onClick={() => togglePanelCollapse(side)} />
           </div>
         </div>
@@ -1893,6 +1970,35 @@ export default function Preview3App() {
 
     return (
       <Preview3TreeCanvas
+        modern={isPreview4}
+        toolbar={isPreview4 ? (
+          <Preview4Toolbar
+            leftOpen={!leftPanel.collapsed && !wideMode}
+            rightOpen={!rightPanel.collapsed && !wideMode}
+            selectedCount={selectedCount}
+            focusMode={wideMode}
+            fullscreen={contentFullscreen}
+            exporting={exportState === 'working'}
+            onLeftToggle={() => togglePanelCollapse('left')}
+            onRightToggle={() => togglePanelCollapse('right')}
+            onAppearance={() => setThemeEditorScope('tree')}
+            onFit={() => setCamera(expandCameraBounds(getGraphBounds(layout.nodes), overlayEnabled ? spouseProjection.nodes : [], houseAnchors))}
+            onFullscreen={() => setContentFullscreen((current) => !current)}
+            onBrowserFullscreen={toggleBrowserFullscreen}
+            onFocusMode={() => setWideMode((current) => !current)}
+            onPngExport={handlePngExport}
+            onJsonExport={handleJsonExport}
+          />
+        ) : undefined}
+        workspaceStyle={isPreview4 ? ({
+          '--preview4-left-width': !leftPanel.collapsed && !leftPanel.undocked && !wideMode ? `${leftPanel.width}px` : '0px',
+          '--preview4-right-width': !rightPanel.collapsed && !rightPanel.undocked && !wideMode ? `${rightPanel.width}px` : '0px',
+        } as CSSProperties) : undefined}
+        atmospheric={isPreview4 && treeTheme.mode === 'thematic' && treeTheme.preset === 'tolkien'}
+        onZoom={isPreview4 ? (factor) => {
+          const rect = svgRef.current?.getBoundingClientRect()
+          if (rect) zoomCanvasWithFactor(factor, rect.left + rect.width / 2, rect.top + rect.height / 2)
+        } : undefined}
         browserFullscreen={browserFullscreen}
         contentFullscreen={contentFullscreen}
         exportMessage={exportMessage}
@@ -1912,7 +2018,7 @@ export default function Preview3App() {
         leftPanelCollapsed={leftPanel.collapsed}
         rightPanelCollapsed={rightPanel.collapsed}
         panelId={panelId}
-        rightPanelShift={rightPanelShift}
+        rightPanelShift={isPreview4 ? (!rightPanel.collapsed && !rightPanel.undocked && !wideMode && !compactLayout ? rightPanel.width : 0) : rightPanelShift}
         selectionA={selectionA}
         selectionB={selectionB}
         selectedSet={selectedSet}
@@ -1962,7 +2068,7 @@ export default function Preview3App() {
       <aside className="preview3-page-stats-panel">
         <div className="preview3-section-heading preview3-page-stats-heading">
           <div>
-            <p className="preview3-panel-kicker">Secondary Panel</p>
+            {!isPreview4 ? <p className="preview3-panel-kicker">Secondary Panel</p> : null}
             <h2>Global Statistics</h2>
           </div>
           <span className={`preview3-status-pill ${validation.status}`}>{validation.status}</span>
@@ -1982,6 +2088,7 @@ export default function Preview3App() {
             <span>Scenario source</span>
             <AppSelect
               value={datasetName}
+              label={isPreview4 ? 'Dataset' : undefined}
               onValueChange={(value) => setDatasetName(value as DatasetName)}
               options={[
                 { value: 'demo', label: 'Demo' },
@@ -1991,7 +2098,7 @@ export default function Preview3App() {
               className="preview3-toolbar-select"
             />
           </label>
-          <p className="preview3-helper-text">Persistence is global across datasets, as agreed for v1.</p>
+          <p className="preview3-helper-text">{isPreview4 ? 'Preview4 settings are saved separately from Preview3 and shared across datasets.' : 'Persistence is global across datasets, as agreed for v1.'}</p>
         </section>
         <section className="preview3-page-card-block stats">
           <div className="preview3-section-heading">
@@ -2080,6 +2187,27 @@ export default function Preview3App() {
       </aside>
     )
 
+    if (isPreview4) {
+      return (
+        <>
+          {renderTreeCanvas()}
+          <Preview4Dialog open={toolsOpen} title="Tools & diagnostics" description="Dataset, layout strategy and data quality. Changes here affect this Preview4 workspace only." onClose={() => setToolsOpen(false)}>
+            <section className="preview4-settings-section">
+              <h3>Tree interpretation & display</h3>
+              <label className="preview4-field">
+                <span>Layout mode</span>
+                <AppSelect value={treeMode} label="Tree layout mode" onValueChange={(value) => setTreeMode(value as PreviewTreeMode)} options={preview3ModeOptions} />
+              </label>
+              <p className="preview4-description">{activeModeDefinition.summary}</p>
+              <label className="preview4-checkbox"><input type="checkbox" checked={overlayEnabled} onChange={(event) => setOverlayEnabled(event.target.checked)} />Show social overlays</label>
+              {treeMode === 'modeR3' ? <label className="preview4-checkbox"><input type="checkbox" checked={followRulerLine} onChange={(event) => setFollowRulerLine(event.target.checked)} />Follow owner ruler-line</label> : null}
+            </section>
+            {statsPanel}
+          </Preview4Dialog>
+        </>
+      )
+    }
+
     return (
       <Preview3FamilyPage
         wideMode={wideMode}
@@ -2108,8 +2236,9 @@ export default function Preview3App() {
   }
 
   return (
-    <main className={`preview3-root ${contentFullscreen && activePage === 'family-tree' ? 'hide-header' : ''}`} style={rootStyle}>
-      <Preview3Header
+    <Preview4ThemeScope.Provider value={isPreview4 ? 'page' : null}>
+    <main className={`${rootClassName} ${contentFullscreen && activePage === 'family-tree' ? 'hide-header' : ''}`} style={rootStyle} data-atmospheric={isPreview4 && pageTheme.mode === 'thematic' && pageTheme.preset === 'tolkien' ? 'true' : undefined}>
+      {isPreview4 ? <Preview4Header activePage={activePage} onPageChange={setActivePage} onAppearance={() => setThemeEditorScope('page')} onTools={() => setToolsOpen(true)} /> : <Preview3Header
         activePage={activePage}
         menuOpen={menuOpen}
         pageTheme={pageTheme}
@@ -2119,14 +2248,26 @@ export default function Preview3App() {
         onPageThemePresetChange={(preset) => updateThemePreset('page', preset)}
         onPageThemeEditorToggle={() => setThemeEditorScope(themeEditorScope === 'page' ? null : 'page')}
         renderThemeModeToggle={renderThemeModeToggle}
-      />
+      />}
       <section className="preview3-content">
         {activePage === 'family-tree' ? renderFamilyPage() : null}
         {activePage === 'impressum' ? renderStaticPage('Impressum', 'This preview rebuild is the controlled exploration surface for static genealogy datasets in Legendarium Explorer.', 'The page exists already so navigation, page theming, and long-term information architecture are exercised before future subpages arrive.') : null}
         {activePage === 'disclaimer' ? renderStaticPage('Disclaimer', 'Dataset quality may vary. Invalid biological relations are ignored deterministically and surfaced as warnings rather than crashing the explorer.', 'This page is intentionally simple in v1, but it already uses the final page shell and theme governance expected by the product contract.') : null}
       </section>
-      {themeEditorScope === 'page' ? renderThemeEditor('page') : null}
+      {isPreview4 && themeEditorScope ? (
+        <Preview4Appearance
+          scope={themeEditorScope}
+          theme={themeEditorScope === 'page' ? pageTheme : treeTheme}
+          fontOptions={fontOptions}
+          onClose={() => setThemeEditorScope(null)}
+          onModeChange={(mode) => updateThemeMode(themeEditorScope, mode)}
+          onPresetChange={(preset) => updateThemePreset(themeEditorScope, preset)}
+          onColorChange={(key, value) => updateCustomTheme(themeEditorScope, key, value)}
+          onFontChange={(key, value) => updateThemeFont(themeEditorScope, key, value)}
+        />
+      ) : themeEditorScope === 'page' ? renderThemeEditor('page') : null}
     </main>
+    </Preview4ThemeScope.Provider>
   )
 }
 

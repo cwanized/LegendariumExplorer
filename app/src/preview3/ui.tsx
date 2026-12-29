@@ -1,4 +1,6 @@
 import * as Select from '@radix-ui/react-select'
+import { useContext } from 'react'
+import { Preview4PortalContainer, Preview4ThemeScope } from './uiThemeScope'
 
 export type IconName =
   | 'menu'
@@ -24,6 +26,12 @@ export type IconName =
   | 'sun'
   | 'moon'
   | 'sparkle'
+  | 'settings'
+  | 'search'
+  | 'inspect'
+  | 'more'
+  | 'plus'
+  | 'minus'
 
 export function Preview3Icon({ name }: { name: IconName }) {
   const commonProps = {
@@ -38,6 +46,18 @@ export function Preview3Icon({ name }: { name: IconName }) {
   }
 
   switch (name) {
+    case 'settings':
+      return <svg {...commonProps}><path d="M4 7h16M4 17h16" /><circle cx="9" cy="7" r="3" /><circle cx="15" cy="17" r="3" /></svg>
+    case 'search':
+      return <svg {...commonProps}><circle cx="10" cy="10" r="6" /><path d="m15 15 5 5" /></svg>
+    case 'inspect':
+      return <svg {...commonProps}><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M14 4v16M7 8h4M7 12h4" /></svg>
+    case 'more':
+      return <svg {...commonProps}><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></svg>
+    case 'plus':
+      return <svg {...commonProps}><path d="M5 12h14M12 5v14" /></svg>
+    case 'minus':
+      return <svg {...commonProps}><path d="M5 12h14" /></svg>
     case 'menu':
       return <svg {...commonProps}><path d="M5 7h14" /><path d="M5 12h14" /><path d="M5 17h14" /></svg>
     case 'reset':
@@ -89,7 +109,7 @@ export function Preview3Icon({ name }: { name: IconName }) {
 
 export function IconButton({ icon, label, active, onClick, title, subtle = false, className = '', iconOnly = true, disabled = false }: { icon: IconName, label: string, active?: boolean, onClick?: () => void, title?: string, subtle?: boolean, className?: string, iconOnly?: boolean, disabled?: boolean }) {
   return (
-    <button type="button" className={`preview3-toolbar-button ${subtle ? 'subtle' : ''} ${active ? 'active' : ''} ${iconOnly ? 'icon-only' : ''} ${className}`.trim()} onClick={onClick} title={title ?? label} aria-label={title ?? label} disabled={disabled}>
+    <button type="button" className={`preview3-toolbar-button ${subtle ? 'subtle' : ''} ${active ? 'active' : ''} ${iconOnly ? 'icon-only' : ''} ${className}`.trim()} onClick={onClick} title={title ?? label} aria-label={title ?? label} aria-pressed={active} disabled={disabled}>
       <Preview3Icon name={icon} />
       {iconOnly ? <span className="preview3-sr-only">{label}</span> : <span>{label}</span>}
     </button>
@@ -98,16 +118,18 @@ export function IconButton({ icon, label, active, onClick, title, subtle = false
 
 export type SelectOption = { value: string; label: string }
 
-export function AppSelect({ value, onValueChange, options, className = 'preview3-toolbar-select' }: { value: string; onValueChange: (value: string) => void; options: SelectOption[]; className?: string }) {
+export function AppSelect({ value, onValueChange, options, className = 'preview3-toolbar-select', label }: { value: string; onValueChange: (value: string) => void; options: SelectOption[]; className?: string; label?: string }) {
   const selectedOption = options.find((option) => option.value === value)
+  const scope = useContext(Preview4ThemeScope)
+  const portalContainer = useContext(Preview4PortalContainer)
 
   return (
     <Select.Root value={value} onValueChange={onValueChange}>
-      <Select.Trigger className={className} aria-label={selectedOption?.label ?? value}>
+      <Select.Trigger className={className} aria-label={label ?? selectedOption?.label ?? value}>
         <Select.Value>{selectedOption?.label ?? value}</Select.Value>
       </Select.Trigger>
-      <Select.Portal>
-        <Select.Content className="preview3-menu-panel" position="popper" sideOffset={6}>
+      <Select.Portal container={portalContainer ?? undefined}>
+        <Select.Content className={`preview3-menu-panel${scope ? ' preview4-portal' : ''}`} data-preview4-scope={scope ?? undefined} position="popper" sideOffset={6}>
           <Select.Viewport>
             {options.map((option) => (
               <Select.Item key={option.value} value={option.value} className="preview3-menu-item">

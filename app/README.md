@@ -1,32 +1,73 @@
-# React + TypeScript + Vite
+# Legendarium Explorer Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React, TypeScript, Vite, and an SVG genealogy workspace. Dataset loading, validation, and placement are shared across the comparison surfaces.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+From this directory:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```powershell
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Use the URL printed by Vite. Existing routes:
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Existing application/start page |
+| `/preview2` | Earlier UI comparison |
+| `/preview3` | Existing tree-mode comparison and behavior reference |
+| `/preview4` | Modernized GUI with independent preferences; defaults to R3C |
+
+Preview4 does not replace the start page or migrate Preview3 preferences. Its header links to Preview3 for comparison. Project-site deployments honor Vite's configured base path.
+
+## Preview4 Workspace
+
+- **Find & filter:** search, metadata filters, A/B selection, and selection actions. `F` opens/focuses search; typing in a field does not trigger workspace shortcuts.
+- **Inspector:** person metadata and biological lowest-common-ancestor analysis. Click or Enter/Space selects A; Shift+Click or Shift+Enter/Space selects B. Search result focus opens a readable local view.
+- **Tree tools:** fit the scene, change tree appearance, or toggle content fullscreen. The additional menu contains focus mode, browser fullscreen, and PNG/JSON exports.
+- **Tools & diagnostics:** dataset, layout mode, overlay controls, statistics, validation warnings, debug overlays, and reset.
+- Docked panels reserve tree viewport space. On smaller screens they become bounded overlays, opened one at a time. The legend starts compact; zoom controls remain accessible.
+
+## Theme Contract
+
+Each scope has its own persisted mode, palette, and typography:
+
+| Scope | Owns |
+| --- | --- |
+| Page | Header, navigation, static information pages, Tools & diagnostics |
+| Tree | SVG canvas/text/cards/connectors, tree toolbar, filter/search/selection, Inspector/LCA, legend |
+
+**Light/Dark** use neutral colors, unless **Custom** is selected, in which case Dark derives a dark palette from the editable custom colors. **Thematic** uses the selected Tolkien, Gondor, Rohan, Mirkwood, or Imladris palette. Selecting a non-Custom preset activates Thematic. These semantics match Preview3.
+
+**Tolkien - Parchment** is the atmospheric demo: warm canvas texture and literary headings. Use **Visit the archives** in either appearance dialog. This changes only that scope. The demo supplies its heading font; the stored heading choice returns in other modes.
+
+Dropdowns retain their scope even when portalled. Dropdowns inside native modal dialogs are mounted inside the dialog so they remain interactive. Native dialogs contain focus, close with Escape, and restore the trigger's focus. Theme changes must not change tree-placement coordinates.
+
+Font options are system font stacks with fallbacks; no remote font service is required.
+
+Preview4 preferences: `legendarium.preview4.preferences.v1`. Preview3 preferences remain under `legendarium.preview3.preferences.v1`. Reset is local to the current preview; data and the other preview's preferences are untouched.
+
+## Code Boundaries
+
+- [Preview4App.tsx](src/Preview4App.tsx) selects the modern workspace variant.
+- [preview4/](src/preview4/) contains the header, toolbar, appearance dialog, native dialog, defaults, and export text styling.
+- [Preview4App.css](src/Preview4App.css) is scoped to Preview4 and its portals.
+- [Preview3App.tsx](src/Preview3App.tsx) remains the shared workspace controller.
+- [preview3/](src/preview3/) owns the shared tree pipeline and SVG renderer. GUI work must not fork or modify tree-placement algorithms just to change presentation.
+
+## Validation
+
+```powershell
+npm run build
+npm run lint
+npm run test:preview4
+npx playwright test -c playwright.r3c.config.ts
+npx playwright test -c playwright.r3b.config.ts
+```
+
+The Preview4 test config builds a fresh bundle and starts its own temporary server on port 4176. Its generated output stays in the ignored `test-results/preview4/` directory, separate from historical test evidence. R3C and R3B use 4175 and 4174. These configs do not reuse an existing server; run them sequentially when they share the build output.
+
+The Preview4 suite measures all four neutral Page/Tree light-dark combinations at 4.5:1 text contrast or higher and checks scope/portal/font isolation, preference persistence, unchanged tree coordinates, keyboard selection, panel geometry, search focus scale, empty data, mobile bounds, and exports. It is not a full WCAG certification.
+
+Known build warnings about bundle size and Vite's future native config loader are independent of this GUI overhaul.

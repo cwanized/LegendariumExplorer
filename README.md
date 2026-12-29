@@ -154,6 +154,24 @@ Build validation:
 npm run build
 ```
 
+### Preview4 GUI Comparison
+
+Open `/preview4` on the local dev server for the modernized explorer. `/preview3` remains available for side-by-side comparison; the start page is unchanged. Preview4 shares the existing tree engine but has independent local preferences and defaults to Mode R3C.
+
+- **Page appearance** controls navigation, information pages, and diagnostics.
+- **Tree appearance** controls the canvas, tree tools, filter/search, Inspector/LCA, and legend, including independent typography and dropdowns.
+- Both scopes retain Light, Dark, Thematic, and Custom behavior. Choose **Tolkien - Parchment** or **Visit the archives** in an appearance dialog for the atmospheric demo.
+- **Tools & diagnostics** contains dataset selection, tree-layout modes, overlays, statistics, warnings, and debug controls.
+- **Find & filter** opens search; `F` focuses it. Search results open a readable local view and the inspector. Click/Enter selects A; Shift+Click/Enter selects B.
+
+Run the isolated Preview4 browser suite from `app/`:
+
+```powershell
+npm run test:preview4
+```
+
+See [app/README.md](app/README.md) for routes, theme boundaries, and validation commands.
+
 GitHub Pages deployment is supported through the repository workflow in .github/workflows/deploy-pages.yml. On GitHub Actions, the app automatically derives the project-site base path from `GITHUB_REPOSITORY` unless `VITE_BASE_PATH` is explicitly set.
 
 Current live deployment:

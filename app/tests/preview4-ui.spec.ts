@@ -1,0 +1,288 @@
+import { readFile } from 'node:fs/promises'
+import { expect, test } from '@playwright/test'
+import type { Page } from '@playwright/test'
+
+const storageKey = 'legendarium.preview4.preferences.v1'
+const legacyStorageKey = 'legendarium.preview3.preferences.v1'
+type Scope = 'page' | 'tree'
+
+async function gotoPreview4(page: Page) {
+  await page.goto('/preview4')
+  await expect(page.locator('svg.preview3-graph g[data-person-id]').first()).toBeVisible()
+}
+
+async function appearance(page: Page, scope: Scope) {
+  const name = scope === 'page' ? 'Page appearance' : 'Tree appearance'
+  await page.getByRole('button', { name, exact: true }).click()
+  const dialog = page.getByRole('dialog', { name, exact: true })
+  await expect(dialog).toBeVisible()
+  return dialog
+}
+
+async function setMode(page: Page, scope: Scope, mode: 'Light' | 'Dark') {
+  const dialog = await appearance(page, scope)
+  await dialog.getByRole('button', { name: mode, exact: true }).click()
+  await dialog.getByRole('button', { name: `Close ${scope} appearance`, exact: true }).click()
+}
+
+async function colors(page: Page, selector: string) {
+  return page.locator(selector).evaluate((element) => {
+    const style = getComputedStyle(element)
+    const canvas = document.createElement('canvas')
+    canvas.width = canvas.height = 1
+    const context = canvas.getContext('2d')
+    if (!context) throw new Error('Cannot measure theme contrast')
+    const rgb = (color: string) => {
+      context.clearRect(0, 0, 1, 1)
+      context.fillStyle = color
+      context.fillRect(0, 0, 1, 1)
+      return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3)
+    }
+    const luminance = (values: number[]) => {
+      const linear = values.map((value) => {
+        const channel = value / 255
+        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+      })
+      return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722
+    }
+    const foreground = rgb(style.color)
+    const background = rgb(style.backgroundColor)
+    const a = luminance(foreground)
+    const b = luminance(background)
+    return {
+      foreground,
+      background,
+      contrast: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05),
+      font: style.fontFamily,
+    }
+  })
+}
+
+async function geometry(page: Page) {
+  return page.locator('g[data-person-id]').evaluateAll((nodes) => nodes.map((node) => {
+    const rect = node.querySelector('rect[rx="18"]')
+    return [node.getAttribute('data-person-id'), ...['x', 'y', 'width', 'height'].map((key) => rect?.getAttribute(key))]
+  }))
+}
+
+test('isolates preferences and leaves Preview3 as the existing comparison surface', async ({ page }) => {
+  const legacy = JSON.stringify({ version: 1, treeMode: 'modeR3B', searchQuery: 'Elrond' })
+  await page.goto('/preview4')
+  await page.evaluate(({ key, value }) => localStorage.setItem(key, value), { key: legacyStorageKey, value: legacy })
+  await expect(page.locator('.preview4-root')).toBeVisible()
+  await expect(page.getByRole('dialog')).not.toBeVisible()
+  await expect(page.locator('.preview3-legend')).toHaveClass(/minimized/)
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Search people' }).fill('Elros')
+  await expect.poll(() => page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).searchQuery, storageKey)).toBe('Elros')
+  expect(await page.evaluate((key) => localStorage.getItem(key), legacyStorageKey)).toBe(legacy)
+  await page.goto('/preview3')
+  await expect(page.locator('.preview3-mode-summary strong')).toContainText('R3B')
+  await expect(page.locator('.preview4-root')).toHaveCount(0)
+  await expect(page.getByPlaceholder('Search by name, house, species, era...')).toHaveValue('Elrond')
+})
+
+test('keeps all four page/tree light-dark combinations readable without changing tree geometry', async ({ page }) => {
+  await gotoPreview4(page)
+  const before = await geometry(page)
+  for (const pageMode of ['Light', 'Dark'] as const) {
+    await setMode(page, 'page', pageMode)
+    const header = await colors(page, '.preview4-header')
+    expect(header.contrast).toBeGreaterThanOrEqual(4.5)
+    for (const treeMode of ['Light', 'Dark'] as const) {
+      await setMode(page, 'tree', treeMode)
+      const toolbar = await colors(page, '.preview4-toolbar')
+      expect(toolbar.contrast).toBeGreaterThanOrEqual(4.5)
+      expect(await colors(page, '.preview4-header')).toEqual(header)
+      if (pageMode !== treeMode) expect(toolbar.foreground).not.toEqual(header.foreground)
+    }
+  }
+  expect(await geometry(page)).toEqual(before)
+  await page.reload()
+  await expect(page.locator('.preview4-root')).toBeVisible()
+  const dialog = await appearance(page, 'tree')
+  await expect(dialog.getByRole('button', { name: 'Dark', exact: true })).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('carries the tree theme through native-dialog portals and the atmospheric demo', async ({ page }) => {
+  await gotoPreview4(page)
+  await setMode(page, 'page', 'Dark')
+  const header = await colors(page, '.preview4-header')
+  const before = await geometry(page)
+  const dialog = await appearance(page, 'tree')
+  await dialog.getByRole('combobox', { name: 'tree palette', exact: true }).click()
+  const list = page.getByRole('listbox')
+  await expect(list).toBeVisible()
+  await expect(list).toHaveAttribute('data-preview4-scope', 'tree')
+  expect(await list.evaluate((element) => !!element.closest('dialog[open]'))).toBe(true)
+  expect((await colors(page, '[role="listbox"]')).contrast).toBeGreaterThanOrEqual(4.5)
+  await page.getByRole('option', { name: 'Mirkwood', exact: true }).click()
+  await expect(dialog.getByRole('button', { name: 'Thematic', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await dialog.getByRole('button', { name: /Visit the archives/ }).click()
+  await dialog.getByRole('button', { name: 'Close tree appearance', exact: true }).click()
+  await expect(page.locator('.preview3-workspace')).toHaveAttribute('data-atmospheric', 'true')
+  await expect(page.locator('.preview4-root')).not.toHaveAttribute('data-atmospheric', 'true')
+  expect((await colors(page, '.preview4-toolbar')).contrast).toBeGreaterThanOrEqual(4.5)
+  expect(await colors(page, '.preview4-header')).toEqual(header)
+  expect(await geometry(page)).toEqual(before)
+  await page.reload()
+  await expect(page.locator('.preview3-workspace')).toHaveAttribute('data-atmospheric', 'true')
+})
+
+test('edits independent typography and custom colors, including portal typography', async ({ page }) => {
+  await gotoPreview4(page)
+  const tree = await colors(page, '.preview4-toolbar')
+  let dialog = await appearance(page, 'page')
+  await dialog.getByRole('combobox', { name: 'page body font', exact: true }).click()
+  await page.getByRole('option', { name: 'Iowan Old Style', exact: true }).click()
+  await dialog.getByLabel('Background', { exact: true }).fill('#e0e8ef')
+  await dialog.getByRole('button', { name: 'Close page appearance', exact: true }).click()
+  expect((await colors(page, '.preview4-header')).font).toContain('Iowan Old Style')
+  expect(await colors(page, '.preview4-toolbar')).toEqual(tree)
+  const header = await colors(page, '.preview4-header')
+  dialog = await appearance(page, 'tree')
+  await dialog.getByRole('combobox', { name: 'tree body font', exact: true }).click()
+  expect((await colors(page, '[role="listbox"]')).font).toBe(tree.font)
+  await page.getByRole('option', { name: 'Source Sans 3', exact: true }).click()
+  await dialog.getByLabel('Text', { exact: true }).fill('#243850')
+  await dialog.getByRole('button', { name: 'Close tree appearance', exact: true }).click()
+  expect((await colors(page, '.preview4-toolbar')).font).toContain('Source Sans 3')
+  expect(await colors(page, '.preview4-header')).toEqual(header)
+  await page.reload()
+  await expect(page.locator('.preview3-workspace')).toBeVisible()
+  expect((await colors(page, '.preview4-header')).font).toContain('Iowan Old Style')
+  expect((await colors(page, '.preview4-toolbar')).font).toContain('Source Sans 3')
+})
+
+test('supports keyboard A/B selection and closing appearance without clearing selection', async ({ page }) => {
+  await gotoPreview4(page)
+  const elrond = page.locator('g[data-person-id]').filter({ has: page.locator('text', { hasText: /^Elrond$/ }) })
+  const elros = page.locator('g[data-person-id]').filter({ has: page.locator('text', { hasText: /^Elros$/ }) })
+  await elrond.focus()
+  await elrond.press('Enter')
+  await expect(elrond).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.preview3-primary-panel-right')).toBeVisible()
+  await elros.focus()
+  await elros.press('Shift+Enter')
+  await expect(elros).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.preview3-lca-state')).toHaveText('Connected')
+  await appearance(page, 'tree')
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).not.toBeVisible()
+  await expect(elrond).toHaveAttribute('aria-pressed', 'true')
+  await expect(elros).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: 'Tree appearance', exact: true })).toBeFocused()
+  await page.keyboard.press('f')
+  await expect(page.getByRole('textbox', { name: 'Search people' })).toBeFocused()
+  await page.getByRole('textbox', { name: 'Search people' }).fill('fin')
+  await expect(page.getByRole('textbox', { name: 'Search people' })).toHaveValue('fin')
+})
+
+test('reserves docked panel space, supports zoom and restores the canvas in focus mode', async ({ page }) => {
+  await gotoPreview4(page)
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  await page.getByRole('button', { name: 'Inspector & LCA', exact: true }).click()
+  const left = await page.locator('.preview3-primary-panel-left').boundingBox()
+  const right = await page.locator('.preview3-primary-panel-right').boundingBox()
+  const graph = await page.locator('.preview3-graph').boundingBox()
+  expect(graph!.x).toBeGreaterThanOrEqual(left!.x + left!.width - 1)
+  expect(graph!.x + graph!.width).toBeLessThanOrEqual(right!.x + 1)
+  const legend = await page.locator('.preview3-legend').boundingBox()
+  expect(legend!.x + legend!.width).toBeLessThanOrEqual(right!.x)
+  const before = await page.locator('.preview3-graph').getAttribute('viewBox')
+  await page.getByRole('button', { name: 'Zoom in', exact: true }).click()
+  await expect(page.locator('.preview3-graph')).not.toHaveAttribute('viewBox', before!)
+  await page.getByRole('button', { name: 'More tree actions', exact: true }).click()
+  await page.getByRole('menuitemcheckbox', { name: 'Focus mode', exact: true }).click()
+  await expect(page.locator('.preview3-primary-panel')).toHaveCount(0)
+  const focusedGraph = await page.locator('.preview3-graph').boundingBox()
+  const workspace = await page.locator('.preview3-workspace').boundingBox()
+  expect(focusedGraph!.width / workspace!.width).toBeGreaterThan(0.98)
+  await page.getByRole('button', { name: 'Inspector & LCA', exact: true }).click()
+  await expect(page.locator('.preview3-primary-panel-right')).toBeVisible()
+})
+
+test('focuses a search result at a readable scale without moving its tree coordinates', async ({ page }) => {
+  await gotoPreview4(page)
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Search people' }).fill('Elrond')
+  const before = await geometry(page)
+  await page.locator('.preview3-result-main').filter({ has: page.locator('strong', { hasText: /^Elrond$/ }) }).click()
+  const person = page.locator('g[data-person-id]').filter({ has: page.locator('text', { hasText: /^Elrond$/ }) })
+  expect((await person.boundingBox())!.width).toBeGreaterThanOrEqual(150)
+  await expect(page.locator('.preview3-primary-panel-right .preview3-person-name')).toHaveText('Elrond')
+  expect(await geometry(page)).toEqual(before)
+})
+
+test('keeps diagnostics available, handles empty production data, and resets only Preview4', async ({ page }) => {
+  await gotoPreview4(page)
+  await page.evaluate((key) => localStorage.setItem(key, 'leave-this-alone'), legacyStorageKey)
+  await page.getByRole('button', { name: 'Tools & diagnostics', exact: true }).click()
+  let dialog = page.getByRole('dialog', { name: 'Tools & diagnostics', exact: true })
+  await dialog.getByRole('combobox', { name: 'Dataset', exact: true }).click()
+  await page.getByRole('option', { name: 'Prod', exact: true }).click()
+  await expect(page.locator('.preview4-root .preview3-graph')).toBeVisible()
+  await expect(page.locator('g[data-person-id]')).toHaveCount(0)
+  dialog = page.getByRole('dialog', { name: 'Tools & diagnostics', exact: true })
+  await expect(dialog.getByRole('combobox', { name: 'Tree layout mode', exact: true })).toHaveText('Mode R3C')
+  page.once('dialog', (confirmation) => confirmation.accept())
+  await dialog.getByRole('button', { name: 'Reset settings', exact: true }).click()
+  await expect(page.locator('g[data-person-id]').first()).toBeVisible()
+  await expect.poll(() => page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).datasetName, storageKey)).toBe('demo')
+  expect(await page.evaluate((key) => localStorage.getItem(key), legacyStorageKey)).toBe('leave-this-alone')
+})
+
+test('keeps the smartphone canvas usable and panels inside the viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await gotoPreview4(page)
+  const graph = await page.locator('.preview3-graph').boundingBox()
+  expect(graph!.y).toBeLessThan(150)
+  expect(graph!.height).toBeGreaterThan(600)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  const beforePan = await page.locator('.preview3-graph').getAttribute('viewBox')
+  const touch = await page.context().newCDPSession(page)
+  await touch.send('Emulation.setTouchEmulationEnabled', { enabled: true })
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 190, y: 380 }] })
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 225, y: 430 }] })
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await expect(page.locator('.preview3-graph')).not.toHaveAttribute('viewBox', beforePan!)
+  await touch.detach()
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  const panel = await page.locator('.preview3-primary-panel-left').boundingBox()
+  expect(panel!.x).toBeGreaterThanOrEqual(0)
+  expect(panel!.x + panel!.width).toBeLessThanOrEqual(390)
+  await page.getByRole('textbox', { name: 'Search people' }).fill('Elrond')
+  await page.locator('.preview3-result-card').filter({ has: page.locator('strong', { hasText: /^Elrond$/ }) }).getByRole('button', { name: 'Add A', exact: true }).click()
+  await expect(page.locator('.preview3-primary-panel-left')).toHaveCount(0)
+  await expect(page.locator('.preview3-primary-panel-right')).toBeVisible()
+  await page.keyboard.press('f')
+  await expect(page.locator('.preview3-primary-panel-right')).toHaveCount(0)
+  await expect(page.getByRole('textbox', { name: 'Search people' })).toBeFocused()
+  await page.getByRole('button', { name: 'Tree appearance', exact: true }).click()
+  await expect(page.getByRole('dialog', { name: 'Tree appearance', exact: true })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})
+
+test('exports themed PNG and JSON using Preview4 filenames', async ({ page }) => {
+  await gotoPreview4(page)
+  await setMode(page, 'tree', 'Dark')
+  await page.getByRole('button', { name: 'More tree actions', exact: true }).click()
+  const pngReady = page.waitForEvent('download')
+  await page.getByRole('menuitem', { name: 'Export PNG - current view', exact: true }).click()
+  const png = await pngReady
+  expect(png.suggestedFilename()).toBe('legendarium-preview4-demo-current.png')
+  const pngPath = await png.path()
+  const bytes = await readFile(pngPath!)
+  expect([...bytes.subarray(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10])
+  const size = await page.locator('.preview3-graph').boundingBox()
+  const scale = Math.min(4, 6400 / Math.max(size!.width, size!.height))
+  expect(bytes.readUInt32BE(16)).toBe(Math.round(size!.width * scale))
+  expect(bytes.readUInt32BE(20)).toBe(Math.round(size!.height * scale))
+  await page.getByRole('button', { name: 'More tree actions', exact: true }).click()
+  const jsonReady = page.waitForEvent('download')
+  await page.getByRole('menuitem', { name: 'Export JSON', exact: true }).click()
+  const json = await jsonReady
+  expect(json.suggestedFilename()).toBe('legendarium-preview4-demo.json')
+  const payload = JSON.parse(await readFile((await json.path())!, 'utf8'))
+  expect(payload).toMatchObject({ datasetName: 'demo', selected: { a: null, b: null }, filters: { houses: [], species: [], genders: [], eras: [] } })
+})
