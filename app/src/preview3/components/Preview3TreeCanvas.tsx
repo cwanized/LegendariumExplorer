@@ -1,4 +1,4 @@
-import type { ReactElement, RefObject } from 'react'
+import type { CSSProperties, ReactElement, RefObject } from 'react'
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 
 import type { CameraView, LayoutResult, UUID, ValidationResult, PositionedNode } from '../../graph'
@@ -11,6 +11,7 @@ import {
   R2_RASTER_ROW_HEIGHT,
 } from '../rasterModeR2'
 import { AppSelect, IconButton, Preview3Icon } from '../ui'
+import { Preview4ThemeScope } from '../uiThemeScope'
 import type { ExportScope, FadeMode, PreviewTreeMode, ThemePreset, ThemeScope, ThemeState } from '../state'
 import { canRenderInlineMarriage, type BiologicalChildGroup, type HouseAnchor, type SpouseProjectionNode } from '../treeCore'
 
@@ -19,6 +20,11 @@ type LcaAnalysis = {
 } | null
 
 type Preview3TreeCanvasProps = {
+  modern?: boolean
+  toolbar?: ReactElement
+  workspaceStyle?: CSSProperties
+  atmospheric?: boolean
+  onZoom?: (factor: number) => void
   browserFullscreen: boolean
   contentFullscreen: boolean
   exportMessage: string
@@ -78,10 +84,15 @@ type Preview3TreeCanvasProps = {
   onTreeThemePresetChange: (preset: ThemePreset) => void
   onWideModeToggle: () => void
   onClearSelection: () => void
-  onNodeSelect: (event: React.MouseEvent<SVGGElement>, personId: UUID) => void
+  onNodeSelect: (event: Pick<React.MouseEvent<SVGGElement>, 'stopPropagation' | 'shiftKey'>, personId: UUID) => void
 }
 
 export function Preview3TreeCanvas({
+  modern = false,
+  toolbar,
+  workspaceStyle,
+  atmospheric,
+  onZoom,
   browserFullscreen,
   contentFullscreen,
   exportMessage,
@@ -190,9 +201,10 @@ export function Preview3TreeCanvas({
   }
 
   return (
-    <section className={`preview3-workspace ${contentFullscreen ? 'content-fullscreen' : ''}`}>
+    <Preview4ThemeScope.Provider value={modern ? 'tree' : null}>
+    <section className={`preview3-workspace ${contentFullscreen ? 'content-fullscreen' : ''}`} style={workspaceStyle} data-preview4-scope={modern ? 'tree' : undefined} data-atmospheric={atmospheric ? 'true' : undefined} data-focus-mode={modern && wideMode ? 'true' : undefined}>
       {!contentFullscreen ? null : <button type="button" className="preview3-close-fullscreen preview3-close-fullscreen-compact" title="Close content fullscreen" aria-label="Close content fullscreen" onClick={onContentFullscreenClose}><Preview3Icon name="close" /></button>}
-      <div className="preview3-toolbar-row">
+      {toolbar ?? <div className="preview3-toolbar-row">
         <div className="preview3-toolbar-group">
           <IconButton icon="reset" label="Reset View" onClick={onResetView} />
           <IconButton icon="horizontal" label="Horizontal Space" active={wideMode} onClick={onWideModeToggle} />
@@ -247,21 +259,21 @@ export function Preview3TreeCanvas({
           />
           <IconButton icon="editor" label="Editor" disabled={treeTheme.preset !== 'custom'} onClick={onTreeThemeEditorToggle} />
         </div>
-      </div>
-      <div className="preview3-mode-summary" role="status" aria-live="polite">
+      </div>}
+      {!modern ? <div className="preview3-mode-summary" role="status" aria-live="polite">
         <strong>{modeDefinition.label}</strong>
         <span>{modeDefinition.summary}</span>
-      </div>
+      </div> : null}
       <div ref={canvasViewportRef} className="preview3-canvas-shell">
-        {leftPanelCollapsed ? <button type="button" className="preview3-restore-button left" onClick={() => onPanelCollapse('left')}><Preview3Icon name="restore-left" /><span>Restore Filter</span></button> : null}
-        {rightPanelCollapsed ? <button type="button" className="preview3-restore-button right" onClick={() => onPanelCollapse('right')}><Preview3Icon name="restore-right" /><span>Restore Inspect</span></button> : null}
+        {!modern && leftPanelCollapsed ? <button type="button" className="preview3-restore-button left" onClick={() => onPanelCollapse('left')}><Preview3Icon name="restore-left" /><span>Restore Filter</span></button> : null}
+        {!modern && rightPanelCollapsed ? <button type="button" className="preview3-restore-button right" onClick={() => onPanelCollapse('right')}><Preview3Icon name="restore-right" /><span>Restore Inspect</span></button> : null}
         {renderPrimaryPanel('left')}
         {renderPrimaryPanel('right')}
         <svg
           ref={svgRef}
           className="preview3-graph"
           viewBox={`${cameraView.x} ${cameraView.y} ${cameraView.width} ${cameraView.height}`}
-          role="img"
+          role={modern ? 'group' : 'img'}
           aria-label="Family tree graph"
           onClick={(event) => {
             if (event.target === event.currentTarget) {
@@ -603,6 +615,15 @@ export function Preview3TreeCanvas({
                   data-projection-companion-id={projection.companionId}
                   data-projection-planned={projection.isPlannedSlot ? 'true' : 'false'}
                   onClick={() => onOpenSpouseContinuation(projection.relationId, projection.companionId)}
+                  role={modern ? 'button' : undefined}
+                  tabIndex={modern ? 0 : undefined}
+                  aria-label={modern ? `Continue with ${companionPerson.name}` : undefined}
+                  onKeyDown={modern ? (event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      onOpenSpouseContinuation(projection.relationId, projection.companionId)
+                    }
+                  } : undefined}
                 >
                   <rect width={projection.width} height={projection.height} rx="16" ry="16" fill="color-mix(in srgb, var(--preview3-tree-accent-soft) 42%, var(--preview3-tree-node-fill) 58%)" stroke={isSelected ? 'var(--preview3-tree-accent)' : 'var(--preview3-tree-border)'} strokeWidth={isSelected ? 2.6 : 1.6} />
                   <text x={14} y={22} className="preview3-svg-name">{companionPerson.name}</text>
@@ -626,7 +647,22 @@ export function Preview3TreeCanvas({
             const hasSources = (person.sourceLinks?.length ?? 0) > 0
 
             return (
-              <g key={person.id} data-person-id={person.id} onClick={(event) => onNodeSelect(event, person.id)} className="preview3-node-group">
+              <g
+                key={person.id}
+                data-person-id={person.id}
+                onClick={(event) => onNodeSelect(event, person.id)}
+                className="preview3-node-group"
+                role={modern ? 'button' : undefined}
+                tabIndex={modern ? 0 : undefined}
+                aria-label={modern ? person.name : undefined}
+                aria-pressed={modern ? isSelected : undefined}
+                onKeyDown={modern ? (event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault()
+                    onNodeSelect(event, person.id)
+                  }
+                } : undefined}
+              >
                 {isMatched ? <rect x={node.x - 4} y={node.y - 4} rx={22} ry={22} width={node.width + 8} height={node.height + 8} fill="none" stroke="var(--preview3-tree-accent)" strokeOpacity={0.65} strokeWidth={2.4} /> : null}
                 <rect x={node.x} y={node.y} rx={18} ry={18} width={node.width} height={node.height} fill="var(--preview3-tree-node-fill)" stroke={isSelected ? 'var(--preview3-tree-accent)' : 'var(--preview3-tree-border)'} strokeWidth={isFocused || isSelected ? 3.5 : 1.6} opacity={isDimmed ? 0.28 : 1} />
                 <text x={node.x + 14} y={node.y + 24} className="preview3-svg-name">{person.name}</text>
@@ -637,10 +673,14 @@ export function Preview3TreeCanvas({
             )
           })}
         </svg>
+        {modern ? <div className="preview4-zoom-controls" role="group" aria-label="Tree zoom">
+          <IconButton icon="plus" label="Zoom in" onClick={() => onZoom?.(0.8)} />
+          <IconButton icon="minus" label="Zoom out" onClick={() => onZoom?.(1.25)} />
+        </div> : null}
         <section className={`preview3-legend ${legendMinimized ? 'minimized' : ''}`} style={{ right: `${16 + rightPanelShift}px` }}>
           <div className="preview3-section-heading compact">
             <h3>Legend</h3>
-            <button type="button" className="preview3-text-button" onClick={onLegendToggle}>{legendMinimized ? 'Open' : 'Min'}</button>
+            <button type="button" className="preview3-text-button" aria-expanded={modern ? !legendMinimized : undefined} aria-label={modern ? 'Toggle legend' : undefined} onClick={onLegendToggle}>{modern ? (legendMinimized ? 'Show' : 'Hide') : (legendMinimized ? 'Open' : 'Min')}</button>
           </div>
           {legendMinimized ? null : (
             <div className="preview3-legend-grid">
@@ -654,8 +694,10 @@ export function Preview3TreeCanvas({
           )}
         </section>
       </div>
+      {modern ? <div className="preview4-canvas-footer"><span>Scroll to zoom <span aria-hidden="true">&middot;</span> Drag to pan</span><span>Click selects A <span aria-hidden="true">&middot;</span> Shift+click selects B</span></div> : null}
       {exportState === 'error' ? <p className="preview3-export-error">{exportMessage}</p> : null}
     </section>
+    </Preview4ThemeScope.Provider>
   )
 }
 

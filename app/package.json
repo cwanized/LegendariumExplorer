@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test:r2-legacy": "npm run build && playwright test -c playwright.r2.config.ts",
-    "test:r3-smoke": "npm run build && playwright test -c playwright.r3.config.ts"
+    "test:r3-smoke": "npm run build && playwright test -c playwright.r3.config.ts",
+    "test:preview4": "playwright test -c playwright.preview4.config.ts"
   },
   "dependencies": {
     "@radix-ui/react-dropdown-menu": "^2.1.24",
