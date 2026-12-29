@@ -133,3 +133,14 @@ export const emptyFilters: FilterState = {
   genders: [],
   eras: [],
 }
+
+export type WorkspaceDefaults = Pick<PersistedState, 'treeMode' | 'pageTheme' | 'treeTheme' | 'leftPanel' | 'rightPanel' | 'legendMinimized'>
+
+export const defaultWorkspace: WorkspaceDefaults = {
+  treeMode: 'mode0',
+  pageTheme: defaultPageTheme,
+  treeTheme: defaultTreeTheme,
+  leftPanel: defaultLeftPanel,
+  rightPanel: defaultRightPanel,
+  legendMinimized: false,
+}

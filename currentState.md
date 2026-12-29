@@ -1,6 +1,32 @@
 # Current State
 
-**Last Updated: 29 December 2026 (source/variant design only; executable baseline unchanged)**
+**Last Updated: 29 December 2026 (Preview4 GUI overhaul; source/variant work remains design only)**
+
+## Preview4 GUI Overhaul (29 December 2026)
+
+The GUI comparison surface is implemented on `fb/gui-redesign` at `/preview4`. `/preview3`, `/preview2`, and the existing start page remain available. No tree-placement algorithms or datasets were changed for this overhaul.
+
+- Preview4 reuses the existing Preview3 workspace controller and shared SVG renderer rather than forking the genealogy/layout engine. Its shell, toolbar, appearance dialogs, defaults, and scoped styles live in `app/src/preview4/`, `app/src/Preview4App.tsx`, and `app/src/Preview4App.css`.
+- Preferences use `legendarium.preview4.preferences.v1`; they neither import nor overwrite `legendarium.preview3.preferences.v1`. The initial layout mode is R3C. Both side panels start collapsed, the legend starts compact, and diagnostics are hidden until requested. Reset affects Preview4 only.
+- The default presentation is a quiet, compact explorer. Find/filter, Inspector/LCA, view fitting, zoom buttons, content fullscreen, and tree appearance are directly accessible. The additional tree menu retains focus mode, browser fullscreen, PNG export, and JSON export.
+- Page appearance governs navigation, information pages, and the Tools & diagnostics dialog. Tree appearance governs the canvas, SVG text/cards/connectors, tree toolbar, filter/search/selection, Inspector/LCA, and legend. Typography and portalled dropdowns follow their own scope, including mixed light/dark combinations.
+- Existing theme semantics are preserved: Light/Dark use neutral palettes unless Custom is selected; Thematic uses the selected Tolkien/Gondor/Rohan/Mirkwood/Imladris preset. Each scope retains its own editable Custom colors and fonts. Font stacks are quoted when emitted as Preview4 CSS, including names with digits.
+- The Tolkien - Parchment demo adds warm canvas texture and literary headings. Select it from either appearance dialog or use **Visit the archives**; page and tree can use it independently.
+- Native modal dialogs provide keyboard focus containment, Escape dismissal, and explicit focus restoration. Dropdowns opened inside a modal are portalled into that dialog. Person cards support Enter/Space for A and Shift+Enter/Space for B; `F` opens/focuses search without hijacking normal typing.
+- Docked panels reserve viewport space rather than covering the tree. Opening a search result centers it at a readable local scale without moving its tree coordinates. On compact screens the panels overlay the canvas one at a time; basic touch panning, zoom controls, and pinch zoom are available.
+- The SVG PNG export keeps Preview4 text colors/fonts; export filenames identify Preview4. Existing PNG resolution limits remain unchanged.
+
+Verification:
+
+- TypeScript/Vite production build: passed.
+- Focused Oxlint checks of the implementation and Preview4 tests: passed.
+- `npm run test:preview4` from `app/`: 10 browser regressions passed. Covers preference isolation, all four neutral light/dark combinations with measured text contrast of at least 4.5:1, independent fonts/colors, modal portals, parchment, unchanged node geometry through appearance changes, keyboard selection, panel space, readable search focus, empty production data, reset isolation, smartphone viewport, and PNG/JSON exports.
+- `npx playwright test -c playwright.r3c.config.ts`: 16 passed.
+- `npx playwright test -c playwright.r3b.config.ts`: 16 passed.
+- Browser inspection includes desktop, mixed themes, the parchment demo, and a 390 x 844 smartphone viewport. These focused checks are not a full accessibility certification or proof of general tree-layout correctness.
+- Existing Vite bundle-size and future native-config-loader warnings remain. No new dependencies, commits, pushes, or deployments were required. No clean-worktree claim is made.
+
+The source-head/variant/Replace/Compare concept below is still unimplemented. Preview4 diagnostics and appearance controls are not a source-profile GUI.
 
 ## Handover and Next Slices (31 October 2026)
 
@@ -8,7 +34,7 @@ This section is the current continuation guide. Older dated sections below are h
 
 ### Verified Baseline
 
-- Last executable verification was on 28 October 2026: app build passed, R3C smoke suite passed 16/16, and the last R3B comparison run passed 16/16 on the updated demo dataset. Tests were not rerun for this documentation update.
+- At this October handover, the latest executable verification was on 28 October 2026: app build passed, R3C smoke suite passed 16/16, and the R3B comparison run passed 16/16 on the updated demo dataset. See the Preview4 section above for the newer December GUI and regression verification.
 - R3C is selectable in Preview3 and has its own placement, projection artifacts, and connector model. The Canvas/UI is shared; R3B repair passes must not be copied into R3C.
 - Implemented and covered by focused scenarios: parentless real spouse placement, marriage-only context with exactly one lineage-bearing spouse, Eol/Aredhel/Maeglin, visible child-band centering, vertical centered child ingress, Minyar founder selection using final tile Y, isolated-person stacks, and demo tile collision checks.
 - Passing smoke tests are not proof of general layout correctness. The non-transitive relation test checks a predicate, not a complete overlapping-family layout. The isolated-stack fixture does not yet fully cover multiple Houses, primary-House aliases, name/UUID ties, or exceptional eras.

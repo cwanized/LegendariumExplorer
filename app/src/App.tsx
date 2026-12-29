@@ -3,6 +3,7 @@ import type { CSSProperties, MouseEvent as ReactMouseEvent } from 'react'
 import './App.css'
 import Preview2App from './Preview2App'
 import Preview3App from './Preview3App'
+import Preview4App from './Preview4App'
 import {
   evaluateScenario,
   findLowestCommonAncestor,
@@ -91,9 +92,14 @@ function getAppRequestPath(relativePath: string): string {
 function App() {
   const currentPath = typeof window === 'undefined' ? '/' : window.location.pathname.toLocaleLowerCase()
   const isPreview3PersonTilePage = /\/preview3\/persontile(?:\/|$)/.test(currentPath)
+  const isPreview4Page = /\/preview4(?:\/|$)/.test(currentPath)
   const isPreview3Page = /\/preview3(?:\/|$)/.test(currentPath)
   const isPreview2Page = /\/preview2(?:\/|$)/.test(currentPath)
   const isPreviewPage = /\/preview(?:\/|$)/.test(currentPath)
+
+  if (isPreview4Page) {
+    return <Preview4App />
+  }
 
   if (isPreview3PersonTilePage) {
     return <Preview3PersonTilePage />
