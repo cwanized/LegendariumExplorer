@@ -1,6 +1,6 @@
 {
   "id": "5c25ed30-f137-4dcd-9c69-9d8354e00c76",
-  "name": "Númendil",
+  "name": "Númendil (Lord of Andúnië)",
   "gender": "male",
   "species": "Man",
   "birth": {
@@ -14,8 +14,14 @@
   "houses": [
     "Dunedain"
   ],
-  "sourceLinks": [],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/N%C3%BAmendil"
+    }
+  ],
   "metadata": {
-    "description": "Lord of Andúnie."
+    "description": "Seventeenth Lord of Andúnië and father of Amandil.",
+    "canonicity": "canonical"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "d40dea93-09ac-4950-8051-0556ad3c40a1",
-  "name": "Vardamë Nólimon",
+  "name": "Vardamir Nólimon",
   "gender": "male",
   "species": "Half-elf",
   "birth": {
@@ -12,10 +12,11 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Vardame"
+      "url": "https://tolkiengateway.net/wiki/Vardamir"
     }
   ],
   "metadata": {
-    "description": "Eldest son of Elros, first King of Númenor."
+    "description": "Eldest son of Elros and second King of Númenor. He yielded the sceptre to his son Tar-Amandil.",
+    "canonicity": "canonical"
   }
 }

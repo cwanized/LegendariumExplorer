@@ -251,7 +251,7 @@ test.describe('Mode R3C smoke', () => {
     expect(artifacts?.finalProjectionSlotsByContext.has(`${marriage.id}:${ownerId}:${spouseId}`)).toBe(false)
   })
 
-  test('routes Gidlis and Hador into Galdor through a vertical centered child ingress', () => {
+  test('routes Gildis and Hador into Galdor through a vertical centered child ingress', () => {
     const childGroup: BiologicalChildGroup = {
       key: 'gidlis-hador-galdor',
       parentIds: ['gidlis', 'hador'],
@@ -533,12 +533,12 @@ test.describe('Mode R3C smoke', () => {
       findCanonicalNode(page, 'Elrohir'),
       findCanonicalNode(page, 'Arwen'),
     ])
-    const vardame = await findCanonicalNode(page, 'Vardamë Nólimon')
+    const vardamir = await findCanonicalNode(page, 'Vardamir Nólimon')
 
     expect(elrondChildren.every((node) => node !== null)).toBe(true)
-    expect(vardame).not.toBeNull()
+    expect(vardamir).not.toBeNull()
     const children = elrondChildren as Array<{ x: number; y: number; width: number }>
-    const singleChild = vardame as { x: number; y: number; width: number }
+    const singleChild = vardamir as { x: number; y: number; width: number }
     expect(children.every((node) => Math.abs(node.y - singleChild.y) <= 1)).toBe(true)
 
     const siblingsLeft = Math.min(...children.map((node) => node.x))
