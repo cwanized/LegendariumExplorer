@@ -1,6 +1,19 @@
 # Current State
 
-**Last Updated: 29 December 2026 (Preview4 GUI overhaul; source/variant work remains design only)**
+**Last Updated: 30 December 2026 (Preview3/Preview4 architectural separation; source/variant work remains design only)**
+
+## Independent Preview3 / Preview4 Surfaces (30 December 2026)
+
+- `app/src/Preview3App.tsx` and `app/src/Preview4App.tsx` now own independent UI controllers; Preview4 no longer wraps or imports Preview3. Each retains its existing interaction/zoom policy, panel layout, theme editors, defaults, storage key, and reset behavior.
+- The original canvas shell stays in `app/src/preview3/components/`; the modern shell is `app/src/preview4/Preview4Workspace.tsx`. Both compose the SVG-only renderer in `app/src/tree/TreeSvgRenderer.tsx`. The renderer has no toolbar, panels, preview selector, or preference storage.
+- The shared engine, analysis, mode definitions, R3/R3B/R3C modules, and pipeline moved from `app/src/preview3/` into `app/src/tree/`. Algorithm bodies and datasets are unchanged; engine exports now use neutral Tree names. Older sections below use the historical paths; resolve those engine paths against `app/src/tree/` when continuing work.
+- `app/src/tree/useTreeModel.ts` shares dataset loading, rebuilds, scene analysis, and rendered artifacts. The UI controllers retain their own camera interactions and selection/panel behavior. PNG export takes an explicit text-style option instead of inspecting a Preview4 root.
+- `app/src/ui/` owns neutral controls, theme/portal contexts, contracts, palette/preference helpers, and shared base CSS. Shared classes/variables use `workspace-*`; neither surface depends on the other's stylesheet. Preview4 theme scopes use `data-ui-scope`, including portals.
+- `npm run test:architecture` checks direct/transitive imports and shared CSS/rendering tokens. Preview3 and Preview4 may depend on shared modules, but not on each other; shared modules may not depend on either preview.
+- The fresh pre-refactor baseline passed all 11 Preview4 browser tests. Initial R3C screenshots and geometry were captured for both surfaces in isolated browser contexts. After functional extraction, both screenshots and complete captured geometry were byte-identical to their own baselines (181 people, 21 projections, 543 connector segments).
+- Final validation: fresh TypeScript/Vite production builds passed; focused Oxlint passed without warnings; both architecture tests passed; Preview4 passed all 12 browser tests (including the new cross-surface scene/camera/preferences regression); existing R3C and R3B suites each passed 16 tests. Final screenshots and captured geometry remained byte-identical to the pre-refactor baselines. These checks do not constitute a full accessibility audit or general layout proof.
+- All 33 relocated engine modules were also compared against the Git baseline using parsed TypeScript ASTs: after excluding imports and normalizing renamed identifiers, their bodies were identical.
+- No new visual features, tree algorithms, data changes, dependencies, commits, pushes, or deployments are part of this separation. Source/variant/Replace/Compare remains design only.
 
 ## Preview4 GUI Overhaul (29 December 2026)
 
@@ -8,7 +21,7 @@ Zoom follow-up: Preview4 no longer clamps the camera to the legacy 5000 x 4200 m
 
 The GUI comparison surface is implemented on `fb/gui-redesign` at `/preview4`. `/preview3`, `/preview2`, and the existing start page remain available. No tree-placement algorithms or datasets were changed for this overhaul.
 
-- Preview4 reuses the existing Preview3 workspace controller and shared SVG renderer rather than forking the genealogy/layout engine. Its shell, toolbar, appearance dialogs, defaults, and scoped styles live in `app/src/preview4/`, `app/src/Preview4App.tsx`, and `app/src/Preview4App.css`.
+- At the original GUI overhaul, Preview4 reused the Preview3 workspace controller and SVG renderer rather than forking the genealogy/layout engine. The independent controllers and neutral shared modules described above supersede that implementation. Its shell, toolbar, appearance dialogs, defaults, and scoped styles remain in `app/src/preview4/`, `app/src/Preview4App.tsx`, and `app/src/Preview4App.css`.
 - Preferences use `legendarium.preview4.preferences.v1`; they neither import nor overwrite `legendarium.preview3.preferences.v1`. The initial layout mode is R3C. Both side panels start collapsed, the legend starts compact, and diagnostics are hidden until requested. Reset affects Preview4 only.
 - The default presentation is a quiet, compact explorer. Find/filter, Inspector/LCA, view fitting, zoom buttons, content fullscreen, and tree appearance are directly accessible. The additional tree menu retains focus mode, browser fullscreen, PNG export, and JSON export.
 - Page appearance governs navigation, information pages, and the Tools & diagnostics dialog. Tree appearance governs the canvas, SVG text/cards/connectors, tree toolbar, filter/search/selection, Inspector/LCA, and legend. Typography and portalled dropdowns follow their own scope, including mixed light/dark combinations.

@@ -51,17 +51,19 @@ Preview4 preferences: `legendarium.preview4.preferences.v1`. Preview3 preference
 
 ## Code Boundaries
 
-- [Preview4App.tsx](src/Preview4App.tsx) selects the modern workspace variant.
-- [preview4/](src/preview4/) contains the header, toolbar, appearance dialog, native dialog, defaults, and export text styling.
-- [Preview4App.css](src/Preview4App.css) is scoped to Preview4 and its portals.
-- [Preview3App.tsx](src/Preview3App.tsx) remains the shared workspace controller.
-- [preview3/](src/preview3/) owns the shared tree pipeline and SVG renderer. GUI work must not fork or modify tree-placement algorithms just to change presentation.
+- [Preview3App.tsx](src/Preview3App.tsx) and [Preview4App.tsx](src/Preview4App.tsx) are independent UI controllers. Each owns its interaction policy, panel behavior, theme editing, preference storage, and reset.
+- [preview3/](src/preview3/) contains the original surface's header, family-page/canvas shell, and defaults. [preview4/](src/preview4/) contains the modern workspace shell, header, toolbar, appearance/native dialogs, and defaults. Neither surface imports the other.
+- [tree/](src/tree/) contains the shared layout engine, scene analysis, camera geometry, PNG export, and SVG-only [TreeSvgRenderer](src/tree/TreeSvgRenderer.tsx). [useTreeModel](src/tree/useTreeModel.ts) loads datasets and builds the shared scene; it does not choose a preview or own its toolbar, panels, or saved preferences. Rendering and placement are not duplicated.
+- [ui/](src/ui/) contains neutral controls, theme/portal contexts, workspace contracts, preference normalization, palette helpers, and shared base styles. Its `workspace-*` classes and CSS variables are not owned by Preview3. [Preview4App.css](src/Preview4App.css) adds only modern scoped presentation and portal overrides.
+- Zoom policy remains surface-specific: Preview3 keeps its legacy limits, while Preview4 uses scene bounds and uniform scaling. The controllers share camera geometry, not a version-switching interaction controller.
+- `npm run test:architecture` enforces direct and transitive import boundaries, including CSS imports. Shared modules must not depend on either preview; shared rendering/styles must not contain preview-specific switches or tokens. GUI changes must not fork or modify tree-placement algorithms just to change presentation.
 
 ## Validation
 
 ```powershell
 npm run build
 npm run lint
+npm run test:architecture
 npm run test:preview4
 npx playwright test -c playwright.r3c.config.ts
 npx playwright test -c playwright.r3b.config.ts
@@ -69,6 +71,6 @@ npx playwright test -c playwright.r3b.config.ts
 
 The Preview4 test config builds a fresh bundle and starts its own temporary server on port 4176. Its generated output stays in the ignored `test-results/preview4/` directory, separate from historical test evidence. R3C and R3B use 4175 and 4174. These configs do not reuse an existing server; run them sequentially when they share the build output.
 
-The Preview4 suite measures all four neutral Page/Tree light-dark combinations at 4.5:1 text contrast or higher and checks scope/portal/font isolation, preference persistence, unchanged tree coordinates, keyboard selection, panel geometry, search focus scale, empty data, mobile bounds, and exports. It is not a full WCAG certification.
+The Preview4 suite measures all four neutral Page/Tree light-dark combinations at 4.5:1 text contrast or higher and checks scope/portal/font isolation, preference persistence, unchanged tree coordinates, keyboard selection, panel geometry, search focus scale, empty data, mobile bounds, and exports. A cross-surface regression compares the same R3C scene in both controllers and verifies independent cameras, zoom policies, and saved preferences. It is not a full WCAG certification.
 
 Known build warnings about bundle size and Vite's future native config loader are independent of this GUI overhaul.

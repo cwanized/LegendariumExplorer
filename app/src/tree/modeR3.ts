@@ -1,11 +1,11 @@
-import type { Preview3ModeDefinition } from './modes'
+import type { TreeModeDefinition } from './modes'
 
-export function createModeR3BDefinition(): Preview3ModeDefinition {
+export function createModeR3Definition(): TreeModeDefinition {
   return {
-    id: 'modeR3B',
-    shortLabel: 'Mode R3B',
-    label: 'Mode R3B: Structured Raster Engine v2',
-    summary: 'Dedicated branch for the next structured raster tree core with isolated R3B wiring.',
+    id: 'modeR3',
+    shortLabel: 'Mode R3',
+    label: 'Mode R3: Structured Raster Engine',
+    summary: 'New modular virtual-raster tree engine with deterministic family blocks and house-aware staging.',
     pipeline: {
       stages: [
         'validate-dataset',
@@ -22,7 +22,7 @@ export function createModeR3BDefinition(): Preview3ModeDefinition {
       layoutComponentSpacing: 96,
       layoutXScale: 1,
       layoutYScale: 1,
-      applyHouseSubtreeOffsets: true,
+      applyHouseSubtreeOffsets: false,
       applyHouseSubtreeVerticalOffset: false,
       applyHouseAnchorYOffset: true,
       houseYOffsetUnit: 1,
@@ -38,7 +38,7 @@ export function createModeR3BDefinition(): Preview3ModeDefinition {
         enabled: true,
         collapseChildEdges: false,
         duplicateStrategy: 'double-sided',
-        parentlessStrategy: 'allow',
+        parentlessStrategy: 'suppress',
         preferSameRowPlacement: true,
       },
       showOverlayRelations: true,

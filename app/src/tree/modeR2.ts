@@ -1,22 +1,23 @@
-import type { Preview3ModeDefinition } from './modes'
+import type { TreeModeDefinition } from './modes'
 
-export function createModeRDefinition(): Preview3ModeDefinition {
+export function createModeR2Definition(): TreeModeDefinition {
   return {
-    id: 'modeR',
-    shortLabel: 'Mode R',
-    label: 'Mode R: Virtual Grid',
-    summary: 'Virtual raster layout with house-guided root anchors and deterministic partner placement.',
+    id: 'modeR2',
+    shortLabel: 'Mode R2',
+    label: 'Mode R2: Virtual Raster Engine',
+    summary: 'Anchor-seeded raster layout with deterministic generation rows, couple blocks, and symmetric child groups.',
     pipeline: {
       stages: [
         'validate-dataset',
         'base-layout',
-        'house-subtree-offsets',
+        'marriage-pair-alignment',
+        'two-parent-child-axis-alignment',
         'house-anchor-placement',
         'render-tree-preparation',
       ],
       layoutStrategy: 'enhanced',
       houseAnchorStrategy: 'legacy',
-      applyMarriagePairAlignment: false,
+      applyMarriagePairAlignment: true,
       applyCuratedPersonOrder: false,
       applyCuratedPersonOffsets: false,
       layoutComponentSpacing: 96,
@@ -25,7 +26,7 @@ export function createModeRDefinition(): Preview3ModeDefinition {
       applyHouseSubtreeOffsets: false,
       applyHouseSubtreeVerticalOffset: false,
       applyHouseAnchorYOffset: true,
-      houseYOffsetUnit: 72,
+      houseYOffsetUnit: 1,
       houseYOffsetUnitSource: 'generation',
       houseAnchorVerticalAlignment: 'global-top-row',
       strictAnchorCentering: true,
@@ -35,11 +36,11 @@ export function createModeRDefinition(): Preview3ModeDefinition {
     },
     render: {
       spouseProjection: {
-        enabled: false,
+        enabled: true,
         collapseChildEdges: false,
-        duplicateStrategy: 'none',
-        parentlessStrategy: 'allow',
-        preferSameRowPlacement: false,
+        duplicateStrategy: 'double-sided',
+        parentlessStrategy: 'suppress',
+        preferSameRowPlacement: true,
       },
       showOverlayRelations: true,
       marriageOverlayStyle: 'rigid',

@@ -1,16 +1,16 @@
-import type { Preview3ModeDefinition } from './modes'
+import type { TreeModeDefinition } from './modes'
 
-export function createModeR3CDefinition(): Preview3ModeDefinition {
+export function createModeCDefinition(): TreeModeDefinition {
   return {
-    id: 'modeR3C',
-    shortLabel: 'Mode R3C',
-    label: 'Mode R3C: Reserved Family Placement',
-    summary: 'Independent first-placement tree core with reserved spouse footprints and explicit sibling and cousin spacing.',
+    id: 'modeC',
+    shortLabel: 'Mode C',
+    label: 'Mode C: ELK Test',
+    summary: 'ELK-first mode with minimal child-centering constraints.',
     pipeline: {
       stages: [
         'validate-dataset',
         'base-layout',
-        'house-anchor-placement',
+        'single-child-centering',
         'render-tree-preparation',
       ],
       layoutStrategy: 'enhanced',
@@ -24,25 +24,25 @@ export function createModeR3CDefinition(): Preview3ModeDefinition {
       applyHouseSubtreeOffsets: false,
       applyHouseSubtreeVerticalOffset: false,
       applyHouseAnchorYOffset: false,
-      houseYOffsetUnit: 1,
+      houseYOffsetUnit: 72,
       houseYOffsetUnitSource: 'generation',
       houseAnchorVerticalAlignment: 'global-top-row',
-      strictAnchorCentering: true,
+      strictAnchorCentering: false,
       applyHouseOrderXResolution: false,
       applyHorizontalDeoverlap: false,
       applyDisconnectedComponentPacking: false,
     },
     render: {
       spouseProjection: {
-        enabled: true,
-        collapseChildEdges: true,
-        duplicateStrategy: 'double-sided',
+        enabled: false,
+        collapseChildEdges: false,
+        duplicateStrategy: 'none',
         parentlessStrategy: 'allow',
-        preferSameRowPlacement: true,
+        preferSameRowPlacement: false,
       },
-      showOverlayRelations: true,
+      showOverlayRelations: false,
       marriageOverlayStyle: 'rigid',
-      showHouseAnchors: true,
+      showHouseAnchors: false,
     },
   }
 }

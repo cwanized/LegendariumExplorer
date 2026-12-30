@@ -1,4 +1,4 @@
-import type { ThemeState, WorkspaceDefaults } from '../preview3/state'
+import type { ThemeState, WorkspaceDefaults } from '../ui/workspaceTypes'
 
 export const preview4StorageKey = 'legendarium.preview4.preferences.v1'
 

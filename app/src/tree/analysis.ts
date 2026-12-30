@@ -1,17 +1,17 @@
 import { findLowestCommonAncestor } from '../graph'
 import type { Person, UUID, ValidationResult } from '../graph'
 
-import type { FadeMode, FilterLogic, FilterState } from './state'
+import type { FadeMode, FilterLogic, FilterState } from '../ui/workspaceTypes'
 
-export type Preview3LcaAnalysis = ReturnType<typeof findLowestCommonAncestor>
+export type TreeLcaAnalysis = ReturnType<typeof findLowestCommonAncestor>
 
-export type Preview3ViewState = {
+export type TreeViewState = {
   filteredPeople: Person[]
   searchResults: Person[]
   matchingNodeIds: Set<UUID>
   selectedIds: UUID[]
   selectedSet: Set<UUID>
-  lcaAnalysis: Preview3LcaAnalysis
+  lcaAnalysis: TreeLcaAnalysis
   highlightedNodeIds: Set<UUID>
   highlightedEdgeIds: Set<UUID>
   filteredOutNodeIds: Set<UUID>
@@ -21,7 +21,7 @@ export type Preview3ViewState = {
   lcaState: 'idle' | 'connected' | 'disconnected'
 }
 
-export function buildPreview3ViewState({
+export function buildTreeViewState({
   validation,
   filters,
   filterLogic,
@@ -37,7 +37,7 @@ export function buildPreview3ViewState({
   selectionA: UUID | null
   selectionB: UUID | null
   fadeMode: FadeMode
-}): Preview3ViewState {
+}): TreeViewState {
   const searchValue = searchQuery.trim().toLocaleLowerCase()
 
   const personMatchesFilters = (person: Person) => {

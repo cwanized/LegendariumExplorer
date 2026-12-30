@@ -1,36 +1,36 @@
-import type { Preview3ModeDefinition } from './modes'
+import type { TreeModeDefinition } from './modes'
 
-export function createModeDDefinition(): Preview3ModeDefinition {
+export function createModeRDefinition(): TreeModeDefinition {
   return {
-    id: 'modeD',
-    shortLabel: 'Mode D',
-    label: 'Mode D: Structured Layout',
-    summary: 'Genetic tree focus mode with simplified, deterministic biological structure rendering.',
+    id: 'modeR',
+    shortLabel: 'Mode R',
+    label: 'Mode R: Virtual Grid',
+    summary: 'Virtual raster layout with house-guided root anchors and deterministic partner placement.',
     pipeline: {
       stages: [
         'validate-dataset',
         'base-layout',
-        'single-child-centering',
-        'marriage-pair-alignment',
+        'house-subtree-offsets',
+        'house-anchor-placement',
         'render-tree-preparation',
       ],
-      layoutStrategy: 'legacy',
-      houseAnchorStrategy: 'enhanced',
-      applyMarriagePairAlignment: true,
+      layoutStrategy: 'enhanced',
+      houseAnchorStrategy: 'legacy',
+      applyMarriagePairAlignment: false,
       applyCuratedPersonOrder: false,
       applyCuratedPersonOffsets: false,
-      layoutComponentSpacing: 80,
-      layoutXScale: 0.9,
-      layoutYScale: 0.9,
+      layoutComponentSpacing: 96,
+      layoutXScale: 1,
+      layoutYScale: 1,
       applyHouseSubtreeOffsets: false,
       applyHouseSubtreeVerticalOffset: false,
-      applyHouseAnchorYOffset: false,
+      applyHouseAnchorYOffset: true,
       houseYOffsetUnit: 72,
       houseYOffsetUnitSource: 'generation',
       houseAnchorVerticalAlignment: 'global-top-row',
-      strictAnchorCentering: false,
+      strictAnchorCentering: true,
       applyHouseOrderXResolution: false,
-      applyHorizontalDeoverlap: true,
+      applyHorizontalDeoverlap: false,
       applyDisconnectedComponentPacking: false,
     },
     render: {
@@ -41,9 +41,9 @@ export function createModeDDefinition(): Preview3ModeDefinition {
         parentlessStrategy: 'allow',
         preferSameRowPlacement: false,
       },
-      showOverlayRelations: false,
+      showOverlayRelations: true,
       marriageOverlayStyle: 'rigid',
-      showHouseAnchors: false,
+      showHouseAnchors: true,
     },
   }
 }

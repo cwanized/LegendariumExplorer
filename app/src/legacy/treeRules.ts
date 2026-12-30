@@ -8,7 +8,7 @@ import {
   SPOUSE_PROJECTION_NODE_WIDTH,
   SPOUSE_PROJECTION_VERTICAL_ANCHOR_OFFSET,
   SPOUSE_PROJECTION_VERTICAL_STEP_GAP,
-} from '../preview3/ruleConstants'
+} from '../tree/ruleConstants'
 
 export type SpouseProjectionNode = {
   relationId: UUID

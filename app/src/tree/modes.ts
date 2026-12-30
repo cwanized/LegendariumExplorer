@@ -1,4 +1,4 @@
-import type { PreviewTreeMode } from './state'
+import type { TreeModeId } from '../ui/workspaceTypes'
 import { createModeCDefinition } from './modeC'
 import { createModeDDefinition } from './modeD'
 import { createModeRDefinition } from './modeR'
@@ -7,7 +7,7 @@ import { createModeR3Definition } from './modeR3'
 import { createModeR3BDefinition } from './modeR3B'
 import { createModeR3CDefinition } from './modeR3C'
 
-export type Preview3PipelineStage =
+export type TreePipelineStage =
   | 'validate-dataset'
   | 'base-layout'
   | 'single-child-centering'
@@ -19,31 +19,31 @@ export type Preview3PipelineStage =
   | 'house-anchor-placement'
   | 'render-tree-preparation'
 
-export type Preview3LayoutStrategy = 'legacy' | 'enhanced'
-export type Preview3HouseAnchorStrategy = 'legacy' | 'enhanced'
-export type Preview3MarriageOverlayStyle = 'dashed' | 'rigid'
-export type Preview3HouseYOffsetUnitSource = 'fixed' | 'generation'
-export type Preview3HouseAnchorVerticalAlignment = 'global-top-row' | 'founder-top-row'
-export type Preview3ProjectionDuplicateStrategy = 'none' | 'single-sided' | 'double-sided'
-export type Preview3ProjectionParentlessStrategy = 'allow' | 'suppress'
+export type TreeLayoutStrategy = 'legacy' | 'enhanced'
+export type TreeHouseAnchorStrategy = 'legacy' | 'enhanced'
+export type TreeMarriageOverlayStyle = 'dashed' | 'rigid'
+export type TreeHouseYOffsetUnitSource = 'fixed' | 'generation'
+export type TreeHouseAnchorVerticalAlignment = 'global-top-row' | 'founder-top-row'
+export type TreeProjectionDuplicateStrategy = 'none' | 'single-sided' | 'double-sided'
+export type TreeProjectionParentlessStrategy = 'allow' | 'suppress'
 
-export type Preview3SpouseProjectionPolicy = {
+export type TreeSpouseProjectionPolicy = {
   enabled: boolean
   collapseChildEdges: boolean
-  duplicateStrategy: Preview3ProjectionDuplicateStrategy
-  parentlessStrategy: Preview3ProjectionParentlessStrategy
+  duplicateStrategy: TreeProjectionDuplicateStrategy
+  parentlessStrategy: TreeProjectionParentlessStrategy
   preferSameRowPlacement: boolean
 }
 
-export type Preview3ModeDefinition = {
-  id: PreviewTreeMode
+export type TreeModeDefinition = {
+  id: TreeModeId
   shortLabel: string
   label: string
   summary: string
   pipeline: {
-    stages: Preview3PipelineStage[]
-    layoutStrategy: Preview3LayoutStrategy
-    houseAnchorStrategy: Preview3HouseAnchorStrategy
+    stages: TreePipelineStage[]
+    layoutStrategy: TreeLayoutStrategy
+    houseAnchorStrategy: TreeHouseAnchorStrategy
     applyMarriagePairAlignment: boolean
     applyCuratedPersonOrder: boolean
     applyCuratedPersonOffsets: boolean
@@ -54,27 +54,27 @@ export type Preview3ModeDefinition = {
     applyHouseSubtreeVerticalOffset: boolean
     applyHouseAnchorYOffset: boolean
     houseYOffsetUnit: number
-    houseYOffsetUnitSource: Preview3HouseYOffsetUnitSource
-    houseAnchorVerticalAlignment: Preview3HouseAnchorVerticalAlignment
+    houseYOffsetUnitSource: TreeHouseYOffsetUnitSource
+    houseAnchorVerticalAlignment: TreeHouseAnchorVerticalAlignment
     strictAnchorCentering: boolean
     applyHouseOrderXResolution: boolean
     applyHorizontalDeoverlap: boolean
     applyDisconnectedComponentPacking: boolean
   }
   render: {
-    spouseProjection: Preview3SpouseProjectionPolicy
+    spouseProjection: TreeSpouseProjectionPolicy
     showOverlayRelations: boolean
-    marriageOverlayStyle: Preview3MarriageOverlayStyle
+    marriageOverlayStyle: TreeMarriageOverlayStyle
     showHouseAnchors: boolean
   }
 }
 
-export type Preview3ModeOption = {
-  value: PreviewTreeMode
+export type TreeModeOption = {
+  value: TreeModeId
   label: string
 }
 
-const preview3ModeDefinitions: Preview3ModeDefinition[] = [
+const treeModeDefinitions: TreeModeDefinition[] = [
   createModeR2Definition(),
   createModeR3Definition(),
   createModeR3BDefinition(),
@@ -271,13 +271,13 @@ const preview3ModeDefinitions: Preview3ModeDefinition[] = [
   },
 ]
 
-const preview3ModeDefinitionById = new Map(preview3ModeDefinitions.map((definition) => [definition.id, definition]))
+const treeModeDefinitionById = new Map(treeModeDefinitions.map((definition) => [definition.id, definition]))
 
-export const preview3ModeOptions: Preview3ModeOption[] = preview3ModeDefinitions.map((definition) => ({
+export const treeModeOptions: TreeModeOption[] = treeModeDefinitions.map((definition) => ({
   value: definition.id,
   label: definition.shortLabel,
 }))
 
-export function getPreview3ModeDefinition(mode: PreviewTreeMode): Preview3ModeDefinition {
-  return preview3ModeDefinitionById.get(mode) ?? preview3ModeDefinitions[0]
+export function getTreeModeDefinition(mode: TreeModeId): TreeModeDefinition {
+  return treeModeDefinitionById.get(mode) ?? treeModeDefinitions[0]
 }

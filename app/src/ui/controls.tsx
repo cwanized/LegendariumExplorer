@@ -1,6 +1,6 @@
 import * as Select from '@radix-ui/react-select'
 import { useContext } from 'react'
-import { Preview4PortalContainer, Preview4ThemeScope } from './uiThemeScope'
+import { UiPortalContainer, UiThemeScope } from './themeScope'
 
 export type IconName =
   | 'menu'
@@ -33,9 +33,9 @@ export type IconName =
   | 'plus'
   | 'minus'
 
-export function Preview3Icon({ name }: { name: IconName }) {
+export function WorkspaceIcon({ name }: { name: IconName }) {
   const commonProps = {
-    className: 'preview3-icon',
+    className: 'workspace-icon',
     viewBox: '0 0 24 24',
     fill: 'none',
     stroke: 'currentColor',
@@ -109,19 +109,19 @@ export function Preview3Icon({ name }: { name: IconName }) {
 
 export function IconButton({ icon, label, active, onClick, title, subtle = false, className = '', iconOnly = true, disabled = false }: { icon: IconName, label: string, active?: boolean, onClick?: () => void, title?: string, subtle?: boolean, className?: string, iconOnly?: boolean, disabled?: boolean }) {
   return (
-    <button type="button" className={`preview3-toolbar-button ${subtle ? 'subtle' : ''} ${active ? 'active' : ''} ${iconOnly ? 'icon-only' : ''} ${className}`.trim()} onClick={onClick} title={title ?? label} aria-label={title ?? label} aria-pressed={active} disabled={disabled}>
-      <Preview3Icon name={icon} />
-      {iconOnly ? <span className="preview3-sr-only">{label}</span> : <span>{label}</span>}
+    <button type="button" className={`workspace-toolbar-button ${subtle ? 'subtle' : ''} ${active ? 'active' : ''} ${iconOnly ? 'icon-only' : ''} ${className}`.trim()} onClick={onClick} title={title ?? label} aria-label={title ?? label} aria-pressed={active} disabled={disabled}>
+      <WorkspaceIcon name={icon} />
+      {iconOnly ? <span className="workspace-sr-only">{label}</span> : <span>{label}</span>}
     </button>
   )
 }
 
 export type SelectOption = { value: string; label: string }
 
-export function AppSelect({ value, onValueChange, options, className = 'preview3-toolbar-select', label }: { value: string; onValueChange: (value: string) => void; options: SelectOption[]; className?: string; label?: string }) {
+export function AppSelect({ value, onValueChange, options, className = 'workspace-toolbar-select', label }: { value: string; onValueChange: (value: string) => void; options: SelectOption[]; className?: string; label?: string }) {
   const selectedOption = options.find((option) => option.value === value)
-  const scope = useContext(Preview4ThemeScope)
-  const portalContainer = useContext(Preview4PortalContainer)
+  const scope = useContext(UiThemeScope)
+  const portalContainer = useContext(UiPortalContainer)
 
   return (
     <Select.Root value={value} onValueChange={onValueChange}>
@@ -129,10 +129,10 @@ export function AppSelect({ value, onValueChange, options, className = 'preview3
         <Select.Value>{selectedOption?.label ?? value}</Select.Value>
       </Select.Trigger>
       <Select.Portal container={portalContainer ?? undefined}>
-        <Select.Content className={`preview3-menu-panel${scope ? ' preview4-portal' : ''}`} data-preview4-scope={scope ?? undefined} position="popper" sideOffset={6}>
+        <Select.Content className={`workspace-menu-panel${scope ? ' workspace-portal' : ''}`} data-ui-scope={scope ?? undefined} position="popper" sideOffset={6}>
           <Select.Viewport>
             {options.map((option) => (
-              <Select.Item key={option.value} value={option.value} className="preview3-menu-item">
+              <Select.Item key={option.value} value={option.value} className="workspace-menu-item">
                 <Select.ItemText>{option.label}</Select.ItemText>
               </Select.Item>
             ))}

@@ -1,26 +1,27 @@
-import type { Preview3ModeDefinition } from './modes'
+import type { TreeModeDefinition } from './modes'
 
-export function createModeCDefinition(): Preview3ModeDefinition {
+export function createModeDDefinition(): TreeModeDefinition {
   return {
-    id: 'modeC',
-    shortLabel: 'Mode C',
-    label: 'Mode C: ELK Test',
-    summary: 'ELK-first mode with minimal child-centering constraints.',
+    id: 'modeD',
+    shortLabel: 'Mode D',
+    label: 'Mode D: Structured Layout',
+    summary: 'Genetic tree focus mode with simplified, deterministic biological structure rendering.',
     pipeline: {
       stages: [
         'validate-dataset',
         'base-layout',
         'single-child-centering',
+        'marriage-pair-alignment',
         'render-tree-preparation',
       ],
-      layoutStrategy: 'enhanced',
+      layoutStrategy: 'legacy',
       houseAnchorStrategy: 'enhanced',
-      applyMarriagePairAlignment: false,
+      applyMarriagePairAlignment: true,
       applyCuratedPersonOrder: false,
       applyCuratedPersonOffsets: false,
-      layoutComponentSpacing: 96,
-      layoutXScale: 1,
-      layoutYScale: 1,
+      layoutComponentSpacing: 80,
+      layoutXScale: 0.9,
+      layoutYScale: 0.9,
       applyHouseSubtreeOffsets: false,
       applyHouseSubtreeVerticalOffset: false,
       applyHouseAnchorYOffset: false,
@@ -29,7 +30,7 @@ export function createModeCDefinition(): Preview3ModeDefinition {
       houseAnchorVerticalAlignment: 'global-top-row',
       strictAnchorCentering: false,
       applyHouseOrderXResolution: false,
-      applyHorizontalDeoverlap: false,
+      applyHorizontalDeoverlap: true,
       applyDisconnectedComponentPacking: false,
     },
     render: {

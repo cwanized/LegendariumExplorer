@@ -156,7 +156,7 @@ npm run build
 
 ### Preview4 GUI Comparison
 
-Open `/preview4` on the local dev server for the modernized explorer. `/preview3` remains available for side-by-side comparison; the start page is unchanged. Preview4 shares the existing tree engine but has independent local preferences and defaults to Mode R3C.
+Open `/preview4` on the local dev server for the modernized explorer. `/preview3` remains available for side-by-side comparison; the start page is unchanged. Both surfaces have independent UI controllers and workspace shells, using the same neutral tree engine and SVG renderer. Preview4 has independent local preferences and defaults to Mode R3C. See the [frontend code boundaries](app/README.md#code-boundaries); `npm run test:architecture` from `app/` checks that neither preview depends on the other.
 
 - **Page appearance** controls navigation, information pages, and diagnostics.
 - **Tree appearance** controls the canvas, tree tools, filter/search, Inspector/LCA, and legend, including independent typography and dropdowns.

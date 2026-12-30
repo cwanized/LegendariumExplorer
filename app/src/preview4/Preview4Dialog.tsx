@@ -1,8 +1,8 @@
 import { useEffect, useId, useState } from 'react'
 import type { ReactNode } from 'react'
-import { IconButton } from '../preview3/ui'
-import { Preview4PortalContainer, Preview4ThemeScope } from '../preview3/uiThemeScope'
-import type { ThemeScope } from '../preview3/state'
+import { IconButton } from '../ui/controls'
+import { UiPortalContainer, UiThemeScope } from '../ui/themeScope'
+import type { ThemeScope } from '../ui/workspaceTypes'
 
 type Preview4DialogProps = {
   open: boolean
@@ -34,11 +34,11 @@ export function Preview4Dialog({ open, title, description, scope = 'page', onClo
   }, [dialog, open])
 
   return (
-    <Preview4ThemeScope.Provider value={scope}>
+    <UiThemeScope.Provider value={scope}>
       <dialog
         ref={setDialog}
-        className="preview4-dialog preview4-portal"
-        data-preview4-scope={scope}
+        className="preview4-dialog workspace-portal"
+        data-ui-scope={scope}
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         onCancel={(event) => {
@@ -51,7 +51,7 @@ export function Preview4Dialog({ open, title, description, scope = 'page', onClo
           if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onClose()
         }}
       >
-        <Preview4PortalContainer.Provider value={dialog}>
+        <UiPortalContainer.Provider value={dialog}>
         <div className="preview4-dialog-header">
           <div>
             <p className="preview4-eyebrow">{scope === 'tree' ? 'Tree workspace' : 'Legendarium Explorer'}</p>
@@ -61,8 +61,8 @@ export function Preview4Dialog({ open, title, description, scope = 'page', onClo
           <IconButton icon="close" label={`Close ${title.toLowerCase()}`} onClick={onClose} />
         </div>
         <div className="preview4-dialog-body">{children}</div>
-        </Preview4PortalContainer.Provider>
+        </UiPortalContainer.Provider>
       </dialog>
-    </Preview4ThemeScope.Provider>
+    </UiThemeScope.Provider>
   )
 }

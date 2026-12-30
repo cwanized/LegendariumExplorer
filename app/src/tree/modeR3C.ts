@@ -1,21 +1,20 @@
-import type { Preview3ModeDefinition } from './modes'
+import type { TreeModeDefinition } from './modes'
 
-export function createModeR3Definition(): Preview3ModeDefinition {
+export function createModeR3CDefinition(): TreeModeDefinition {
   return {
-    id: 'modeR3',
-    shortLabel: 'Mode R3',
-    label: 'Mode R3: Structured Raster Engine',
-    summary: 'New modular virtual-raster tree engine with deterministic family blocks and house-aware staging.',
+    id: 'modeR3C',
+    shortLabel: 'Mode R3C',
+    label: 'Mode R3C: Reserved Family Placement',
+    summary: 'Independent first-placement tree core with reserved spouse footprints and explicit sibling and cousin spacing.',
     pipeline: {
       stages: [
         'validate-dataset',
         'base-layout',
-        'marriage-pair-alignment',
         'house-anchor-placement',
         'render-tree-preparation',
       ],
       layoutStrategy: 'enhanced',
-      houseAnchorStrategy: 'legacy',
+      houseAnchorStrategy: 'enhanced',
       applyMarriagePairAlignment: false,
       applyCuratedPersonOrder: false,
       applyCuratedPersonOffsets: false,
@@ -24,7 +23,7 @@ export function createModeR3Definition(): Preview3ModeDefinition {
       layoutYScale: 1,
       applyHouseSubtreeOffsets: false,
       applyHouseSubtreeVerticalOffset: false,
-      applyHouseAnchorYOffset: true,
+      applyHouseAnchorYOffset: false,
       houseYOffsetUnit: 1,
       houseYOffsetUnitSource: 'generation',
       houseAnchorVerticalAlignment: 'global-top-row',
@@ -36,9 +35,9 @@ export function createModeR3Definition(): Preview3ModeDefinition {
     render: {
       spouseProjection: {
         enabled: true,
-        collapseChildEdges: false,
+        collapseChildEdges: true,
         duplicateStrategy: 'double-sided',
-        parentlessStrategy: 'suppress',
+        parentlessStrategy: 'allow',
         preferSameRowPlacement: true,
       },
       showOverlayRelations: true,

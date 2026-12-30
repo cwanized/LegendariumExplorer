@@ -1,29 +1,28 @@
-import type { Preview3ModeDefinition } from './modes'
+import type { TreeModeDefinition } from './modes'
 
-export function createModeR2Definition(): Preview3ModeDefinition {
+export function createModeR3BDefinition(): TreeModeDefinition {
   return {
-    id: 'modeR2',
-    shortLabel: 'Mode R2',
-    label: 'Mode R2: Virtual Raster Engine',
-    summary: 'Anchor-seeded raster layout with deterministic generation rows, couple blocks, and symmetric child groups.',
+    id: 'modeR3B',
+    shortLabel: 'Mode R3B',
+    label: 'Mode R3B: Structured Raster Engine v2',
+    summary: 'Dedicated branch for the next structured raster tree core with isolated R3B wiring.',
     pipeline: {
       stages: [
         'validate-dataset',
         'base-layout',
         'marriage-pair-alignment',
-        'two-parent-child-axis-alignment',
         'house-anchor-placement',
         'render-tree-preparation',
       ],
       layoutStrategy: 'enhanced',
       houseAnchorStrategy: 'legacy',
-      applyMarriagePairAlignment: true,
+      applyMarriagePairAlignment: false,
       applyCuratedPersonOrder: false,
       applyCuratedPersonOffsets: false,
       layoutComponentSpacing: 96,
       layoutXScale: 1,
       layoutYScale: 1,
-      applyHouseSubtreeOffsets: false,
+      applyHouseSubtreeOffsets: true,
       applyHouseSubtreeVerticalOffset: false,
       applyHouseAnchorYOffset: true,
       houseYOffsetUnit: 1,
@@ -39,7 +38,7 @@ export function createModeR2Definition(): Preview3ModeDefinition {
         enabled: true,
         collapseChildEdges: false,
         duplicateStrategy: 'double-sided',
-        parentlessStrategy: 'suppress',
+        parentlessStrategy: 'allow',
         preferSameRowPlacement: true,
       },
       showOverlayRelations: true,

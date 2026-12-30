@@ -15,7 +15,7 @@ import type {
   UUID,
   ValidationResult,
 } from '../graph'
-import type { Preview3ModeDefinition, Preview3PipelineStage } from './modes'
+import type { TreeModeDefinition, TreePipelineStage } from './modes'
 import { resolveContinuationOwner } from './continuation'
 import { buildModeR2Layout } from './rasterModeR2'
 import { buildModeR3ConnectorModel, type R3ConnectorAnchor, type R3ConnectorGroupModel } from './r3/connectorModel'
@@ -81,34 +81,34 @@ import {
   type SpouseProjectionState,
 } from './treeCore'
 
-export type Preview3GroupParentAnchor = R3ConnectorAnchor
+export type TreeGroupParentAnchor = R3ConnectorAnchor
 
-export type Preview3TreeDebugData = {
-  modeId: Preview3ModeDefinition['id']
+export type TreeDebugData = {
+  modeId: TreeModeDefinition['id']
   modeLabel: string
   modeSummary: string
   strategySummary: string[]
-  activeStages: Preview3PipelineStage[]
+  activeStages: TreePipelineStage[]
   houseAnchors: HouseAnchorDebugEntry[]
   appliedHouseOffsets: Array<{ houseId: string; displayName: string; yOffset: number }>
   appliedPersonOffsets: Array<{ personId: UUID; name: string; yOffset: number }>
 }
 
-export type Preview3TreePipelineResult = {
+export type TreePipelineResult = {
   graphState: GraphMvpState
   initialCamera: CameraView
-  modeDefinition: Preview3ModeDefinition
+  modeDefinition: TreeModeDefinition
   houseAnchors: HouseAnchor[]
-  debugData: Preview3TreeDebugData
+  debugData: TreeDebugData
 }
 
-export async function buildPreview3TreePipeline(
+export async function buildTreePipeline(
   dataset: LoadedDataset,
-  modeDefinition: Preview3ModeDefinition,
+  modeDefinition: TreeModeDefinition,
   options?: {
     followRulerLine?: boolean
   },
-): Promise<Preview3TreePipelineResult> {
+): Promise<TreePipelineResult> {
   const followRulerLine = options?.followRulerLine ?? false
   const validation = validateDataset(dataset)
   const useVirtualGridLayout = modeDefinition.id === 'modeR' || modeDefinition.id === 'modeR2' || modeDefinition.id === 'modeR3' || modeDefinition.id === 'modeR3B' || modeDefinition.id === 'modeR3C'
@@ -376,7 +376,7 @@ export async function buildPreview3TreePipeline(
     }
   }
 
-  const debugData = buildPreview3TreeDebugData(
+  const debugData = buildTreeDebugData(
     validation,
     layout,
     dataset.houseDefinitions,
@@ -402,17 +402,17 @@ export async function buildPreview3TreePipeline(
   }
 }
 
-export type Preview3RenderedTree = {
+export type TreeRenderedTree = {
   spouseProjection: SpouseProjectionState
   houseAnchors: HouseAnchor[]
   biologicalRelations: Relation[]
   overlayRelations: Relation[]
   biologicalChildGroups: BiologicalChildGroup[]
-  groupParentAnchorsByKey: Map<string, Preview3GroupParentAnchor[]>
+  groupParentAnchorsByKey: Map<string, TreeGroupParentAnchor[]>
   r3ConnectorModelByKey: Map<string, R3ConnectorGroupModel>
 }
 
-export function buildPreview3RenderedTree({
+export function buildRenderedTree({
   validation,
   layout,
   houseDefinitions,
@@ -428,9 +428,9 @@ export function buildPreview3RenderedTree({
   selectedIds: UUID[]
   spouseOwnerOverrides: Record<string, UUID>
   shouldHideNode: (personId: UUID) => boolean
-  modeDefinition: Preview3ModeDefinition
+  modeDefinition: TreeModeDefinition
   overlayEnabled: boolean
-}): Preview3RenderedTree {
+}): TreeRenderedTree {
   const effectiveHouseYOffsetUnit = resolveHouseYOffsetUnit(modeDefinition, layout, validation.validBiologicalRelations)
   const spouseProjectionPolicy = modeDefinition.render.spouseProjection
   const spouseProjection = modeDefinition.id === 'modeR3B'
@@ -536,7 +536,7 @@ function buildGroupParentAnchorsByKey({
   spouseProjection: SpouseProjectionState
   validation: ValidationResult
   spouseOwnerOverrides: Record<string, UUID>
-}): Map<string, Preview3GroupParentAnchor[]> {
+}): Map<string, TreeGroupParentAnchor[]> {
   const MAX_PROJECTION_MAIN_ANCHOR_DELTA_X = 360
   const projectionsByCompanionId = new Map<UUID, typeof spouseProjection.nodes>()
   for (const projection of spouseProjection.nodes) {
@@ -573,7 +573,7 @@ function buildGroupParentAnchorsByKey({
     return Math.hypot(centerX - childCenterX, centerY - childTopY)
   }
 
-  const buildProjectionAnchor = (parentId: UUID, projection: SpouseProjectionState['nodes'][number]): Preview3GroupParentAnchor => ({
+  const buildProjectionAnchor = (parentId: UUID, projection: SpouseProjectionState['nodes'][number]): TreeGroupParentAnchor => ({
     key: `projection:${projection.relationId}:${projection.ownerId}:${projection.companionId}`,
     parentId,
     x: projection.x,
@@ -588,7 +588,7 @@ function buildGroupParentAnchorsByKey({
     projectionCandidates: SpouseProjectionState['nodes'],
     childCenterX: number,
     childTopY: number,
-  ): Preview3GroupParentAnchor | null => {
+  ): TreeGroupParentAnchor | null => {
     if (projectionCandidates.length === 0) {
       return null
     }
@@ -604,7 +604,7 @@ function buildGroupParentAnchorsByKey({
     return buildProjectionAnchor(parentId, nearest)
   }
 
-  const anchorsByKey = new Map<string, Preview3GroupParentAnchor[]>()
+  const anchorsByKey = new Map<string, TreeGroupParentAnchor[]>()
 
   for (const group of biologicalChildGroups) {
     const childTopY = Math.min(...group.childNodes.map((node) => node.y))
@@ -643,7 +643,7 @@ function buildGroupParentAnchorsByKey({
               width: mainNode.width,
               height: mainNode.height,
               isProjection: false,
-            } satisfies Preview3GroupParentAnchor
+            } satisfies TreeGroupParentAnchor
           : null
 
         if (groupOwnerId && group.parentIds.length === 2) {
@@ -680,7 +680,7 @@ function buildGroupParentAnchorsByKey({
 
         return selectNearestProjection(parentId, projectionCandidates, childCenterX, childTopY)
       })
-      .filter((anchor): anchor is Preview3GroupParentAnchor => anchor !== null)
+      .filter((anchor): anchor is TreeGroupParentAnchor => anchor !== null)
 
     anchorsByKey.set(group.key, anchors)
   }
@@ -1518,15 +1518,15 @@ function shiftLayoutY(layout: LayoutResult, deltaY: number): LayoutResult {
   }
 }
 
-function buildPreview3TreeDebugData(
+function buildTreeDebugData(
   validation: ValidationResult,
   layout: LayoutResult,
   houseDefinitions: HouseDefinitions,
   houseAnchors: HouseAnchor[],
-  modeDefinition: Preview3ModeDefinition,
+  modeDefinition: TreeModeDefinition,
   effectiveHouseYOffsetUnit: number,
   followRulerLine: boolean,
-): Preview3TreeDebugData {
+): TreeDebugData {
   const r3Artifacts = modeDefinition.id === 'modeR3'
     ? getModeR3LayoutArtifacts(layout)
     : modeDefinition.id === 'modeR3B'
@@ -1589,7 +1589,7 @@ function buildPreview3TreeDebugData(
 }
 
 function resolveHouseYOffsetUnit(
-  modeDefinition: Preview3ModeDefinition,
+  modeDefinition: TreeModeDefinition,
   layout: LayoutResult,
   biologicalRelations: Relation[],
 ): number {

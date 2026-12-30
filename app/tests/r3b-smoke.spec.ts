@@ -51,11 +51,11 @@ function countLabelMatches(texts: string[], fragment: string): number {
 }
 
 async function getProjectionSnapshot(page: import('@playwright/test').Page) {
-  return page.locator('svg.preview3-graph').evaluate((svg) => {
+  return page.locator('svg.workspace-graph').evaluate((svg) => {
     return Array.from(svg.querySelectorAll('g')).flatMap((group) => {
       const transform = group.getAttribute('transform') ?? ''
       const rect = group.querySelector(':scope > rect[rx="16"]')
-      const label = group.querySelector(':scope > text.preview3-svg-name')
+      const label = group.querySelector(':scope > text.workspace-svg-name')
       if (!transform.startsWith('translate(') || !rect || !label) {
         return []
       }
@@ -74,7 +74,7 @@ test.describe('Mode R3B smoke', () => {
   })
 
   test('renders in Mode R3B', async ({ page }) => {
-    const mode = await page.locator('.preview3-mode-summary strong').textContent()
+    const mode = await page.locator('.workspace-mode-summary strong').textContent()
     expect(mode?.trim()).toBe('Mode R3B: Structured Raster Engine v2')
   })
 
@@ -91,7 +91,7 @@ test.describe('Mode R3B smoke', () => {
   })
 
   test('keeps seeded house y-offset separation after subtree stabilization', async ({ page }) => {
-    const positions = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const positions = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const getAbsoluteTextY = (label: string) => {
         const text = Array.from(svg.querySelectorAll('text')).find((node) => (node.textContent || '').trim() === label) as SVGTextElement | undefined
         if (!text) {
@@ -119,7 +119,7 @@ test.describe('Mode R3B smoke', () => {
   })
 
   test('keeps Hurin and Huor family blocks local to their spouse projections', async ({ page }) => {
-    const positions = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const positions = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const getNode = (personId: string) => {
         const group = svg.querySelector(`g[data-person-id="${personId}"]`)
         const rect = group?.querySelector('rect[rx="18"]') as SVGRectElement | null
@@ -142,7 +142,7 @@ test.describe('Mode R3B smoke', () => {
         const matches = Array.from(svg.querySelectorAll('g')).flatMap((group) => {
           const transform = group.getAttribute('transform') ?? ''
           const rect = group.querySelector(':scope > rect[rx="16"]') as SVGRectElement | null
-          const name = group.querySelector(':scope > text.preview3-svg-name')
+          const name = group.querySelector(':scope > text.workspace-svg-name')
           if (!transform.startsWith('translate(') || !rect || !name || (name.textContent || '').trim() !== label) {
             return []
           }
@@ -230,7 +230,7 @@ test.describe('Mode R3B smoke', () => {
   })
 
   test('keeps Elrond and Elros separated and centers their descendant blocks', async ({ page }) => {
-    const positions = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const positions = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const getNode = (personId: string) => {
         const group = svg.querySelector(`g[data-person-id="${personId}"]`)
         const rect = group?.querySelector('rect[rx="18"]') as SVGRectElement | null
@@ -253,7 +253,7 @@ test.describe('Mode R3B smoke', () => {
         const matches = Array.from(svg.querySelectorAll('g')).flatMap((group) => {
           const transform = group.getAttribute('transform') ?? ''
           const rect = group.querySelector(':scope > rect[rx="16"]') as SVGRectElement | null
-          const name = group.querySelector(':scope > text.preview3-svg-name')
+          const name = group.querySelector(':scope > text.workspace-svg-name')
           if (!transform.startsWith('translate(') || !rect || !name || (name.textContent || '').trim() !== label) {
             return []
           }
@@ -313,7 +313,7 @@ test.describe('Mode R3B smoke', () => {
   })
 
   test('keeps Feanor descendants grouped apart from cousin blocks on the same row', async ({ page }) => {
-    const rowState = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const rowState = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const targetNames = new Set([
         'Maedhros',
         'Maglor',
@@ -333,7 +333,7 @@ test.describe('Mode R3B smoke', () => {
       const nodes = Array.from(svg.querySelectorAll('g[data-person-id]'))
         .map((group) => {
           const rect = group.querySelector('rect[rx="18"]') as SVGRectElement | null
-          const label = group.querySelector('text.preview3-svg-name')
+          const label = group.querySelector('text.workspace-svg-name')
           if (!rect || !label) {
             return null
           }
@@ -405,7 +405,7 @@ test.describe('Mode R3B smoke', () => {
   })
 
   test('keeps Aragorn projection beside Arwen without overlapping Vardame', async ({ page }) => {
-    const positions = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const positions = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const getNode = (personId: string) => {
         const group = svg.querySelector(`g[data-person-id="${personId}"]`)
         const rect = group?.querySelector('rect[rx="18"]') as SVGRectElement | null
@@ -428,7 +428,7 @@ test.describe('Mode R3B smoke', () => {
         const matches = Array.from(svg.querySelectorAll('g')).flatMap((group) => {
           const transform = group.getAttribute('transform') ?? ''
           const rect = group.querySelector(':scope > rect[rx="16"]') as SVGRectElement | null
-          const name = group.querySelector(':scope > text.preview3-svg-name')
+          const name = group.querySelector(':scope > text.workspace-svg-name')
           if (!transform.startsWith('translate(') || !rect || !name || (name.textContent || '').trim() !== label) {
             return []
           }
@@ -474,12 +474,12 @@ test.describe('Mode R3B smoke', () => {
   })
 
   test('uses Eol main node for Aredhel primary marriage without overlapping Argon', async ({ page }) => {
-    const positions = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const positions = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const getMainByLabel = (labelText: string) => {
         const groups = Array.from(svg.querySelectorAll('g[data-person-id]'))
         for (const group of groups) {
           const rect = group.querySelector('rect[rx="18"]') as SVGRectElement | null
-          const label = group.querySelector('text.preview3-svg-name')
+          const label = group.querySelector('text.workspace-svg-name')
           if (!rect || !label || (label.textContent || '').trim() !== labelText) {
             continue
           }
@@ -502,7 +502,7 @@ test.describe('Mode R3B smoke', () => {
         const matches = Array.from(svg.querySelectorAll('g')).flatMap((group) => {
           const transform = group.getAttribute('transform') ?? ''
           const rect = group.querySelector(':scope > rect[rx="16"]') as SVGRectElement | null
-          const label = group.querySelector(':scope > text.preview3-svg-name')
+          const label = group.querySelector(':scope > text.workspace-svg-name')
           if (!transform.startsWith('translate(') || !rect || !label || (label.textContent || '').trim() !== labelText) {
             return []
           }
@@ -532,7 +532,7 @@ test.describe('Mode R3B smoke', () => {
         aredhel: getMainByLabel('Aredhel'),
         eol: getMainByLabel('Eöl'),
         eolMainCount: Array.from(svg.querySelectorAll('g[data-person-id]')).filter((group) => (
-          (group.querySelector('text.preview3-svg-name')?.textContent || '').trim() === 'Eöl'
+          (group.querySelector('text.workspace-svg-name')?.textContent || '').trim() === 'Eöl'
         )).length,
         eolProjection: getProjection('Eöl'),
         argon: getMainByLabel('Argon'),
@@ -581,11 +581,11 @@ test.describe('Mode R3B smoke', () => {
   })
 
   test('uses the visible companion projection as the child connector parent anchor', async ({ page }) => {
-    const agreement = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const agreement = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const projection = Array.from(svg.querySelectorAll('g')).flatMap((group) => {
         const transform = group.getAttribute('transform') ?? ''
         const rect = group.querySelector(':scope > rect[rx="16"]') as SVGRectElement | null
-        const label = group.querySelector(':scope > text.preview3-svg-name')
+        const label = group.querySelector(':scope > text.workspace-svg-name')
         if (!transform.startsWith('translate(') || !rect || (label?.textContent || '').trim() !== 'Morwen') {
           return []
         }
@@ -633,7 +633,7 @@ test.describe('Mode R3B smoke', () => {
   })
 
   test('places first and second marriages asymmetrically around the owner', async ({ page }) => {
-    const positions = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const positions = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const getCenterX = (personId: string) => {
         const group = svg.querySelector(`g[data-person-id="${personId}"]`)
         const rect = group?.querySelector('rect[rx="18"]') as SVGRectElement | null
@@ -666,10 +666,10 @@ test.describe('Mode R3B smoke', () => {
   })
 
   test('keeps projection-aware upper-family reservations and busy local projections compact', async ({ page }) => {
-    const geometry = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const geometry = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const getMain = (labelText: string) => {
         const group = Array.from(svg.querySelectorAll('g[data-person-id]')).find((candidate) => {
-          return (candidate.querySelector('text.preview3-svg-name')?.textContent || '').trim() === labelText
+          return (candidate.querySelector('text.workspace-svg-name')?.textContent || '').trim() === labelText
         })
         const rect = group?.querySelector('rect[rx="18"]') as SVGRectElement | null
         if (!rect) {
@@ -689,7 +689,7 @@ test.describe('Mode R3B smoke', () => {
         return Array.from(svg.querySelectorAll('g')).flatMap((group) => {
           const transform = group.getAttribute('transform') ?? ''
           const rect = group.querySelector(':scope > rect[rx="16"]') as SVGRectElement | null
-          const label = group.querySelector(':scope > text.preview3-svg-name')
+          const label = group.querySelector(':scope > text.workspace-svg-name')
           if (!transform.startsWith('translate(') || !rect || (label?.textContent || '').trim() !== labelText) {
             return []
           }
@@ -766,7 +766,7 @@ test.describe('Mode R3B smoke', () => {
   })
 
   test('keeps both final Finarfin and Earwen projection contexts independently addressable', async ({ page }) => {
-    const geometry = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const geometry = await page.locator('svg.workspace-graph').evaluate((svg) => {
       type Box = { id: string; label: string; x: number; y: number; width: number; height: number }
       const getNumber = (element: Element, attribute: string) => Number(element.getAttribute(attribute) ?? 'NaN')
       const getTranslate = (element: Element) => {
@@ -776,7 +776,7 @@ test.describe('Mode R3B smoke', () => {
       const mainById = new Map<string, Box>()
       for (const group of Array.from(svg.querySelectorAll('g[data-person-id]'))) {
         const rect = group.querySelector(':scope > rect[rx="18"]')
-        const label = group.querySelector(':scope > text.preview3-svg-name')?.textContent?.trim() ?? ''
+        const label = group.querySelector(':scope > text.workspace-svg-name')?.textContent?.trim() ?? ''
         const id = group.getAttribute('data-person-id')
         if (!rect || !id) {
           continue
@@ -840,7 +840,7 @@ test.describe('Mode R3B smoke', () => {
   })
 
   test('completes final R3B geometry without box collisions and preserves shared start-house roots', async ({ page }) => {
-    const geometry = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const geometry = await page.locator('svg.workspace-graph').evaluate((svg) => {
       type Box = { id: string; label: string; kind: 'main' | 'projection'; x: number; y: number; width: number; height: number }
 
       const getNumber = (element: Element, attribute: string) => Number(element.getAttribute(attribute) ?? 'NaN')
@@ -850,7 +850,7 @@ test.describe('Mode R3B smoke', () => {
       }
       const getMainBoxes = (): Box[] => Array.from(svg.querySelectorAll('g[data-person-id]')).flatMap((group) => {
         const rect = group.querySelector(':scope > rect[rx="18"]')
-        const label = group.querySelector(':scope > text.preview3-svg-name')?.textContent?.trim() ?? ''
+        const label = group.querySelector(':scope > text.workspace-svg-name')?.textContent?.trim() ?? ''
         if (!rect) {
           return []
         }
@@ -865,7 +865,7 @@ test.describe('Mode R3B smoke', () => {
       })
       const getProjectionBoxes = (): Box[] => Array.from(svg.querySelectorAll('g')).flatMap((group) => {
         const rect = group.querySelector(':scope > rect[rx="16"]')
-        const label = group.querySelector(':scope > text.preview3-svg-name')?.textContent?.trim() ?? ''
+        const label = group.querySelector(':scope > text.workspace-svg-name')?.textContent?.trim() ?? ''
         const translate = getTranslate(group)
         if (!rect || !label || !translate) {
           return []

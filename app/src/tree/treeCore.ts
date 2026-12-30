@@ -10,7 +10,7 @@ import type {
   ValidationResult,
 } from '../graph'
 import { resolveContinuationOwner } from './continuation'
-import type { Preview3HouseAnchorVerticalAlignment } from './modes'
+import type { TreeHouseAnchorVerticalAlignment } from './modes'
 import { comparePersonsForLayout } from '../graph'
 import {
   INLINE_MARRIAGE_MAX_CENTER_Y_DELTA,
@@ -127,7 +127,7 @@ export function buildHouseAnchors(
     applyHouseLayoutYOffset?: boolean
     houseYOffsetUnit?: number
     preserveIdealCenterX?: boolean
-    verticalAlignment?: Preview3HouseAnchorVerticalAlignment
+    verticalAlignment?: TreeHouseAnchorVerticalAlignment
     includeLaterTiers?: boolean
   },
 ): HouseAnchor[] {
@@ -229,7 +229,7 @@ function buildLegacyHouseAnchors(
     applyHouseLayoutYOffset?: boolean
     houseYOffsetUnit?: number
     preserveIdealCenterX?: boolean
-    verticalAlignment?: Preview3HouseAnchorVerticalAlignment
+    verticalAlignment?: TreeHouseAnchorVerticalAlignment
     includeLaterTiers?: boolean
   },
 ): HouseAnchor[] {
