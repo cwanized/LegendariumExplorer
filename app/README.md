@@ -48,12 +48,20 @@ Fit and PNG-all bounds include projected cards and House anchors. Illustrated zo
 
 ## Preview4 Workspace
 
-- **Find & filter:** search, metadata filters, A/B selection, and selection actions. `F` opens/focuses search; typing in a field does not trigger workspace shortcuts.
-- **Inspector:** person metadata and biological lowest-common-ancestor analysis. Click or Enter/Space selects A; Shift+Click or Shift+Enter/Space selects B. Search result focus opens a readable local view.
+- **Find & filter:** search-first layout with clear action and total-match count, expandable metadata filters with active counts and AND/OR state, and structured A/B selection actions. Active saved filters initially expand. `F` opens/focuses search; typing in a field does not trigger workspace shortcuts.
+- **Inspector & LCA:** person metadata and full recorded description, flat metadata rows, vertically stacked A/B cards, and Tree-themed ancestor state. Click or Enter/Space selects A; Shift+Click or Shift+Enter/Space selects B. Search result focus opens a readable local view. The LCA **Relations** count is the highlighted edge count, not a generation distance.
 - **Tree tools:** fit the scene, change tree appearance, or toggle content fullscreen. The additional menu contains focus mode, browser fullscreen, and PNG/JSON exports.
 - **Tools & diagnostics:** dataset, layout mode, Simple/Illustrated person-tile design, overlay controls, statistics, validation warnings, debug overlays, and reset.
 - Docked panels reserve tree viewport space. On smaller screens they become bounded overlays, opened one at a time. The legend starts compact; zoom controls remain accessible.
 - Preview4 wheel, button, and pinch zoom share scene-derived zoom-out limits, including visible spouse projections and House anchors. Width and height scale together; the full scene remains reachable after zooming in. Preview3 retains its existing zoom limits.
+
+## Person Search
+
+The neutral [tree analysis](src/tree/analysis.ts) folds Unicode accents/combining marks and case, treats punctuation as separators, and maps sharp S to `ss`. Stored names are unchanged: `feanor` finds `Fëanor`. Negative year signs remain meaningful. All query words must match across the existing name, gender, species, Houses, era/year, and description fields; active filters continue to limit scope.
+
+Results prioritize exact names, name prefixes, whole name words/phrases, name substrings, name-token matches, then metadata-only matches. Ties use normalized name and ID. Ranking occurs before the 40-result display limit; the count, highlighting, and auto-fit still include all matching people. Empty search preserves dataset order. This shared correction also benefits Preview3 without modernizing its UI. Typo/edit-distance fuzzy matching is not included.
+
+Preview4 panel overrides remain scoped to `.preview4-root`, including the explicit overrides of legacy shared `!important` panel rules. Tree theme controls their surfaces, typography, status badges, and controls independently of Page appearance.
 
 ## Theme Contract
 
@@ -104,5 +112,7 @@ The person-tile cases additionally cover hidden routing, in-memory preference is
 Integrated cases cover design persistence/reset and non-R3C restrictions, exact Simple geometry restoration, variable canonical/projected sizes and box collisions, off-centre zoom containment, selection/spouse continuation, font-driven rebuilds, and real exported portrait/symbol pixels. All-filtered PNG bounds and image deduplication are checked. The server-free R3C geometry config covers five focused sizing/endpoint/determinism/error cases without rebuilding Vite.
 
 Final hardening adds repeated real design-dropdown changes and a synthetic 1,023-person/1,022-relation binary tree. The latter has a 15-second Illustrated-switch budget and checks complete finite card geometry plus long-content text bounds, focused-card vertical containment, and page overflow at a 390 x 844 viewport. This is a bounded regression fixture, not a guarantee for all datasets or devices.
+
+Search/panel regressions cover accent composition, sharp S, multi-word matching, signed years, deterministic ranking before limiting, uncapped tree matches, filter scope, actual Feanor results and clearing, Inspector/A-B/LCA behavior, mixed theme contrast, and mobile bounds.
 
 Known build warnings about bundle size and Vite's future native config loader are independent of this GUI overhaul.

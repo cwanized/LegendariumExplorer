@@ -91,6 +91,7 @@ export default function Preview4App() {
   const [fadeMode, setFadeMode] = useState<FadeMode>(storedState?.fadeMode ?? 'dim')
   const [filters, setFilters] = useState<FilterState>(storedState?.filters ?? emptyFilters)
   const [searchQuery, setSearchQuery] = useState(storedState?.searchQuery ?? '')
+  const [filtersExpanded, setFiltersExpanded] = useState(() => isFilterActive(storedState?.filters ?? emptyFilters))
 
   const [camera, setCamera] = useState<CameraView | null>(null)
 
@@ -622,6 +623,7 @@ export default function Preview4App() {
   const genderOptions = Array.from(new Set(validation.persons.map((person) => person.gender).filter((value): value is string => Boolean(value)))).sort((left, right) => left.localeCompare(right))
   const eraOptions = Array.from(new Set(validation.persons.flatMap((person) => [person.birth?.era, person.death?.era].filter((value): value is string => Boolean(value))))).sort((left, right) => left.localeCompare(right))
   const hasActiveFilters = isFilterActive(filters)
+  const activeFilterCount = Object.values(filters).reduce((count, values) => count + values.length, 0)
   const { filteredPeople, searchResults, matchingNodeIds, selectedIds, selectedSet, lcaAnalysis, highlightedEdgeIds, filteredOutNodeIds, shouldHideNode, shouldDimNode, hasBothSelections, lcaState } = resolvedViewState
 
   const {
@@ -927,6 +929,7 @@ export default function Preview4App() {
     setDatasetName('demo')
     setTreeMode(defaults.treeMode)
     setPersonTileDesign(defaults.personTileDesign)
+    setFiltersExpanded(false)
     setFollowRulerLine(false)
     setOverlayEnabled(true)
     setPageTheme(defaults.pageTheme)
@@ -958,7 +961,7 @@ export default function Preview4App() {
       <div className="workspace-filter-group">
         <div className="workspace-filter-label-row">
           <span>{label}</span>
-          <strong>{active.length}</strong>
+          <span className="preview4-count">{active.length}</span>
         </div>
         <div className="workspace-chip-grid">
           {options.map((option) => (
@@ -974,36 +977,27 @@ export default function Preview4App() {
   function renderLeftPanel() {
     return (
       <div className="workspace-panel-body">
-        <section className="workspace-card-block workspace-lca-card">
-          <div className="workspace-section-heading">
-            <h3>Filter</h3>
-            <button type="button" className="workspace-text-button" onClick={clearFilters}>Clear</button>
-          </div>
-          <div className="workspace-inline-controls">
-            <button type="button" className={`workspace-chip ${filterLogic === 'and' ? 'active' : ''}`} onClick={() => setFilterLogic('and')}>AND</button>
-            <button type="button" className={`workspace-chip ${filterLogic === 'or' ? 'active' : ''}`} onClick={() => setFilterLogic('or')}>OR</button>
-            <label className="workspace-checkbox-row">
-              <input type="checkbox" checked={showInTree} onChange={(event) => setShowInTree(event.target.checked)} />
-              Auto-fit matched nodes
-            </label>
-          </div>
-          {renderFilterGroup('House', houseOptions, filters.houses, 'houses')}
-          {renderFilterGroup('Species', speciesOptions, filters.species, 'species')}
-          {renderFilterGroup('Gender', genderOptions, filters.genders, 'genders')}
-          {renderFilterGroup('Era', eraOptions, filters.eras, 'eras')}
-          <p className="workspace-helper-text">{filteredPeople.length} matches in the current filter scope.</p>
-        </section>
-
-        <section className={`workspace-card-block${' preview4-search-section'}`}>
+        <section className="workspace-card-block preview4-search-section">
           <div className="workspace-section-heading">
             <h3>Search</h3>
-            <span>{searchResults.length}</span>
+            <span className="preview4-count" role="status" aria-live="polite">{matchingNodeIds.size} found</span>
           </div>
-          <input ref={searchInputRef} className="workspace-search-input" aria-label={'Search people'} value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search by name, house, species, era..." />
+          <div className="preview4-search-field">
+            <WorkspaceIcon name="search" />
+            <input ref={searchInputRef} className="workspace-search-input" aria-label="Search people" aria-describedby={`${panelId}-search-help`} spellCheck={false} autoComplete="off" autoCapitalize="none" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Name, house, species, era..." />
+            {searchQuery ? <IconButton icon="close" label="Clear search" subtle onClick={() => {
+              setSearchQuery('')
+              searchInputRef.current?.focus()
+            }} /> : null}
+          </div>
+          <p id={`${panelId}-search-help`} className="workspace-helper-text">
+            {searchResults.length < matchingNodeIds.size ? `Showing the first ${searchResults.length} of ${matchingNodeIds.size} matches. ` : ''}
+            Name matches first. Accents are optional.
+          </p>
           <div className="workspace-search-results">
             {searchResults.map((person) => (
-              <article key={person.id} className="workspace-result-card">
-                <button type="button" className="workspace-result-main" onClick={() => centerPerson(person.id)}>
+              <article key={person.id} className={`workspace-result-card${focusedPersonId === person.id ? ' is-focused' : ''}`}>
+                <button type="button" className="workspace-result-main" aria-current={focusedPersonId === person.id ? true : undefined} onClick={() => centerPerson(person.id)}>
                   <strong>{person.name}</strong>
                   <span>{[person.species, person.gender, (person.houses ?? []).join(', ')].filter(Boolean).join(' • ') || 'No metadata'}</span>
                 </button>
@@ -1029,10 +1023,35 @@ export default function Preview4App() {
           </div>
         </section>
 
+        <details className="workspace-card-block preview4-filter-section" open={filtersExpanded} onToggle={(event) => setFiltersExpanded(event.currentTarget.open)}>
+          <summary className="preview4-filter-summary">
+            <span><WorkspaceIcon name="settings" />Filters</span>
+            <span className="preview4-count">{activeFilterCount ? `${activeFilterCount} active` : 'All'}</span>
+          </summary>
+          <div className="preview4-filter-content">
+            <div className="workspace-section-heading">
+              <div className="preview4-segmented" role="group" aria-label="Filter logic">
+                <button type="button" className={`workspace-chip ${filterLogic === 'and' ? 'active' : ''}`} aria-pressed={filterLogic === 'and'} onClick={() => setFilterLogic('and')}>AND</button>
+                <button type="button" className={`workspace-chip ${filterLogic === 'or' ? 'active' : ''}`} aria-pressed={filterLogic === 'or'} onClick={() => setFilterLogic('or')}>OR</button>
+              </div>
+              <button type="button" className="workspace-text-button" disabled={!hasActiveFilters} onClick={clearFilters}>Clear filters</button>
+            </div>
+            <label className="workspace-checkbox-row">
+              <input type="checkbox" checked={showInTree} onChange={(event) => setShowInTree(event.target.checked)} />
+              Auto-fit matched nodes
+            </label>
+            {renderFilterGroup('House', houseOptions, filters.houses, 'houses')}
+            {renderFilterGroup('Species', speciesOptions, filters.species, 'species')}
+            {renderFilterGroup('Gender', genderOptions, filters.genders, 'genders')}
+            {renderFilterGroup('Era', eraOptions, filters.eras, 'eras')}
+            <p className="workspace-helper-text">{filteredPeople.length} people in the current filter scope.</p>
+          </div>
+        </details>
+
         <section className="workspace-card-block">
           <div className="workspace-section-heading">
             <h3>Selection</h3>
-            <span className="workspace-selection-summary">{selectedCount}/2 selected</span>
+            <span className="workspace-selection-summary preview4-count">{selectedCount}/2 selected</span>
           </div>
           <div className="workspace-selection-actions">
             <button type="button" className="workspace-chip" onClick={swapSelections} disabled={!hasBothSelections}>Swap A/B</button>
@@ -1058,6 +1077,7 @@ export default function Preview4App() {
             <span>Fade unrelated</span>
             <AppSelect
               value={fadeMode}
+              label="Fade unrelated"
               onValueChange={(value) => setFadeMode(value as FadeMode)}
               options={[{ value: 'dim', label: 'Dim' }, { value: 'hide', label: 'Hide' }]}
               className="workspace-toolbar-select"
@@ -1072,9 +1092,10 @@ export default function Preview4App() {
   function renderPersonSummary(person: Person | null, slotLabel: string) {
     if (!person) {
       return (
-        <div className="workspace-empty-card">
+        <div className="workspace-empty-card preview4-inspector-empty">
+          <WorkspaceIcon name="inspect" />
           <h3>{slotLabel}</h3>
-          <p>No person selected.</p>
+          <p>Choose a search result or select a person in the tree to inspect their details.</p>
         </div>
       )
     }
@@ -1088,17 +1109,26 @@ export default function Preview4App() {
               icon={selectionA === person.id ? 'remove-a' : 'add-a'}
               label={selectionA === person.id ? 'Remove from A' : 'Add as A'}
               className="workspace-search-action-button"
+              active={selectionA === person.id}
               onClick={() => toggleSelection('a', person.id)}
             />
             <IconButton
               icon={selectionB === person.id ? 'remove-b' : 'add-b'}
               label={selectionB === person.id ? 'Remove from B' : 'Add as B'}
               className="workspace-search-action-button"
+              active={selectionB === person.id}
               onClick={() => toggleSelection('b', person.id)}
             />
           </div>
         </div>
-        <strong className="workspace-person-name">{person.name}</strong>
+        <div className="preview4-person-heading">
+          <span className="preview4-person-avatar" aria-hidden="true">{person.name.slice(0, 1)}</span>
+          <div>
+            <strong className="workspace-person-name">{person.name}</strong>
+            <span className="preview4-person-subtitle">{[person.species, person.houses?.[0]].filter(Boolean).join(' / ') || 'No metadata'}</span>
+          </div>
+        </div>
+        {person.metadata?.description ? <p className="preview4-person-description">{person.metadata.description}</p> : null}
         <dl className="workspace-meta-grid">
           <div><dt>Gender</dt><dd>{person.gender ?? 'Unknown'}</dd></div>
           <div><dt>Species</dt><dd>{person.species ?? 'Unknown'}</dd></div>
@@ -1123,7 +1153,7 @@ export default function Preview4App() {
             {renderPersonSummary(personB, 'Person B')}
           </div>
         )}
-        <section className="workspace-card-block">
+        <section className="workspace-card-block preview4-lca-section">
           <div className="workspace-section-heading">
             <h3>LCA</h3>
             <div className="workspace-lca-heading-actions">
@@ -1134,7 +1164,7 @@ export default function Preview4App() {
           {lcaAnalysis ? (
             <div className="workspace-lca-block">
               <p><strong>Ancestor</strong><span>{validation.personById.get(lcaAnalysis.ancestorId)?.name ?? lcaAnalysis.ancestorId}</span></p>
-              <p><strong>Generations</strong><span>{lcaAnalysis.edgeIds.size}</span></p>
+              <p><strong>Relations</strong><span>{lcaAnalysis.edgeIds.size}</span></p>
               <p><strong>Path</strong><span>{lcaAnalysis.nodeIds.size} highlighted nodes</span></p>
             </div>
           ) : selectionA && selectionB ? (

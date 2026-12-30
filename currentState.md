@@ -1,6 +1,16 @@
 # Current State
 
-**Last Updated: 30 December 2026 (Illustrated R3C tiles visually accepted; final hardening complete; source/variant work remains design only)**
+**Last Updated: 30 December 2026 (Preview4 panels modernized; accent-insensitive ranked search; Illustrated tiles accepted; source/variant work remains design only)**
+
+## Preview4 Panel Modernization and Person Search (30 December 2026)
+
+- Following the user's feedback, Find & filter and Inspector & LCA now have a consistent Preview4 hierarchy: search first with a clear action and total-match count, expandable filters with active counts and AND/OR state, structured A/B selection, quieter action buttons, flat metadata rows, full recorded person descriptions, and Tree-themed LCA state badges. Two-person inspection stacks cards vertically instead of squeezing them side by side. Active saved filters initially expand; reset collapses them.
+- The root cause of the remaining legacy appearance was shared `.workspace-panel-body` rules with `!important` backgrounds/borders. Preview4-specific scoped overrides preserve those legacy rules for Preview3 while applying quieter surfaces, borders, typography, and hover states. Page and Tree appearance remain independent; all panel styles follow the Tree scope.
+- The old shared search lowercased text, required one exact substring, and took the first 40 dataset-order matches. `tree/analysis.ts` now folds Unicode accents and combining marks, case, sharp S, and punctuation; preserves negative year signs; and requires all query words across existing searchable fields. `feanor` now finds `Fëanor` without changing stored names or inventing aliases.
+- Relevance ordering is exact name, name prefix, whole name word/phrase, name substring, all/some query words in the name, then metadata-only matches. Equal ranks use normalized name and ID as deterministic tie-breakers. Ranking precedes the 40-row display limit; all matches remain available for tree highlighting and auto-fit. Empty search retains the existing dataset order and filters still limit the search scope. The neutral correction also benefits Preview3's search; its controller and styling are unchanged. Typo/edit-distance fuzzy matching is not added.
+- The LCA count label is now **Relations**, matching the existing edge count rather than mislabeling it as generations. The ancestor computation itself is unchanged.
+- Five focused regressions cover composed/decomposed accents, multi-word queries, sharp S, signed years, ranking/ties/result limiting/filter scope, real Feanor search/clear, inspector selection, connected LCA, mixed Page/Tree themes, text contrast, and mobile containment. The initial three search cases reproduced failures before the fix. A fresh production-backed related run passed 16 cases, including previous keyboard, panel, theme, camera, cross-preview and 1,023-person checks. Focused Oxlint and both architecture tests passed. The Preview4 suite now contains 29 cases.
+- Browser inspection reproduced the missing `feanor` result and then confirmed `Fëanor` first with the matching Inspector, modernized panels, and both Light/Dark Tree appearance. This follow-up is implemented and technically verified; its visual changes await the user's feedback. General accessibility and arbitrary-dataset layout correctness remain outside these focused checks.
 
 ## Person-tile Final Acceptance and Hardening (30 December 2026)
 

@@ -38,7 +38,8 @@ export function buildTreeViewState({
   selectionB: UUID | null
   fadeMode: FadeMode
 }): TreeViewState {
-  const searchValue = searchQuery.trim().toLocaleLowerCase()
+  const searchValue = normalizeSearchText(searchQuery)
+  const searchWords = searchValue.split(' ')
 
   const personMatchesFilters = (person: Person) => {
     const matchesByCategory = [
@@ -55,11 +56,17 @@ export function buildTreeViewState({
     return filterLogic === 'and' ? matchesByCategory.every(Boolean) : matchesByCategory.some(Boolean)
   }
 
-  const personMatchesSearch = (person: Person) => searchValue.length === 0 || buildSearchText(person).includes(searchValue)
-
   const filteredPeople = validation.persons.filter((person) => personMatchesFilters(person))
-  const searchResults = filteredPeople.filter((person) => personMatchesSearch(person)).slice(0, 40)
-  const matchingPeople = filteredPeople.filter((person) => personMatchesSearch(person))
+  const matchingPeople = searchValue.length === 0 ? filteredPeople : filteredPeople.flatMap((person) => {
+    const text = buildSearchText(person)
+    if (!searchWords.every((word) => text.includes(word))) return []
+    const name = normalizeSearchText(person.name)
+    const rank = rankNameMatch(name, searchValue, searchWords)
+    return [{ person, name, rank }]
+  }).sort((left, right) => left.rank - right.rank
+    || left.name.localeCompare(right.name, 'en')
+    || left.person.id.localeCompare(right.person.id, 'en')).map(({ person }) => person)
+  const searchResults = matchingPeople.slice(0, 40)
   const matchingNodeIds = new Set(matchingPeople.map((person) => person.id))
   const selectedIds = [selectionA, selectionB].filter((value): value is UUID => Boolean(value))
   const selectedSet = new Set(selectedIds)
@@ -99,8 +106,24 @@ export function buildTreeViewState({
   }
 }
 
+function normalizeSearchText(text: string): string {
+  return text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+    .replace(/\u00df/g, 'ss').replace(/\u2212/g, '-')
+    .replace(/[^\p{L}\p{N}-]+/gu, ' ').replace(/-(?!\d)/g, ' ').replace(/\s+/g, ' ').trim()
+}
+
+function rankNameMatch(name: string, query: string, words: string[]): number {
+  if (name === query) return 0
+  if (name.startsWith(query)) return 1
+  if (` ${name} `.includes(` ${query} `)) return 2
+  if (name.includes(query)) return 3
+  if (words.every((word) => name.includes(word))) return 4
+  if (words.some((word) => name.includes(word))) return 5
+  return 6
+}
+
 function buildSearchText(person: Person): string {
-  return [
+  return normalizeSearchText([
     person.name,
     person.gender ?? '',
     person.species,
@@ -111,6 +134,5 @@ function buildSearchText(person: Person): string {
     person.death?.year?.toString() ?? '',
     person.metadata?.description ?? '',
   ]
-    .join(' ')
-    .toLocaleLowerCase()
+    .join(' '))
 }

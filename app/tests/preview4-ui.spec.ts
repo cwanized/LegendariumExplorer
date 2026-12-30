@@ -2,10 +2,128 @@ import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import type { Person, Relation } from '../src/graph'
+import { validateDataset } from '../src/graph'
+import { buildTreeViewState } from '../src/tree/analysis'
+import { emptyFilters, type FilterState } from '../src/ui/workspaceTypes'
 
 const storageKey = 'legendarium.preview4.preferences.v1'
 const legacyStorageKey = 'legendarium.preview3.preferences.v1'
 type Scope = 'page' | 'tree'
+
+function searchView(persons: Person[], searchQuery: string, filters: FilterState = emptyFilters) {
+  return buildTreeViewState({
+    validation: validateDataset({ persons, relations: [], events: [], manifest: { scenarios: [] }, houseDefinitions: { version: 1, houses: [] } }),
+    filters, filterLogic: 'and', searchQuery, selectionA: null, selectionB: null, fadeMode: 'dim',
+  })
+}
+
+test('person search folds composed/decomposed accents and matches all query words', () => {
+  const persons: Person[] = [
+    { id: 'accent', name: 'F\u00ebanor', species: 'Elf', birth: null, death: null },
+    { id: 'decomposed', name: 'Fe\u0308anor', species: 'Elf', birth: null, death: null },
+    { id: 'human', name: 'F\u00ebanor', species: 'Man', birth: null, death: null },
+    { id: 'street', name: 'Stra\u00dfe', birth: null, death: null },
+    { id: 'negative-year', name: 'Early person', birth: { era: 'First Age', year: -400 }, death: null },
+    { id: 'positive-year', name: 'Later person', birth: { era: 'First Age', year: 400 }, death: null },
+  ]
+  expect(searchView(persons, ' FEANOR ').searchResults.map((person) => person.id)).toEqual(['accent', 'decomposed', 'human'])
+  expect(searchView(persons, 'elf feanor').searchResults.map((person) => person.id)).toEqual(['accent', 'decomposed'])
+  expect(searchView(persons, 'strasse').searchResults.map((person) => person.id)).toEqual(['street'])
+  expect(searchView(persons, '-400').searchResults.map((person) => person.id)).toEqual(['negative-year'])
+  expect(searchView(persons, '\u2212400').searchResults.map((person) => person.id)).toEqual(['negative-year'])
+})
+
+test('person search ranks exact names, prefixes and name words before metadata', () => {
+  const names = ['Aragorn', 'Curuf\u00ebanor', 'The F\u00ebanor', 'F\u00ebanorion', 'F\u00ebanor', 'F\u00ebanor apprentice']
+  const persons: Person[] = names.map((name, index) => ({
+    id: String(index), name, birth: null, death: null, metadata: { description: 'Related to F\u00ebanor' },
+  }))
+  const expected = ['F\u00ebanor', 'F\u00ebanor apprentice', 'F\u00ebanorion', 'The F\u00ebanor', 'Curuf\u00ebanor', 'Aragorn']
+  expect(searchView(persons, 'f\u00ebanor').searchResults.map((person) => person.name)).toEqual(expected)
+  expect(searchView([...persons].reverse(), 'feanor').searchResults.map((person) => person.name)).toEqual(expected)
+})
+
+test('person search ranks before limiting results and keeps all filtered matches for the tree', () => {
+  const persons: Person[] = Array.from({ length: 45 }, (_, index) => ({
+    id: `metadata-${index}`, name: `Metadata person ${index}`, species: 'Man', birth: null, death: null,
+    metadata: { description: 'F\u00ebanor' },
+  }))
+  persons.push({ id: 'zz-best', name: 'F\u00ebanor', species: 'Elf', birth: null, death: null })
+  const view = searchView(persons, 'f\u00ebanor')
+  expect(view.searchResults).toHaveLength(40)
+  expect(view.searchResults[0].id).toBe('zz-best')
+  expect(view.matchingNodeIds.size).toBe(46)
+  const filtered = searchView(persons, 'feanor', { ...emptyFilters, species: ['Man'] })
+  expect(filtered.matchingNodeIds.size).toBe(45)
+  expect(filtered.searchResults.some((person) => person.id === 'zz-best')).toBe(false)
+  expect(searchView(persons, '  ').searchResults.map((person) => person.id))
+    .toEqual(validateDataset({ persons, relations: [], events: [], manifest: { scenarios: [] }, houseDefinitions: { version: 1, houses: [] } }).persons.slice(0, 40).map((person) => person.id))
+})
+
+test('modern panels find Feanor first, retain filter scope and clear the search', async ({ page }) => {
+  await gotoPreview4(page)
+  const before = await geometry(page)
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  const left = page.locator('.workspace-primary-panel-left')
+  const input = page.getByRole('textbox', { name: 'Search people' })
+  await input.fill('feanor')
+  const results = left.locator('.workspace-result-main strong')
+  await expect(results.first()).toHaveText('F\u00ebanor')
+  const names = await results.allTextContents()
+  await input.fill('F\u00cbANOR')
+  await expect.poll(() => results.allTextContents()).toEqual(names)
+  await left.locator('.workspace-result-main').first().click()
+  await expect(page.locator('.workspace-primary-panel-right .workspace-person-name')).toHaveText('F\u00ebanor')
+  const filters = left.locator('.preview4-filter-section')
+  await filters.locator('summary').click()
+  await expect(filters).toHaveAttribute('open', '')
+  await filters.getByRole('button', { name: 'Man', exact: true }).click()
+  await expect(filters.locator('summary')).toContainText('1 active')
+  await expect(results.filter({ hasText: /^F\u00ebanor$/ })).toHaveCount(0)
+  await filters.getByRole('button', { name: 'Clear filters', exact: true }).click()
+  await expect(results.first()).toHaveText('F\u00ebanor')
+  await left.getByRole('button', { name: 'Clear search', exact: true }).click()
+  await expect(input).toHaveValue('')
+  await expect(input).toBeFocused()
+  await expect(left.getByRole('status')).toContainText('181 found')
+  await expect(results).toHaveCount(40)
+  await expect(left).toContainText('Showing the first 40 of 181 matches.')
+  expect(await geometry(page)).toEqual(before)
+})
+
+test('modern panels keep inspector and connected LCA readable in both tree themes and on mobile', async ({ page }) => {
+  await gotoPreview4(page)
+  const before = await geometry(page)
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  const input = page.getByRole('textbox', { name: 'Search people' })
+  for (const [name, slot] of [['Elrond', 'Add A'], ['Elros', 'Add B']]) {
+    await input.fill(name)
+    await page.locator('.workspace-result-card').filter({ has: page.locator('strong', { hasText: new RegExp(`^${name}$`) }) })
+      .getByRole('button', { name: slot, exact: true }).click()
+  }
+  const right = page.locator('.workspace-primary-panel-right')
+  await expect(right.locator('.workspace-person-card')).toHaveCount(2)
+  await expect(right.locator('.workspace-lca-state')).toHaveText('Connected')
+  await expect(right.locator('.workspace-lca-block')).toContainText('Relations')
+  for (const treeTheme of ['Light', 'Dark'] as const) {
+    await setMode(page, 'tree', treeTheme)
+    await setMode(page, 'page', treeTheme === 'Light' ? 'Dark' : 'Light')
+    expect((await colors(page, '.workspace-primary-panel-right .workspace-person-card:first-child')).contrast).toBeGreaterThanOrEqual(4.5)
+    expect((await colors(page, '.workspace-primary-panel-right .workspace-lca-state')).contrast).toBeGreaterThanOrEqual(4.5)
+    expect((await colors(page, '.workspace-search-input')).contrast).toBeGreaterThanOrEqual(4.5)
+    await expect(right.locator('.workspace-meta-grid').first()).toHaveCSS('border-top-width', '0px')
+    await expect(right.locator('.workspace-person-card').first()).toHaveCSS('border-radius', '10px')
+  }
+  expect(await geometry(page)).toEqual(before)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('button', { name: 'Inspector & LCA', exact: true }).click()
+  await expect(right).toBeVisible()
+  const bounds = (await right.boundingBox())!
+  expect(bounds.x).toBeGreaterThanOrEqual(0)
+  expect(bounds.x + bounds.width).toBeLessThanOrEqual(390)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  expect(await right.evaluate((panel) => panel.scrollWidth <= panel.clientWidth)).toBe(true)
+})
 
 test('person-tile lab uses the tree primary color and never overwrites workspace preferences', async ({ page }) => {
   await gotoPreview4(page)
