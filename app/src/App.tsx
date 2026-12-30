@@ -1,4 +1,4 @@
-import { startTransition, useDeferredValue, useEffect, useRef, useState } from 'react'
+import { lazy, startTransition, Suspense, useDeferredValue, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, MouseEvent as ReactMouseEvent } from 'react'
 import './App.css'
 import Preview2App from './Preview2App'
@@ -38,6 +38,7 @@ import {
 } from './legacy/treeRules'
 
 const Preview3PersonTilePage = Preview3App
+const Preview4PersonTilePage = lazy(() => import('./preview4/PersonTilePage'))
 
 type HouseAnchor = {
   houseId: string
@@ -92,10 +93,15 @@ function getAppRequestPath(relativePath: string): string {
 function App() {
   const currentPath = typeof window === 'undefined' ? '/' : window.location.pathname.toLocaleLowerCase()
   const isPreview3PersonTilePage = /\/preview3\/persontile(?:\/|$)/.test(currentPath)
+  const isPreview4PersonTilePage = /\/preview4\/persontile(?:\/|$)/.test(currentPath)
   const isPreview4Page = /\/preview4(?:\/|$)/.test(currentPath)
   const isPreview3Page = /\/preview3(?:\/|$)/.test(currentPath)
   const isPreview2Page = /\/preview2(?:\/|$)/.test(currentPath)
   const isPreviewPage = /\/preview(?:\/|$)/.test(currentPath)
+
+  if (isPreview4PersonTilePage) {
+    return <Suspense fallback={<p role="status">Loading person-tile lab...</p>}><Preview4PersonTilePage /></Suspense>
+  }
 
   if (isPreview4Page) {
     return <Preview4App />
@@ -113,6 +119,10 @@ function App() {
     return <Preview2App />
   }
 
+  return <LegacyApp isPreviewPage={isPreviewPage} />
+}
+
+function LegacyApp({ isPreviewPage }: { isPreviewPage: boolean }) {
   const [datasetName, setDatasetName] = useState<DatasetName>('demo')
   const [pageTheme, setPageTheme] = useState<ThemeMode>('bright')
   const [treeTheme, setTreeTheme] = useState<ThemeMode>('bright')

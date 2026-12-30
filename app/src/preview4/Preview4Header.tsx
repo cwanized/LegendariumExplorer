@@ -1,6 +1,6 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
-import { IconButton } from '../preview3/ui'
-import type { PageKey } from '../preview3/state'
+import { IconButton } from '../ui/controls'
+import type { PageKey } from '../ui/workspaceTypes'
 
 type Preview4HeaderProps = {
   activePage: PageKey
@@ -11,7 +11,7 @@ type Preview4HeaderProps = {
 
 export function Preview4Header({ activePage, onPageChange, onAppearance, onTools }: Preview4HeaderProps) {
   return (
-    <header className="preview3-header preview4-header">
+    <header className="workspace-header preview4-header">
       <div className="preview4-brand">
         <DropdownMenu.Root>
           <DropdownMenu.Trigger asChild>
@@ -20,13 +20,13 @@ export function Preview4Header({ activePage, onPageChange, onAppearance, onTools
             </button>
           </DropdownMenu.Trigger>
           <DropdownMenu.Portal>
-            <DropdownMenu.Content className="preview3-menu-panel preview4-portal" data-preview4-scope="page" align="start" sideOffset={10}>
-              <DropdownMenu.Item className="preview3-menu-item" onSelect={() => onPageChange('family-tree')}>Family Tree</DropdownMenu.Item>
-              <DropdownMenu.Item className="preview3-menu-item" disabled>Timeline</DropdownMenu.Item>
-              <DropdownMenu.Item className="preview3-menu-item" disabled>Map View</DropdownMenu.Item>
-              <DropdownMenu.Separator className="preview3-menu-divider" />
-              <DropdownMenu.Item className="preview3-menu-item" onSelect={() => onPageChange('impressum')}>Impressum</DropdownMenu.Item>
-              <DropdownMenu.Item className="preview3-menu-item" onSelect={() => onPageChange('disclaimer')}>Disclaimer</DropdownMenu.Item>
+            <DropdownMenu.Content className="workspace-menu-panel workspace-portal" data-ui-scope="page" align="start" sideOffset={10}>
+              <DropdownMenu.Item className="workspace-menu-item" onSelect={() => onPageChange('family-tree')}>Family Tree</DropdownMenu.Item>
+              <DropdownMenu.Item className="workspace-menu-item" disabled>Timeline</DropdownMenu.Item>
+              <DropdownMenu.Item className="workspace-menu-item" disabled>Map View</DropdownMenu.Item>
+              <DropdownMenu.Separator className="workspace-menu-divider" />
+              <DropdownMenu.Item className="workspace-menu-item" onSelect={() => onPageChange('impressum')}>Impressum</DropdownMenu.Item>
+              <DropdownMenu.Item className="workspace-menu-item" onSelect={() => onPageChange('disclaimer')}>Disclaimer</DropdownMenu.Item>
             </DropdownMenu.Content>
           </DropdownMenu.Portal>
         </DropdownMenu.Root>
