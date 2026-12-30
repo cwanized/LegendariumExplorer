@@ -4,6 +4,8 @@
 
 ## Preview4 GUI Overhaul (29 December 2026)
 
+Zoom follow-up: Preview4 no longer clamps the camera to the legacy 5000 x 4200 maximum. Wheel, button, and pinch zoom derive their limit from the full scene (including visible projections and House anchors), use one scale factor for both dimensions, and do not jump when zoom starts from a larger Fit view. Preview3 retains its previous zoom behavior. A focused browser regression checks the first 8% wheel step, return to full Fit bounds, stability at the limit, and aspect-ratio preservation after person focus. Verification after this fix: fresh TypeScript/Vite build, all 11 Preview4 browser tests, and focused Oxlint passed.
+
 The GUI comparison surface is implemented on `fb/gui-redesign` at `/preview4`. `/preview3`, `/preview2`, and the existing start page remain available. No tree-placement algorithms or datasets were changed for this overhaul.
 
 - Preview4 reuses the existing Preview3 workspace controller and shared SVG renderer rather than forking the genealogy/layout engine. Its shell, toolbar, appearance dialogs, defaults, and scoped styles live in `app/src/preview4/`, `app/src/Preview4App.tsx`, and `app/src/Preview4App.css`.

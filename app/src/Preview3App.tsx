@@ -667,6 +667,29 @@ export default function Preview3App({ variant = 'preview3' }: { variant?: 'previ
     })
   }, [fadeMode, filterLogic, filters, graphState, searchQuery, selectionA, selectionB])
 
+  const renderedTree = useMemo(() => {
+    if (!graphState || !viewState) return null
+    return buildPreview3RenderedTree({
+      validation: graphState.validation,
+      layout: graphState.layout,
+      houseDefinitions: graphState.dataset.houseDefinitions,
+      selectedIds: viewState.selectedIds,
+      spouseOwnerOverrides,
+      shouldHideNode: viewState.shouldHideNode,
+      modeDefinition: activeModeDefinition,
+      overlayEnabled,
+    })
+  }, [activeModeDefinition, graphState, overlayEnabled, spouseOwnerOverrides, viewState])
+
+  const sceneBounds = useMemo(() => {
+    if (!graphState || !renderedTree) return null
+    return expandCameraBounds(
+      getGraphBounds(graphState.layout.nodes),
+      overlayEnabled ? renderedTree.spouseProjection.nodes : [],
+      renderedTree.houseAnchors,
+    )
+  }, [graphState, overlayEnabled, renderedTree])
+
   const zoomCanvasWithFactor = useCallback((factor: number, clientX: number, clientY: number) => {
     const rect = (isPreview4 ? svgRef.current : canvasViewportRef.current)?.getBoundingClientRect()
     if (!rect) return
@@ -676,8 +699,19 @@ export default function Preview3App({ variant = 'preview3' }: { variant?: 'previ
 
     setCamera((current) => {
       if (!current) return current
-      const nextWidth = clamp(current.width * factor, 420, 5000)
-      const nextHeight = clamp(current.height * factor, 320, 4200)
+      let nextWidth: number
+      let nextHeight: number
+      if (isPreview4 && sceneBounds) {
+        const minFactor = Math.min(1, Math.max(420 / current.width, 320 / current.height))
+        const maxFactor = Math.max(1, sceneBounds.width / current.width, sceneBounds.height / current.height)
+        const nextFactor = clamp(factor, minFactor, maxFactor)
+        if (nextFactor === 1) return current
+        nextWidth = current.width * nextFactor
+        nextHeight = current.height * nextFactor
+      } else {
+        nextWidth = clamp(current.width * factor, 420, 5000)
+        nextHeight = clamp(current.height * factor, 320, 4200)
+      }
       const focusX = current.x + current.width * ratioX
       const focusY = current.y + current.height * ratioY
       return {
@@ -687,7 +721,7 @@ export default function Preview3App({ variant = 'preview3' }: { variant?: 'previ
         y: focusY - nextHeight * ratioY,
       }
     })
-  }, [isPreview4])
+  }, [isPreview4, sceneBounds])
 
   const zoomCanvas = useCallback((delta: number, clientX: number, clientY: number) => {
     zoomCanvasWithFactor(delta > 0 ? 1.08 : 0.92, clientX, clientY)
@@ -1186,7 +1220,7 @@ export default function Preview3App({ variant = 'preview3' }: { variant?: 'previ
     )
   }
 
-  if (isLoading || !graphState || !camera) {
+  if (isLoading || !graphState || !camera || !renderedTree) {
     return (
       <main className={`${rootClassName} preview3-loading`} style={rootStyle}>
         <section className="preview3-loading-card">
@@ -1208,16 +1242,6 @@ export default function Preview3App({ variant = 'preview3' }: { variant?: 'previ
   const hasActiveFilters = isFilterActive(filters)
   const { filteredPeople, searchResults, matchingNodeIds, selectedIds, selectedSet, lcaAnalysis, highlightedEdgeIds, filteredOutNodeIds, shouldHideNode, shouldDimNode, hasBothSelections, lcaState } = resolvedViewState
 
-  const renderedTree = buildPreview3RenderedTree({
-    validation,
-    layout,
-    houseDefinitions: graphState.dataset.houseDefinitions,
-    selectedIds,
-    spouseOwnerOverrides,
-    shouldHideNode,
-    modeDefinition: activeModeDefinition,
-    overlayEnabled,
-  })
   const {
     spouseProjection,
     houseAnchors,

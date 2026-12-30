@@ -28,6 +28,7 @@ Preview4 does not replace the start page or migrate Preview3 preferences. Its he
 - **Tree tools:** fit the scene, change tree appearance, or toggle content fullscreen. The additional menu contains focus mode, browser fullscreen, and PNG/JSON exports.
 - **Tools & diagnostics:** dataset, layout mode, overlay controls, statistics, validation warnings, debug overlays, and reset.
 - Docked panels reserve tree viewport space. On smaller screens they become bounded overlays, opened one at a time. The legend starts compact; zoom controls remain accessible.
+- Preview4 wheel, button, and pinch zoom share scene-derived zoom-out limits, including visible spouse projections and House anchors. Width and height scale together; the full scene remains reachable after zooming in. Preview3 retains its existing zoom limits.
 
 ## Theme Contract
 

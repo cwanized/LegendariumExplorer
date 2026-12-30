@@ -202,6 +202,39 @@ test('reserves docked panel space, supports zoom and restores the canvas in focu
   await expect(page.locator('.preview3-primary-panel-right')).toBeVisible()
 })
 
+test('zooms smoothly from the full scene and returns to it with the wheel without changing aspect ratio', async ({ page }) => {
+  await gotoPreview4(page)
+  await page.getByRole('button', { name: 'Fit tree', exact: true }).click()
+  const svg = page.locator('.preview3-graph')
+  const camera = async () => (await svg.getAttribute('viewBox'))!.split(/\s+/).map(Number)
+  const initial = await camera()
+  expect(initial[2]).toBeGreaterThan(5000)
+  const box = (await svg.boundingBox())!
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  const wheel = async (delta: number) => {
+    await page.mouse.wheel(0, delta)
+    await page.waitForTimeout(50)
+  }
+  await wheel(-100)
+  const first = await camera()
+  expect(first[2]).toBeCloseTo(initial[2] * 0.92, 5)
+  expect(first[3]).toBeCloseTo(initial[3] * 0.92, 5)
+  for (let index = 0; index < 8; index++) await wheel(-100)
+  for (let index = 0; index < 16; index++) await wheel(100)
+  const restored = await camera()
+  for (let index = 0; index < 4; index++) expect(restored[index]).toBeCloseTo(initial[index], 5)
+  await wheel(100)
+  expect(await camera()).toEqual(restored)
+
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Search people' }).fill('Elrond')
+  await page.locator('.preview3-result-main').filter({ has: page.locator('strong', { hasText: /^Elrond$/ }) }).click()
+  const focused = await camera()
+  await page.getByRole('button', { name: 'Zoom out', exact: true }).click()
+  const zoomed = await camera()
+  expect(zoomed[2] / zoomed[3]).toBeCloseTo(focused[2] / focused[3], 8)
+})
+
 test('focuses a search result at a readable scale without moving its tree coordinates', async ({ page }) => {
   await gotoPreview4(page)
   await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
