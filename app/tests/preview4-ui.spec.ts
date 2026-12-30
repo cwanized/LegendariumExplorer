@@ -221,6 +221,206 @@ async function geometry(page: Page) {
   }))
 }
 
+async function setTileDesign(page: Page, design: 'Simple' | 'Illustrated (R3C)') {
+  await page.getByRole('button', { name: 'Tools & diagnostics', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: 'Tools & diagnostics', exact: true })
+  await dialog.getByRole('combobox', { name: 'Person tile design', exact: true }).click()
+  await page.getByRole('option', { name: design, exact: true }).click()
+  await dialog.getByRole('button', { name: 'Close tools & diagnostics', exact: true }).click()
+  if (design === 'Illustrated (R3C)') {
+    await expect.poll(async () => page.locator('g[data-person-id] [data-tile-design="illustrated"]').count())
+      .toBe(await page.locator('g[data-person-id]').count())
+  } else await expect(page.locator('.workspace-graph [data-tile-design="illustrated"]')).toHaveCount(0)
+}
+
+async function illustratedGeometry(page: Page) {
+  return page.locator('.workspace-graph [data-person-id], .workspace-graph [data-projection-context]').evaluateAll((groups) => groups.map((group) => {
+    const card = group.querySelector('[data-tile-design="illustrated"]')
+    if (!card) throw new Error('Illustrated geometry requires every real/projection card')
+    const positioned = group.hasAttribute('data-projection-context') ? group : group.querySelector('g[transform]')!
+    const matrix = (positioned as SVGGElement).transform.baseVal.consolidate()!.matrix
+    return {
+      id: group.getAttribute('data-person-id') ?? group.getAttribute('data-projection-context')!,
+      projection: group.hasAttribute('data-projection-context'),
+      x: matrix.e, y: matrix.f,
+      width: Number(card.getAttribute('data-tile-width')),
+      height: Number(card.getAttribute('data-tile-height')),
+    }
+  }))
+}
+
+test('integrated Illustrated design persists, restricts other modes and restores Simple exactly', async ({ page }) => {
+  await gotoPreview4(page)
+  const baseline = await geometry(page)
+  await page.evaluate((key) => localStorage.setItem(key, 'unchanged-preview3'), legacyStorageKey)
+  await setTileDesign(page, 'Illustrated (R3C)')
+  await expect.poll(() => page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).personTileDesign, storageKey)).toBe('illustrated')
+  await page.reload()
+  await expect(page.locator('g[data-person-id] [data-tile-design="illustrated"]').first()).toBeVisible()
+  await page.getByRole('button', { name: 'Tools & diagnostics', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: 'Tools & diagnostics', exact: true })
+  await dialog.getByRole('combobox', { name: 'Tree layout mode', exact: true }).click()
+  await page.getByRole('option', { name: 'Mode R3B', exact: true }).click()
+  await expect(dialog).toContainText('This layout uses Simple tiles')
+  await expect(page.locator('.workspace-graph [data-tile-design="illustrated"]')).toHaveCount(0)
+  await dialog.getByRole('combobox', { name: 'Person tile design', exact: true }).click()
+  await expect(page.getByRole('option', { name: 'Illustrated (R3C)', exact: true })).toHaveAttribute('data-disabled', '')
+  await page.keyboard.press('Escape')
+  await dialog.getByRole('combobox', { name: 'Tree layout mode', exact: true }).click()
+  await page.getByRole('option', { name: 'Mode R3C', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Close tools & diagnostics', exact: true }).click()
+  await expect(page.locator('g[data-person-id] [data-tile-design="illustrated"]').first()).toBeVisible()
+  await setTileDesign(page, 'Simple')
+  expect(await geometry(page)).toEqual(baseline)
+  await setTileDesign(page, 'Illustrated (R3C)')
+  await page.getByRole('button', { name: 'Tools & diagnostics', exact: true }).click()
+  page.once('dialog', (confirmation) => confirmation.accept())
+  await dialog.getByRole('button', { name: 'Reset settings', exact: true }).click()
+  await expect.poll(() => page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).personTileDesign, storageKey)).toBe('simple')
+  await expect(page.locator('.workspace-graph [data-tile-design="illustrated"]')).toHaveCount(0)
+  expect(await page.evaluate((key) => localStorage.getItem(key), legacyStorageKey)).toBe('unchanged-preview3')
+})
+
+test('integrated Illustrated cards and projections do not overlap and remain reachable after off-centre zoom', async ({ page }) => {
+  await gotoPreview4(page)
+  await setTileDesign(page, 'Illustrated (R3C)')
+  const nodes = await illustratedGeometry(page)
+  expect(nodes.some((node) => node.projection)).toBe(true)
+  expect(new Set(nodes.filter((node) => !node.projection).map((node) => node.height)).size).toBeGreaterThan(1)
+  expect(nodes.every((node) => node.width === 320)).toBe(true)
+  const overlaps = nodes.flatMap((node, index) => nodes.slice(index + 1).filter((other) => (
+    node.x < other.x + other.width - 0.5 && node.x + node.width > other.x + 0.5
+    && node.y < other.y + other.height - 0.5 && node.y + node.height > other.y + 0.5
+  )).map((other) => [node.id, other.id]))
+  expect(overlaps).toEqual([])
+  await setMode(page, 'tree', 'Dark')
+  expect(await illustratedGeometry(page)).toEqual(nodes)
+  await page.getByRole('button', { name: 'Fit tree', exact: true }).click()
+  const graph = page.locator('.workspace-graph')
+  const viewport = (await graph.boundingBox())!
+  await page.mouse.move(viewport.x + viewport.width * 0.8, viewport.y + viewport.height * 0.3)
+  await page.mouse.wheel(0, -600)
+  await page.getByRole('button', { name: 'Zoom out', exact: true }).click({ clickCount: 8 })
+  const [x, y, width, height] = (await graph.getAttribute('viewBox'))!.split(' ').map(Number)
+  expect(nodes.every((node) => node.x >= x - 1 && node.y >= y - 1 && node.x + node.width <= x + width + 1 && node.y + node.height <= y + height + 1)).toBe(true)
+  expect(await illustratedGeometry(page)).toEqual(nodes)
+})
+
+test('integrated Illustrated selection, spouse continuation and font rebuild keep real card dimensions', async ({ page }) => {
+  await gotoPreview4(page)
+  await setTileDesign(page, 'Illustrated (R3C)')
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Search people' }).fill('Elrond')
+  await page.locator('.workspace-result-main').filter({ has: page.locator('strong', { hasText: /^Elrond$/ }) }).click()
+  const person = page.locator('g[data-person-id]').filter({ has: page.locator('text', { hasText: /^Elrond$/ }) })
+  await person.focus()
+  await person.press('Enter')
+  await expect(person).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.workspace-primary-panel-right .workspace-person-name')).toHaveText('Elrond')
+  const before = await illustratedGeometry(page)
+  const appearanceDialog = await appearance(page, 'tree')
+  await appearanceDialog.getByRole('combobox', { name: 'tree heading font', exact: true }).click()
+  await page.getByRole('option', { name: 'Iowan Old Style', exact: true }).click()
+  await appearanceDialog.getByRole('button', { name: 'Close tree appearance', exact: true }).click()
+  await expect.poll(async () => JSON.stringify(await illustratedGeometry(page))).not.toBe(JSON.stringify(before))
+  const validSizes = await page.locator('g[data-person-id] [data-tile-design]').evaluateAll((cards) => cards.every((card) => (
+    Number(card.getAttribute('data-tile-width')) === 320 && Number(card.getAttribute('data-tile-height')) >= 180
+  )))
+  expect(validSizes).toBe(true)
+  const projection = page.locator('g[data-projection-context]').first()
+  const companionId = await projection.getAttribute('data-projection-companion-id')
+  await projection.focus()
+  await projection.press('Enter')
+  await expect(page.locator(`g[data-person-id="${companionId}"]`)).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('heading', { name: 'Preview4 could not start', exact: true })).toHaveCount(0)
+})
+
+test('integrated Illustrated PNG export includes the species illustration and SVG symbols', async ({ page }) => {
+  await gotoPreview4(page)
+  await setTileDesign(page, 'Illustrated (R3C)')
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Search people' }).fill('Galadriel')
+  await page.locator('.workspace-result-main').filter({ has: page.locator('strong', { hasText: /^Galadriel$/ }) }).click()
+  const regions = await page.locator('g[data-person-id]').filter({ has: page.locator('text', { hasText: /^Galadriel$/ }) }).evaluate((group) => {
+    const svg = group.closest('svg')!
+    const card = group.querySelector('[data-tile-design="illustrated"]')!
+    const viewport = svg.getBoundingClientRect()
+    const relative = (element: Element) => {
+      const bounds = element.getBoundingClientRect()
+      return { x: (bounds.x - viewport.x) / viewport.width, y: (bounds.y - viewport.y) / viewport.height, width: bounds.width / viewport.width, height: bounds.height / viewport.height }
+    }
+    const bounds = relative(card)
+    return {
+      portrait: { x: bounds.x + bounds.width * 0.83, y: bounds.y + bounds.height * 0.55, width: bounds.width * 0.12, height: bounds.height * 0.3 },
+      symbol: relative(card.querySelector('[data-tile-symbol="birth"]')!),
+    }
+  })
+  await page.evaluate(() => {
+    const createObjectURL = URL.createObjectURL
+    URL.createObjectURL = (blob) => {
+      if (blob instanceof Blob && blob.type.startsWith('image/svg+xml')) {
+        void blob.text().then((svg) => {
+          document.documentElement.dataset.exportedViewBox = svg.match(/viewBox="([^"]+)"/)?.[1]
+          document.documentElement.dataset.embeddedPngCount = String(svg.match(/data:image\/png;base64,/g)?.length ?? 0)
+        })
+      }
+      return createObjectURL(blob)
+    }
+  })
+  await page.getByRole('button', { name: 'More tree actions', exact: true }).click()
+  const pngReady = page.waitForEvent('download')
+  await page.getByRole('menuitem', { name: 'Export PNG - current view', exact: true }).click()
+  const png = await pngReady
+  const bytes = await readFile((await png.path())!)
+  expect(bytes.readUInt32BE(16)).toBeGreaterThan(1000)
+  const pixelsInRegions = await page.evaluate(async ({ data, regions }) => {
+    const url = URL.createObjectURL(new Blob([new Uint8Array(data)], { type: 'image/png' }))
+    const image = new Image()
+    image.src = url
+    try {
+      await image.decode()
+      const canvas = document.createElement('canvas')
+      canvas.width = image.naturalWidth
+      canvas.height = image.naturalHeight
+      const context = canvas.getContext('2d')
+      if (!context) throw new Error('Cannot inspect exported PNG')
+      context.drawImage(image, 0, 0)
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data
+      const counts = { portrait: 0, symbol: 0 }
+      for (const key of ['portrait', 'symbol'] as const) {
+        const region = regions[key]
+        for (let y = Math.max(0, Math.floor(region.y * canvas.height)); y < Math.min(canvas.height, (region.y + region.height) * canvas.height); y += 1) {
+          for (let x = Math.max(0, Math.floor(region.x * canvas.width)); x < Math.min(canvas.width, (region.x + region.width) * canvas.width); x += 1) {
+            const index = (y * canvas.width + x) * 4
+            const present = key === 'portrait'
+              ? pixels[index] > pixels[index + 2] + 8 && pixels[index] > pixels[index + 1] + 2
+              : pixels[index] < 150 && pixels[index + 1] < 150 && pixels[index + 2] < 150
+            if (present && pixels[index + 3] === 255) counts[key] += 1
+          }
+        }
+      }
+      return counts
+    } finally {
+      URL.revokeObjectURL(url)
+    }
+  }, { data: [...bytes], regions })
+  expect(pixelsInRegions.portrait).toBeGreaterThan(100)
+  expect(pixelsInRegions.symbol).toBeGreaterThan(10)
+  const embeddedImages = await page.evaluate(() => Number(document.documentElement.dataset.embeddedPngCount))
+  expect(embeddedImages).toBeGreaterThan(4)
+  expect(embeddedImages).toBeLessThanOrEqual(10)
+  await page.getByRole('button', { name: 'More tree actions', exact: true }).click()
+  const allReady = page.waitForEvent('download')
+  await page.getByRole('menuitem', { name: 'Export PNG - all filtered', exact: true }).click()
+  const all = await allReady
+  const allBytes = await readFile((await all.path())!)
+  expect(Math.max(allBytes.readUInt32BE(16), allBytes.readUInt32BE(20))).toBe(6400)
+  const [x, y, width, height] = (await page.evaluate(() => document.documentElement.dataset.exportedViewBox!)).split(' ').map(Number)
+  const nodes = await illustratedGeometry(page)
+  expect(nodes.every((node) => node.x >= x && node.y >= y && node.x + node.width <= x + width && node.y + node.height <= y + height)).toBe(true)
+  await expect(page.locator('.workspace-export-error')).toHaveCount(0)
+})
+
 test('isolates preferences and leaves Preview3 as the existing comparison surface', async ({ page }) => {
   const legacy = JSON.stringify({ version: 1, treeMode: 'modeR3B', searchQuery: 'Elrond' })
   await page.goto('/preview4')

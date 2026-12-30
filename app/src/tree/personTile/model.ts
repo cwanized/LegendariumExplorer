@@ -1,9 +1,18 @@
 import type { Person } from '../../graph'
 import { formatTimeLabel } from '../../ui/workspace'
-import { resolveGenderSymbol, resolveSpeciesIllustration, type SpeciesIllustration, type TileSymbol } from './assets'
+import { resolveGenderSymbol, resolveSpeciesIllustration, type SpeciesIllustration, type TileSymbol } from './species'
 
 export type PersonTileDesign = 'simple' | 'illustrated'
 export type TextMeasurer = (text: string, font: string) => number
+
+export function createTextMeasurer(): TextMeasurer {
+  const context = document.createElement('canvas').getContext('2d')
+  if (!context) throw new Error('Cannot measure person-tile text without a canvas context.')
+  return (text, font) => {
+    context.font = font
+    return context.measureText(text).width
+  }
+}
 
 type TileOptions = {
   design: PersonTileDesign

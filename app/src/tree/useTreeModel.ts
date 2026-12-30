@@ -1,6 +1,6 @@
 import type { Dispatch, RefObject, SetStateAction } from 'react'
 import { useEffect, useMemo, useState } from 'react'
-import type { CameraView, DatasetName, GraphMvpState, LoadedDataset, UUID } from '../graph'
+import type { CameraView, DatasetName, GraphMvpState, LoadedDataset, Person, UUID } from '../graph'
 import { getGraphBounds, loadDataset } from '../graph'
 import type { FadeMode, FilterLogic, FilterState, TreeModeId } from '../ui/workspaceTypes'
 import { buildTreeViewState } from './analysis'
@@ -13,6 +13,7 @@ type TreeModelOptions = {
   datasetName: DatasetName
   treeMode: TreeModeId
   followRulerLine: boolean
+  getNodeSize?: (person: Person) => { width: number; height: number }
   overlayEnabled: boolean
   filters: FilterState
   filterLogic: FilterLogic
@@ -26,7 +27,7 @@ type TreeModelOptions = {
   setCamera: Dispatch<SetStateAction<CameraView | null>>
 }
 
-export function useTreeModel({ datasetName, treeMode, followRulerLine, overlayEnabled, filters, filterLogic, searchQuery, selectionA, selectionB, fadeMode, spouseOwnerOverrides, latestCameraRef, preferredFocusIdRef, setCamera }: TreeModelOptions) {
+export function useTreeModel({ datasetName, treeMode, followRulerLine, getNodeSize, overlayEnabled, filters, filterLogic, searchQuery, selectionA, selectionB, fadeMode, spouseOwnerOverrides, latestCameraRef, preferredFocusIdRef, setCamera }: TreeModelOptions) {
   const [loadedDataset, setLoadedDataset] = useState<LoadedDataset | null>(null)
 
   const [graphState, setGraphState] = useState<GraphMvpState | null>(null)
@@ -123,6 +124,7 @@ export function useTreeModel({ datasetName, treeMode, followRulerLine, overlayEn
       try {
         const { graphState: nextGraphState, initialCamera, debugData } = await buildTreePipeline(loadedDataset, activeModeDefinition, {
           followRulerLine,
+          getNodeSize,
         })
 
         if (!isMounted) {
@@ -155,6 +157,6 @@ export function useTreeModel({ datasetName, treeMode, followRulerLine, overlayEn
     return () => {
       isMounted = false
     }
-  }, [activeModeDefinition, followRulerLine, latestCameraRef, loadedDataset, preferredFocusIdRef, setCamera])
+  }, [activeModeDefinition, followRulerLine, getNodeSize, latestCameraRef, loadedDataset, preferredFocusIdRef, setCamera])
   return { graphState, treeDebugData, errorMessage, isLoading, activeModeDefinition, viewState, renderedTree, sceneBounds }
 }

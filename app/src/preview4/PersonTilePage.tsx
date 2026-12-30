@@ -1,7 +1,7 @@
 import { useMemo, useState, type CSSProperties } from 'react'
 import type { Person } from '../graph'
 import PersonTile from '../tree/personTile/PersonTile'
-import { buildPersonTileModel, type PersonTileModel, type TextMeasurer } from '../tree/personTile/model'
+import { buildPersonTileModel, createTextMeasurer, type PersonTileModel } from '../tree/personTile/model'
 import { fontOptions, getActivePalette, readStoredState } from '../ui/workspace'
 import type { ThemeState } from '../ui/workspaceTypes'
 import { formatPreview4FontFamily, getPreview4DisplayFont, preview4Defaults, preview4StorageKey } from './defaults'
@@ -35,15 +35,6 @@ function makeSpecimen(index: number, content: ContentCase): Person {
         ? 'This deliberately lengthy sample description exercises wrapping and bounded text without changing any genealogy records. The full text remains available in the SVG title.'
         : 'A keeper of stories and a traveller through distant lands.',
     },
-  }
-}
-
-function createTextMeasurer(): TextMeasurer {
-  const context = document.createElement('canvas').getContext('2d')
-  if (!context) throw new Error('Cannot measure person-tile text without a canvas context.')
-  return (text, font) => {
-    context.font = font
-    return context.measureText(text).width
   }
 }
 

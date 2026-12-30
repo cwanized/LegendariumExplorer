@@ -228,12 +228,16 @@ function sanitizeFilterState(input: unknown): FilterState {
 function normalizePersistedState(input: PersistedState, defaults: WorkspaceDefaults): PersistedState {
   const datasetName: DatasetName = input.datasetName === 'demo' || input.datasetName === 'testing' || input.datasetName === 'prod' ? input.datasetName : 'demo'
   const activePage: PageKey = input.activePage === 'family-tree' || input.activePage === 'impressum' || input.activePage === 'disclaimer' ? input.activePage : 'family-tree'
+  if (input.personTileDesign !== undefined && input.personTileDesign !== 'simple' && input.personTileDesign !== 'illustrated') {
+    console.warn('Unsupported saved person-tile design; restoring the Simple design.')
+  }
 
   return {
     version: 1,
     datasetName,
     activePage,
     treeMode: isTreeMode(input.treeMode) ? input.treeMode : defaults.treeMode,
+    ...(input.personTileDesign === 'simple' || input.personTileDesign === 'illustrated' ? { personTileDesign: input.personTileDesign } : {}),
     followRulerLine: typeof input.followRulerLine === 'boolean' ? input.followRulerLine : false,
     overlayEnabled: typeof input.overlayEnabled === 'boolean' ? input.overlayEnabled : true,
     debugOverlaysEnabled: Boolean(input.debugOverlaysEnabled),

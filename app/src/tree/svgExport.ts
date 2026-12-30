@@ -13,6 +13,38 @@ function cloneWorkspaceSvg(source: SVGSVGElement, copyTextStyles = false): SVGSV
       label.style.setProperty(property, style.getPropertyValue(property))
     }
   })
+  const definitions = document.createElementNS('http://www.w3.org/2000/svg', 'defs')
+  const images = new Map<string, string>()
+  clone.querySelectorAll('image').forEach((image) => {
+    const href = image.getAttribute('href')
+    if (!href?.startsWith('data:image/png;base64,')) return
+    let id = images.get(href)
+    if (!id) {
+      id = `workspace-export-image-${images.size}`
+      const header = Uint8Array.from(atob(href.slice('data:image/png;base64,'.length, 'data:image/png;base64,'.length + 32)), (byte) => byte.charCodeAt(0))
+      const data = new DataView(header.buffer)
+      const width = data.getUint32(16)
+      const height = data.getUint32(20)
+      if (!width || !height) throw new Error('Invalid embedded PNG dimensions.')
+      const symbol = document.createElementNS('http://www.w3.org/2000/svg', 'symbol')
+      symbol.id = id
+      symbol.setAttribute('viewBox', `0 0 ${width} ${height}`)
+      const original = document.createElementNS('http://www.w3.org/2000/svg', 'image')
+      original.setAttribute('href', href)
+      original.setAttribute('width', String(width))
+      original.setAttribute('height', String(height))
+      symbol.append(original)
+      definitions.append(symbol)
+      images.set(href, id)
+    }
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use')
+    for (const attribute of image.attributes) {
+      if (attribute.name !== 'href') use.setAttribute(attribute.name, attribute.value)
+    }
+    use.setAttribute('href', `#${id}`)
+    image.replaceWith(use)
+  })
+  if (images.size > 0) clone.prepend(definitions)
   return clone
 }
 
@@ -28,6 +60,10 @@ export function downloadText(filename: string, content: string, type: string) {
 
 export async function exportSvgAsPng(svgElement: SVGSVGElement, filename: string, copyTextStyles = false) {
   const clone = cloneWorkspaceSvg(svgElement, copyTextStyles)
+  if (copyTextStyles) {
+    clone.setAttribute('width', String(svgElement.clientWidth || 1600))
+    clone.setAttribute('height', String(svgElement.clientHeight || 900))
+  }
   clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
   clone.setAttribute('style', collectSvgThemeVariables(svgElement))
   const serialized = new XMLSerializer().serializeToString(clone)

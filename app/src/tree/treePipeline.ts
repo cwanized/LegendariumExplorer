@@ -10,6 +10,7 @@ import type {
   HouseDefinitions,
   LayoutResult,
   LoadedDataset,
+  Person,
   PositionedNode,
   Relation,
   UUID,
@@ -107,9 +108,13 @@ export async function buildTreePipeline(
   modeDefinition: TreeModeDefinition,
   options?: {
     followRulerLine?: boolean
+    getNodeSize?: (person: Person) => { width: number; height: number }
   },
 ): Promise<TreePipelineResult> {
   const followRulerLine = options?.followRulerLine ?? false
+  if (options?.getNodeSize && modeDefinition.id !== 'modeR3C') {
+    throw new Error('Configurable node sizes are supported only by Mode R3C.')
+  }
   const validation = validateDataset(dataset)
   const useVirtualGridLayout = modeDefinition.id === 'modeR' || modeDefinition.id === 'modeR2' || modeDefinition.id === 'modeR3' || modeDefinition.id === 'modeR3B' || modeDefinition.id === 'modeR3C'
   const useModeRLayout = modeDefinition.id === 'modeR'
@@ -125,7 +130,7 @@ export async function buildTreePipeline(
     : useModeR3BLayout
     ? buildModeR3BLayout(validation, dataset.houseDefinitions, { followRulerLine })
     : useModeR3CLayout
-    ? buildModeR3CLayout(validation, dataset.houseDefinitions)
+    ? buildModeR3CLayout(validation, dataset.houseDefinitions, { getNodeSize: options?.getNodeSize })
     : useModeR2Layout
     ? buildModeR2Layout(validation, dataset.houseDefinitions)
     : useVirtualGridLayout

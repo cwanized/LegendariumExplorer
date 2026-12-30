@@ -52,6 +52,7 @@ export function Preview4Workspace({
   modeDefinition,
   overlayEnabled,
   validation,
+  renderPersonTile,
   wideMode,
   canvasViewportRef,
   svgRef,
@@ -100,6 +101,7 @@ export function Preview4Workspace({
             modeDefinition={modeDefinition}
             overlayEnabled={overlayEnabled}
             validation={validation}
+            renderPersonTile={renderPersonTile}
             svgRef={svgRef}
             biologicalChildGroups={biologicalChildGroups}
             groupParentAnchorsByKey={groupParentAnchorsByKey}

@@ -28,18 +28,28 @@ Open `/preview4/persontile` directly. The lab compares Simple and Illustrated ca
 
 The main Illustrated color comes from the active **Tree accent**, not a separate card palette. Card fill and readable ink also use the Tree palette; species artwork retains its sepia colors and fades behind text. Page appearance changes only the surrounding lab. The lab initially reads the saved Preview4 Tree theme, but all experiments remain in memory and never overwrite either preview's preferences.
 
-The neutral [card model and native SVG renderer](src/tree/personTile/) use measured text wrapping and content-dependent heights. Portraits and symbol masks are embedded PNG data URLs, so the standalone SVG does not require external image requests. The lab is lazy-loaded; its embedded assets do not enter the normal workspace's initial bundle.
+The neutral [card model and native SVG renderer](src/tree/personTile/) use measured text wrapping and content-dependent heights. Portraits and symbol masks are embedded PNG data URLs, so the standalone SVG does not require external image requests. The lab and Illustrated renderer are lazy-loaded; their embedded assets do not enter the Simple workspace's initial bundle.
 
 Original completed-card PNG references are preserved under `../docs/mocks/person-tile/`; existing Drawio references remain unchanged. Runtime illustrations are under [assets/person-tile/](src/assets/person-tile/).
 
-This checkpoint does **not** integrate cards into the actual tree, add the Tools & diagnostics design dropdown, or modify placement/zoom. Those steps follow visual approval. Half-elf, Maia, and unknown species intentionally use a neutral symbol rather than guessed illustrations. Synthetic fixtures are not genealogy records.
+The lab remains isolated from workspace settings. Illustrated cards are now also integrated into the live R3C tree as the second visual checkpoint. Half-elf, Maia, and unknown species intentionally use a neutral symbol rather than guessed illustrations. Synthetic lab fixtures are not genealogy records.
+
+## Illustrated Tree: Second Visual Checkpoint
+
+In `/preview4`, open **Tools & diagnostics > Person tile design > Illustrated (R3C)**. Simple remains the default and reset choice. Preview4 persists the design under its own preferences key. Other layout modes explicitly use Simple and disable Illustrated selection; the preference is retained when returning to R3C.
+
+Illustrated cards have a configured width of 320 and content-measured heights. The optional neutral `getNodeSize(person)` callback passes sizes into R3C before placement. Family footprints, canonical/real spouse cards, projections, generation spacing, isolated stacks, House bounds, and connector endpoints use those dimensions. Missing sizing preserves the fixed Simple/Preview3 geometry. Invalid sizes, nonuniform widths, and sizing supplied to another mode produce explicit errors.
+
+The live tree uses the same SVG card renderer as the lab, preserving selection, keyboard interaction, spouse continuation, search/focus, and warning/source markers. The main color remains the active Tree accent. Tree font changes rebuild measured geometry; palette-only changes do not. Simple and Preview3 keep their existing renderer.
+
+Fit and PNG-all bounds include projected cards and House anchors. Illustrated zoom-out also restores full-scene containment after off-centre zooming; focused cards reserve sufficient vertical space. PNG exports preserve embedded portraits and alpha-mask symbols, deduplicating repeated PNGs into SVG definitions. Current exports declare the real viewport dimensions to preserve alignment. No new application dependencies are required.
 
 ## Preview4 Workspace
 
 - **Find & filter:** search, metadata filters, A/B selection, and selection actions. `F` opens/focuses search; typing in a field does not trigger workspace shortcuts.
 - **Inspector:** person metadata and biological lowest-common-ancestor analysis. Click or Enter/Space selects A; Shift+Click or Shift+Enter/Space selects B. Search result focus opens a readable local view.
 - **Tree tools:** fit the scene, change tree appearance, or toggle content fullscreen. The additional menu contains focus mode, browser fullscreen, and PNG/JSON exports.
-- **Tools & diagnostics:** dataset, layout mode, overlay controls, statistics, validation warnings, debug overlays, and reset.
+- **Tools & diagnostics:** dataset, layout mode, Simple/Illustrated person-tile design, overlay controls, statistics, validation warnings, debug overlays, and reset.
 - Docked panels reserve tree viewport space. On smaller screens they become bounded overlays, opened one at a time. The legend starts compact; zoom controls remain accessible.
 - Preview4 wheel, button, and pinch zoom share scene-derived zoom-out limits, including visible spouse projections and House anchors. Width and height scale together; the full scene remains reachable after zooming in. Preview3 retains its existing zoom limits.
 
@@ -56,7 +66,7 @@ Each scope has its own persisted mode, palette, and typography:
 
 **Tolkien - Parchment** is the atmospheric demo: warm canvas texture and literary headings. Use **Visit the archives** in either appearance dialog. This changes only that scope. The demo supplies its heading font; the stored heading choice returns in other modes.
 
-Dropdowns retain their scope even when portalled. Dropdowns inside native modal dialogs are mounted inside the dialog so they remain interactive. Native dialogs contain focus, close with Escape, and restore the trigger's focus. Theme changes must not change tree-placement coordinates.
+Dropdowns retain their scope even when portalled. Dropdowns inside native modal dialogs are mounted inside the dialog so they remain interactive. Native dialogs contain focus, close with Escape, and restore the trigger's focus. Palette changes must not change tree-placement coordinates; Illustrated font changes intentionally recompute measured card geometry.
 
 Font options are system font stacks with fallbacks; no remote font service is required.
 
@@ -69,7 +79,7 @@ Preview4 preferences: `legendarium.preview4.preferences.v1`. Preview3 preference
 - [tree/](src/tree/) contains the shared layout engine, scene analysis, camera geometry, PNG export, and SVG-only [TreeSvgRenderer](src/tree/TreeSvgRenderer.tsx). [useTreeModel](src/tree/useTreeModel.ts) loads datasets and builds the shared scene; it does not choose a preview or own its toolbar, panels, or saved preferences. Rendering and placement are not duplicated.
 - [ui/](src/ui/) contains neutral controls, theme/portal contexts, workspace contracts, preference normalization, palette helpers, and shared base styles. Its `workspace-*` classes and CSS variables are not owned by Preview3. [Preview4App.css](src/Preview4App.css) adds only modern scoped presentation and portal overrides.
 - Zoom policy remains surface-specific: Preview3 keeps its legacy limits, while Preview4 uses scene bounds and uniform scaling. The controllers share camera geometry, not a version-switching interaction controller.
-- `npm run test:architecture` enforces direct and transitive import boundaries, including CSS imports. Shared modules must not depend on either preview; shared rendering/styles must not contain preview-specific switches or tokens. GUI changes must not fork or modify tree-placement algorithms just to change presentation.
+- `npm run test:architecture` enforces direct and transitive import boundaries, including CSS imports. Shared modules must not depend on either preview; shared rendering/styles must not contain preview-specific switches or tokens. Illustrated placement consumes neutral measured dimensions rather than adding Preview4 switches or duplicating the tree engine.
 
 ## Validation
 
@@ -78,6 +88,7 @@ npm run build
 npm run lint
 npm run test:architecture
 npm run test:preview4
+npx playwright test -c tests\r3c-geometry.config.ts
 npx playwright test -c playwright.r3c.config.ts
 npx playwright test -c playwright.r3b.config.ts
 ```
@@ -87,5 +98,7 @@ The Preview4 test config builds a fresh bundle and starts its own temporary serv
 The Preview4 suite measures all four neutral Page/Tree light-dark combinations at 4.5:1 text contrast or higher and checks scope/portal/font isolation, preference persistence, unchanged tree coordinates, keyboard selection, panel geometry, search focus scale, empty data, mobile bounds, and exports. A cross-surface regression compares the same R3C scene in both controllers and verifies independent cameras, zoom policies, and saved preferences. It is not a full WCAG certification.
 
 The person-tile cases additionally cover hidden routing, in-memory preference isolation, Tree-accent inheritance, explicit species/fallback mapping, embedded image decoding, content/font-dependent SVG bounds, mobile containment, and at least 4.5:1 text contrast against the actual watermark in the default Light/Dark fixtures. Custom palettes and every possible font/content combination are not an accessibility certification. A route-dispatch regression covers the legacy start and `/preview` surfaces.
+
+Integrated cases cover design persistence/reset and non-R3C restrictions, exact Simple geometry restoration, variable canonical/projected sizes and box collisions, off-centre zoom containment, selection/spouse continuation, font-driven rebuilds, and real exported portrait/symbol pixels. All-filtered PNG bounds and image deduplication are checked. The server-free R3C geometry config covers five focused sizing/endpoint/determinism/error cases without rebuilding Vite.
 
 Known build warnings about bundle size and Vite's future native config loader are independent of this GUI overhaul.

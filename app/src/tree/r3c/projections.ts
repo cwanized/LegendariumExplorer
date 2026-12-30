@@ -3,10 +3,12 @@ import { resolveContinuationOwner } from '../continuation'
 import type { R3FamilyGroup } from '../r3/types'
 import type { SpouseProjectionState } from '../treeCore'
 import type { R3CLayoutArtifacts, R3CProjectionPlan, R3CProjectionRequirement } from './types'
+import type { R3CNodeSize } from './geometry'
 
 export function buildR3CProjectionPlan(
   validation: ValidationResult,
   families: R3FamilyGroup[],
+  sizes?: Map<UUID, R3CNodeSize>,
 ): R3CProjectionPlan {
   const requirementsByMarriageId = new Map<UUID, R3CProjectionRequirement>()
   const slotsByFamilyKey = new Map<string, R3CProjectionPlan['slotsByFamilyKey'] extends Map<string, infer T> ? T : never>()
@@ -103,8 +105,7 @@ export function buildR3CProjectionPlan(
         kind: ownerUsesProjection ? 'projection' : 'real',
         x: 0,
         y: 0,
-        width: 176,
-        height: 64,
+        ...(sizes?.get(ownerId) ?? { width: 176, height: 64 }),
       },
       {
         key: `${companionUsesProjection ? 'projection' : 'companion'}:${family.key}:${companionId}`,
@@ -117,8 +118,7 @@ export function buildR3CProjectionPlan(
         kind: companionUsesProjection ? 'projection' : 'real',
         x: 0,
         y: 0,
-        width: 176,
-        height: 64,
+        ...(sizes?.get(companionId) ?? { width: 176, height: 64 }),
       },
     ])
 
@@ -134,8 +134,7 @@ export function buildR3CProjectionPlan(
         kind: 'projection',
         x: 0,
         y: 0,
-        width: 176,
-        height: 64,
+        ...(sizes?.get(ownerId) ?? { width: 176, height: 64 }),
       })
     }
   }

@@ -116,7 +116,7 @@ export function IconButton({ icon, label, active, onClick, title, subtle = false
   )
 }
 
-export type SelectOption = { value: string; label: string }
+export type SelectOption = { value: string; label: string; disabled?: boolean }
 
 export function AppSelect({ value, onValueChange, options, className = 'workspace-toolbar-select', label }: { value: string; onValueChange: (value: string) => void; options: SelectOption[]; className?: string; label?: string }) {
   const selectedOption = options.find((option) => option.value === value)
@@ -132,7 +132,7 @@ export function AppSelect({ value, onValueChange, options, className = 'workspac
         <Select.Content className={`workspace-menu-panel${scope ? ' workspace-portal' : ''}`} data-ui-scope={scope ?? undefined} position="popper" sideOffset={6}>
           <Select.Viewport>
             {options.map((option) => (
-              <Select.Item key={option.value} value={option.value} className="workspace-menu-item">
+              <Select.Item key={option.value} value={option.value} disabled={option.disabled} className="workspace-menu-item">
                 <Select.ItemText>{option.label}</Select.ItemText>
               </Select.Item>
             ))}

@@ -1,5 +1,5 @@
 import type { CSSProperties, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react'
-import { startTransition, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { lazy, startTransition, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Rnd } from 'react-rnd'
 import type {
   CameraView,
@@ -24,6 +24,7 @@ import {
   expandCameraBounds,
 } from './tree/treeCore'
 import { useTreeModel } from './tree/useTreeModel'
+import { buildPersonTileModel, createTextMeasurer, type PersonTileDesign } from './tree/personTile/model'
 import { AppSelect, IconButton, WorkspaceIcon } from './ui/controls'
 import { clamp } from './ui/numbers'
 import { UiThemeScope } from './ui/themeScope'
@@ -64,6 +65,7 @@ type ResizeState = {
 }
 
 const COMPACT_BREAKPOINT = 1024
+const IllustratedPersonTile = lazy(() => import('./tree/personTile/PersonTile'))
 
 export default function Preview4App() {
   const storageKey = preview4StorageKey
@@ -72,6 +74,7 @@ export default function Preview4App() {
   const [activePage, setActivePage] = useState<PageKey>(storedState?.activePage ?? 'family-tree')
   const [datasetName, setDatasetName] = useState<DatasetName>(storedState?.datasetName ?? 'demo')
   const [treeMode, setTreeMode] = useState<TreeModeId>(storedState?.treeMode ?? defaults.treeMode)
+  const [personTileDesign, setPersonTileDesign] = useState<PersonTileDesign>(storedState?.personTileDesign ?? defaults.personTileDesign)
   const [followRulerLine, setFollowRulerLine] = useState(storedState?.followRulerLine ?? false)
   const [overlayEnabled, setOverlayEnabled] = useState(storedState?.overlayEnabled ?? true)
   const [debugOverlaysEnabled, setDebugOverlaysEnabled] = useState(Boolean(storedState?.debugOverlaysEnabled))
@@ -122,7 +125,21 @@ export default function Preview4App() {
     return () => { document.title = previousTitle }
   }, [])
 
-  const { graphState, treeDebugData, errorMessage, isLoading, activeModeDefinition, viewState, renderedTree, sceneBounds } = useTreeModel({ datasetName, treeMode, followRulerLine, overlayEnabled, filters, filterLogic, searchQuery, selectionA, selectionB, fadeMode, spouseOwnerOverrides, latestCameraRef, preferredFocusIdRef, setCamera })
+  const illustratedEnabled = personTileDesign === 'illustrated' && treeMode === 'modeR3C'
+  const tileFontBody = formatPreview4FontFamily(treeTheme.fontBody)
+  const tileFontDisplay = getPreview4DisplayFont(treeTheme)
+  const measureText = useMemo(createTextMeasurer, [])
+  const createIllustratedModel = useCallback((person: Person) => buildPersonTileModel(person, {
+    design: 'illustrated', width: 320, fontBody: tileFontBody, fontDisplay: tileFontDisplay, measureText,
+  }), [measureText, tileFontBody, tileFontDisplay])
+  const getNodeSize = useMemo(() => illustratedEnabled ? (person: Person) => {
+    const { width, height } = createIllustratedModel(person)
+    return { width, height }
+  } : undefined, [createIllustratedModel, illustratedEnabled])
+  const { graphState, treeDebugData, errorMessage, isLoading, activeModeDefinition, viewState, renderedTree, sceneBounds } = useTreeModel({ datasetName, treeMode, followRulerLine, overlayEnabled, filters, filterLogic, searchQuery, selectionA, selectionB, fadeMode, spouseOwnerOverrides, latestCameraRef, preferredFocusIdRef, setCamera, getNodeSize })
+  const tileModels = useMemo(() => illustratedEnabled && graphState
+    ? new Map(graphState.validation.persons.map((person) => [person.id, createIllustratedModel(person)]))
+    : undefined, [createIllustratedModel, graphState, illustratedEnabled])
 
   useEffect(() => {
     setSelectionA(null)
@@ -147,6 +164,15 @@ export default function Preview4App() {
         const minFactor = Math.min(1, Math.max(420 / current.width, 320 / current.height))
         const maxFactor = Math.max(1, sceneBounds.width / current.width, sceneBounds.height / current.height)
         const nextFactor = clamp(factor, minFactor, maxFactor)
+        if (illustratedEnabled && nextFactor === maxFactor) {
+          const width = current.width * nextFactor
+          const height = current.height * nextFactor
+          return {
+            x: sceneBounds.x + (sceneBounds.width - width) / 2,
+            y: sceneBounds.y + (sceneBounds.height - height) / 2,
+            width, height,
+          }
+        }
         if (nextFactor === 1) return current
         nextWidth = current.width * nextFactor
         nextHeight = current.height * nextFactor
@@ -163,7 +189,7 @@ export default function Preview4App() {
         y: focusY - nextHeight * ratioY,
       }
     })
-  }, [sceneBounds])
+  }, [illustratedEnabled, sceneBounds])
 
   const zoomCanvas = useCallback((delta: number, clientX: number, clientY: number) => {
     zoomCanvasWithFactor(delta > 0 ? 1.08 : 0.92, clientX, clientY)
@@ -267,6 +293,7 @@ export default function Preview4App() {
         datasetName,
         activePage,
         treeMode,
+        personTileDesign,
         followRulerLine,
         overlayEnabled,
         debugOverlaysEnabled,
@@ -283,7 +310,7 @@ export default function Preview4App() {
         searchQuery,
       } satisfies PersistedState),
     )
-  }, [activePage, datasetName, debugOverlaysEnabled, fadeMode, filterLogic, filters, followRulerLine, leftPanel, legendMinimized, overlayEnabled, pageTheme, rightPanel, searchQuery, showInTree, storageKey, treeMode, treeTheme, wideMode])
+  }, [activePage, datasetName, debugOverlaysEnabled, fadeMode, filterLogic, filters, followRulerLine, leftPanel, legendMinimized, overlayEnabled, pageTheme, personTileDesign, rightPanel, searchQuery, showInTree, storageKey, treeMode, treeTheme, wideMode])
 
   useEffect(() => {
     if (!dragState) {
@@ -662,8 +689,10 @@ export default function Preview4App() {
         return current
       }
 
-      const width = Math.min(current.width, Math.max(node.width * 3, 600))
       const viewport = svgRef.current?.getBoundingClientRect()
+      const aspect = viewport?.width ? viewport.height / viewport.width : current.height / current.width
+      const baseWidth = Math.min(current.width, Math.max(node.width * 3, 600))
+      const width = illustratedEnabled ? Math.max(baseWidth, node.height * 1.3 / aspect) : baseWidth
       const height = viewport?.width ? width * viewport.height / viewport.width : current.height
       return {
         ...current,
@@ -849,7 +878,7 @@ export default function Preview4App() {
               return node ? [[person.id, node] as const] : []
             }),
         )
-        const bounds = getGraphBounds(visibleNodes)
+        const bounds = expandCameraBounds(getGraphBounds(visibleNodes), overlayEnabled ? spouseProjection.nodes : [], houseAnchors)
         await exportSvgWithViewBoxAsPng(
           svgRef.current,
           `legendarium-${'preview4'}-${datasetName}-all.png`,
@@ -897,6 +926,7 @@ export default function Preview4App() {
     setActivePage('family-tree')
     setDatasetName('demo')
     setTreeMode(defaults.treeMode)
+    setPersonTileDesign(defaults.personTileDesign)
     setFollowRulerLine(false)
     setOverlayEnabled(true)
     setPageTheme(defaults.pageTheme)
@@ -1254,6 +1284,15 @@ export default function Preview4App() {
         modeDefinition={activeModeDefinition}
         overlayEnabled={overlayEnabled}
         validation={validation}
+        renderPersonTile={tileModels ? (person, node, selected) => {
+          const model = tileModels.get(person.id)
+          if (!model) throw new Error(`Missing person-tile model for ${person.id}.`)
+          return (
+            <Suspense fallback={<rect width={node.width} height={node.height} rx={18} fill={treePalette.nodeFill} stroke={treePalette.border} />}>
+              <IllustratedPersonTile model={model} palette={treePalette} selected={selected} />
+            </Suspense>
+          )
+        } : undefined}
         wideMode={wideMode}
         canvasViewportRef={canvasViewportRef}
         svgRef={svgRef}
@@ -1404,6 +1443,17 @@ export default function Preview4App() {
                 <AppSelect value={treeMode} label="Tree layout mode" onValueChange={(value) => setTreeMode(value as TreeModeId)} options={treeModeOptions} />
               </label>
               <p className="preview4-description">{activeModeDefinition.summary}</p>
+              <label className="preview4-field">
+                <span>Person tile design</span>
+                <AppSelect value={personTileDesign} label="Person tile design" onValueChange={(value) => {
+                  if (value !== 'simple' && value !== 'illustrated') throw new Error(`Unsupported person-tile design: ${value}`)
+                  setPersonTileDesign(value)
+                }} options={[
+                  { value: 'simple', label: 'Simple' },
+                  { value: 'illustrated', label: 'Illustrated (R3C)', disabled: treeMode !== 'modeR3C' },
+                ]} />
+              </label>
+              {treeMode !== 'modeR3C' ? <p className="preview4-description">Illustrated tiles require R3C. This layout uses Simple tiles; your design preference is kept for R3C.</p> : null}
               <label className="preview4-checkbox"><input type="checkbox" checked={overlayEnabled} onChange={(event) => setOverlayEnabled(event.target.checked)} />Show social overlays</label>
               {treeMode === 'modeR3' ? <label className="preview4-checkbox"><input type="checkbox" checked={followRulerLine} onChange={(event) => setFollowRulerLine(event.target.checked)} />Follow owner ruler-line</label> : null}
             </section>

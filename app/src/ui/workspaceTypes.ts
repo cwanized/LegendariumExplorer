@@ -1,4 +1,5 @@
 import type { DatasetName } from '../graph'
+import type { PersonTileDesign } from '../tree/personTile/model'
 
 export type PageKey = 'family-tree' | 'impressum' | 'disclaimer'
 
@@ -62,6 +63,7 @@ export type PersistedState = {
   datasetName: DatasetName
   activePage: PageKey
   treeMode: TreeModeId
+  personTileDesign?: PersonTileDesign
   followRulerLine?: boolean
   overlayEnabled?: boolean
   debugOverlaysEnabled?: boolean

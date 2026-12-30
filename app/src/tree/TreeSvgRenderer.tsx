@@ -1,5 +1,5 @@
-import type { RefObject } from 'react'
-import type { CameraView, LayoutResult, PositionedNode, UUID, ValidationResult } from '../graph'
+import type { ReactNode, RefObject } from 'react'
+import type { CameraView, LayoutResult, Person, PositionedNode, UUID, ValidationResult } from '../graph'
 import type { FadeMode } from '../ui/workspaceTypes'
 import type { TreeModeDefinition } from './modes'
 import type { R3ConnectorGroupModel } from './r3/connectorModel'
@@ -11,6 +11,7 @@ type LcaAnalysis = { edgeIds: Set<UUID> } | null
 
 export type TreeSvgRendererProps = {
   interactive?: boolean
+  renderPersonTile?: (person: Person, node: Pick<PositionedNode, 'width' | 'height'>, selected: boolean) => ReactNode
   fadeMode: FadeMode
   focusedPersonId: UUID | null
   filteredOutNodeIds: Set<UUID>
@@ -43,7 +44,7 @@ export type TreeSvgRendererProps = {
   onNodeSelect: (event: Pick<React.MouseEvent<SVGGElement>, 'stopPropagation' | 'shiftKey'>, personId: UUID) => void
 }
 
-export function TreeSvgRenderer({ interactive = false, fadeMode, focusedPersonId, filteredOutNodeIds, highlightedEdgeIds, houseAnchors, debugData, debugOverlaysEnabled, cameraView, layout, lcaAnalysis, matchingNodeIds, panelId, selectionA, selectionB, selectedSet, shouldDimNode, shouldHideNode, startCanvasPan, modeDefinition, overlayEnabled, validation, svgRef, biologicalChildGroups, groupParentAnchorsByKey, r3ConnectorModelByKey, overlayRelations, spouseProjection, onOpenSpouseContinuation, onClearSelection, onNodeSelect }: TreeSvgRendererProps) {
+export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMode, focusedPersonId, filteredOutNodeIds, highlightedEdgeIds, houseAnchors, debugData, debugOverlaysEnabled, cameraView, layout, lcaAnalysis, matchingNodeIds, panelId, selectionA, selectionB, selectedSet, shouldDimNode, shouldHideNode, startCanvasPan, modeDefinition, overlayEnabled, validation, svgRef, biologicalChildGroups, groupParentAnchorsByKey, r3ConnectorModelByKey, overlayRelations, spouseProjection, onOpenSpouseContinuation, onClearSelection, onNodeSelect }: TreeSvgRendererProps) {
   const renderedProjectionBacklinkKeys = new Set<string>()
   const showR2HelperGrid = modeDefinition.id === 'modeR2'
   const helperGridMinX = cameraView.x - 800
@@ -438,9 +439,11 @@ export function TreeSvgRenderer({ interactive = false, fadeMode, focusedPersonId
                 }
               } : undefined}
             >
-              <rect width={projection.width} height={projection.height} rx="16" ry="16" fill="color-mix(in srgb, var(--workspace-tree-accent-soft) 42%, var(--workspace-tree-node-fill) 58%)" stroke={isSelected ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-border)'} strokeWidth={isSelected ? 2.6 : 1.6} />
-              <text x={14} y={22} className="workspace-svg-name">{companionPerson.name}</text>
-              <text x={14} y={40} className="workspace-svg-meta">{companionPerson.species ?? companionPerson.houses?.[0] ?? 'Spouse branch'}</text>
+              {renderPersonTile ? renderPersonTile(companionPerson, projection, isSelected) : <>
+                <rect width={projection.width} height={projection.height} rx="16" ry="16" fill="color-mix(in srgb, var(--workspace-tree-accent-soft) 42%, var(--workspace-tree-node-fill) 58%)" stroke={isSelected ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-border)'} strokeWidth={isSelected ? 2.6 : 1.6} />
+                <text x={14} y={22} className="workspace-svg-name">{companionPerson.name}</text>
+                <text x={14} y={40} className="workspace-svg-meta">{companionPerson.species ?? companionPerson.houses?.[0] ?? 'Spouse branch'}</text>
+              </>}
             </g>
           </g>
         )
@@ -477,11 +480,15 @@ export function TreeSvgRenderer({ interactive = false, fadeMode, focusedPersonId
             } : undefined}
           >
             {isMatched ? <rect x={node.x - 4} y={node.y - 4} rx={22} ry={22} width={node.width + 8} height={node.height + 8} fill="none" stroke="var(--workspace-tree-accent)" strokeOpacity={0.65} strokeWidth={2.4} /> : null}
-            <rect x={node.x} y={node.y} rx={18} ry={18} width={node.width} height={node.height} fill="var(--workspace-tree-node-fill)" stroke={isSelected ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-border)'} strokeWidth={isFocused || isSelected ? 3.5 : 1.6} opacity={isDimmed ? 0.28 : 1} />
-            <text x={node.x + 14} y={node.y + 24} className="workspace-svg-name">{person.name}</text>
-            <text x={node.x + 14} y={node.y + 44} className="workspace-svg-meta">{[person.species ?? 'unknown', (person.houses ?? [])[0] ?? 'no house'].join(' • ')}</text>
-            {warningCount > 0 ? <circle cx={node.x + node.width - 18} cy={node.y + 18} r={6} fill="#cc7a2f" opacity={isDimmed ? 0.4 : 1} /> : null}
-            {hasSources ? <circle cx={node.x + node.width - 34} cy={node.y + 18} r={5} fill="#4975a0" opacity={isDimmed ? 0.4 : 1} /> : null}
+            {renderPersonTile ? <g transform={`translate(${node.x} ${node.y})`} opacity={isDimmed ? 0.28 : 1}>
+              {renderPersonTile(person, node, isSelected || isFocused)}
+            </g> : <>
+              <rect x={node.x} y={node.y} rx={18} ry={18} width={node.width} height={node.height} fill="var(--workspace-tree-node-fill)" stroke={isSelected ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-border)'} strokeWidth={isFocused || isSelected ? 3.5 : 1.6} opacity={isDimmed ? 0.28 : 1} />
+              <text x={node.x + 14} y={node.y + 24} className="workspace-svg-name">{person.name}</text>
+              <text x={node.x + 14} y={node.y + 44} className="workspace-svg-meta">{[person.species ?? 'unknown', (person.houses ?? [])[0] ?? 'no house'].join(' • ')}</text>
+            </>}
+            {warningCount > 0 ? <circle cx={node.x + node.width - 18} cy={node.y + (renderPersonTile ? node.height - 32 : 18)} r={6} fill="#cc7a2f" opacity={isDimmed ? 0.4 : 1} /> : null}
+            {hasSources ? <circle cx={node.x + node.width - 34} cy={node.y + (renderPersonTile ? node.height - 32 : 18)} r={5} fill="#4975a0" opacity={isDimmed ? 0.4 : 1} /> : null}
           </g>
         )
       })}
