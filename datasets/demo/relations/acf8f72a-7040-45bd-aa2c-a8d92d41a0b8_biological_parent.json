@@ -1,0 +1,13 @@
+{
+  "id": "acf8f72a-7040-45bd-aa2c-a8d92d41a0b8",
+  "type": "biological_parent",
+  "from": "0ada2ae8-bcaa-40b6-84c9-d64fdb295dcf",
+  "to": "9d481b87-aa32-44b9-84fa-c9bbf23571a9",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 2630
+    },
+    "source": "https://tolkiengateway.net/wiki/Gimilzagar"
+  }
+}

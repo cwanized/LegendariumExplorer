@@ -1,0 +1,13 @@
+{
+  "id": "c9fbc23c-83ba-4554-9bad-84489999e7c9",
+  "type": "biological_parent",
+  "from": "8cf5f5c9-3d67-4311-8d85-a9a9ff76ef11",
+  "to": "7afdc27f-a025-4067-b9b7-a844d0a2bf4b",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": null
+    },
+    "source": "https://tolkiengateway.net/wiki/Tind%C3%B3miel"
+  }
+}

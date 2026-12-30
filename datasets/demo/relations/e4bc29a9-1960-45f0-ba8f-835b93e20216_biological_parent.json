@@ -1,0 +1,13 @@
+{
+  "id": "e4bc29a9-1960-45f0-ba8f-835b93e20216",
+  "type": "biological_parent",
+  "from": "71e0eff7-c315-49dd-877a-46bc6e927766",
+  "to": "816a2da3-611d-4ca6-a839-ed8ed7eb74ba",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 873
+    },
+    "source": "https://tolkiengateway.net/wiki/Erendis"
+  }
+}

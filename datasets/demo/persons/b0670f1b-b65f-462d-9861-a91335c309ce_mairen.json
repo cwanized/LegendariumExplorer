@@ -1,0 +1,24 @@
+{
+  "id": "b0670f1b-b65f-462d-9861-a91335c309ce",
+  "name": "Mairen",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 377
+  },
+  "death": null,
+  "houses": [
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Mairen"
+    }
+  ],
+  "metadata": {
+    "description": "Only daughter of Tar-Amandil and younger sister of Tar-Elendil.",
+    "canonicity": "canonical"
+  }
+}

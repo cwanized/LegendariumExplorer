@@ -1,0 +1,13 @@
+{
+  "id": "3689112d-fa97-4e26-800d-362de0af277d",
+  "type": "biological_parent",
+  "from": "56a77770-788d-4ec1-9d8e-038070251f44",
+  "to": "86e501d0-2af2-4219-bf3c-93ef18af8e41",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 729
+    },
+    "source": "https://tolkiengateway.net/wiki/Almiel"
+  }
+}

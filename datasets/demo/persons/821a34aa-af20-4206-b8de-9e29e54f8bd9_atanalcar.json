@@ -1,0 +1,24 @@
+{
+  "id": "821a34aa-af20-4206-b8de-9e29e54f8bd9",
+  "name": "Atanalcar",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Atanalcar"
+    }
+  ],
+  "metadata": {
+    "description": "Youngest child of Elros, the first King of Númenor.",
+    "canonicity": "canonical"
+  }
+}

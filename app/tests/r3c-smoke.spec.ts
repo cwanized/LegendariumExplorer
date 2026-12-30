@@ -127,7 +127,7 @@ test.describe('Mode R3C smoke', () => {
   })
 
   test('marks the ancestor gap with a small zigzag ending at Eärendur', async ({ page }) => {
-    const gap = page.locator('svg.workspace-graph path[data-ancestor-to]')
+    const gap = page.locator('svg.workspace-graph path[data-ancestor-to="96e5fbf0-86e7-4fea-914b-d3b0c9eed8bb"]')
     await expect(gap).toHaveCount(1)
     const points = await gap.evaluate((element) => {
       const path = element as SVGPathElement

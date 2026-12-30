@@ -1,0 +1,13 @@
+{
+  "id": "d04bda1a-1bb3-485e-a5df-ec6da52dac40",
+  "type": "biological_parent",
+  "from": "8cf5f5c9-3d67-4311-8d85-a9a9ff76ef11",
+  "to": "821a34aa-af20-4206-b8de-9e29e54f8bd9",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": null
+    },
+    "source": "https://tolkiengateway.net/wiki/Atanalcar"
+  }
+}

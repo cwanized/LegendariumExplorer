@@ -1,0 +1,27 @@
+{
+  "id": "7280d12f-0dc8-489c-bffc-e0d239837025",
+  "name": "Herucalmo (Tar-Anducal)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 2286
+  },
+  "death": {
+    "era": "Second Age",
+    "year": 2657
+  },
+  "houses": [
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Herucalmo"
+    }
+  ],
+  "metadata": {
+    "description": "Husband of Tar-Vanimeldë. He took the Sceptre as Tar-Anducal before his son Tar-Alcarin came to rule.",
+    "canonicity": "canonical"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "78868158-9a93-4e2c-9012-dc618f33624e",
+  "type": "biological_parent",
+  "from": "e3565104-6e97-4650-b231-8751ce3e2a67",
+  "to": "b0670f1b-b65f-462d-9861-a91335c309ce",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 377
+    },
+    "source": "https://tolkiengateway.net/wiki/Mairen"
+  }
+}

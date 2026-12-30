@@ -15,17 +15,17 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 202 | 992 |
-| Relationen | 258 (225 Eltern, 1 Vorfahr, 30 Ehen, 2 Geschwister) | nur `parents` |
-| Eindeutig matchbar | 162 | |
-| Eltern identisch | 143 | |
-| Eltern abweichend | 19 | |
+| Personen | 216 | 992 |
+| Relationen | 282 (242 Eltern, 2 Vorfahren, 36 Ehen, 2 Geschwister) | nur `parents` |
+| Eindeutig matchbar | 176 | |
+| Eltern identisch | 158 | |
+| Eltern abweichend | 18 | |
 | Lokal ohne Match | 14 | |
-| Online ohne lokal | 707 verschiedene normalisierte Namen | 84 direkt verwandte Personen |
+| Online ohne lokal | 693 verschiedene normalisierte Namen | 77 direkt verwandte Personen |
 
 ## Korrekt
 
-143 von 162 eindeutig gematchten Personen haben identische Eltern. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt.
+158 von 176 eindeutig gematchten Personen haben identische Eltern. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt.
 
 ## Todo-Liste
 
@@ -67,19 +67,20 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 - [x] C4 Fingon, Turgon, Aredhel, Argon: Mutter Anairë.
 - [x] C5 Finrod Felagund, Angrod, Aegnor, Galadriel: [Eärwen](https://tolkiengateway.net/wiki/E%C3%A4rwen) als Mutter ergänzt.
 - [x] C6 Éomer: Théodwyn; Théoden und Théodwyn: Morwen of Lossarnach + Thengel; Théodred: Elfhild.
-- [ ] C7 Tar-Ancalimë: Erendis; Tar-Aldarion: Almarian; Tar-Palantir: Inzilbêth.
-- [ ] C8 Tar-Anárion: Hallacar; Tar-Alcarin: Herucalmo.
+- [x] C7 Tar-Ancalimë: Erendis; Tar-Aldarion, Ailinel und Almiel: Almarian; Tar-Palantir und Gimilkhâd: Inzilbêth.
+- [x] C8 Tar-Anárion: Hallacar; Tar-Alcarin: Herucalmo (Tar-Anducal).
 
 ### D. Fehlende Ehen
 
 - [x] D1 Beren Erchamion + Lúthien: Ehe bereits vorhanden.
 - [x] D2 Morwen of Lossarnach + Thengel.
-- [ ] D3 Ehen für C1–C6 erfasst; C7–C8 noch offen (u. a. Erendis + Tar-Aldarion).
+- [x] D3 Ehen für C1–C8 erfasst. Zusätzlich die erzwungene Ehe von [Tar-Míriel](https://tolkiengateway.net/wiki/Tar-M%C3%ADriel) mit Ar-Pharazôn dokumentiert.
 - [ ] D4 Lokale Ehen ohne Online-Beleg prüfen: Elwë+Melian (nur Namensvariante?), Gildis+Hador, Beren Erchamion+Lúthien, Enel+Enelyë, Imin+Iminyë, Ilwen+Ingwë, Tata+Tatië (Letztere vier siehe B10).
 
-### E. Fehlende Personen (84 direkt verwandte, Auswahl)
+### E. Fehlende Personen (77 direkt verwandte, Auswahl)
 
-- [ ] E1 Elros-Linie / Númenor: Manwendil, Atanalcar, Tindómiel, Isilmë, Mairen, Gimilzagar, Inzilbêth, Tar-Míriel, Almiel, Ailinel, Hallacar, Herucalmo, Almarian, Erendis.
+- [x] E1 Elros-Linie / Númenor: Manwendil, Atanalcar, Tindómiel, Isilmë, Mairen, Gimilzagar, Inzilbêth, Tar-Míriel, Almiel, Ailinel, Hallacar, Herucalmo, Almarian, Erendis.
+- [ ] E1 Folgeprüfung: Vëantur (Almarian), Beregar und Núneth (Erendis), Hallatan (Hallacar), Lindórië und der unbenannte Urenkel Gimilzagars ([Inzilbêth](https://tolkiengateway.net/wiki/Inzilb%C3%AAth)). Gimilzagar → Inzilbêth ist als `ancestor` erfasst, nicht als Vater. Für Herucalmo keinen Online-Platzhalter „?“ übernehmen.
 - [ ] E2 Elendil-Linie / Gondor + Arnor: Isildur, Anárion, Elendur, Fíriel (Ehe mit Arvedui, Mutter von Aranarth), Anardil, Cemendur, Aldamir, Ornendil, Minastan, Valacar, Telumehtar.
 - [ ] E3 Rohan: Baldor, Eofor, Fastred, Folcred, Éowyn, Elboron.
 - [ ] E4 Erstes Zeitalter / Eldar: Orodreth, Eluréd, Elurín, Lalaith, Galathilion, Ingil.
@@ -117,6 +118,7 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 
 ## Changelog
 
+- 2026-12-30: Phase 5: 14 Personen, 17 Elternrelationen, sechs Ehen und eine indirekte Abstammung ergänzt. [Tar-Aldarion](https://tolkiengateway.net/wiki/Tar-Aldarion) geboren 700 statt 736 Z.Z. Gesamt: 216 Personen, 282 Relationen.
 - 2026-12-30: Phase 4 Review: Andúnië wieder verbunden, 202 Personen und 258 Relationen.
 - 2026-12-30: Phase 4: 16 Personen und 16 Elternrelationen ergänzt, acht Elternzuordnungen korrigiert und zwei unbelegte direkte Abstammungen in `_disabledData` archiviert. Geburtsjahre in den betroffenen Linien mit den Relationsdaten abgeglichen. 201 Personen, 255 Relationen; 19 statt 25 Abweichungen beim automatischen Elternvergleich.
 - 2026-12-30: Phase 3, Nachtrag: „Beren (the Elder)“ samt seiner einzigen Elternrelation nach `_disabledData` verschoben. Beide belegten Beren und der lokale Maidros bleiben aktiv.
