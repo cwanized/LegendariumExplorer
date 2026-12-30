@@ -6,6 +6,162 @@ const storageKey = 'legendarium.preview4.preferences.v1'
 const legacyStorageKey = 'legendarium.preview3.preferences.v1'
 type Scope = 'page' | 'tree'
 
+test('person-tile lab uses the tree primary color and never overwrites workspace preferences', async ({ page }) => {
+  await gotoPreview4(page)
+  await page.evaluate(({ storageKey, legacyStorageKey }) => {
+    const settings = JSON.parse(localStorage.getItem(storageKey)!)
+    settings.treeTheme.custom.accent = '#70428c'
+    localStorage.setItem(storageKey, JSON.stringify(settings))
+    localStorage.setItem(legacyStorageKey, JSON.stringify({ version: 1, searchQuery: 'Keep this' }))
+  }, { storageKey, legacyStorageKey })
+  const before = await page.evaluate(({ storageKey, legacyStorageKey }) => [
+    localStorage.getItem(storageKey), localStorage.getItem(legacyStorageKey),
+  ], { storageKey, legacyStorageKey })
+  await page.goto('/preview4/persontile')
+  await expect(page.getByRole('heading', { name: 'Person tile lab', exact: true })).toBeVisible()
+  await expect(page.locator('.workspace-graph')).toHaveCount(0)
+  const border = page.locator('.person-tile-lab-comparison [data-tile-primary]')
+  await expect(border).toHaveAttribute('stroke', '#70428c')
+  await page.getByRole('combobox', { name: 'Page theme', exact: true }).selectOption('dark')
+  await expect(border).toHaveAttribute('stroke', '#70428c')
+  await page.getByRole('combobox', { name: 'Tree theme', exact: true }).selectOption('Dark')
+  expect(await border.evaluate((element) => getComputedStyle(element).stroke)).toBe(
+    await page.locator('.person-tile-lab-swatch').evaluate((element) => getComputedStyle(element).backgroundColor),
+  )
+  await page.getByRole('combobox', { name: 'Tree theme', exact: true }).selectOption('Rohan')
+  await expect(border).toHaveAttribute('stroke', '#785b28')
+  await page.getByRole('combobox', { name: 'Specimen', exact: true }).selectOption({ label: 'Elf' })
+  await page.getByRole('combobox', { name: 'Content', exact: true }).selectOption('long')
+  expect(await page.evaluate(({ storageKey, legacyStorageKey }) => [
+    localStorage.getItem(storageKey), localStorage.getItem(legacyStorageKey),
+  ], { storageKey, legacyStorageKey })).toEqual(before)
+})
+
+test('person-tile lab maps explicit species, embeds PNGs and uses neutral fallbacks', async ({ page }) => {
+  await page.goto('/preview4/persontile/')
+  const card = page.locator('.person-tile-lab-comparison [data-tile-design="illustrated"]')
+  const imageUrls = new Set<string>()
+  for (const [index, species] of ['dwarf', 'elf', 'hobbit', 'human', 'orc', 'unknown', 'unknown', 'unknown'].entries()) {
+    await page.getByRole('combobox', { name: 'Specimen', exact: true }).selectOption(String(index))
+    await expect(card).toHaveAttribute('data-species-key', species)
+    if (species === 'unknown') {
+      await expect(card.locator('[data-species-illustration]')).toHaveCount(0)
+    } else {
+      const image = card.locator('[data-species-illustration]')
+      await expect(image).toHaveAttribute('data-species-illustration', species)
+      imageUrls.add((await image.getAttribute('href'))!)
+    }
+  }
+  expect(await page.evaluate(async (urls) => {
+    return Promise.all(urls.map((url) => new Promise<boolean>((resolve, reject) => {
+      const image = new Image()
+      image.onload = () => resolve(image.naturalWidth === 512 && image.naturalHeight === 342)
+      image.onerror = () => reject(new Error('Embedded portrait did not decode'))
+      image.src = url
+    })))
+  }, [...imageUrls])).toEqual([true, true, true, true, true])
+  expect([...imageUrls].every((url) => url.startsWith('data:image/png;base64,'))).toBe(true)
+  await expect(page.locator('foreignObject')).toHaveCount(0)
+  await page.getByRole('combobox', { name: 'Content', exact: true }).selectOption('missing')
+  await expect(card.locator('[data-tile-symbol="unknown"]')).toHaveCount(2)
+  await expect(card).toContainText('Unknown')
+})
+
+test('person-tile SVG geometry follows content and typography without clipped text', async ({ page }) => {
+  await page.goto('/preview4/persontile')
+  const card = page.locator('.person-tile-lab-comparison [data-tile-design="illustrated"]')
+  const height = async () => Number(await card.getAttribute('data-tile-height'))
+  const standard = await height()
+  await page.getByRole('combobox', { name: 'Content', exact: true }).selectOption('missing')
+  expect(await height()).toBeLessThan(standard)
+  await page.getByRole('combobox', { name: 'Content', exact: true }).selectOption('long')
+  const long = await height()
+  expect(long).toBeGreaterThan(standard)
+  await page.getByRole('slider', { name: 'Text size', exact: true }).press('End')
+  expect(await height()).toBeGreaterThan(long)
+  for (const width of ['240', '440']) {
+    await page.getByRole('slider', { name: 'Illustrated width', exact: true }).press(width === '240' ? 'Home' : 'End')
+    const overflow = await page.locator('[data-tile-design="illustrated"]').evaluateAll((cards) => cards.flatMap((card) => {
+      const width = Number(card.getAttribute('data-tile-width'))
+      const height = Number(card.getAttribute('data-tile-height'))
+      return [...card.querySelectorAll('text')].filter((text) => {
+        const bounds = text.getBBox()
+        return bounds.x < 14 || bounds.y < 12 || bounds.x + bounds.width > width - 14 || bounds.y + bounds.height > height - 14
+      }).map((text) => text.textContent)
+    }))
+    expect(overflow).toEqual([])
+  }
+  await expect(page.locator('[data-tile-design="simple"]')).toHaveAttribute('data-tile-width', '176')
+  await expect(page.locator('[data-tile-design="simple"]')).toHaveAttribute('data-tile-height', '64')
+})
+
+test('person-tile lab stays within a mobile viewport and remains absent from normal navigation', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/preview4/persontile')
+  await expect(page.getByRole('combobox', { name: 'Specimen', exact: true })).toBeVisible()
+  await page.getByRole('slider', { name: 'Illustrated width', exact: true }).press('End')
+  await page.getByRole('combobox', { name: 'Display scale', exact: true }).selectOption('1.5')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  await page.getByRole('link', { name: 'Back to Preview4', exact: true }).click()
+  await expect(page.locator('.preview4-root')).toBeVisible()
+  await expect(page.locator('a[href*="persontile"]')).toHaveCount(0)
+})
+
+test('person-tile text keeps readable contrast over the actual light and dark watermark', async ({ page }) => {
+  await page.goto('/preview4/persontile')
+  for (const theme of ['Light', 'Dark']) {
+    await page.getByRole('combobox', { name: 'Tree theme', exact: true }).selectOption(theme)
+    const contrasts = await page.locator('.person-tile-lab-comparison svg').last().evaluate(async (svg: SVGSVGElement) => {
+      const labels = [...svg.querySelectorAll('text')].map((text) => ({
+        bounds: text.getBBox(), fill: getComputedStyle(text).fill, text: text.textContent,
+      }))
+      const clone = svg.cloneNode(true) as SVGSVGElement
+      clone.querySelectorAll('text').forEach((text) => text.remove())
+      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml' }))
+      const image = new Image()
+      image.src = url
+      try {
+        await image.decode()
+        const canvas = document.createElement('canvas')
+        canvas.width = svg.viewBox.baseVal.width
+        canvas.height = svg.viewBox.baseVal.height
+        const context = canvas.getContext('2d')
+        if (!context) throw new Error('Cannot inspect SVG text contrast')
+        context.drawImage(image, 0, 0)
+        const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data
+        const luminance = (values: number[]) => values.map((value) => {
+          const channel = value / 255
+          return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+        }).reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0)
+        return labels.map(({ bounds, fill, text }) => {
+          context.fillStyle = fill
+          context.fillRect(0, 0, 1, 1)
+          const foreground = luminance([...context.getImageData(0, 0, 1, 1).data].slice(0, 3))
+          let contrast = Infinity
+          for (let y = Math.floor(bounds.y); y < Math.ceil(bounds.y + bounds.height); y += 1) {
+            for (let x = Math.floor(bounds.x); x < Math.ceil(bounds.x + bounds.width); x += 1) {
+              const index = (y * canvas.width + x) * 4
+              const background = luminance([pixels[index], pixels[index + 1], pixels[index + 2]])
+              contrast = Math.min(contrast, (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05))
+            }
+          }
+          return { text, contrast }
+        })
+      } finally {
+        URL.revokeObjectURL(url)
+      }
+    })
+    expect(contrasts.filter((label) => label.contrast < 4.5)).toEqual([])
+  }
+})
+
+test('route dispatcher keeps the legacy start and preview surfaces working', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Deterministic graph MVP', exact: true })).toBeVisible()
+  await page.goto('/preview')
+  await expect(page.getByRole('heading', { name: 'Preview Redesign', exact: true })).toBeVisible()
+})
+
 async function gotoPreview4(page: Page) {
   await page.goto('/preview4')
   await expect(page.locator('svg.workspace-graph g[data-person-id]').first()).toBeVisible()

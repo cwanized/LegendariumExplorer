@@ -18,8 +18,21 @@ Use the URL printed by Vite. Existing routes:
 | `/preview2` | Earlier UI comparison |
 | `/preview3` | Existing tree-mode comparison and behavior reference |
 | `/preview4` | Modernized GUI with independent preferences; defaults to R3C |
+| `/preview4/persontile` | Hidden native-SVG card lab; first visual checkpoint, not linked in normal navigation |
 
 Preview4 does not replace the start page or migrate Preview3 preferences. Its header links to Preview3 for comparison. Project-site deployments honor Vite's configured base path.
+
+## Person-tile Visual Checkpoint
+
+Open `/preview4/persontile` directly. The lab compares Simple and Illustrated cards, with synthetic species/content fixtures, width and text-size controls, display scaling, selection, Tree/Page themes, custom Tree accent, and font choices. Missing information and long text also appear side by side.
+
+The main Illustrated color comes from the active **Tree accent**, not a separate card palette. Card fill and readable ink also use the Tree palette; species artwork retains its sepia colors and fades behind text. Page appearance changes only the surrounding lab. The lab initially reads the saved Preview4 Tree theme, but all experiments remain in memory and never overwrite either preview's preferences.
+
+The neutral [card model and native SVG renderer](src/tree/personTile/) use measured text wrapping and content-dependent heights. Portraits and symbol masks are embedded PNG data URLs, so the standalone SVG does not require external image requests. The lab is lazy-loaded; its embedded assets do not enter the normal workspace's initial bundle.
+
+Original completed-card PNG references are preserved under `../docs/mocks/person-tile/`; existing Drawio references remain unchanged. Runtime illustrations are under [assets/person-tile/](src/assets/person-tile/).
+
+This checkpoint does **not** integrate cards into the actual tree, add the Tools & diagnostics design dropdown, or modify placement/zoom. Those steps follow visual approval. Half-elf, Maia, and unknown species intentionally use a neutral symbol rather than guessed illustrations. Synthetic fixtures are not genealogy records.
 
 ## Preview4 Workspace
 
@@ -72,5 +85,7 @@ npx playwright test -c playwright.r3b.config.ts
 The Preview4 test config builds a fresh bundle and starts its own temporary server on port 4176. Its generated output stays in the ignored `test-results/preview4/` directory, separate from historical test evidence. R3C and R3B use 4175 and 4174. These configs do not reuse an existing server; run them sequentially when they share the build output.
 
 The Preview4 suite measures all four neutral Page/Tree light-dark combinations at 4.5:1 text contrast or higher and checks scope/portal/font isolation, preference persistence, unchanged tree coordinates, keyboard selection, panel geometry, search focus scale, empty data, mobile bounds, and exports. A cross-surface regression compares the same R3C scene in both controllers and verifies independent cameras, zoom policies, and saved preferences. It is not a full WCAG certification.
+
+The person-tile cases additionally cover hidden routing, in-memory preference isolation, Tree-accent inheritance, explicit species/fallback mapping, embedded image decoding, content/font-dependent SVG bounds, mobile containment, and at least 4.5:1 text contrast against the actual watermark in the default Light/Dark fixtures. Custom palettes and every possible font/content combination are not an accessibility certification. A route-dispatch regression covers the legacy start and `/preview` surfaces.
 
 Known build warnings about bundle size and Vite's future native config loader are independent of this GUI overhaul.

@@ -49,7 +49,7 @@ test('preview controllers and shared modules respect the import boundary', async
     const references = []
     for (const reference of imports(file, await readFile(file, 'utf8'))) {
       if (!reference.startsWith('.')) continue
-      const target = path.resolve(path.dirname(file), reference)
+      const target = path.resolve(path.dirname(file), reference.split('?')[0])
       const resolved = [target, `${target}.ts`, `${target}.tsx`, path.join(target, 'index.ts'), path.join(target, 'index.tsx')].find((candidate) => fileSet.has(candidate))
       assert.ok(resolved, `Unresolved internal import: ${path.relative(sourceRoot, file)} -> ${reference}`)
       references.push(resolved)
