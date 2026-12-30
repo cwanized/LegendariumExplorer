@@ -1,0 +1,13 @@
+{
+  "id": "a6ed1aa1-5795-441c-acfd-846b1d59b5d3",
+  "type": "biological_parent",
+  "from": "f3b8f7b4-58c5-436d-bf0b-2a2a8dcf9dd8",
+  "to": "4b72111a-fc35-4b3f-9059-da35b7f8b32e",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2700
+    },
+    "source": "https://tolkiengateway.net/wiki/Beregond_(Steward_of_Gondor)"
+  }
+}

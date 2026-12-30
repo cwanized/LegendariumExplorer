@@ -1,0 +1,13 @@
+{
+  "id": "9fa05348-be36-4210-81bb-76800b815fa4",
+  "type": "biological_parent",
+  "from": "4dc186f5-b2e9-4b9b-8e7f-d3bfce137b8e",
+  "to": "0472be37-a8dd-4867-9da5-f4ab93a4ae64",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": null
+    },
+    "source": "https://tolkiengateway.net/wiki/Ornendil"
+  }
+}

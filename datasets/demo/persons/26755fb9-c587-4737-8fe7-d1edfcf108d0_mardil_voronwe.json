@@ -1,0 +1,28 @@
+{
+  "id": "26755fb9-c587-4737-8fe7-d1edfcf108d0",
+  "name": "Mardil Voronwë",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1960
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2080
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Mardil"
+    }
+  ],
+  "metadata": {
+    "description": "First Ruling Steward of Gondor.",
+    "canonicity": "canonical"
+  }
+}

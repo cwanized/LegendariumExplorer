@@ -1,0 +1,28 @@
+{
+  "id": "17784242-abb9-4495-aaa9-9a7717d63226",
+  "name": "Hyarmendacil II",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1391
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1621
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Hyarmendacil_II"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Aldamir.",
+    "canonicity": "canonical"
+  }
+}

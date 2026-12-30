@@ -1,0 +1,13 @@
+{
+  "id": "38ff72c0-3727-49ea-b05c-4bcc249071f4",
+  "type": "biological_parent",
+  "from": "b686823f-99e8-4859-b6a2-a4944de309c7",
+  "to": "b1255795-53fb-4e36-a582-6056fc682751",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": null
+    },
+    "source": "https://tolkiengateway.net/wiki/Morwen_(daughter_of_Belecthor)"
+  }
+}

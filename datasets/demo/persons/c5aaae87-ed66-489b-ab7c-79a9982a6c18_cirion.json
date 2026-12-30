@@ -1,0 +1,28 @@
+{
+  "id": "c5aaae87-ed66-489b-ab7c-79a9982a6c18",
+  "name": "Cirion",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2449
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2567
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Cirion"
+    }
+  ],
+  "metadata": {
+    "description": "Ruling Steward of Gondor and son of Boromir.",
+    "canonicity": "canonical"
+  }
+}

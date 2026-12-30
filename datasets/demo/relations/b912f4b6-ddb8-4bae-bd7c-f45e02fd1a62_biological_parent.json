@@ -1,0 +1,13 @@
+{
+  "id": "b912f4b6-ddb8-4bae-bd7c-f45e02fd1a62",
+  "type": "biological_parent",
+  "from": "78854cc1-9296-4025-88d3-537071cb15ba",
+  "to": "276b9e47-901e-492e-8576-a8381539ce72",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2855
+    },
+    "source": "https://tolkiengateway.net/wiki/Turgon_(Steward_of_Gondor)"
+  }
+}

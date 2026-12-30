@@ -1,0 +1,28 @@
+{
+  "id": "0472be37-a8dd-4867-9da5-f4ab93a4ae64",
+  "name": "Ornendil",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": null
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1437
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Ornendil"
+    }
+  ],
+  "metadata": {
+    "description": "Elder son of Eldacar of Gondor, killed during the Kin-strife.",
+    "canonicity": "canonical"
+  }
+}

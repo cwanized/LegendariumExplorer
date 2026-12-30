@@ -12,6 +12,12 @@ Elros's children use `metadata.order` independently of placement: Vardamir, Tind
 
 Their real cards were three rows apart. Inzilbêth's father was a great-grandson of Gimilzagar, so four steps are documented where `ancestor` currently occupies one. Consider spanning additional rows before placement to align real partners when the route is clear and the shared child branch fits. Suppress reciprocal projections only when both originals can serve as parents. Otherwise retain current projections. Do not infer generation counts from office succession or stretch every `ancestor` edge.
 
+### Deferred test case: Arvedui, Fíriel and Aranarth
+
+In the Phase 6 demo, Fíriel's original card in Gondor is five rows below Arvedui's in Arthedain. Both have reciprocal projections. R3C places Aranarth one row below the lower original, six rows below Arvedui (1,152 px in Simple). No generations are missing.
+
+Compare with Ar-Gimilzôr and Inzilbêth above, but neither branch from Elendil to this couple has an `ancestor` gap to stretch. Evaluate connecting the originals directly instead of using reciprocal projections. Separately, compare continuing immediately below the leading Arvedui branch with keeping children below both originals: the former would put Aranarth four rows above Fíriel's original. Check both tile designs for clear parentage and connector collisions before deciding. No placement change approved.
+
 ## R3C Compact Parent Branches (30 December 2026)
 
 - [Compact branch planning](app/src/tree/r3c/compactBranches.ts) runs on the validated graph before projection and placement. A couple with shared children may attach one partner and their one or two otherwise unconnected founder parents to the other partner's deeper or branching lineage. Ties, competing attachments on the same sibling row, additional partnerships and conflicting explicit continuation choices keep normal projections.

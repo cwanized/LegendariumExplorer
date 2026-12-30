@@ -15,17 +15,17 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 218 | 992 |
-| Relationen | 284 (244 Eltern, 2 Vorfahren, 36 Ehen, 2 Geschwister) | nur `parents` |
-| Eindeutig matchbar | 178 | |
-| Eltern identisch | 160 | |
-| Eltern abweichend | 18 | |
-| Lokal ohne Match | 14 | |
-| Online ohne lokal | 691 verschiedene normalisierte Namen | 79 direkt verwandte Personen |
+| Personen | 286 | 992 |
+| Relationen | 359 (314 Eltern, 3 Vorfahren, 40 Ehen, 2 Geschwister) | nur `parents` |
+| Eindeutig matchbar | 219 | |
+| Eltern identisch | 198 | |
+| Eltern abweichend | 21 | |
+| Lokal ohne Match | 17 | |
+| Online ohne lokal | 639 verschiedene normalisierte Namen | 74 direkt verwandte Personen |
 
 ## Korrekt
 
-160 von 178 eindeutig gematchten Personen haben identische Eltern. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt.
+198 von 219 eindeutig gematchten Personen haben identische Eltern. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt.
 
 ## Todo-Liste
 
@@ -77,16 +77,21 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 - [x] D3 Ehen für C1–C8 erfasst. Zusätzlich die erzwungene Ehe von [Tar-Míriel](https://tolkiengateway.net/wiki/Tar-M%C3%ADriel) mit Ar-Pharazôn dokumentiert.
 - [ ] D4 Lokale Ehen ohne Online-Beleg prüfen: Elwë+Melian (nur Namensvariante?), Gildis+Hador, Beren Erchamion+Lúthien, Enel+Enelyë, Imin+Iminyë, Ilwen+Ingwë, Tata+Tatië (Letztere vier siehe B10).
 
-### E. Fehlende Personen (79 direkt verwandte, Auswahl)
+### E. Fehlende Personen (74 direkt verwandte, Auswahl)
 
 - [x] E1 Elros-Linie / Númenor: Manwendil, Atanalcar, Tindómiel, Isilmë, Mairen, Gimilzagar, Inzilbêth, Tar-Míriel, Almiel, Ailinel, Hallacar, Herucalmo, Almarian, Erendis.
 - [ ] E1 Folgeprüfung: Vëantur (Almarian), Beregar und Núneth (Erendis), Hallatan (Hallacar), Lindórië und der unbenannte Urenkel Gimilzagars ([Inzilbêth](https://tolkiengateway.net/wiki/Inzilb%C3%AAth)). Gimilzagar → Inzilbêth ist als `ancestor` erfasst, nicht als Vater. Für Herucalmo keinen Online-Platzhalter „?“ übernehmen.
 - [x] E2 vorgezogen: Elendil → [Isildur](https://tolkiengateway.net/wiki/Isildur) → [Valandil](https://tolkiengateway.net/wiki/Valandil_(King_of_Arnor)) und Elendil → [Anárion](https://tolkiengateway.net/wiki/An%C3%A1rion).
-- [ ] E2 Elendil-Linie / Gondor + Arnor: Elendur, Aratan, Ciryon, Meneldil, Fíriel (Ehe mit Arvedui, Mutter von Aranarth), Anardil, Cemendur, Aldamir, Ornendil, Minastan, Valacar, Telumehtar.
-- [ ] E3 Rohan: Baldor, Eofor, Fastred, Folcred, Éowyn, Elboron.
+- [x] E2 Arnor: [Elendur, Sohn Isildurs](https://tolkiengateway.net/wiki/Elendur_(son_of_Isildur)), Aratan und Ciryon ergänzt. Davon getrennt Valandur → [Elendur, König von Arnor](https://tolkiengateway.net/wiki/Elendur_(King_of_Arnor)) → Eärendur. Geburtsjahre der betroffenen Nordlinie und Elternrelationen abgeglichen.
+- [x] E2 Gondor: Abstammung von Anárion über Meneldil bis Ondoher und [Fíriel](https://tolkiengateway.net/wiki/F%C3%ADriel), einschliesslich Ornendil. Fíriel und Arvedui als Eltern Aranarths. Ehejahr offen gelassen: 1940 D. Z. liegt nach Aranarths überliefertem Geburtsjahr 1938.
+- [ ] E2 [R3C-Testfall Arvedui, Fíriel und Aranarth](../../currentState.md#deferred-test-case-arvedui-fíriel-and-aranarth) – zurückgestellt. Fíriels Original steht fünf Reihen unter Arvedui, Aranarth sechs. Keine fehlenden Generationen. Wie bei Ar-Gimilzôr und Inzilbêth eine direkte Verbindung der Originale statt beider Projektionen prüfen. Zusätzlich die Fortsetzung direkt unter Arvedui gegen die Platzierung unter beiden Eltern abwägen. Keine Datenkorrektur nötig.
+- [ ] E3 Rohan: Baldor, Eofor, Fastred, Folcred.
+- [x] E3/E6 Ecthelion II → [Denethor II](https://tolkiengateway.net/wiki/Denethor). Mit Finduilas von Dol Amroth Vater von Boromir und [Faramir](https://tolkiengateway.net/wiki/Faramir). Faramir und [Éowyn](https://tolkiengateway.net/wiki/%C3%89owyn), Tochter von Éomund und Théodwyn, sind Eltern von Elboron.
 - [ ] E4 Erstes Zeitalter / Eldar: Orodreth, Eluréd, Elurín, Lalaith, Galathilion, Ingil.
 - [ ] E5 Haus Bëor / Hador / Haleth: Baranor, Belegor, Hirwen, Gilwen, Bregil, Hathol, Glóredhel, Gundor, Handir, Hunleth, Hundad, Beleth, Meleth.
-- [ ] E6 Gondor-Truchsessen u. a.: Ecthelion II, Túrin I/II, Denethor I, Belecthor I, Beregond, Egalmoth, Pelendur, Caliondo, Vidumavi.
+- [x] E6 Eigenständiges Haus Húrin von Pelendur bis Ecthelion II, keine künstliche Elternverbindung zum Königshaus. [Rían](https://tolkiengateway.net/wiki/R%C3%ADan_(daughter_of_Steward_Barahir)) und [Morwen](https://tolkiengateway.net/wiki/Morwen_(daughter_of_Belecthor)) nach *The Heirs of Elendil*. Morwen → Egalmoth als `ancestor` (Grossmutter, Elternteil unbekannt).
+- [x] E6 [Vidumavi](https://tolkiengateway.net/wiki/Vidumavi) als Frau Valacars und Mutter Eldacars von Gondor. [Caliondo](https://tolkiengateway.net/wiki/Caliondo) gehört nach Númenor: Tar-Amandil → Eärendur → Caliondo.
+- [ ] Folgeprüfung: Vidugavia → Vidumavi, Húrin von Emyn Arnen als indirekter Vorfahr Pelendurs. Online-Namensabweichungen bei Eärnil I und Mardil Voronwë nicht als zusätzliche Personen importieren.
 - [ ] E7 Übrige Online-Namen: Scope entscheiden `[?]` (Demo klein halten vs. Vollimport; Hobbits, Zwerge, Orks usw. nicht Teil von „demo“?).
 - [ ] E8 Canon-Handling `[?]`: Online markiert `noncanon`, `fanfiction`, `nonconsistent`. Vor Import Mapping auf `metadata.canonicity` festlegen (Thorondur, Aldarion, Eldathorn, Forodacil sind online fanfiction).
 
@@ -119,6 +124,9 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 
 ## Changelog
 
+- 2026-12-30: Phase 6 Review: Haus Húrin bis Elboron ergänzt und mit Rohan verbunden. Sechs Personen, neun Elternrelationen und zwei Ehen hinzugefügt. Gesamt: 286 Personen, 359 Relationen.
+- 2026-12-30: House of Húrin als eigenes Starthaus links der Königslinie Gondors aktiviert (`anchor.order: 55`, `layout.yOffset: 58`). Pelendur steht in derselben Reihe wie Ondoher. Bei zusätzlichen Generationen vor Ondoher den Versatz prüfen.
+- 2026-12-30: Phase 6: 62 Personen und 64 Relationen (61 Eltern, zwei Ehen, eine indirekte Abstammung) ergänzt. Bestehende Elternrelation zu Eärendur von Arnor korrigiert. 280 Personen, 348 Relationen.
 - 2026-12-30: Elros’ Kinder per `metadata.order` in Geburtsreihenfolge sortiert: Vardamir, [Tindómiel](https://tolkiengateway.net/wiki/Tind%C3%B3miel), [Manwendil](https://tolkiengateway.net/wiki/Manwendil), [Atanalcar](https://tolkiengateway.net/wiki/Atanalcar). Unbekannte Geburtsjahre bleiben offen.
 - 2026-12-30: Phase 5 Review: 218 Personen, 284 Relationen. `houses[0]` bezeichnet den sichtbaren Zweig, nicht zwingend ein genealogisches Haus. Imladris für Elronds Familie, Númenor ab Elros, Andúnië ab Silmariën bis Amandil, Arnor ab Elendil bis Eärendur von Arnor, Gondor für Anárion, Arthedain von Amlaith bis Arvedui, Chieftains of the Dúnedain von Aranarth bis Aragorn II. Isildur und Anárion vorgezogen; Valandils Geburt auf 3430 Z. Z. korrigiert.
 - 2026-12-30: Phase 5: 14 Personen, 17 Elternrelationen, sechs Ehen und eine indirekte Abstammung ergänzt. [Tar-Aldarion](https://tolkiengateway.net/wiki/Tar-Aldarion) geboren 700 statt 736 Z.Z. Gesamt: 216 Personen, 282 Relationen.

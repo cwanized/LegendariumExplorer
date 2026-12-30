@@ -1,0 +1,28 @@
+{
+  "id": "e7bfe2d1-5931-4679-b6a5-fa55366845a8",
+  "name": "Rómendacil I",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 310
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 541
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/R%C3%B3mendacil_I"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Ostoher.",
+    "canonicity": "canonical"
+  }
+}

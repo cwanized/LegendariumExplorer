@@ -1,0 +1,28 @@
+{
+  "id": "343d291a-ffe0-44b2-a7e8-f1901926c0c0",
+  "name": "Ciryon",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 3379
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2
+  },
+  "houses": [
+    "Arnor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Ciryon"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Isildur who died in the Disaster of the Gladden Fields.",
+    "canonicity": "canonical"
+  }
+}

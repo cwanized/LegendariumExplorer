@@ -5,7 +5,7 @@
   "species": "Man",
   "birth": {
     "era": "Third Age",
-    "year": 130
+    "year": 185
   },
   "death": null,
   "houses": [
@@ -15,7 +15,7 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Arantar"
+      "url": "https://tolkiengateway.net/wiki/Arantar"
     }
   ],
   "metadata": {

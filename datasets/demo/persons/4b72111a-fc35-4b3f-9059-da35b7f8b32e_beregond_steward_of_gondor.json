@@ -1,0 +1,28 @@
+{
+  "id": "4b72111a-fc35-4b3f-9059-da35b7f8b32e",
+  "name": "Beregond (Steward of Gondor)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2700
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2811
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Beregond_(Steward_of_Gondor)"
+    }
+  ],
+  "metadata": {
+    "description": "Ruling Steward of Gondor and son of Beren.",
+    "canonicity": "canonical"
+  }
+}

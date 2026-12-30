@@ -1,0 +1,28 @@
+{
+  "id": "77528a2f-6a96-4347-b75e-ef7a69f6549b",
+  "name": "Belecthor II",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2752
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2872
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Belecthor_II"
+    }
+  ],
+  "metadata": {
+    "description": "Ruling Steward of Gondor and son of Beregond.",
+    "canonicity": "canonical"
+  }
+}

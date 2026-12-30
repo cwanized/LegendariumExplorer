@@ -1,0 +1,28 @@
+{
+  "id": "06879d58-72eb-4dc1-b271-97687564ad61",
+  "name": "Turambar (King of Gondor)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 397
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 667
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Turambar_(King_of_Gondor)"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Rómendacil I.",
+    "canonicity": "canonical"
+  }
+}

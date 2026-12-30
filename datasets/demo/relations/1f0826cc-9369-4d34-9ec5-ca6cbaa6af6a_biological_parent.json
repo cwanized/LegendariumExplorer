@@ -1,0 +1,13 @@
+{
+  "id": "1f0826cc-9369-4d34-9ec5-ca6cbaa6af6a",
+  "type": "biological_parent",
+  "from": "e6f208b5-4fe9-494f-bca5-effdfbc7d8b0",
+  "to": "038cee85-eac9-43ca-88ea-1310dcf9b64e",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": null
+    },
+    "source": "https://tolkiengateway.net/wiki/Minastan"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "8eec7e88-703a-4923-9b76-aec719663678",
+  "name": "Atanatar II",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 977
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1226
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Atanatar_II"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Hyarmendacil I.",
+    "canonicity": "canonical"
+  }
+}

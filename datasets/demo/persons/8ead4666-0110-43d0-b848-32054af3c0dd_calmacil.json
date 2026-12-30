@@ -1,0 +1,28 @@
+{
+  "id": "8ead4666-0110-43d0-b848-32054af3c0dd",
+  "name": "Calmacil",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1058
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1304
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Calmacil_(King_of_Gondor)"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Atanatar II.",
+    "canonicity": "canonical"
+  }
+}

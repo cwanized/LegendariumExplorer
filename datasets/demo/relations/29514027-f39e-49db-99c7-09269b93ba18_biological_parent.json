@@ -1,0 +1,13 @@
+{
+  "id": "29514027-f39e-49db-99c7-09269b93ba18",
+  "type": "biological_parent",
+  "from": "9a1ae394-7598-4e69-a54c-90ccbafdc6dc",
+  "to": "78854cc1-9296-4025-88d3-537071cb15ba",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2815
+    },
+    "source": "https://tolkiengateway.net/wiki/T%C3%BArin_II"
+  }
+}

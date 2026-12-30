@@ -1,0 +1,25 @@
+{
+  "id": "ab13ddaa-3179-419e-bcd5-c9ffd6c0355c",
+  "name": "Tarciryan",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Tarciryan"
+    }
+  ],
+  "metadata": {
+    "description": "Younger brother of Tarannon Falastur and father of Eärnil I.",
+    "canonicity": "canonical"
+  }
+}

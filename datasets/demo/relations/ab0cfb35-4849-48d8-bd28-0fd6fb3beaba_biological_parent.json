@@ -1,0 +1,13 @@
+{
+  "id": "ab0cfb35-4849-48d8-bd28-0fd6fb3beaba",
+  "type": "biological_parent",
+  "from": "f3591a63-f886-4da5-8515-7bc3fb1893fc",
+  "to": "c5dcb1ac-4d20-4e74-a2e3-da9422676111",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2930
+    },
+    "source": "https://tolkiengateway.net/wiki/Denethor"
+  }
+}

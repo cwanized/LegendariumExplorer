@@ -1,0 +1,13 @@
+{
+  "id": "ebdfa812-ec64-44bc-92b6-a68cf07d4541",
+  "type": "biological_parent",
+  "from": "e5405d0e-b32b-440d-93b6-d4ecd58bc9e5",
+  "to": "81d6d1c5-c886-44ab-89dc-df18828ba820",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2074
+    },
+    "source": "https://tolkiengateway.net/wiki/Belegorn"
+  }
+}

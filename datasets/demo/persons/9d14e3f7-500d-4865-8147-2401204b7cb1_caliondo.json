@@ -1,0 +1,28 @@
+{
+  "id": "9d14e3f7-500d-4865-8147-2401204b7cb1",
+  "name": "Caliondo",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 512
+  },
+  "death": {
+    "era": "Second Age",
+    "year": 900
+  },
+  "houses": [
+    "Númenor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Caliondo"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Eärendur and grandson of Tar-Amandil.",
+    "canonicity": "canonical"
+  }
+}

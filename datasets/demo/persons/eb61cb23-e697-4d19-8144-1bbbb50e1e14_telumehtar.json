@@ -1,0 +1,28 @@
+{
+  "id": "eb61cb23-e697-4d19-8144-1bbbb50e1e14",
+  "name": "Telumehtar",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1632
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1850
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Telumehtar_Umbardacil"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Tarondor.",
+    "canonicity": "canonical"
+  }
+}

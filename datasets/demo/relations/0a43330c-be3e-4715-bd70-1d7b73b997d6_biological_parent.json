@@ -1,0 +1,13 @@
+{
+  "id": "0a43330c-be3e-4715-bd70-1d7b73b997d6",
+  "type": "biological_parent",
+  "from": "77528a2f-6a96-4347-b75e-ef7a69f6549b",
+  "to": "9a1ae394-7598-4e69-a54c-90ccbafdc6dc",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2782
+    },
+    "source": "https://tolkiengateway.net/wiki/Thorondir"
+  }
+}

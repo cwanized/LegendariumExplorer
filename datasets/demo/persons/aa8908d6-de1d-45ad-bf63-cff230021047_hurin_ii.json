@@ -1,0 +1,28 @@
+{
+  "id": "aa8908d6-de1d-45ad-bf63-cff230021047",
+  "name": "Húrin II",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2515
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2628
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/H%C3%BArin_II"
+    }
+  ],
+  "metadata": {
+    "description": "Ruling Steward of Gondor and son of Hallas.",
+    "canonicity": "canonical"
+  }
+}

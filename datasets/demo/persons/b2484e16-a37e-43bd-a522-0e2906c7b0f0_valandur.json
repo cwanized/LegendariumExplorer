@@ -5,7 +5,7 @@
   "species": "Man",
   "birth": {
     "era": "Third Age",
-    "year": 370
+    "year": 462
   },
   "death": null,
   "houses": [
@@ -15,7 +15,7 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Valandur"
+      "url": "https://tolkiengateway.net/wiki/Valandur"
     }
   ],
   "metadata": {

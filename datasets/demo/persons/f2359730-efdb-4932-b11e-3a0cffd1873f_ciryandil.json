@@ -1,0 +1,28 @@
+{
+  "id": "f2359730-efdb-4932-b11e-3a0cffd1873f",
+  "name": "Ciryandil",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 820
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1015
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Ciryandil"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Eärnil I.",
+    "canonicity": "canonical"
+  }
+}

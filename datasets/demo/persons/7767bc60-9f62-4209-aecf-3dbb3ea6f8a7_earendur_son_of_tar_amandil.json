@@ -1,0 +1,25 @@
+{
+  "id": "7767bc60-9f62-4209-aecf-3dbb3ea6f8a7",
+  "name": "Eärendur (son of Tar-Amandil)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 361
+  },
+  "death": null,
+  "houses": [
+    "Númenor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/E%C3%A4rendur_(son_of_Tar-Amandil)"
+    }
+  ],
+  "metadata": {
+    "description": "Younger son of Tar-Amandil and father of Caliondo.",
+    "canonicity": "canonical"
+  }
+}

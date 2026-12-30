@@ -1,0 +1,28 @@
+{
+  "id": "9fbd19ed-cf59-4ec3-a498-4ad9c87284ee",
+  "name": "Cemendur",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 3399
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 238
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Cemendur_(King_of_Gondor)"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Meneldil.",
+    "canonicity": "canonical"
+  }
+}

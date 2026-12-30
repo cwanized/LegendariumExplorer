@@ -1,0 +1,28 @@
+{
+  "id": "c16b81f9-3251-4d63-b8d9-f8594d3c6710",
+  "name": "Aldamir",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1330
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1540
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Aldamir"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Eldacar.",
+    "canonicity": "canonical"
+  }
+}

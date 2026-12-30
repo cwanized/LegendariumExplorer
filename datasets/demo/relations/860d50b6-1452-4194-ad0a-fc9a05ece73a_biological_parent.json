@@ -1,0 +1,13 @@
+{
+  "id": "860d50b6-1452-4194-ad0a-fc9a05ece73a",
+  "type": "biological_parent",
+  "from": "e42890a5-b189-4a22-9acf-7dc4e316931f",
+  "to": "d39d5159-148d-49b6-acf1-ff69c18fb499",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 3318
+    },
+    "source": "https://tolkiengateway.net/wiki/Meneldil"
+  }
+}

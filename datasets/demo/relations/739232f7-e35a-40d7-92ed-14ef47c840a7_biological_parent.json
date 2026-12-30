@@ -1,0 +1,13 @@
+{
+  "id": "739232f7-e35a-40d7-92ed-14ef47c840a7",
+  "type": "biological_parent",
+  "from": "096ed771-bdf2-46fe-b3ca-e93ff5a70d69",
+  "to": "dedc7e6e-19c1-4c3a-a42f-025726b6ad03",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2978
+    },
+    "source": "https://tolkiengateway.net/wiki/Boromir"
+  }
+}

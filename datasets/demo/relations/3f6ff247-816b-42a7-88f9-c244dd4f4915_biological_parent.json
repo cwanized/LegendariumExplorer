@@ -1,0 +1,13 @@
+{
+  "id": "3f6ff247-816b-42a7-88f9-c244dd4f4915",
+  "type": "biological_parent",
+  "from": "a3b9ba5b-d77e-47c8-8a73-91859042460c",
+  "to": "8c5f2026-3e7e-4754-b167-21466fd66cdc",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 3299
+    },
+    "source": "https://tolkiengateway.net/wiki/Elendur_(son_of_Isildur)"
+  }
+}

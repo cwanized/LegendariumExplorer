@@ -1,0 +1,28 @@
+{
+  "id": "992b9e6f-2ec6-4466-bc90-6b526add33a7",
+  "name": "Ondoher",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1787
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1944
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Ondoher"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Calimehtar.",
+    "canonicity": "canonical"
+  }
+}

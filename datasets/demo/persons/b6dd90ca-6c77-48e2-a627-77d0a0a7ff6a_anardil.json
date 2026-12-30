@@ -1,0 +1,28 @@
+{
+  "id": "b6dd90ca-6c77-48e2-a627-77d0a0a7ff6a",
+  "name": "Anardil",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 136
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 411
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Anardil_(King_of_Gondor)"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Eärendil.",
+    "canonicity": "canonical"
+  }
+}

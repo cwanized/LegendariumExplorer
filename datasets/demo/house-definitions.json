@@ -209,6 +209,19 @@
         "enabled": false,
         "order": 180
       }
+    },
+    {
+      "id": "house-of-hurin",
+      "displayName": "House of Húrin",
+      "aliases": ["House of Húrin", "House of Hurin"],
+      "tier": "start",
+      "layout": {
+        "yOffset": 58
+      },
+      "anchor": {
+        "enabled": true,
+        "order": 55
+      }
     }
   ]
 }

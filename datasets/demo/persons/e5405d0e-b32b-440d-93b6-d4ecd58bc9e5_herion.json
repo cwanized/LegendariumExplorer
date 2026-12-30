@@ -1,0 +1,28 @@
+{
+  "id": "e5405d0e-b32b-440d-93b6-d4ecd58bc9e5",
+  "name": "Herion",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2037
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2148
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Herion"
+    }
+  ],
+  "metadata": {
+    "description": "Ruling Steward of Gondor and son of Eradan.",
+    "canonicity": "canonical"
+  }
+}

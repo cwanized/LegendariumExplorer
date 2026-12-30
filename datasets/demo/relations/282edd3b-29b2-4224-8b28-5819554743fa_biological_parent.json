@@ -1,0 +1,13 @@
+{
+  "id": "282edd3b-29b2-4224-8b28-5819554743fa",
+  "type": "biological_parent",
+  "from": "85c82433-accd-4a4b-b108-be3a2143d008",
+  "to": "4dc186f5-b2e9-4b9b-8e7f-d3bfce137b8e",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 1255
+    },
+    "source": "https://tolkiengateway.net/wiki/Eldacar_(King_of_Gondor)"
+  }
+}

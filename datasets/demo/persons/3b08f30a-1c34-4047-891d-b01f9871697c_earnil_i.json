@@ -1,0 +1,28 @@
+{
+  "id": "3b08f30a-1c34-4047-891d-b01f9871697c",
+  "name": "Eärnil I",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 736
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 936
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/E%C3%A4rnil_I"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Tarciryan.",
+    "canonicity": "canonical"
+  }
+}

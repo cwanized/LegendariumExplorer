@@ -1,0 +1,28 @@
+{
+  "id": "e6f208b5-4fe9-494f-bca5-effdfbc7d8b0",
+  "name": "Minardil",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1454
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1634
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Minardil"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Hyarmendacil II.",
+    "canonicity": "canonical"
+  }
+}

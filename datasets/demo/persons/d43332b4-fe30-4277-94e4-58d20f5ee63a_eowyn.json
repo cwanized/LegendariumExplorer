@@ -1,0 +1,24 @@
+{
+  "id": "d43332b4-fe30-4277-94e4-58d20f5ee63a",
+  "name": "Éowyn",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2995
+  },
+  "death": null,
+  "houses": [
+    "House of Eorl"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/%C3%89owyn"
+    }
+  ],
+  "metadata": {
+    "description": "Daughter of Éomund and Théodwyn and younger sister of Éomer. She married Faramir and became Lady of Ithilien.",
+    "canonicity": "canonical"
+  }
+}

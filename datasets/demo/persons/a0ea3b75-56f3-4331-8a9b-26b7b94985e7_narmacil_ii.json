@@ -1,0 +1,28 @@
+{
+  "id": "a0ea3b75-56f3-4331-8a9b-26b7b94985e7",
+  "name": "Narmacil II",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1684
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1856
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Narmacil_II"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Telumehtar.",
+    "canonicity": "canonical"
+  }
+}

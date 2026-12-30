@@ -5,7 +5,7 @@
   "species": "Man",
   "birth": {
     "era": "Third Age",
-    "year": 930
+    "year": 1144
   },
   "death": null,
   "houses": [
@@ -15,7 +15,7 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Malvegil"
+      "url": "https://tolkiengateway.net/wiki/Malvegil"
     }
   ],
   "metadata": {

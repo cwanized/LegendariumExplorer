@@ -1,0 +1,28 @@
+{
+  "id": "e605ad95-020f-4949-b119-abbb933872ce",
+  "name": "Boromir (Steward of Gondor)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2410
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2489
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Boromir_(Steward_of_Gondor)"
+    }
+  ],
+  "metadata": {
+    "description": "Ruling Steward of Gondor and son of Denethor I.",
+    "canonicity": "canonical"
+  }
+}

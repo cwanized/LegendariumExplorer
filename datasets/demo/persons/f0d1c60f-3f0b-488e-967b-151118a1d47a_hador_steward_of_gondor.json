@@ -1,0 +1,28 @@
+{
+  "id": "f0d1c60f-3f0b-488e-967b-151118a1d47a",
+  "name": "Hador (Steward of Gondor)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2245
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2395
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Hador_(Steward_of_Gondor)"
+    }
+  ],
+  "metadata": {
+    "description": "Ruling Steward of Gondor and son of Túrin I.",
+    "canonicity": "canonical"
+  }
+}

@@ -5,7 +5,7 @@
   "species": "Man",
   "birth": {
     "era": "Third Age",
-    "year": 1010
+    "year": 1226
   },
   "death": null,
   "houses": [
@@ -15,7 +15,7 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Argeleb_I"
+      "url": "https://tolkiengateway.net/wiki/Argeleb_I"
     }
   ],
   "metadata": {

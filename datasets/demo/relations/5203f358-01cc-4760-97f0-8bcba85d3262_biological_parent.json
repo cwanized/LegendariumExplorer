@@ -1,0 +1,13 @@
+{
+  "id": "5203f358-01cc-4760-97f0-8bcba85d3262",
+  "type": "biological_parent",
+  "from": "f0d1c60f-3f0b-488e-967b-151118a1d47a",
+  "to": "af6d6860-38dd-4695-9455-fa6d0280a641",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2290
+    },
+    "source": "https://tolkiengateway.net/wiki/Barahir_(Steward_of_Gondor)"
+  }
+}

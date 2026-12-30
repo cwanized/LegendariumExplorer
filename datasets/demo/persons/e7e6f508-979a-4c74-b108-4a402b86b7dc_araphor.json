@@ -5,7 +5,7 @@
   "species": "Man",
   "birth": {
     "era": "Third Age",
-    "year": 1170
+    "year": 1391
   },
   "death": null,
   "houses": [
@@ -15,7 +15,7 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Araphor"
+      "url": "https://tolkiengateway.net/wiki/Araphor"
     }
   ],
   "metadata": {

@@ -1,0 +1,28 @@
+{
+  "id": "096ed771-bdf2-46fe-b3ca-e93ff5a70d69",
+  "name": "Finduilas of Dol Amroth",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2950
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2988
+  },
+  "houses": [
+    "House of Dol Amroth",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Finduilas_(wife_of_Denethor)"
+    }
+  ],
+  "metadata": {
+    "description": "Daughter of Adrahil of Dol Amroth, wife of Denethor II and mother of Boromir and Faramir.",
+    "canonicity": "canonical"
+  }
+}

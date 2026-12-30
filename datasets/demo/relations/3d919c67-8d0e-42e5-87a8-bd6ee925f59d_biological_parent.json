@@ -1,0 +1,13 @@
+{
+  "id": "3d919c67-8d0e-42e5-87a8-bd6ee925f59d",
+  "type": "biological_parent",
+  "from": "c16b81f9-3251-4d63-b8d9-f8594d3c6710",
+  "to": "17784242-abb9-4495-aaa9-9a7717d63226",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 1391
+    },
+    "source": "https://tolkiengateway.net/wiki/Hyarmendacil_II"
+  }
+}
