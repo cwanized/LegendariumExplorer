@@ -60,6 +60,13 @@ test('person search ranks before limiting results and keeps all filtered matches
     .toEqual(validateDataset({ persons, relations: [], events: [], manifest: { scenarios: [] }, houseDefinitions: { version: 1, houses: [] } }).persons.slice(0, 40).map((person) => person.id))
 })
 
+test('reports the dataset file when a network request fails', async ({ page }) => {
+  await page.route('**/datasets/demo/persons/index.json', (route) => route.abort('failed'))
+  await page.goto('/preview4')
+  await expect(page.getByRole('heading', { name: 'Preview4 could not start' })).toBeVisible()
+  await expect(page.getByText(/Failed to load .*datasets\/demo\/persons\/index\.json/)).toBeVisible()
+})
+
 test('modern panels find Feanor first, retain filter scope and clear the search', async ({ page }) => {
   await gotoPreview4(page)
   const before = await geometry(page)

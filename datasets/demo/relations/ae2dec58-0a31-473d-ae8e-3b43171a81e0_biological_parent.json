@@ -1,0 +1,13 @@
+{
+  "id": "ae2dec58-0a31-473d-ae8e-3b43171a81e0",
+  "type": "biological_parent",
+  "from": "35810b0a-c269-454a-a166-ed499db9de04",
+  "to": "ac1d0067-7a57-40a5-ab77-c2b7f99b485d",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2999
+    },
+    "source": "https://tolkiengateway.net/wiki/Loth%C3%ADriel"
+  }
+}

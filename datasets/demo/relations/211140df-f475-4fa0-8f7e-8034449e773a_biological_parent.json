@@ -1,0 +1,13 @@
+{
+  "id": "211140df-f475-4fa0-8f7e-8034449e773a",
+  "type": "biological_parent",
+  "from": "2a1625e1-cb80-4180-8dc3-0a707dc7bf17",
+  "to": "35810b0a-c269-454a-a166-ed499db9de04",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2955
+    },
+    "source": "https://tolkiengateway.net/wiki/Imrahil"
+  }
+}

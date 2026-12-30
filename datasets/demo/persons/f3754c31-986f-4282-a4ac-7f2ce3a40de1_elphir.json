@@ -1,0 +1,28 @@
+{
+  "id": "f3754c31-986f-4282-a4ac-7f2ce3a40de1",
+  "name": "Elphir",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2987
+  },
+  "death": {
+    "era": "Fourth Age",
+    "year": 67
+  },
+  "houses": [
+    "House of Dol Amroth",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Elphir"
+    }
+  ],
+  "metadata": {
+    "description": "Eldest son of Imrahil and his successor as Prince of Dol Amroth.",
+    "canonicity": "canonical"
+  }
+}

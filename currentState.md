@@ -2,6 +2,10 @@
 
 **Last Updated: 30 December 2026 (Phase 5 review: branch labels and Elendil's sons; source/variant work remains design only)**
 
+## Dataset startup (30 December 2026)
+
+Concurrent requests for the same dataset share only the in-flight load. Indexed records load in batches of up to 16 across persons, relations and events. Network errors identify the requested path; a later load fetches fresh data even after an error.
+
 ## R3C sibling spacing (30 December 2026)
 
 For siblings with exactly one continuing branch and no spouses or co-parents in the row, R3C uses the measured tile width and normal gap between siblings. The complete descendant bounds remain reserved against other subtrees. Planning and placement use the same calculation. A second continuing branch or a partner restores the regular footprint-based spacing.

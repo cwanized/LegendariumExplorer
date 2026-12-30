@@ -206,7 +206,18 @@ function getAppAssetPath(relativePath: string): string {
   return `${normalizedBasePath}${relativePath.replace(/^\/+/, '')}`
 }
 
-export async function loadDataset(datasetName: DatasetName): Promise<LoadedDataset> {
+const pendingDatasets = new Map<DatasetName, Promise<LoadedDataset>>()
+
+export function loadDataset(datasetName: DatasetName): Promise<LoadedDataset> {
+  const pending = pendingDatasets.get(datasetName)
+  if (pending) return pending
+
+  const request = fetchDataset(datasetName).finally(() => pendingDatasets.delete(datasetName))
+  pendingDatasets.set(datasetName, request)
+  return request
+}
+
+async function fetchDataset(datasetName: DatasetName): Promise<LoadedDataset> {
   const allowMissing = datasetName === 'prod'
   const basePath = getAppAssetPath(`datasets/${datasetName}`)
   const [manifest, houseDefinitions, personIndex, relationIndex, eventIndex] = await Promise.all([
@@ -217,12 +228,19 @@ export async function loadDataset(datasetName: DatasetName): Promise<LoadedDatas
     loadJson<{ items: string[] }>(`${basePath}/events/index.json`, allowMissing, { items: [] }),
   ])
 
-  // Load individual item files in parallel
-  const [persons, relations, events] = await Promise.all([
-    Promise.all(personIndex.items.map((filename) => loadJson<Person>(`${basePath}/persons/${filename}`))),
-    Promise.all(relationIndex.items.map((filename) => loadJson<Relation>(`${basePath}/relations/${filename}`))),
-    Promise.all(eventIndex.items.map((filename) => loadJson<EventRecord>(`${basePath}/events/${filename}`))),
-  ])
+  const persons: Person[] = []
+  const relations: Relation[] = []
+  const events: EventRecord[] = []
+  const jobs = [
+    ...personIndex.items.map((name) => async () => persons.push(await loadJson<Person>(`${basePath}/persons/${name}`))),
+    ...relationIndex.items.map((name) => async () => relations.push(await loadJson<Relation>(`${basePath}/relations/${name}`))),
+    ...eventIndex.items.map((name) => async () => events.push(await loadJson<EventRecord>(`${basePath}/events/${name}`))),
+  ]
+  // Share a single request budget across all three indexes.
+  const batchSize = 16
+  for (let start = 0; start < jobs.length; start += batchSize) {
+    await Promise.all(jobs.slice(start, start + batchSize).map((load) => load()))
+  }
 
   return {
     manifest,
@@ -234,7 +252,9 @@ export async function loadDataset(datasetName: DatasetName): Promise<LoadedDatas
 }
 
 async function loadJson<T>(path: string, allowMissing = false, fallbackValue?: T): Promise<T> {
-  const response = await fetch(path)
+  const response = await fetch(path).catch((error: unknown) => {
+    throw new Error(`Failed to load ${path}: ${error instanceof Error ? error.message : String(error)}`, { cause: error })
+  })
 
   if (allowMissing && response.status === 404 && fallbackValue !== undefined) {
     return fallbackValue

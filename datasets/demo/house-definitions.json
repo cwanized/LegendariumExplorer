@@ -222,6 +222,19 @@
         "enabled": true,
         "order": 55
       }
+    },
+    {
+      "id": "house-of-dol-amroth",
+      "displayName": "House of Dol Amroth",
+      "aliases": ["House of Dol Amroth", "Dol Amroth"],
+      "tier": "start",
+      "layout": {
+        "yOffset": 81
+      },
+      "anchor": {
+        "enabled": true,
+        "order": 56
+      }
     }
   ]
 }

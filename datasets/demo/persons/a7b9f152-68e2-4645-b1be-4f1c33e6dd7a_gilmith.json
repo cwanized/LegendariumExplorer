@@ -1,0 +1,24 @@
+{
+  "id": "a7b9f152-68e2-4645-b1be-4f1c33e6dd7a",
+  "name": "Gilmith",
+  "gender": "female",
+  "species": "Half-elf",
+  "birth": {
+    "era": "Third Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "House of Dol Amroth"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Gilmith"
+    }
+  ],
+  "metadata": {
+    "description": "Daughter of Imrazôr and Mithrellas and sister of Galador, the first Prince of Dol Amroth.",
+    "canonicity": "canonical"
+  }
+}

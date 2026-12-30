@@ -1,0 +1,13 @@
+{
+  "id": "5eb5322c-4a5d-49a6-8d94-197a6c72b9f6",
+  "type": "marriage",
+  "from": "9ba183e9-817e-48ae-86f3-afb247113cc8",
+  "to": "ac1d0067-7a57-40a5-ab77-c2b7f99b485d",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 3021
+    },
+    "source": "https://tolkiengateway.net/wiki/Loth%C3%ADriel"
+  }
+}
