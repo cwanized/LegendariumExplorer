@@ -70,6 +70,30 @@ async function findCanonicalNode(page: import('@playwright/test').Page, name: st
   }, name)
 }
 
+test('shares descendant space only with unpaired siblings without children', () => {
+  function gap(extra: 'none' | 'child' | 'partner') {
+    const edges = [['root', 'a'], ['root', 'b'], ['a', 'c'], ['a', 'd'], ['a', 'e']]
+    if (extra === 'child') edges.push(['b', 'f'])
+    const houseDefinitions = { version: 1, houses: [] }
+    const validation = validateDataset({
+      persons: [...new Set([...edges.flat(), 'partner'])].map((id) => ({ id, name: id, birth: null, death: null })),
+      relations: [
+        ...edges.map(([from, to]) => ({ from, to, id: `${from}-${to}`, type: 'biological_parent' as const })),
+        ...(extra === 'partner' ? [{ id: 'pair', from: 'b', to: 'partner', type: 'marriage' as const }] : []),
+      ],
+      houseDefinitions, events: [], manifest: { scenarios: [] },
+    })
+    const { nodes } = buildModeR3CLayout(validation, houseDefinitions)
+    const a = nodes.get('a')!
+    const b = nodes.get('b')!
+    expect(nodes.get('root')!.x).toBeCloseTo((a.x + b.x) / 2)
+    return b.x - a.x - a.width
+  }
+  expect(gap('none')).toBeCloseTo(44)
+  expect(gap('child')).toBeGreaterThan(44)
+  expect(gap('partner')).toBeGreaterThan(44)
+})
+
 test('places an ancestor gap as one parent step without changing the relation type', () => {
   function build(type: 'ancestor' | 'biological_parent') {
     const houseDefinitions = { version: 1, houses: [] }
@@ -362,6 +386,16 @@ test.describe('Mode R3C smoke', () => {
     const hareth = await findCanonicalNode(page, 'Hareth')
     for (const name of ['Haldir', 'Hundar', 'Hiril']) {
       expect((await findCanonicalNode(page, name))!.x).toBeGreaterThan(hareth!.x)
+    }
+  })
+
+  test('centres Elros above equally spaced children in birth order', async ({ page }) => {
+    const [parent, ...children] = await Promise.all(
+      ['Elros', 'Vardamir Nólimon', 'Tindómiel', 'Manwendil', 'Atanalcar'].map((name) => findCanonicalNode(page, name)),
+    )
+    for (const [index, child] of children.entries()) {
+      expect(child!.y).toBe(children[0]!.y)
+      expect(child!.x).toBeCloseTo(parent!.x + (index - 1.5) * child!.width * 1.25)
     }
   })
 

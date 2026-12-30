@@ -119,6 +119,7 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 
 ## Changelog
 
+- 2026-12-30: Elros’ Kinder per `metadata.order` in Geburtsreihenfolge sortiert: Vardamir, [Tindómiel](https://tolkiengateway.net/wiki/Tind%C3%B3miel), [Manwendil](https://tolkiengateway.net/wiki/Manwendil), [Atanalcar](https://tolkiengateway.net/wiki/Atanalcar). Unbekannte Geburtsjahre bleiben offen.
 - 2026-12-30: Phase 5 Review: 218 Personen, 284 Relationen. `houses[0]` bezeichnet den sichtbaren Zweig, nicht zwingend ein genealogisches Haus. Imladris für Elronds Familie, Númenor ab Elros, Andúnië ab Silmariën bis Amandil, Arnor ab Elendil bis Eärendur von Arnor, Gondor für Anárion, Arthedain von Amlaith bis Arvedui, Chieftains of the Dúnedain von Aranarth bis Aragorn II. Isildur und Anárion vorgezogen; Valandils Geburt auf 3430 Z. Z. korrigiert.
 - 2026-12-30: Phase 5: 14 Personen, 17 Elternrelationen, sechs Ehen und eine indirekte Abstammung ergänzt. [Tar-Aldarion](https://tolkiengateway.net/wiki/Tar-Aldarion) geboren 700 statt 736 Z.Z. Gesamt: 216 Personen, 282 Relationen.
 - 2026-12-30: Phase 4 Review: Andúnië wieder verbunden, 202 Personen und 258 Relationen.

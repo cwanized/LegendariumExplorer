@@ -2,12 +2,15 @@
 
 **Last Updated: 30 December 2026 (Phase 5 review: branch labels and Elendil's sons; source/variant work remains design only)**
 
-## Deferred R3C placement proposals (30 December 2026)
+## R3C sibling spacing (30 December 2026)
 
-Neither change is approved for implementation. Review separately in Simple and Illustrated before changing placement.
+For siblings with exactly one continuing branch and no spouses or co-parents in the row, R3C uses the measured tile width and normal gap between siblings. The complete descendant bounds remain reserved against other subtrees. Planning and placement use the same calculation. A second continuing branch or a partner restores the regular footprint-based spacing.
 
-1. **Sibling spacing — Elros.** The Phase 5 Simple baseline had gaps of 44, 44 and 1,946 px. Vardamir's descendants reserve space even beside siblings with no descendants. Consider per-generation occupied widths during planning instead of one bounding box per subtree. Preserve sibling order, centre the parent over the row and aim for the normal gap unless cards, projections or connectors need more space.
-2. **Nearby partner projections — Ar-Gimilzôr and Inzilbêth.** Their real cards were three rows apart. Inzilbêth's father was a great-grandson of Gimilzagar, so four steps are documented where `ancestor` currently occupies one. Consider spanning additional rows before placement to align real partners when the route is clear and the shared child branch fits. Suppress reciprocal projections only when both originals can serve as parents. Otherwise retain current projections. Do not infer generation counts from office succession or stretch every `ancestor` edge.
+Elros's children use `metadata.order` independently of placement: Vardamir, Tindómiel, Manwendil, Atanalcar. The three gaps measure 44 px in Simple and 80 px at Illustrated width 320.
+
+### Deferred: nearby partner projections — Ar-Gimilzôr and Inzilbêth
+
+Their real cards were three rows apart. Inzilbêth's father was a great-grandson of Gimilzagar, so four steps are documented where `ancestor` currently occupies one. Consider spanning additional rows before placement to align real partners when the route is clear and the shared child branch fits. Suppress reciprocal projections only when both originals can serve as parents. Otherwise retain current projections. Do not infer generation counts from office succession or stretch every `ancestor` edge.
 
 ## R3C Compact Parent Branches (30 December 2026)
 

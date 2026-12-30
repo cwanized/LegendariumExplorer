@@ -10,11 +10,9 @@ import { areBiologicalSiblings } from './familyRelationships'
 import type { R3CLayoutArtifacts, R3CFamilyPlacement, R3CVisibleParentSlot } from './types'
 import { measureR3CNodes, reserveR3CRows, type R3CNodeSizer } from './geometry'
 
-const TILE_WIDTH = 176
 const TILE_HEIGHT = 64
 const ROW_HEIGHT = 192
 const HOUSE_ANCHOR_COLUMN_WIDTH = 220
-const SIBLING_GAP = TILE_WIDTH * 0.25
 const PARTNER_GAP = 24
 const UNCONNECTED_STACK_GAP = TILE_HEIGHT * 0.25
 const OUTER_PADDING = 40
@@ -48,7 +46,6 @@ export function buildModeR3CLayout(
   const SIBLING_GAP = TILE_WIDTH * 0.25
   const COUSIN_GAP = TILE_WIDTH * 0.9
   const ROOT_GAP = TILE_WIDTH * 0.75
-  const siblingRow = (profiles: Footprint[]) => layoutSiblingRow(profiles, SIBLING_GAP)
   const orderedPersonIds = sortPersonIdsForR3(validation.persons.map((person) => person.id), validation.personById)
   const biologicalFamilies = buildBiologicalFamilies(validation)
   const branches = planCompactBranches(validation, biologicalFamilies)
@@ -95,6 +92,21 @@ export function buildModeR3CLayout(
     const owned = familiesByOwnerId.get(family.ownerId) ?? []
     owned.push(family)
     familiesByOwnerId.set(family.ownerId, owned)
+  }
+
+  const pairedIds = new Set(families.flatMap((family) => family.parentIds.length === 2 ? family.parentIds : []))
+  for (const relation of validation.validOverlayRelations) {
+    if (relation.type === 'marriage') {
+      pairedIds.add(relation.from)
+      pairedIds.add(relation.to)
+    }
+  }
+
+  function siblingRow(childIds: UUID[]) {
+    const compact = childIds.length > 1
+      && !childIds.some((id) => pairedIds.has(id))
+      && childIds.filter((id) => validation.childrenByParent.get(id)?.length).length === 1
+    return layoutSiblingRow(childIds.map(resolveFootprint), SIBLING_GAP, compact ? TILE_WIDTH : undefined)
   }
 
   const footprintCache = new Map<UUID, Footprint>()
@@ -164,8 +176,7 @@ export function buildModeR3CLayout(
       let familyAxisX = companionCenterOffset === null
         ? ownerCenterOffset
         : (ownerCenterOffset + companionCenterOffset) / 2
-      const childProfiles = family.childIds.map((childId) => resolveFootprint(childId))
-      const childBounds = siblingRow(childProfiles)
+      const childBounds = siblingRow(family.childIds)
 
       if (ownerIsProjection && familyIndex > 0) {
         const hasEarlierCousinContext = ownedFamilies
@@ -360,8 +371,7 @@ export function buildModeR3CLayout(
       const familyAxisX = slots.length === 2
         ? (slots[0].x + slots[0].width / 2 + slots[1].x + slots[1].width / 2) / 2
         : ownerNode.x + ownerNode.width / 2
-      const childProfiles = family.childIds.map((childId) => resolveFootprint(childId))
-      const childLayout = siblingRow(childProfiles)
+      const childLayout = siblingRow(family.childIds)
 
       family.childIds.forEach((childId, index) => {
         const childCenterX = familyAxisX + childLayout.centerOffsets[index]
@@ -637,7 +647,8 @@ export function transferModeR3CLayoutArtifacts(sourceLayout: LayoutResult, targe
 
 function layoutSiblingRow(
   profiles: Footprint[],
-  siblingGap: number = SIBLING_GAP,
+  siblingGap: number,
+  compactWidth?: number,
 ): SiblingRowLayout {
   if (profiles.length === 0) {
     return { left: 0, right: 0, centerOffsets: [] }
@@ -645,9 +656,9 @@ function layoutSiblingRow(
 
   const rawCenterOffsets = [0]
   for (let index = 1; index < profiles.length; index += 1) {
-    rawCenterOffsets.push(
-      rawCenterOffsets[index - 1] + profiles[index - 1].right + profiles[index].left + siblingGap,
-    )
+    // Only the sibling row can share space. Reserve the full descendant bounds below.
+    const span = compactWidth ?? (profiles[index - 1].right + profiles[index].left)
+    rawCenterOffsets.push(rawCenterOffsets[index - 1] + span + siblingGap)
   }
   const centerShift = (rawCenterOffsets[0] + rawCenterOffsets[rawCenterOffsets.length - 1]) / 2
   const centerOffsets = rawCenterOffsets.map((offset) => offset - centerShift)
