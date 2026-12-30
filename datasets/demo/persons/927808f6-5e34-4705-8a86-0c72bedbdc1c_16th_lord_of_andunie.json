@@ -3,9 +3,15 @@
   "name": "16th Lord of Andúnië",
   "gender": "male",
   "species": "Man",
-  "birth": { "era": "Second Age", "year": null },
+  "birth": {
+    "era": "Second Age",
+    "year": null
+  },
   "death": null,
-  "houses": ["Dunedain"],
+  "houses": [
+    "Andúnië",
+    "Dunedain"
+  ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",

@@ -15,17 +15,17 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 216 | 992 |
-| Relationen | 282 (242 Eltern, 2 Vorfahren, 36 Ehen, 2 Geschwister) | nur `parents` |
-| Eindeutig matchbar | 176 | |
-| Eltern identisch | 158 | |
+| Personen | 218 | 992 |
+| Relationen | 284 (244 Eltern, 2 Vorfahren, 36 Ehen, 2 Geschwister) | nur `parents` |
+| Eindeutig matchbar | 178 | |
+| Eltern identisch | 160 | |
 | Eltern abweichend | 18 | |
 | Lokal ohne Match | 14 | |
-| Online ohne lokal | 693 verschiedene normalisierte Namen | 77 direkt verwandte Personen |
+| Online ohne lokal | 691 verschiedene normalisierte Namen | 79 direkt verwandte Personen |
 
 ## Korrekt
 
-158 von 176 eindeutig gematchten Personen haben identische Eltern. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt.
+160 von 178 eindeutig gematchten Personen haben identische Eltern. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt.
 
 ## Todo-Liste
 
@@ -77,11 +77,12 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 - [x] D3 Ehen für C1–C8 erfasst. Zusätzlich die erzwungene Ehe von [Tar-Míriel](https://tolkiengateway.net/wiki/Tar-M%C3%ADriel) mit Ar-Pharazôn dokumentiert.
 - [ ] D4 Lokale Ehen ohne Online-Beleg prüfen: Elwë+Melian (nur Namensvariante?), Gildis+Hador, Beren Erchamion+Lúthien, Enel+Enelyë, Imin+Iminyë, Ilwen+Ingwë, Tata+Tatië (Letztere vier siehe B10).
 
-### E. Fehlende Personen (77 direkt verwandte, Auswahl)
+### E. Fehlende Personen (79 direkt verwandte, Auswahl)
 
 - [x] E1 Elros-Linie / Númenor: Manwendil, Atanalcar, Tindómiel, Isilmë, Mairen, Gimilzagar, Inzilbêth, Tar-Míriel, Almiel, Ailinel, Hallacar, Herucalmo, Almarian, Erendis.
 - [ ] E1 Folgeprüfung: Vëantur (Almarian), Beregar und Núneth (Erendis), Hallatan (Hallacar), Lindórië und der unbenannte Urenkel Gimilzagars ([Inzilbêth](https://tolkiengateway.net/wiki/Inzilb%C3%AAth)). Gimilzagar → Inzilbêth ist als `ancestor` erfasst, nicht als Vater. Für Herucalmo keinen Online-Platzhalter „?“ übernehmen.
-- [ ] E2 Elendil-Linie / Gondor + Arnor: Isildur, Anárion, Elendur, Fíriel (Ehe mit Arvedui, Mutter von Aranarth), Anardil, Cemendur, Aldamir, Ornendil, Minastan, Valacar, Telumehtar.
+- [x] E2 vorgezogen: Elendil → [Isildur](https://tolkiengateway.net/wiki/Isildur) → [Valandil](https://tolkiengateway.net/wiki/Valandil_(King_of_Arnor)) und Elendil → [Anárion](https://tolkiengateway.net/wiki/An%C3%A1rion).
+- [ ] E2 Elendil-Linie / Gondor + Arnor: Elendur, Aratan, Ciryon, Meneldil, Fíriel (Ehe mit Arvedui, Mutter von Aranarth), Anardil, Cemendur, Aldamir, Ornendil, Minastan, Valacar, Telumehtar.
 - [ ] E3 Rohan: Baldor, Eofor, Fastred, Folcred, Éowyn, Elboron.
 - [ ] E4 Erstes Zeitalter / Eldar: Orodreth, Eluréd, Elurín, Lalaith, Galathilion, Ingil.
 - [ ] E5 Haus Bëor / Hador / Haleth: Baranor, Belegor, Hirwen, Gilwen, Bregil, Hathol, Glóredhel, Gundor, Handir, Hunleth, Hundad, Beleth, Meleth.
@@ -118,6 +119,7 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 
 ## Changelog
 
+- 2026-12-30: Phase 5 Review: 218 Personen, 284 Relationen. `houses[0]` bezeichnet den sichtbaren Zweig, nicht zwingend ein genealogisches Haus. Imladris für Elronds Familie, Númenor ab Elros, Andúnië ab Silmariën bis Amandil, Arnor ab Elendil bis Eärendur von Arnor, Gondor für Anárion, Arthedain von Amlaith bis Arvedui, Chieftains of the Dúnedain von Aranarth bis Aragorn II. Isildur und Anárion vorgezogen; Valandils Geburt auf 3430 Z. Z. korrigiert.
 - 2026-12-30: Phase 5: 14 Personen, 17 Elternrelationen, sechs Ehen und eine indirekte Abstammung ergänzt. [Tar-Aldarion](https://tolkiengateway.net/wiki/Tar-Aldarion) geboren 700 statt 736 Z.Z. Gesamt: 216 Personen, 282 Relationen.
 - 2026-12-30: Phase 4 Review: Andúnië wieder verbunden, 202 Personen und 258 Relationen.
 - 2026-12-30: Phase 4: 16 Personen und 16 Elternrelationen ergänzt, acht Elternzuordnungen korrigiert und zwei unbelegte direkte Abstammungen in `_disabledData` archiviert. Geburtsjahre in den betroffenen Linien mit den Relationsdaten abgeglichen. 201 Personen, 255 Relationen; 19 statt 25 Abweichungen beim automatischen Elternvergleich.

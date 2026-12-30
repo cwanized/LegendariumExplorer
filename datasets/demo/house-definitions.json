@@ -122,6 +122,93 @@
         "enabled": true,
         "order": 110
       }
+    },
+    {
+      "id": "imladris",
+      "displayName": "Imladris",
+      "aliases": [
+        "Imladris"
+      ],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 120
+      }
+    },
+    {
+      "id": "numenor",
+      "displayName": "Númenor",
+      "aliases": [
+        "Númenor",
+        "Numenor"
+      ],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 130
+      }
+    },
+    {
+      "id": "andunie",
+      "displayName": "Andúnië",
+      "aliases": [
+        "Andúnië",
+        "Andunie"
+      ],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 140
+      }
+    },
+    {
+      "id": "arnor",
+      "displayName": "Arnor",
+      "aliases": [
+        "Arnor"
+      ],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 150
+      }
+    },
+    {
+      "id": "gondor",
+      "displayName": "Gondor",
+      "aliases": [
+        "Gondor"
+      ],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 160
+      }
+    },
+    {
+      "id": "arthedain",
+      "displayName": "Arthedain",
+      "aliases": [
+        "Arthedain"
+      ],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 170
+      }
+    },
+    {
+      "id": "chieftains-of-the-dunedain",
+      "displayName": "Chieftains of the Dúnedain",
+      "aliases": [
+        "Chieftains of the Dúnedain",
+        "Chieftains of the Dunedain"
+      ],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 180
+      }
     }
   ]
 }

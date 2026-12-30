@@ -1,6 +1,6 @@
 {
   "id": "d19f8ab1-491c-49ec-9ef0-593adda1ffbf",
-  "name": "Valandil (Lord of Andúnie)",
+  "name": "Valandil (Lord of Andúnië)",
   "gender": "male",
   "species": "Man",
   "birth": {
@@ -12,6 +12,7 @@
     "year": 2035
   },
   "houses": [
+    "Andúnië",
     "Dunedain"
   ],
   "sourceLinks": [

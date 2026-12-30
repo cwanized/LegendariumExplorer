@@ -1,12 +1,13 @@
 {
   "id": "40675780-390f-4088-b538-aa3a1e6b1c08",
   "type": "biological_parent",
-  "from": "f5289deb-17a0-4186-bd36-3a02a74cdf30",
+  "from": "a3b9ba5b-d77e-47c8-8a73-91859042460c",
   "to": "89ee1562-6fd9-4568-a32b-828f81700b96",
   "attributes": {
     "date": {
-      "era": "Third Age",
-      "year": 10
-    }
+      "era": "Second Age",
+      "year": 3430
+    },
+    "source": "https://tolkiengateway.net/wiki/Valandil_(King_of_Arnor)"
   }
 }
