@@ -5,7 +5,7 @@
   "species": "Man",
   "birth": {
     "era": "Second Age",
-    "year": 1970
+    "year": 2277
   },
   "death": null,
   "houses": [
@@ -14,7 +14,7 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Tar-Vanimeldë"
+      "url": "https://tolkiengateway.net/wiki/Tar-Vanimeld%C3%AB"
     }
   ],
   "metadata": {

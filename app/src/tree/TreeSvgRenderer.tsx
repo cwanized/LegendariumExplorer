@@ -45,6 +45,7 @@ export type TreeSvgRendererProps = {
 }
 
 export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMode, focusedPersonId, filteredOutNodeIds, highlightedEdgeIds, houseAnchors, debugData, debugOverlaysEnabled, cameraView, layout, lcaAnalysis, matchingNodeIds, panelId, selectionA, selectionB, selectedSet, shouldDimNode, shouldHideNode, startCanvasPan, modeDefinition, overlayEnabled, validation, svgRef, biologicalChildGroups, groupParentAnchorsByKey, r3ConnectorModelByKey, overlayRelations, spouseProjection, onOpenSpouseContinuation, onClearSelection, onNodeSelect }: TreeSvgRendererProps) {
+  const ancestorTargets = new Set(validation.validBiologicalRelations.filter((r) => r.type === 'ancestor').map((r) => r.to))
   const renderedProjectionBacklinkKeys = new Set<string>()
   const showR2HelperGrid = modeDefinition.id === 'modeR2'
   const helperGridMinX = cameraView.x - 800
@@ -248,6 +249,25 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
             ? parentCenters[0]
             : (Math.min(...parentCenters) + Math.max(...parentCenters)) / 2
         const isSingleChildGroup = group.childNodes.length === 1
+        function childSegment(childId: string, x1: number, y1: number, x2: number, y2: number, index = 0) {
+          const key = `${group.key}:${childId}:segment:${index}`
+          const style = {
+            stroke: highlighted ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-edge)',
+            strokeWidth: highlighted ? 3.6 : 2.2,
+            strokeOpacity: faded ? 0.22 : 0.92,
+          }
+          // R3C splits the drop at the card approach. Mark only the initial descent.
+          if (index !== 0 || !ancestorTargets.has(childId) || x1 !== x2 || y1 === y2) {
+            return <line key={key} x1={x1} y1={y1} x2={x2} y2={y2} {...style} />
+          }
+          const mid = (y1 + y2) / 2
+          const step = Math.sign(y2 - y1) * Math.min(5, Math.abs(y2 - y1) / 6)
+          const dx = Math.abs(step)
+          return (
+            <path key={key} data-ancestor-to={childId} {...style} fill="none" strokeLinejoin="round"
+              d={`M ${x1} ${y1} V ${mid - 2 * step} l ${dx} ${step} l ${-2 * dx} ${2 * step} l ${dx} ${step} V ${y2}`} />
+          )
+        }
 
         return (
           <g key={group.key}>
@@ -359,18 +379,8 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
                   )}
                   {connectorModel.childConnectors.map((childConnector) => (
                     <g key={`${group.key}:${childConnector.childId}:child`}>
-                      {childConnector.segments.map((segment, index) => (
-                        <line
-                          key={`${group.key}:${childConnector.childId}:segment:${index}`}
-                          x1={segment.x1}
-                          y1={segment.y1}
-                          x2={segment.x2}
-                          y2={segment.y2}
-                          stroke={highlighted ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-edge)'}
-                          strokeWidth={highlighted ? 3.6 : 2.2}
-                          strokeOpacity={faded ? 0.22 : 0.92}
-                        />
-                      ))}
+                      {childConnector.segments.map(({ x1, y1, x2, y2 }, index) =>
+                        childSegment(childConnector.childId, x1, y1, x2, y2, index))}
                     </g>
                   ))}
                 </>
@@ -385,12 +395,12 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
                     const childCenterX = node.x + node.width / 2
                     const childTopY = node.y
                     if (group.childNodes.length > 1) {
-                      return <line key={`${group.key}:${node.id}:child`} x1={childCenterX} y1={group.siblingY} x2={childCenterX} y2={childTopY} stroke={highlighted ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-edge)'} strokeWidth={highlighted ? 3.6 : 2.2} strokeOpacity={faded ? 0.22 : 0.92} />
+                      return childSegment(node.id, childCenterX, group.siblingY, childCenterX, childTopY)
                     }
 
                     return (
                       <g key={`${group.key}:${node.id}:child`}>
-                        <line x1={renderedJunctionX} y1={group.junctionY} x2={renderedJunctionX} y2={childTopY} stroke={highlighted ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-edge)'} strokeWidth={highlighted ? 3.6 : 2.2} strokeOpacity={faded ? 0.22 : 0.92} />
+                        {childSegment(node.id, renderedJunctionX, group.junctionY, renderedJunctionX, childTopY)}
                         {Math.abs(childCenterX - renderedJunctionX) <= 0.5 ? null : (
                           <line x1={renderedJunctionX} y1={childTopY} x2={childCenterX} y2={childTopY} stroke={highlighted ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-edge)'} strokeWidth={highlighted ? 3.6 : 2.2} strokeOpacity={faded ? 0.22 : 0.92} />
                         )}

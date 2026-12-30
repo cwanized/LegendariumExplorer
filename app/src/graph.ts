@@ -58,6 +58,7 @@ export type Person = {
 
 export type RelationType =
   | 'biological_parent'
+  | 'ancestor'
   | 'marriage'
   | 'mentor'
   | 'step_parent'
@@ -75,6 +76,11 @@ export type Relation = {
       continuationOwner?: 'from' | 'to'
     }
   }
+}
+
+// An ancestry gap occupies one layout step without asserting direct parentage.
+export function isLayoutParent(relation: Relation): boolean {
+  return relation.type === 'biological_parent' || relation.type === 'ancestor'
 }
 
 export type EventRecord = {
@@ -265,7 +271,7 @@ export function validateDataset(dataset: LoadedDataset): ValidationResult {
       continue
     }
 
-    if (relation.type === 'biological_parent' && relation.from === relation.to) {
+    if (isLayoutParent(relation) && relation.from === relation.to) {
       ignoredRelations.push({ relationId: relation.id, reason: 'self_parent' })
       warnings.push({
         code: 'self_parent',
@@ -277,7 +283,7 @@ export function validateDataset(dataset: LoadedDataset): ValidationResult {
       continue
     }
 
-    if (relation.type === 'biological_parent') {
+    if (isLayoutParent(relation)) {
       biologicalCandidates.push(relation)
       continue
     }
@@ -300,7 +306,7 @@ export function validateDataset(dataset: LoadedDataset): ValidationResult {
       overParentChildren.add(childId)
       warnings.push({
         code: 'over_parent',
-        message: `Person ${childId} has more than two biological parents; all such layout edges were ignored.`,
+        message: `Person ${childId} has more than two incoming ancestry edges; all such layout edges were ignored.`,
         personId: childId,
         relatedIds: relationsForChild.map((relation) => relation.id),
       })

@@ -5,7 +5,7 @@
   "species": "Man",
   "birth": {
     "era": "Third Age",
-    "year": 1810
+    "year": 2820
   },
   "death": null,
   "houses": [
@@ -14,7 +14,7 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Arador"
+      "url": "https://tolkiengateway.net/wiki/Arador"
     }
   ],
   "metadata": {

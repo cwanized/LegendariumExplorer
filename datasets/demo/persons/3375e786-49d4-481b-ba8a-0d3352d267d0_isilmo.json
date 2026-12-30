@@ -1,0 +1,24 @@
+{
+  "id": "3375e786-49d4-481b-ba8a-0d3352d267d0",
+  "name": "Isilmo",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Isilmo"
+    }
+  ],
+  "metadata": {
+    "description": "Younger brother of Queen Tar-Telperiën and father of her successor Tar-Minastir.",
+    "canonicity": "canonical"
+  }
+}

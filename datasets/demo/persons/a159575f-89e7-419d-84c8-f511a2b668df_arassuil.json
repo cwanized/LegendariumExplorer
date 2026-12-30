@@ -1,0 +1,27 @@
+{
+  "id": "a159575f-89e7-419d-84c8-f511a2b668df",
+  "name": "Arassuil",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2628
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2784
+  },
+  "houses": [
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Arassuil"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Arahad II and eleventh Chieftain of the Dúnedain of the North.",
+    "canonicity": "canonical"
+  }
+}

@@ -5,7 +5,7 @@
   "species": "Man",
   "birth": {
     "era": "Second Age",
-    "year": 1370
+    "year": 1474
   },
   "death": null,
   "houses": [
@@ -14,7 +14,7 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Tar-Minastir"
+      "url": "https://tolkiengateway.net/wiki/Tar-Minastir"
     }
   ],
   "metadata": {

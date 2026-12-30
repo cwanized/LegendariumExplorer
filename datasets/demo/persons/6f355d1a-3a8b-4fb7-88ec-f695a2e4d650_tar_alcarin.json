@@ -5,7 +5,7 @@
   "species": "Man",
   "birth": {
     "era": "Second Age",
-    "year": 2090
+    "year": 2406
   },
   "death": null,
   "houses": [
@@ -14,7 +14,7 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Tar-Alcarin"
+      "url": "https://tolkiengateway.net/wiki/Tar-Alcarin"
     }
   ],
   "metadata": {

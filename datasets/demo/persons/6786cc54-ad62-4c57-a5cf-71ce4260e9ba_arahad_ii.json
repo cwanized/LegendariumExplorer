@@ -1,0 +1,27 @@
+{
+  "id": "6786cc54-ad62-4c57-a5cf-71ce4260e9ba",
+  "name": "Arahad II",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2563
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2719
+  },
+  "houses": [
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Arahad_II"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Aravorn and tenth Chieftain of the Dúnedain of the North.",
+    "canonicity": "canonical"
+  }
+}

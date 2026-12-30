@@ -1,0 +1,27 @@
+{
+  "id": "d362fe6e-a917-4363-b8fa-9f8ba4f5d11e",
+  "name": "Aranuir",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2084
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2247
+  },
+  "houses": [
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Aranuir"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Arahael and third Chieftain of the Dúnedain of the North.",
+    "canonicity": "canonical"
+  }
+}

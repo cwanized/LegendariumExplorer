@@ -1,4 +1,4 @@
-import { comparePersonsForLayout } from '../graph'
+import { comparePersonsForLayout, isLayoutParent } from '../graph'
 import type {
   HouseDefinition,
   HouseDefinitions,
@@ -875,7 +875,7 @@ function harmonizeMarriageRows(validation: ValidationResult, rowByPersonId: Map<
 
 function enforceBiologicalRowOrder(validation: ValidationResult, rowByPersonId: Map<UUID, number>): void {
   const biologicalRelations = validation.validBiologicalRelations
-    .filter((relation) => relation.type === 'biological_parent')
+    .filter(isLayoutParent)
 
   for (let pass = 0; pass < 6; pass += 1) {
     let changed = false

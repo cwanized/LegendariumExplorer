@@ -5,7 +5,7 @@
   "species": "Man",
   "birth": {
     "era": "Second Age",
-    "year": 2810
+    "year": 3035
   },
   "death": null,
   "houses": [
@@ -14,7 +14,7 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Tar-Palantir"
+      "url": "https://tolkiengateway.net/wiki/Tar-Palantir"
     }
   ],
   "metadata": {

@@ -1,0 +1,13 @@
+{
+  "id": "39ee571e-868d-4840-88b1-789582789ec0",
+  "type": "biological_parent",
+  "from": "9bf60759-47f4-4aaa-b21b-389c9c788c63",
+  "to": "7277645e-b9b2-4575-a418-baefde28ffb2",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 3044
+    },
+    "source": "https://tolkiengateway.net/wiki/Gimilkh%C3%A2d"
+  }
+}

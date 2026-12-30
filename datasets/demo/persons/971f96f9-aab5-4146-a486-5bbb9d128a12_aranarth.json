@@ -1,0 +1,27 @@
+{
+  "id": "971f96f9-aab5-4146-a486-5bbb9d128a12",
+  "name": "Aranarth",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1938
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2106
+  },
+  "houses": [
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Aranarth"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Arvedui and first Chieftain of the Dúnedain of the North.",
+    "canonicity": "canonical"
+  }
+}

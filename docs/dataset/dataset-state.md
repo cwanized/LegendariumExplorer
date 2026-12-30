@@ -15,17 +15,17 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 185 | 992 |
-| Relationen | 241 (209 Eltern, 30 Ehen, 2 Geschwister) | nur `parents` |
-| Eindeutig matchbar | 147 | |
-| Eltern identisch | 122 | |
-| Eltern abweichend | 25 | |
-| Lokal ohne Match | 13 | |
-| Online ohne lokal | 723 verschiedene normalisierte Namen | 84 direkt verwandte Personen |
+| Personen | 202 | 992 |
+| Relationen | 258 (225 Eltern, 1 Vorfahr, 30 Ehen, 2 Geschwister) | nur `parents` |
+| Eindeutig matchbar | 162 | |
+| Eltern identisch | 143 | |
+| Eltern abweichend | 19 | |
+| Lokal ohne Match | 14 | |
+| Online ohne lokal | 707 verschiedene normalisierte Namen | 84 direkt verwandte Personen |
 
 ## Korrekt
 
-122 von 147 eindeutig gematchten Personen haben identische Eltern. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt.
+143 von 162 eindeutig gematchten Personen haben identische Eltern. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt.
 
 ## Todo-Liste
 
@@ -39,19 +39,22 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 - [x] A3b „Beren (the Elder)“ und die Relation Beor → Beren archiviert. Die Beschreibung nennt abweichend Boron als Vater und wiederholt die Rolle des Grossvaters aus A3.
 - [x] A4 Haleth (Haladin/Rohan), Valandil (Andúnië/Arnor) und Eärendur (Andúnië/Arnor) getrennt. Je eine unverbundene Kopie von Eärendur und Númendil aus Andúnië archiviert.
 - [x] A5 Celebrindor und Vardamir Nólimon korrigiert. [Lalwen](https://tolkiengateway.net/wiki/Lalwen) ist Írimë, [Ilwen](https://tolkiengateway.net/wiki/Ilwen) Ingwës Frau. [Nurwë](https://tolkiengateway.net/wiki/Nurw%C3%AB) ist als Avari-Anführer belegt, seine lokale Abstammung bleibt mit B10 zu prüfen.
-- [ ] Phase 4: Andúnië-Generationen prüfen. [Eärendur](https://tolkiengateway.net/wiki/E%C3%A4rendur_(Lord_of_And%C3%BAni%C3%AB)) ist der 15. Herr, [Númendil](https://tolkiengateway.net/wiki/N%C3%BAmendil) der 17. und sein Enkel. Direkte Elternkanten und Lebensdaten der Linie nicht als gesichert behandeln.
+- [x] Andúnië: [Eärendur](https://tolkiengateway.net/wiki/E%C3%A4rendur_(Lord_of_And%C3%BAni%C3%AB)) ist der 15. Herr, [Númendil](https://tolkiengateway.net/wiki/N%C3%BAmendil) der 17. und sein Enkel. Valandil → Eärendur und Eärendur → Númendil archiviert, keine erfundenen Zwischengenerationen.
+- [x] Phase 4 Review: Valandil → Eärendur als `ancestor` (belegte Abstammung, direkte Elternfolge unbekannt). Platzierung und Linienführung wie `biological_parent`, aber keine direkte Elternschaft im Datenvergleich. Eärendur → [16. Herr von Andúnië](https://tolkiengateway.net/wiki/N%C3%BAmendil#Genealogy) → Númendil als direkte Elternfolge.
+- `ancestor`: Ein kleiner Zickzack im senkrechten Linienabschnitt markiert übersprungene Generationen. Die Kartenpositionen bleiben unverändert.
+- [ ] Andúnië: Lebensdaten separat prüfen.
 
 ### B. Falsche / abweichende Eltern
 
-- [ ] B1 Tar-Minastir: lokal Tar-Telperiën, online Isilmo.
-- [ ] B2 Ar-Adûnakhôr: lokal Tar-Calmacil, online Tar-Ardamin.
-- [ ] B3 Ar-Pharazôn: lokal Ar-Gimilzôr, online Gimilkhâd.
-- [ ] B4 Boron: lokal Beor, online Baran. Bregor: lokal Baran, online Boromir (Generationenkette Haus Bëor prüfen).
+- [x] B1 Tar-Súrion → Isilmo → Tar-Minastir. Tar-Telperiën ist seine Tante.
+- [x] B2 Tar-Calmacil → Tar-Ardamin → Ar-Adûnakhôr.
+- [x] B3 Ar-Gimilzôr → Gimilkhâd → Ar-Pharazôn. Inzilbêth für beide Söhne in Phase 5 ergänzen.
+- [x] B4 Bëor → Baran → Boron → Boromir (Lord of Ladros) → Bregor.
 - [x] B5 Malvegil: Vater Celebrindor, Namenskorrektur genügt.
-- [ ] B6 Arathorn I: lokal Araphant, online Arassuil.
-- [ ] B7 Galathil: lokal Elmo, online Galadhon.
+- [x] B6 Zwischen Araphant und Arathorn I sind Arvedui und alle elf [Häuptlinge bis Arassuil](https://tolkiengateway.net/wiki/Chieftains_of_the_D%C3%BAnedain) ergänzt.
+- [x] B7 Galathil und Celeborn sind Söhne von Galadhon, Enkel von Elmo.
 - [x] B8 Tar-Amandil: Vater Vardamir Nólimon, Namenskorrektur genügt.
-- [ ] B9 Hild: lokal Helm Hammerhand, online Gram.
+- [x] B9 Hild ist Tochter von Gram und Schwester von Helm Hammerhand.
 - [ ] B10 Finwë (lokal Tata+Tatië), Olwë (Enel+Enelyë), Ingwë (Imin+Iminyë), Ingwion (Ingwë+Ilwen): online keine/andere Eltern. Entscheidung `[?]`: Elfen-Urahnen als bewusste Ergänzung behalten und als `noncanon` markieren, oder entfernen. Imin online: Elf, noncanon, ohne Relationen.
 - [ ] B11 Lúthien: lokal Half-elf, online Elf (Tolkien: Elfe/Maia-Mutter → fachlich prüfen). Melian Maia↔Ainur nur Label-Unterschied (kein Fix nötig).
 - [ ] B12 [Indis](https://tolkiengateway.net/wiki/Indis#Other_versions_of_the_legendarium) als Canonicity-Testfall: Im Core bleiben ihre Eltern bewusst offen. Die Zugehörigkeit zu den Minyar/Vanyar belegt keine direkte Abstammung. Für Replace und Compare prüfen, dass die unterschiedlichen Verwandtschaftsverhältnisse zu Ingwë nur im jeweiligen Quellenkontext erscheinen und nicht vermischt werden.
@@ -76,11 +79,11 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 
 ### E. Fehlende Personen (84 direkt verwandte, Auswahl)
 
-- [ ] E1 Elros-Linie / Númenor: Manwendil, Atanalcar, Tindómiel, Isilmë, Isilmo, Mairen, Tar-Ardamin, Gimilzagar, Inzilbêth, Gimilkhâd, Tar-Míriel, Almiel, Ailinel, Hallacar, Herucalmo, Almarian, Erendis.
-- [ ] E2 Elendil-Linie / Gondor + Arnor: Isildur, Anárion, Elendur, Arvedui, Arassuil, Anardil, Cemendur, Aldamir, Ornendil, Minastan, Valacar, Telumehtar.
+- [ ] E1 Elros-Linie / Númenor: Manwendil, Atanalcar, Tindómiel, Isilmë, Mairen, Gimilzagar, Inzilbêth, Tar-Míriel, Almiel, Ailinel, Hallacar, Herucalmo, Almarian, Erendis.
+- [ ] E2 Elendil-Linie / Gondor + Arnor: Isildur, Anárion, Elendur, Fíriel (Ehe mit Arvedui, Mutter von Aranarth), Anardil, Cemendur, Aldamir, Ornendil, Minastan, Valacar, Telumehtar.
 - [ ] E3 Rohan: Baldor, Eofor, Fastred, Folcred, Éowyn, Elboron.
 - [ ] E4 Erstes Zeitalter / Eldar: Orodreth, Eluréd, Elurín, Lalaith, Galathilion, Ingil.
-- [ ] E5 Haus Bëor / Hador / Haleth: Boromir, Baranor, Belegor, Hirwen, Gilwen, Bregil, Hathol, Glóredhel, Gundor, Handir, Hunleth, Hundad, Beleth, Meleth.
+- [ ] E5 Haus Bëor / Hador / Haleth: Baranor, Belegor, Hirwen, Gilwen, Bregil, Hathol, Glóredhel, Gundor, Handir, Hunleth, Hundad, Beleth, Meleth.
 - [ ] E6 Gondor-Truchsessen u. a.: Ecthelion II, Túrin I/II, Denethor I, Belecthor I, Beregond, Egalmoth, Pelendur, Caliondo, Vidumavi.
 - [ ] E7 Übrige Online-Namen: Scope entscheiden `[?]` (Demo klein halten vs. Vollimport; Hobbits, Zwerge, Orks usw. nicht Teil von „demo“?).
 - [ ] E8 Canon-Handling `[?]`: Online markiert `noncanon`, `fanfiction`, `nonconsistent`. Vor Import Mapping auf `metadata.canonicity` festlegen (Thorondur, Aldarion, Eldathorn, Forodacil sind online fanfiction).
@@ -114,6 +117,8 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 
 ## Changelog
 
+- 2026-12-30: Phase 4 Review: Andúnië wieder verbunden, 202 Personen und 258 Relationen.
+- 2026-12-30: Phase 4: 16 Personen und 16 Elternrelationen ergänzt, acht Elternzuordnungen korrigiert und zwei unbelegte direkte Abstammungen in `_disabledData` archiviert. Geburtsjahre in den betroffenen Linien mit den Relationsdaten abgeglichen. 201 Personen, 255 Relationen; 19 statt 25 Abweichungen beim automatischen Elternvergleich.
 - 2026-12-30: Phase 3, Nachtrag: „Beren (the Elder)“ samt seiner einzigen Elternrelation nach `_disabledData` verschoben. Beide belegten Beren und der lokale Maidros bleiben aktiv.
 - 2026-12-30: Phase 3: Namen und Identitäten abgeglichen, keine Relation geändert. In `_disabledData` archiviert: Númendil `9963eb23…` (aktiv `5c25ed30…`) und Eärendur `b4e3ca74…` (aktiv `96e5fbf0…`). Bei Írimë bleibt die bestehende nicht UUID-konforme ID erhalten. Lebensdaten sind nicht Teil dieses Abgleichs.
 - 2026-12-30: Phase 2 (C2–C4, C6, D2, teilweise D3): sieben Personen, zwölf Elternrelationen und fünf belegte Ehen ergänzt. [Éomers Geburt](https://tolkiengateway.net/wiki/%C3%89omer) auf 2991 D.Z. korrigiert; 2989 war das [Hochzeitsjahr seiner Eltern](https://tolkiengateway.net/wiki/Th%C3%A9odwyn). Das Schema akzeptiert `marriage`. Alle neuen Einträge sind schemakonform; 44 ältere Relationen enthalten IDs ausserhalb des UUID-Formats. Preview4: 188 Personenkarten ohne Überlappungen.

@@ -1,0 +1,27 @@
+{
+  "id": "98df1ba1-e385-4ec8-9b82-2c1a17203323",
+  "name": "Aravir",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2156
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2319
+  },
+  "houses": [
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Aravir"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Aranuir and fourth Chieftain of the Dúnedain of the North.",
+    "canonicity": "canonical"
+  }
+}

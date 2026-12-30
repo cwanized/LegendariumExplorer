@@ -70,6 +70,25 @@ async function findCanonicalNode(page: import('@playwright/test').Page, name: st
   }, name)
 }
 
+test('places an ancestor gap as one parent step without changing the relation type', () => {
+  function build(type: 'ancestor' | 'biological_parent') {
+    const houseDefinitions = { version: 1, houses: [] }
+    const validation = validateDataset({
+      persons: ['a', 'b', 'c'].map((id) => ({ id, name: id, birth: null, death: null })),
+      relations: [
+        { id: 'ab', type, from: 'a', to: 'b' },
+        { id: 'bc', type: 'biological_parent', from: 'b', to: 'c' },
+      ],
+      houseDefinitions, events: [], manifest: { scenarios: [] },
+    })
+    expect(validation.validBiologicalRelations.find((r) => r.id === 'ab')?.type).toBe(type)
+    const { nodes } = buildModeR3CLayout(validation, houseDefinitions)
+    expect(nodes.get('a')!.y).toBeLessThan(nodes.get('b')!.y)
+    return ['a', 'b', 'c'].map((id) => [nodes.get(id)!.x, nodes.get(id)!.y])
+  }
+  expect(build('ancestor')).toEqual(build('biological_parent'))
+})
+
 test('docks a short lineage but restores both projections for a sibling or a tie', () => {
   function build(extra: 'none' | 'sibling' | 'tie') {
     const edges = [['parent', 'host'], ['left', 'partner'], ['right', 'partner'], ['host', 'child'], ['partner', 'child']]
@@ -105,6 +124,24 @@ test('docks a short lineage but restores both projections for a sibling or a tie
 test.describe('Mode R3C smoke', () => {
   test.beforeEach(async ({ page }) => {
     await gotoR3C(page)
+  })
+
+  test('marks the ancestor gap with a small zigzag ending at Eärendur', async ({ page }) => {
+    const gap = page.locator('svg.workspace-graph path[data-ancestor-to]')
+    await expect(gap).toHaveCount(1)
+    const points = await gap.evaluate((element) => {
+      const path = element as SVGPathElement
+      const card = document.querySelector<SVGRectElement>(`g[data-person-id="${path.dataset.ancestorTo}"] rect[rx="18"]`)!.getBBox()
+      const box = path.getBBox()
+      const end = path.getPointAtLength(path.getTotalLength())
+      const tail = path.parentElement!.lastElementChild!
+      const bottom = tail === path ? end.y : Number(tail.getAttribute('y2'))
+      return { left: end.x - box.x, right: box.x + box.width - end.x, offset: bottom - card.y }
+    })
+    expect(points.left).toBeGreaterThan(0)
+    expect(points.right).toBeCloseTo(points.left)
+    expect(points.left).toBeLessThanOrEqual(6)
+    expect(points.offset).toBeCloseTo(0)
   })
 
   test('renders as an independently selectable mode', async ({ page }) => {

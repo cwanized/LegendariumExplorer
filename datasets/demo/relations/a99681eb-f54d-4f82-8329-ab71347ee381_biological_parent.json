@@ -1,0 +1,13 @@
+{
+  "id": "a99681eb-f54d-4f82-8329-ab71347ee381",
+  "type": "biological_parent",
+  "from": "7b9fc0a0-6629-4ad3-a804-66fc0c73e87e",
+  "to": "971f96f9-aab5-4146-a486-5bbb9d128a12",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 1938
+    },
+    "source": "https://tolkiengateway.net/wiki/Aranarth"
+  }
+}

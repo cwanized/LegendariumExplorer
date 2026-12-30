@@ -1,0 +1,27 @@
+{
+  "id": "7277645e-b9b2-4575-a418-baefde28ffb2",
+  "name": "Gimilkhâd",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 3044
+  },
+  "death": {
+    "era": "Second Age",
+    "year": 3243
+  },
+  "houses": [
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Gimilkh%C3%A2d"
+    }
+  ],
+  "metadata": {
+    "description": "Younger son of Ar-Gimilzôr and Inzilbêth, brother of Tar-Palantir and father of Ar-Pharazôn.",
+    "canonicity": "canonical"
+  }
+}

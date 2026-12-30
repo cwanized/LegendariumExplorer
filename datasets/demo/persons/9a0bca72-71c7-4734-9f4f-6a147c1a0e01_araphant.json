@@ -5,7 +5,7 @@
   "species": "Man",
   "birth": {
     "era": "Third Age",
-    "year": 1570
+    "year": 1789
   },
   "death": null,
   "houses": [
@@ -14,10 +14,10 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Araphant"
+      "url": "https://tolkiengateway.net/wiki/Araphant"
     }
   ],
   "metadata": {
-    "description": "Chieftain of the Dúnedain."
+    "description": "Fourteenth King of Arthedain and father of Arvedui."
   }
 }
