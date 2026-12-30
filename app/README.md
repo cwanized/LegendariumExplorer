@@ -32,9 +32,11 @@ The neutral [card model and native SVG renderer](src/tree/personTile/) use measu
 
 Original completed-card PNG references are preserved under `../docs/mocks/person-tile/`; existing Drawio references remain unchanged. Runtime illustrations are under [assets/person-tile/](src/assets/person-tile/).
 
-The lab remains isolated from workspace settings. Illustrated cards are now also integrated into the live R3C tree as the second visual checkpoint. Half-elf, Maia, and unknown species intentionally use a neutral symbol rather than guessed illustrations. Synthetic lab fixtures are not genealogy records.
+The lab remains isolated from workspace settings. Illustrated cards are also integrated into the live R3C tree. Half-elf, Maia, and unknown species intentionally use a neutral symbol rather than guessed illustrations. Synthetic lab fixtures are not genealogy records.
 
-## Illustrated Tree: Second Visual Checkpoint
+## Illustrated Tree
+
+The lab and integrated tree passed their user visual checkpoints on 30 December 2026. The agreed implementation is complete; future design refinements can use the hidden lab independently.
 
 In `/preview4`, open **Tools & diagnostics > Person tile design > Illustrated (R3C)**. Simple remains the default and reset choice. Preview4 persists the design under its own preferences key. Other layout modes explicitly use Simple and disable Illustrated selection; the preference is retained when returning to R3C.
 
@@ -100,5 +102,7 @@ The Preview4 suite measures all four neutral Page/Tree light-dark combinations a
 The person-tile cases additionally cover hidden routing, in-memory preference isolation, Tree-accent inheritance, explicit species/fallback mapping, embedded image decoding, content/font-dependent SVG bounds, mobile containment, and at least 4.5:1 text contrast against the actual watermark in the default Light/Dark fixtures. Custom palettes and every possible font/content combination are not an accessibility certification. A route-dispatch regression covers the legacy start and `/preview` surfaces.
 
 Integrated cases cover design persistence/reset and non-R3C restrictions, exact Simple geometry restoration, variable canonical/projected sizes and box collisions, off-centre zoom containment, selection/spouse continuation, font-driven rebuilds, and real exported portrait/symbol pixels. All-filtered PNG bounds and image deduplication are checked. The server-free R3C geometry config covers five focused sizing/endpoint/determinism/error cases without rebuilding Vite.
+
+Final hardening adds repeated real design-dropdown changes and a synthetic 1,023-person/1,022-relation binary tree. The latter has a 15-second Illustrated-switch budget and checks complete finite card geometry plus long-content text bounds, focused-card vertical containment, and page overflow at a 390 x 844 viewport. This is a bounded regression fixture, not a guarantee for all datasets or devices.
 
 Known build warnings about bundle size and Vite's future native config loader are independent of this GUI overhaul.

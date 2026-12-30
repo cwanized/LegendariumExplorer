@@ -1,6 +1,15 @@
 # Current State
 
-**Last Updated: 30 December 2026 (Illustrated tiles integrated in R3C; second visual checkpoint; source/variant work remains design only)**
+**Last Updated: 30 December 2026 (Illustrated R3C tiles visually accepted; final hardening complete; source/variant work remains design only)**
+
+## Person-tile Final Acceptance and Hardening (30 December 2026)
+
+- The user approved both visual checkpoints, including the integrated Illustrated tree. The agreed feature scope is complete: Preview4 Simple/Illustrated selection, hidden card lab, preserved mock references and transparent runtime assets, Tree-accent inheritance, optional measured R3C geometry, interactions, scene-aware camera behavior, and PNG exports. Further design cosmetics are deferred.
+- Final targeted review covered the Preview4 controller, neutral card model/renderer, preference normalization, and PNG cloning/export. No blocking integration defects were identified and no application-code changes were needed in this finishing pass. Preview3, other layout modes, datasets, and mock sources remain unchanged.
+- Two focused browser regressions were added to `app/tests/preview4-ui.spec.ts`. Repeated real dropdown changes must settle on complete Illustrated cards and restore exact Simple geometry without browser errors. A synthetic binary tree with 1,023 people and 1,022 biological-parent relations must render every Illustrated card, retain finite/content-dependent geometry, and switch designs within a 15-second test budget. Long name/description content must fit inside a focused card at a 390 x 844 viewport without page overflow or vertical clipping.
+- Both new cases passed against a fresh TypeScript/Vite production build. The large-tree design switch took 4,185 ms in the local headless run; this is one fixture measurement, not a general performance guarantee. Focused Oxlint and both architecture tests passed. The 22 earlier Preview4 cases, five geometry cases, and 16 cases each in R3C/R3B remain the previously verified unchanged application baseline; the Preview4 suite now contains 24 cases.
+- Remaining intentional limits: Illustrated is available only in R3C; live cards use a uniform configured width of 320 with variable measured heights; arbitrary per-person widths and additional designs are not implemented. Half-elf, Maia, missing, and unsupported species use the neutral fallback. Custom palettes/fonts are not accessibility-certified, and these fixtures do not prove general layout/connector correctness for every genealogy. Unrelated R3C continuation work below remains separate.
+- No new dependencies, commits, pushes, or deployments were made during this final pass. Only regression tests and directly related documentation were updated.
 
 ## Person-tile Second Visual Checkpoint (30 December 2026)
 
@@ -10,7 +19,7 @@
 - Tree font changes rebuild card sizes and placement; palette-only changes preserve coordinates. Asset-free species resolution/model measurement remains in the initial bundle; the Illustrated renderer and PNGs are lazy-loaded. The shared SVG renderer receives a neutral optional card-render callback, not a preview-version switch.
 - Fit and all-filtered PNG bounds include projected cards and House anchors. Illustrated zoom-out centres full-scene bounds at its limit after off-centre zoom; focused cards reserve enough height. Simple's existing zoom behavior is retained. PNG export embeds and deduplicates PNGs via SVG symbols and declares current viewport dimensions, preserving portrait/symbol pixels without repeated image payloads.
 - Verification: fresh TypeScript/Vite builds and focused Oxlint passed; both architecture tests passed. All 22 Preview4 browser tests passed, including four integrated cases. Five focused server-free R3C geometry tests passed. Existing R3C and R3B browser suites each passed all 16 tests. Tests verify variable canonical/projected sizes, deterministic layouts, exact connector endpoints, invalid/incompatible sizing errors, demo box collision freedom, exact Simple geometry restoration, preferences/reset/mode gating, keyboard/spouse behavior, font rebuilds, off-centre zoom containment, actual portrait/symbol pixels in current PNGs, and all-filtered export bounds. These tests do not prove every genealogy/layout or accessibility case.
-- Browser visual inspection includes the complete Illustrated demo tree (181 people, 21 projections), focused Galadriel/Celeborn family cards, and mixed Light page / Dark tree appearance. Stop for the user's second visual check: tree density, spacing, connection quality, search/selection, zoom and export. Design cosmetics remain deferred.
+- Browser visual inspection includes the complete Illustrated demo tree (181 people, 21 projections), focused Galadriel/Celeborn family cards, and mixed Light page / Dark tree appearance. The user subsequently approved this second checkpoint; final acceptance and hardening are recorded above. Design cosmetics remain deferred.
 
 ## Person-tile First Visual Checkpoint (30 December 2026)
 

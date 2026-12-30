@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
+import type { Person, Relation } from '../src/graph'
 
 const storageKey = 'legendarium.preview4.preferences.v1'
 const legacyStorageKey = 'legendarium.preview3.preferences.v1'
@@ -419,6 +420,96 @@ test('integrated Illustrated PNG export includes the species illustration and SV
   const nodes = await illustratedGeometry(page)
   expect(nodes.every((node) => node.x >= x && node.y >= y && node.x + node.width <= x + width && node.y + node.height <= y + height)).toBe(true)
   await expect(page.locator('.workspace-export-error')).toHaveCount(0)
+})
+
+test('rapid design changes settle on complete Illustrated cards and restore Simple geometry', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await gotoPreview4(page)
+  const baseline = await geometry(page)
+  await page.getByRole('button', { name: 'Tools & diagnostics', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: 'Tools & diagnostics', exact: true })
+  for (const design of ['Illustrated (R3C)', 'Simple', 'Illustrated (R3C)', 'Simple', 'Illustrated (R3C)']) {
+    await dialog.getByRole('combobox', { name: 'Person tile design', exact: true }).click()
+    await page.getByRole('option', { name: design, exact: true }).click()
+  }
+  await dialog.getByRole('button', { name: 'Close tools & diagnostics', exact: true }).click()
+  await expect(page.locator('g[data-person-id] [data-tile-design="illustrated"]')).toHaveCount(baseline.length)
+  const nodes = await illustratedGeometry(page)
+  expect(nodes.every((node) => node.width === 320 && node.height >= 180)).toBe(true)
+  await setTileDesign(page, 'Simple')
+  await expect.poll(() => geometry(page)).toEqual(baseline)
+  expect(errors).toEqual([])
+  await expect(page.getByRole('heading', { name: 'Preview4 could not start', exact: true })).toHaveCount(0)
+})
+
+test('a large Illustrated tree renders within budget and keeps long cards usable on mobile', async ({ page }) => {
+  test.setTimeout(90_000)
+  const count = 1023
+  const persons: Person[] = Array.from({ length: count }, (_, index) => ({
+    id: `final-person-${index}`,
+    name: index === 0 ? `Oversized fixture root ${'with an exceptionally long name '.repeat(12)}` : `Fixture person ${index}`,
+    species: ['Elf', 'Dwarf', 'Man', 'Hobbit', 'Orc', 'Maia'][index % 6],
+    gender: index % 2 === 0 ? 'male' : 'female',
+    birth: null,
+    death: null,
+    metadata: { description: index % 32 === 0 ? 'Long descriptive content to exercise measured wrapping. '.repeat(20) : '' },
+  }))
+  const relations: Relation[] = persons.slice(1).map((person, index) => ({
+    id: `final-relation-${index}`,
+    type: 'biological_parent',
+    from: persons[Math.floor(index / 2)].id,
+    to: person.id,
+  }))
+  const fixture = new Map<string, unknown>([
+    ['scenario-manifest.json', { scenarios: [] }],
+    ['house-definitions.json', { version: 1, houses: [] }],
+    ['persons/index.json', { items: persons.map((_, index) => `person-${index}.json`) }],
+    ['relations/index.json', { items: relations.map((_, index) => `relation-${index}.json`) }],
+    ['events/index.json', { items: [] }],
+  ])
+  persons.forEach((person, index) => fixture.set(`persons/person-${index}.json`, person))
+  relations.forEach((relation, index) => fixture.set(`relations/relation-${index}.json`, relation))
+  await page.route('**/datasets/demo/**', async (route) => {
+    const path = new URL(route.request().url()).pathname.split('/datasets/demo/')[1]
+    const payload = fixture.get(path)
+    if (payload === undefined) throw new Error(`Unexpected stress-fixture request: ${path}`)
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify(payload) })
+  })
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.goto('/preview4')
+  await expect(page.locator('g[data-person-id]')).toHaveCount(count, { timeout: 30_000 })
+  const start = Date.now()
+  await setTileDesign(page, 'Illustrated (R3C)')
+  await expect(page.locator('g[data-person-id] [data-tile-design="illustrated"]')).toHaveCount(count)
+  const illustratedMilliseconds = Date.now() - start
+  expect(illustratedMilliseconds).toBeLessThan(15_000)
+  console.info(`Illustrated stress fixture: ${count} people, ${relations.length} relations, design ready in ${illustratedMilliseconds} ms`)
+  const nodes = await illustratedGeometry(page)
+  expect(nodes.every((node) => Number.isFinite(node.x) && Number.isFinite(node.y) && node.width === 320 && node.height >= 180)).toBe(true)
+  expect(new Set(nodes.map((node) => node.height)).size).toBeGreaterThan(1)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Search people' }).fill('Oversized fixture root')
+  await page.locator('.workspace-result-main').filter({ has: page.locator('strong', { hasText: /^Oversized fixture root/ }) }).click()
+  const card = page.locator('[data-person-id="final-person-0"] [data-tile-design="illustrated"]')
+  const overflow = await card.evaluate((card) => {
+    const width = Number(card.getAttribute('data-tile-width'))
+    const height = Number(card.getAttribute('data-tile-height'))
+    return [...card.querySelectorAll('text')].filter((text) => {
+      const bounds = text.getBBox()
+      return bounds.x < 14 || bounds.y < 12 || bounds.x + bounds.width > width - 14 || bounds.y + bounds.height > height - 14
+    }).map((text) => text.textContent)
+  })
+  expect(overflow).toEqual([])
+  const viewport = (await page.locator('.workspace-graph').boundingBox())!
+  const bounds = (await card.boundingBox())!
+  expect(bounds.y).toBeGreaterThanOrEqual(viewport.y)
+  expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.y + viewport.height)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  expect(errors).toEqual([])
+  await expect(page.getByRole('heading', { name: 'Preview4 could not start', exact: true })).toHaveCount(0)
 })
 
 test('isolates preferences and leaves Preview3 as the existing comparison surface', async ({ page }) => {
