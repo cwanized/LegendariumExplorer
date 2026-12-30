@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import type { HouseDefinitions, ValidationResult } from '../src/graph'
+import { validateDataset, type HouseDefinitions, type ValidationResult } from '../src/graph'
 import { areBiologicalSiblings } from '../src/preview3/r3c/familyRelationships'
 import { buildModeR3CLayout, getModeR3CLayoutArtifacts } from '../src/preview3/r3c/placement'
 import type { BiologicalChildGroup } from '../src/preview3/treeCore'
@@ -69,6 +69,38 @@ async function findCanonicalNode(page: import('@playwright/test').Page, name: st
     return null
   }, name)
 }
+
+test('docks a short lineage but restores both projections for a sibling or a tie', () => {
+  function build(extra: 'none' | 'sibling' | 'tie') {
+    const edges = [['parent', 'host'], ['left', 'partner'], ['right', 'partner'], ['host', 'child'], ['partner', 'child']]
+    if (extra !== 'tie') edges.push(['ancestor', 'parent'])
+    if (extra === 'sibling') edges.push(['left', 'sibling'])
+    const houseDefinitions = { version: 1, houses: [] }
+    const validation = validateDataset({
+      persons: [...new Set(edges.flat())].map((id) => ({ id, name: id, birth: null, death: null })),
+      relations: [
+        ...edges.map(([from, to]) => ({ from, to, id: `${from}-${to}`, type: 'biological_parent' as const })),
+        { id: 'pair', type: 'marriage', from: 'partner', to: 'host' },
+        { id: 'parents', type: 'marriage', from: 'left', to: 'right' },
+      ],
+      houseDefinitions, events: [], manifest: { scenarios: [] },
+    })
+    const layout = buildModeR3CLayout(validation, houseDefinitions)
+    const artifacts = getModeR3CLayoutArtifacts(layout)!
+    return { nodes: layout.nodes, projections: [...artifacts.finalProjectionSlotsByContext.values()].map((slot) => slot.personId).sort() }
+  }
+  const { nodes, projections } = build('none')
+  expect(projections).toEqual([])
+  expect(nodes.get('partner')!.y).toBe(nodes.get('host')!.y)
+  expect(nodes.get('child')!.y).toBeGreaterThan(nodes.get('host')!.y)
+  for (const id of ['left', 'right']) {
+    const node = nodes.get(id)!
+    expect(node.y).toBe(nodes.get('parent')!.y)
+    expect(node.x + node.width).toBeLessThan(nodes.get('parent')!.x)
+  }
+  expect(build('sibling').projections).toEqual(['host', 'partner'])
+  expect(build('tie').projections).toEqual(['host', 'partner'])
+})
 
 test.describe('Mode R3C smoke', () => {
   test.beforeEach(async ({ page }) => {
@@ -272,6 +304,27 @@ test.describe('Mode R3C smoke', () => {
     }, galdor)
 
     expect(connectorState).toEqual({ verticalIngress: true, horizontalIngress: false })
+  })
+
+  test('keeps docked couples together and their parent connectors outside the host sibling bar', async ({ page }) => {
+    const projections = await page.locator('g[data-projection-context] text.preview3-svg-name').allTextContents()
+    for (const [partner, host, parent, hostParent] of [
+      ['Gilraen', 'Arathorn II', 'Dírhael', 'Arador'],
+      ['Nerdanel', 'Fëanor', 'Mahtan', 'Finwë'],
+      ['Galdor', 'Hareth', 'Hador', 'Halmir'],
+    ]) {
+      const [a, b, c, d] = await Promise.all([partner, host, parent, hostParent].map((name) => findCanonicalNode(page, name)))
+      expect(projections).not.toContain(partner)
+      expect(projections).not.toContain(host)
+      expect(a!.y).toBe(b!.y)
+      expect(a!.x + a!.width).toBeLessThan(b!.x)
+      expect(c!.y).toBe(d!.y)
+      expect(c!.y).toBeLessThan(a!.y)
+    }
+    const hareth = await findCanonicalNode(page, 'Hareth')
+    for (const name of ['Haldir', 'Hundar', 'Hiril']) {
+      expect((await findCanonicalNode(page, name))!.x).toBeGreaterThan(hareth!.x)
+    }
   })
 
   test('keeps biological siblings on one row without overlap', async ({ page }) => {

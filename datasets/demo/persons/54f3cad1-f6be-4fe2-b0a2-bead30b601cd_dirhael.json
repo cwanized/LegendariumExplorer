@@ -1,0 +1,24 @@
+{
+  "id": "54f3cad1-f6be-4fe2-b0a2-bead30b601cd",
+  "name": "Dírhael",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/D%C3%ADrhael"
+    }
+  ],
+  "metadata": {
+    "description": "A descendant of Aranarth and father of Gilraen. He initially opposed her marriage to Arathorn II.",
+    "canonicity": "canonical"
+  }
+}

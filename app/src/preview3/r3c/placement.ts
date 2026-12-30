@@ -5,6 +5,7 @@ import { sortPersonIdsForR3 } from '../r3/sorting'
 import { buildGenerationRows } from '../r3/generation'
 import type { R3FamilyGroup, R3HouseAnchorPlacement } from '../r3/types'
 import { buildR3CProjectionPlan } from './projections'
+import { planCompactBranches } from './compactBranches'
 import { areBiologicalSiblings } from './familyRelationships'
 import type { R3CLayoutArtifacts, R3CFamilyPlacement, R3CVisibleParentSlot } from './types'
 
@@ -31,6 +32,7 @@ type SiblingRowLayout = Footprint & {
 }
 
 type FamilyContextPlan = {
+  attachedRoot?: { id: UUID; centerOffset: number }
   ownerSlotX: number
   companionSlotX: number | null
   familyAxisX: number
@@ -43,7 +45,17 @@ export function buildModeR3CLayout(
   houseDefinitions: HouseDefinitions,
 ): LayoutResult {
   const orderedPersonIds = sortPersonIdsForR3(validation.persons.map((person) => person.id), validation.personById)
-  const families = buildBiologicalFamilies(validation).map((family) => {
+  const biologicalFamilies = buildBiologicalFamilies(validation)
+  const branches = planCompactBranches(validation, biologicalFamilies)
+  const byHost = new Map([...branches.values()].map((branch) => [branch.hostId, branch]))
+  const families = biologicalFamilies.map((group) => {
+    // Keep the partner outside the sibling bar; preserve all other siblings' order.
+    const host = group.childIds.find((id) => byHost.has(id))
+    const family = host && group.childIds[0] !== host
+      ? { ...group, childIds: [host, ...group.childIds.filter((id) => id !== host)] }
+      : group
+    const branch = branches.get(family.key)
+    if (branch) return { ...family, ownerId: branch.hostId }
     if (family.parentIds.length !== 2) {
       return family
     }
@@ -52,9 +64,18 @@ export function buildModeR3CLayout(
       ? { ...family, ownerId: lineageParents[0] }
       : family
   })
-  const projectionPlan = buildR3CProjectionPlan(validation, families)
+  const projectionPlan = buildR3CProjectionPlan(validation, families, branches)
   const houseLookup = createHouseLookup(houseDefinitions, validation.personById)
   const rowByPersonId = buildGenerationRows({ validation, orderedPersonIds, houseDefinitions, houseLookup })
+  const attachedRoots = new Set<UUID>()
+  for (const { hostId, partnerId, origin } of branches.values()) {
+    const row = rowByPersonId.get(hostId)!
+    rowByPersonId.set(partnerId, row)
+    for (const id of origin.parentIds) {
+      rowByPersonId.set(id, row - 1)
+      attachedRoots.add(id)
+    }
+  }
   const familiesByOwnerId = new Map<UUID, R3FamilyGroup[]>()
 
   for (const family of families) {
@@ -150,9 +171,21 @@ export function buildModeR3CLayout(
         familyAxisX += contextShift
       }
 
-      const contextMinX = Math.min(ownerSlotX, companionSlotX ?? ownerSlotX, familyAxisX - childBounds.left)
+      // Reserve the partner's parents beside the host's parents, before any root is placed.
+      const branch = byHost.get(family.childIds[0])
+      let attachedRoot: FamilyContextPlan['attachedRoot']
+      let leftEdge = Math.min(ownerSlotX, companionSlotX ?? ownerSlotX)
+      if (branch) {
+        const span = (branch.origin.parentIds.length - 1) * (TILE_WIDTH + PARTNER_GAP)
+        const partnerCenter = familyAxisX + childBounds.centerOffsets[0] - TILE_WIDTH - PARTNER_GAP
+        const axis = Math.min(partnerCenter, leftEdge - SIBLING_GAP - (span + TILE_WIDTH) / 2)
+        attachedRoot = { id: branch.origin.ownerId, centerOffset: axis + span / 2 }
+        leftEdge = axis - (span + TILE_WIDTH) / 2
+      }
+      const contextMinX = Math.min(leftEdge, familyAxisX - childBounds.left)
       const contextMaxX = Math.max(ownerSlotX + TILE_WIDTH, (companionSlotX ?? ownerSlotX) + TILE_WIDTH, familyAxisX + childBounds.right)
       contexts.set(family.key, {
+        attachedRoot,
         ownerSlotX,
         companionSlotX,
         familyAxisX,
@@ -229,7 +262,7 @@ export function buildModeR3CLayout(
     && (validation.childrenByParent.get(personId) ?? []).length === 0
     && !overlayConnectedPersonIds.has(personId)
   )))
-  const roots = rootIds.filter((rootId) => !attachedParentlessPartners.has(rootId) && !isolatedPersonIds.has(rootId))
+  const roots = rootIds.filter((rootId) => !attachedRoots.has(rootId) && !attachedParentlessPartners.has(rootId) && !isolatedPersonIds.has(rootId))
   const positionedNodes = new Map<UUID, PositionedNode>()
   const visibleParentSlotsByFamily = new Map<string, R3CVisibleParentSlot[]>()
   const marriageOnlySlotsByContext = new Map<string, R3CVisibleParentSlot>()
@@ -322,6 +355,9 @@ export function buildModeR3CLayout(
         const childCenterX = familyAxisX + childLayout.centerOffsets[index]
         placePerson(childId, childCenterX)
       })
+      if (context.attachedRoot) {
+        placePerson(context.attachedRoot.id, ownerNode.x + context.attachedRoot.centerOffset)
+      }
 
       const childRows = family.childIds.map((childId) => rowByPersonId.get(childId) ?? row + 1)
       familyPlacements.push({

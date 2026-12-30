@@ -1,0 +1,24 @@
+{
+  "id": "88d0def2-fd56-4f7d-bfc3-01f9341da211",
+  "name": "Anairë",
+  "gender": "female",
+  "species": "Elf",
+  "birth": {
+    "era": "Years of the Trees",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Noldor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Anair%C3%AB"
+    }
+  ],
+  "metadata": {
+    "description": "Wife of Fingolfin and mother of Fingon, Turgon, Aredhel and Argon. She remained in Aman when her family left.",
+    "canonicity": "canonical"
+  }
+}

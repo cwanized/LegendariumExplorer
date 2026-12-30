@@ -1,6 +1,25 @@
 # Current State
 
-**Last Updated: 29 December 2026 (Preview4 GUI overhaul; source/variant work remains design only)**
+**Last Updated: 30 December 2026 (R3C compact parent branches; dataset relationship policy)**
+
+## R3C Compact Parent Branches (30 December 2026)
+
+- [Compact branch planning](app/src/preview3/r3c/compactBranches.ts) runs on the validated graph before projection and placement. A couple with shared children may attach one partner and their one or two otherwise unconnected founder parents to the other partner's deeper or branching lineage. Ties, competing attachments on the same sibling row, additional partnerships and conflicting explicit continuation choices keep normal projections.
+- The host moves to the left edge of its sibling row, preserving the relative order of the remaining siblings. The partner's parents occupy reserved space one generation above the couple. Neither genealogy nor other layout modes change.
+- Phase 2 demo review: Gilraen with Arathorn II, Nerdanel with Fëanor, Galdor with Hareth. Preview4 showed 188 real cards and 23 projections (previously 29), with no overlapping cards. All 18 R3C smoke tests passed, including fallback when a sibling is added.
+
+### Deferred: Host-independent branch eligibility
+
+The three reviewed placements are accepted. Keep the current rule unchanged pending a separate design review. Today, an additional marriage on the host side can prevent attachment even when the small branch has not changed.
+
+Consider evaluating eligibility solely from the small branch before placement, separately from choosing the host and reserving space. Shared descendants would not count toward branch size. Review how to choose a host when both sides qualify.
+
+Regression case for that proposal: adding a marriage to Hareth alone should leave Galdor and his parents attached. Adding a sibling to Galdor would instead expand the small branch beyond the current limit.
+
+## Dataset Relationship Policy (30 December 2026)
+
+- Use `marriage` for documented marriages. If sources establish only shared parenthood, record the `biological_parent` relations without inferring a marriage or partnership.
+- The relation schema accepts `marriage` as used by the application and authoring tools. Leave `spouse` unused. Only consider renaming `spouse` to `partner` if research identifies an explicitly documented unmarried partnership that needs separate representation.
 
 ## Preview4 GUI Overhaul (29 December 2026)
 

@@ -15,17 +15,17 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 181 | 992 |
-| Relationen | 225 (198 Eltern, 25 Ehen, 2 Geschwister) | nur `parents` |
-| Eindeutig matchbar | 137 | |
-| Eltern identisch | 107 | |
-| Eltern abweichend | 30 | |
-| Lokal ohne Match | 15 | |
-| Online ohne lokal | 732 (davon 92 direkt verwandt) | |
+| Personen | 188 | 992 |
+| Relationen | 242 (210 Eltern, 30 Ehen, 2 Geschwister) | nur `parents` |
+| Eindeutig matchbar | 143 | |
+| Eltern identisch | 118 | |
+| Eltern abweichend | 25 | |
+| Lokal ohne Match | 16 | |
+| Online ohne lokal | 726 verschiedene normalisierte Namen | 87 direkt verwandte Personen |
 
 ## Korrekt
 
-107 von 137 eindeutig gematchten Personen haben identische Eltern (u. a. Idril, Angrod, Aegnor und Galadriel).
+118 von 143 eindeutig gematchten Personen haben identische Eltern. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt.
 
 ## Todo-Liste
 
@@ -56,30 +56,30 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 ### C. Fehlende zweite Elternteile (Relation + ggf. Person)
 
 - [x] C1 [Idril](https://tolkiengateway.net/wiki/Idril): Turgon und Elenwë als Eltern ergänzt.
-- [ ] C2 Gilraen: Dírhael + Ivorwen (Personen fehlen).
-- [ ] C3 Nerdanel: Mahtan (Person fehlt).
-- [ ] C4 Fingon, Aredhel, Argon: Mutter Anairë (Person fehlt).
+- [x] C2 Gilraen: Dírhael + Ivorwen.
+- [x] C3 Nerdanel: Mahtan.
+- [x] C4 Fingon, Turgon, Aredhel, Argon: Mutter Anairë.
 - [x] C5 Finrod Felagund, Angrod, Aegnor, Galadriel: [Eärwen](https://tolkiengateway.net/wiki/E%C3%A4rwen) als Mutter ergänzt.
-- [ ] C6 Éomer: Théodwyn; Théoden: Morwen (von Lossarnach); Théodred: Elfhild.
+- [x] C6 Éomer: Théodwyn; Théoden und Théodwyn: Morwen of Lossarnach + Thengel; Théodred: Elfhild.
 - [ ] C7 Tar-Ancalimë: Erendis; Tar-Aldarion: Almarian; Tar-Palantir: Inzilbêth.
 - [ ] C8 Tar-Anárion: Hallacar; Tar-Alcarin: Herucalmo.
 
 ### D. Fehlende Ehen
 
 - [ ] D1 Beren + Lúthien (beide Personen existieren, Ehe fehlt).
-- [ ] D2 Morwen + Thengel.
-- [ ] D3 Ehen für ergänzte Elternpaare aus Abschnitt C (Turgon+Elenwë, Finarfin+Eärwen, Théodwyn+Éomund, Erendis+Tar-Aldarion usw.).
+- [x] D2 Morwen of Lossarnach + Thengel.
+- [ ] D3 Ehen für C1–C6 erfasst; C7–C8 noch offen (u. a. Erendis + Tar-Aldarion).
 - [ ] D4 Lokale Ehen ohne Online-Beleg prüfen: Elwë+Melian (nur Namensvariante?), Gildis+Hador, Beren Erchamion+Lúthien, Enel+Enelyë, Imin+Iminyë, Ilwen+Ingwë, Tata+Tatië (Letztere vier siehe B10).
 
-### E. Fehlende Personen (92 direkt verwandte, Auswahl)
+### E. Fehlende Personen (87 direkt verwandte, Auswahl)
 
 - [ ] E1 Elros-Linie / Númenor: Vardamir, Manwendil, Atanalcar, Tindómiel, Isilmë, Isilmo, Mairen, Tar-Ardamin, Gimilzagar, Inzilbêth, Gimilkhâd, Tar-Míriel, Almiel, Ailinel, Hallacar, Herucalmo, Almarian, Erendis.
-- [ ] E2 Elendil-Linie / Gondor + Arnor: Isildur, Anárion, Elendur, Arvedui, Arassuil, Dírhael, Ivorwen, Anardil, Cemendur, Aldamir, Ornendil, Minastan, Valacar, Telumehtar.
-- [ ] E3 Rohan: Eorl, Baldor, Eofor, Helm, Fréalaf, Fastred, Folcred, Théodwyn, Elfhild, Éowyn, Elfwine, Elboron.
-- [ ] E4 Erstes Zeitalter / Eldar: Finrod, Orodreth, Írimë, Mahtan, Anairë, Eluréd, Elurín, Lalaith, Galathilion, Ingil.
+- [ ] E2 Elendil-Linie / Gondor + Arnor: Isildur, Anárion, Elendur, Arvedui, Arassuil, Anardil, Cemendur, Aldamir, Ornendil, Minastan, Valacar, Telumehtar.
+- [ ] E3 Rohan: Eorl, Baldor, Eofor, Helm, Fréalaf, Fastred, Folcred, Éowyn, Elfwine, Elboron.
+- [ ] E4 Erstes Zeitalter / Eldar: Finrod, Orodreth, Írimë, Eluréd, Elurín, Lalaith, Galathilion, Ingil.
 - [ ] E5 Haus Bëor / Hador / Haleth: Boromir, Baranor, Belegor, Hirwen, Gilwen, Bregil, Hathol, Glóredhel, Gundor, Handir, Hunleth, Hundad, Beleth, Meleth.
 - [ ] E6 Gondor-Truchsessen u. a.: Ecthelion II, Túrin I/II, Denethor I, Belecthor I, Beregond, Egalmoth, Pelendur, Caliondo, Celebrindor, Vidumavi.
-- [ ] E7 Rest der 732 Online-Charaktere: Scope entscheiden `[?]` (Demo klein halten vs. Vollimport; Hobbits, Zwerge, Orks usw. nicht Teil von „demo“?).
+- [ ] E7 Übrige Online-Namen: Scope entscheiden `[?]` (Demo klein halten vs. Vollimport; Hobbits, Zwerge, Orks usw. nicht Teil von „demo“?).
 - [ ] E8 Canon-Handling `[?]`: Online markiert `noncanon`, `fanfiction`, `nonconsistent`. Vor Import Mapping auf `metadata.canonicity` festlegen (Thorondur, Aldarion, Eldathorn, Forodacil sind online fanfiction).
 
 ## Vorschlag für Implementations-Batches
@@ -111,6 +111,7 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 
 ## Changelog
 
+- 2026-12-30: Phase 2 (C2–C4, C6, D2, teilweise D3): sieben Personen, zwölf Elternrelationen und fünf belegte Ehen ergänzt. [Éomers Geburt](https://tolkiengateway.net/wiki/%C3%89omer) auf 2991 D.Z. korrigiert; 2989 war das [Hochzeitsjahr seiner Eltern](https://tolkiengateway.net/wiki/Th%C3%A9odwyn). Das Schema akzeptiert `marriage`. Alle neuen Einträge sind schemakonform; 44 ältere Relationen enthalten IDs ausserhalb des UUID-Formats. Preview4: 188 Personenkarten ohne Überlappungen.
 - 2026-12-30: Phase 1, Nachtrag zu C5: Eärwen als Mutter von Finrod Felagund ergänzt. Der automatische Namensabgleich erfasst „Finrod Felagund“ ↔ „Finrod“ nicht; die 107 Übereinstimmungen bleiben unverändert.
 - 2026-12-30: Phase 1 (C1, C5): fünf Elternrelationen ergänzt, Personen und Ehen unverändert. Beim erneuten LOTR-Project-Abgleich stimmen die Eltern von 107 statt 103 Personen überein. Neue Relationen schemakonform, keine fehlenden Endpunkte oder Abstammungszyklen. Bereits vor Phase 1 wurden die Personen-IDs von Enel, Enelyë und Eärwen auch als Relations-IDs verwendet; keine neuen Überschneidungen.
 - 2026-12-30: Initiale Analyse und Erstellung dieser Liste (kein Datensatz geändert).

@@ -20,6 +20,7 @@
         "biological_child",
         "adoptive_parent",
         "adoptive_child",
+        "marriage",
         "spouse",
         "sibling",
         "half_sibling",
