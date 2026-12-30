@@ -116,7 +116,7 @@
       "aliases": ["House of Eorl", "Rohan"],
       "tier": "start",
       "layout": {
-        "yOffset": 25
+        "yOffset": 68
       },
       "anchor": {
         "enabled": true,
@@ -220,7 +220,7 @@
       },
       "anchor": {
         "enabled": true,
-        "order": 55
+        "order": 70
       }
     },
     {
@@ -233,7 +233,7 @@
       },
       "anchor": {
         "enabled": true,
-        "order": 56
+        "order": 80
       }
     }
   ]

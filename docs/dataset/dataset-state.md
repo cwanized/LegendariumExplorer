@@ -128,6 +128,7 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 ## Changelog
 
 - 2026-12-30: Phase 6b Review: Gründungsfamilie von Dol Amroth ergänzt. `yOffset` von 83 auf 81 reduziert, damit Adrahil und Ecthelion II auf derselben Höhe bleiben. Gesamt: 297 Personen, 374 Relationen.
+- 2026-12-30: Layout Phase 6b: Tar-Elendils Kinder bewusst nach Anzeige statt Geburt sortiert (`metadata.order`: Tar-Meneldur, Isilmë, Silmariën). Andúnië liegt rechts der númenórischen Königslinie. Elrond und Elros unverändert. House of Húrin jetzt rechts von Gondor (`anchor.order: 70`), danach Dol Amroth (80) und Eorl (110). Ersetzt die frühere Vorgabe „Truchsessen links“; vertikale Versätze unverändert.
 - 2026-12-30: Phase 6b: House of Dol Amroth als Starthaus rechts neben House of Húrin (`anchor.order: 56`, `layout.yOffset: 83`). Adrahil auf Höhe Ecthelions II, Finduilas auf Höhe Denethors II. Sieben Personen, acht Elternrelationen und eine Ehe ergänzt. Gesamt: 293 Personen, 368 Relationen.
 - 2026-12-30: Phase 6 Review: Haus Húrin bis Elboron ergänzt und mit Rohan verbunden. Sechs Personen, neun Elternrelationen und zwei Ehen hinzugefügt. Gesamt: 286 Personen, 359 Relationen.
 - 2026-12-30: House of Húrin als eigenes Starthaus links der Königslinie Gondors aktiviert (`anchor.order: 55`, `layout.yOffset: 58`). Pelendur steht in derselben Reihe wie Ondoher. Bei zusätzlichen Generationen vor Ondoher den Versatz prüfen.

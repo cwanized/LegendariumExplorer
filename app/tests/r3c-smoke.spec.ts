@@ -389,6 +389,20 @@ test.describe('Mode R3C smoke', () => {
     }
   })
 
+  test('packs late houses beside Gondor and aligns the Rohan marriages', async ({ page }) => {
+    await gotoR3C(page)
+    const [king, steward, faramir, eowyn, eomer, lothiriel] = await Promise.all(
+      ['Ondoher', 'Pelendur', 'Faramir', 'Éowyn', 'Éomer', 'Lothíriel'].map((name) => findCanonicalNode(page, name)),
+    )
+    expect(steward!.y).toBe(king!.y)
+    expect(steward!.x - king!.x).toBeGreaterThan(king!.width)
+    expect(steward!.x - king!.x).toBeLessThan(king!.width * 8)
+    expect(eowyn!.y).toBe(faramir!.y)
+    expect(eomer!.y).toBe(lothiriel!.y)
+    expect(lothiriel!.x).toBeGreaterThan(faramir!.x)
+    expect(eomer!.x).toBeGreaterThan(lothiriel!.x)
+  })
+
   test('centres Elros above equally spaced children in birth order', async ({ page }) => {
     const [parent, ...children] = await Promise.all(
       ['Elros', 'Vardamir Nólimon', 'Tindómiel', 'Manwendil', 'Atanalcar'].map((name) => findCanonicalNode(page, name)),

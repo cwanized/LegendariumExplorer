@@ -448,13 +448,24 @@ export function buildModeR3CLayout(
   }
 
   let rootCursor = OUTER_PADDING
-  const getPlacedMaxRight = (): number => Math.max(
-    OUTER_PADDING,
-    ...[...positionedNodes.values()].map((node) => node.x + node.width),
-    ...[...visibleParentSlotsByFamily.values()].flat().map((slot) => slot.x + slot.width),
-    ...[...marriageOnlySlotsByContext.values()].map((slot) => slot.x + slot.width),
-    ...[...mirroredOwnerSlotsByFamily.values()].map((slot) => slot.x + slot.width),
-  )
+  const getPlacedMaxRight = (fromRow = -Infinity): number => {
+    const top = rowTops.get(fromRow) ?? fromRow * ROW_HEIGHT
+    let right = OUTER_PADDING
+    const reserve = (box: Pick<PositionedNode, 'x' | 'y' | 'width' | 'height'>) => {
+      if (box.y + box.height >= top) right = Math.max(right, box.x + box.width)
+    }
+    positionedNodes.forEach(reserve)
+    visibleParentSlotsByFamily.forEach((slots) => slots.forEach(reserve))
+    marriageOnlySlotsByContext.forEach(reserve)
+    mirroredOwnerSlotsByFamily.forEach(reserve)
+    // A long descent may cross the start row even when both parents are above it.
+    for (const family of familyPlacements) {
+      if (family.parentRow < fromRow && family.childIds.some((id) => (rowByPersonId.get(id) ?? 1) >= fromRow)) {
+        right = Math.max(right, family.axisX)
+      }
+    }
+    return right
+  }
   const globalFirstGenerationY = Math.min(...orderedPersonIds.map((personId) => rowTops.get(rowByPersonId.get(personId) ?? 1) ?? ROW_HEIGHT))
   const isolatedByHouseId = new Map<string, UUID[]>()
   const isolatedWithoutHouse: UUID[] = []
@@ -507,13 +518,23 @@ export function buildModeR3CLayout(
   }
 
   const placedHouseStacks = new Set<string>()
+  let previousFounderAxis = -Infinity
   for (const group of rootGroups) {
     for (const rootId of sortPersonIdsForR3(group.rootIds, validation.personById)) {
       const footprint = resolveFootprint(rootId)
       const axisOffset = getFounderAxisOffset(rootId)
       const radius = getSymmetricFootprintRadius(rootId, footprint)
-      placePerson(rootId, rootCursor + radius - axisOffset)
-      rootCursor = Math.max(rootCursor + radius * 2 + ROOT_GAP, getPlacedMaxRight() + ROOT_GAP)
+      const row = rowByPersonId.get(rootId) ?? 1
+      let axis = rootCursor + radius
+      if (row > 1 && houseLookup.getPrimaryStartHouse(rootId)?.anchor.enabled) {
+        // Keep the preceding row clear for the house header and preserve founder order.
+        const boundary = getPlacedMaxRight(row - 1)
+        const start = Math.max(previousFounderAxis, boundary) + ROOT_GAP
+        axis = Math.min(axis, start + footprint.left + axisOffset)
+      }
+      placePerson(rootId, axis - axisOffset)
+      previousFounderAxis = axis
+      rootCursor = Math.max(axis + radius + ROOT_GAP, getPlacedMaxRight() + ROOT_GAP)
     }
     if (group.houseId) {
       placeUnconnectedStack(isolatedByHouseId.get(group.houseId) ?? [])

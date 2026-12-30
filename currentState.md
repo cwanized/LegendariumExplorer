@@ -2,6 +2,10 @@
 
 **Last Updated: 30 December 2026 (Phase 5 review: branch labels and Elendil's sons; source/variant work remains design only)**
 
+## R3C late start houses (30 December 2026)
+
+Offset start houses reserve the occupied right edge from the row above their founders downward, including partner projections and crossing family axes. Founder order and the incoming tree's left extent remain reserved. Eorl starts at offset 68 to align Éowyn and Éomer with Faramir and Lothíriel; Dol Amroth stays at 81.
+
 ## Dataset startup (30 December 2026)
 
 Concurrent requests for the same dataset share only the in-flight load. Indexed records load in batches of up to 16 across persons, relations and events. Network errors identify the requested path; a later load fetches fresh data even after an error.
