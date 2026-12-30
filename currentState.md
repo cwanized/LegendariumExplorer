@@ -1,6 +1,26 @@
 # Current State
 
-**Last Updated: 30 December 2026 (Preview3/Preview4 architectural separation; source/variant work remains design only)**
+**Last Updated: 30 December 2026 (person-tile first visual checkpoint; source/variant work remains design only)**
+
+## Person-tile First Visual Checkpoint (30 December 2026)
+
+- `/preview4/persontile` is implemented as a hidden, lazy-loaded Preview4 lab. It is not linked from normal navigation. It compares Simple/Illustrated native SVG cards and synthetic specimens, including long and missing content, with width, font/text size, display scale, selection, and independent Tree/Page appearance controls.
+- The main Illustrated color is the active Tree palette's accent. Card fill and readable ink use Tree palette tokens; the species image remains sepia and fades strongly behind text. No independent card palette is stored. The lab reads the saved Preview4 Tree theme once, and never writes Preview4 or Preview3 preferences.
+- `app/src/tree/personTile/` contains neutral asset mappings, a measured text/card model, and an SVG-only renderer. Width is configured before rendering and height follows wrapped content. No HTML `foreignObject` is used. PNG portraits and alpha-mask symbols are inline data URLs; the lab's code/assets are loaded only on its route.
+- Five explicit species illustration keys cover Dwarf, Elf, Hobbit, Man/Human, and Orc aliases. Half-elf, Maia, missing, and unrecognized species intentionally use a neutral symbol; House/name guesses are not used. Examples are synthetic and do not modify dataset records.
+- The three original completed-card PNGs were selectively copied from `origin/fb/person-tile-styles-preview3` into `docs/mocks/person-tile/`. Existing Drawio files were already identical and remain untouched. The old branch/controller/demo CSS was not merged.
+- `App.tsx` dispatches the hidden route before generic Preview4 matching. Its pre-existing conditional legacy hooks were separated into `LegacyApp` as part of safe route dispatch; legacy UI bodies are unchanged and start/preview routes are covered by a regression.
+- Verification: TypeScript/Vite builds, focused Oxlint, and both architecture tests passed. All 12 existing Preview4 regressions passed; all six new lab/route regressions passed after fixing selector lookup and moving an ornament outside the text area. Tests cover real SVG text bounds, content/font scaling, PNG decoding, theme/preference isolation, mobile containment, and at least 4.5:1 text contrast against the actual watermark in the default Light/Dark fixtures. Browser screenshots include Light/Dark and Tolkien cards. These focused fixtures are not a full accessibility audit.
+- Stop here for the user's first visual approval. The live Tree renderer, R3C placement, Preview3 controller, Preview4 controller/defaults, and existing settings remain unchanged. The Tools & diagnostics design dropdown, live-tree integration, dynamic placement, and integrated export work are still pending.
+
+## Person-tile Asset Preparation (30 December 2026)
+
+- The ten source mocks under `docs/mocks/template/` remain unchanged. Derived PNGs are under the neutral `app/src/assets/person-tile/` directory, ready for normal Vite asset imports rather than Preview3-specific paths.
+- `species/` contains `dwarf.png`, `elf.png`, `hobbit.png`, `human.png`, and `orc.png`: 512 x 342 pixels, approximately 146-177 KiB each. The dataset label `Man` should resolve to the human illustration; these are generic species decorations, not individual likenesses.
+- `symbols/` contains `birth.png`, `death.png`, `female.png`, `male.png`, and `unknown.png`: 128 x 128 pixels, approximately 1.6-3 KiB each. Black symbols retain transparent interiors and can be tinted through their alpha masks when integrated with tree themes.
+- The baked checkerboard was removed with color-based matting; foreground color reduction preserves a separate antialiased alpha channel. Portraits omit the original bottom 64 pixels containing mock badges, preserve aspect ratio, and add transparent top padding.
+- All ten assets have fully transparent background, opaque subject pixels, and intermediate edge alpha. PNG decoding, exact dimensions, size limits, symbol interiors, opaque portrait samples, and unchanged source hashes were checked. A contact sheet was visually inspected on light and dark backgrounds; its dark symbols demonstrate alpha-mask tinting, not additional runtime variants.
+- Total runtime asset size is 855,359 bytes (approximately 835 KiB), 94.78% smaller than the source PNGs. Asset preparation alone changed no dependencies or live rendering. The hidden lab and resolver are now implemented as described above; the Preview4 design dropdown and dynamic tree geometry remain pending.
 
 ## Independent Preview3 / Preview4 Surfaces (30 December 2026)
 
