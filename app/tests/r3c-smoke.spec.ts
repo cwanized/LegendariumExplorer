@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
 import type { HouseDefinitions, ValidationResult } from '../src/graph'
-import { areBiologicalSiblings } from '../src/preview3/r3c/familyRelationships'
-import { buildModeR3CLayout, getModeR3CLayoutArtifacts } from '../src/preview3/r3c/placement'
-import type { BiologicalChildGroup } from '../src/preview3/treeCore'
-import { buildModeR3CConnectorModel } from '../src/preview3/r3c/renderModel'
+import { areBiologicalSiblings } from '../src/tree/r3c/familyRelationships'
+import { buildModeR3CLayout, getModeR3CLayoutArtifacts } from '../src/tree/r3c/placement'
+import type { BiologicalChildGroup } from '../src/tree/treeCore'
+import { buildModeR3CConnectorModel } from '../src/tree/r3c/renderModel'
 
 const STORAGE_KEY = 'legendarium.preview3.preferences.v1'
 
@@ -50,9 +50,9 @@ async function gotoR3C(page: import('@playwright/test').Page) {
 }
 
 async function findCanonicalNode(page: import('@playwright/test').Page, name: string) {
-  return page.locator('svg.preview3-graph g[data-person-id]').evaluateAll((groups, expectedName) => {
+  return page.locator('svg.workspace-graph g[data-person-id]').evaluateAll((groups, expectedName) => {
     for (const group of groups) {
-      const label = group.querySelector('text.preview3-svg-name')
+      const label = group.querySelector('text.workspace-svg-name')
       if ((label?.textContent ?? '').trim() !== expectedName) {
         continue
       }
@@ -76,8 +76,8 @@ test.describe('Mode R3C smoke', () => {
   })
 
   test('renders as an independently selectable mode', async ({ page }) => {
-    await expect(page.locator('.preview3-mode-summary strong')).toHaveText('Mode R3C: Reserved Family Placement')
-    await expect(page.locator('svg.preview3-graph g[data-person-id]')).not.toHaveCount(0)
+    await expect(page.locator('.workspace-mode-summary strong')).toHaveText('Mode R3C: Reserved Family Placement')
+    await expect(page.locator('svg.workspace-graph g[data-person-id]')).not.toHaveCount(0)
   })
 
   test('does not make sibling relationships transitive', () => {
@@ -250,7 +250,7 @@ test.describe('Mode R3C smoke', () => {
   test('renders Galdor with a vertical final parent connector segment', async ({ page }) => {
     const galdor = await findCanonicalNode(page, 'Galdor')
     expect(galdor).not.toBeNull()
-    const connectorState = await page.locator('svg.preview3-graph').evaluate((svg, child) => {
+    const connectorState = await page.locator('svg.workspace-graph').evaluate((svg, child) => {
       const centerX = child.x + child.width / 2
       const ingressY = child.y
       const lines = Array.from(svg.querySelectorAll('line')).map((line) => ({
@@ -287,9 +287,9 @@ test.describe('Mode R3C smoke', () => {
   })
 
   test('centers the Tatyar house block on its founder couple', async ({ page }) => {
-    const geometry = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const geometry = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const personBounds = (name: string) => {
-        const label = Array.from(svg.querySelectorAll('g[data-person-id] text.preview3-svg-name'))
+        const label = Array.from(svg.querySelectorAll('g[data-person-id] text.workspace-svg-name'))
           .find((candidate) => (candidate.textContent ?? '').trim() === name)
         const group = label?.closest('g[data-person-id]')
         const rect = group?.querySelector(':scope > rect[rx="18"]')
@@ -304,7 +304,7 @@ test.describe('Mode R3C smoke', () => {
         }
       }
 
-      const anchorLabel = Array.from(svg.querySelectorAll('text.preview3-svg-meta'))
+      const anchorLabel = Array.from(svg.querySelectorAll('text.workspace-svg-meta'))
         .find((candidate) => (candidate.textContent ?? '').trim() === 'Tatyar and Noldor line')
       const anchorGroup = anchorLabel?.parentElement
       const anchorRect = anchorGroup?.querySelector(':scope > rect')
@@ -357,10 +357,10 @@ test.describe('Mode R3C smoke', () => {
   })
 
   test('keeps the Minyar anchor on actual top-row founders, not spouse-placed Indis', async ({ page }) => {
-    const state = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const state = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const boundsByName = new Map<string, { x: number; y: number; width: number; height: number }>()
       for (const group of Array.from(svg.querySelectorAll('g[data-person-id]'))) {
-        const name = group.querySelector(':scope > text.preview3-svg-name')?.textContent?.trim() ?? ''
+        const name = group.querySelector(':scope > text.workspace-svg-name')?.textContent?.trim() ?? ''
         const rect = group.querySelector(':scope > rect[rx="18"]')
         if (rect) {
           boundsByName.set(name, {
@@ -371,7 +371,7 @@ test.describe('Mode R3C smoke', () => {
           })
         }
       }
-      const houseLabel = Array.from(svg.querySelectorAll('text.preview3-svg-meta'))
+      const houseLabel = Array.from(svg.querySelectorAll('text.workspace-svg-meta'))
         .find((text) => (text.textContent ?? '').trim() === 'Minyar and Vanyar line')
       const houseNode = houseLabel?.parentElement
       const houseGroup = houseNode?.parentElement
@@ -396,7 +396,7 @@ test.describe('Mode R3C smoke', () => {
           && line.y1 < bounds.y)
       })
       const horizontalConnector = houseLines.find((line) => Math.abs(line.y1 - line.y2) < 0.5)
-      const noldorLabel = Array.from(svg.querySelectorAll('text.preview3-svg-meta'))
+      const noldorLabel = Array.from(svg.querySelectorAll('text.workspace-svg-meta'))
         .find((text) => (text.textContent ?? '').trim() === 'Tatyar and Noldor line')
       const noldorNode = noldorLabel?.parentElement
       const noldorRect = noldorNode?.querySelector(':scope > rect')
@@ -424,12 +424,12 @@ test.describe('Mode R3C smoke', () => {
   })
 
   test('reserves a cousin gap between separate family blocks on the same row', async ({ page }) => {
-    const rowState = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const rowState = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const siblingNames = ['Maedhros', 'Maglor', 'Celegorm', 'Caranthir', 'Curufin', 'Amrod', 'Amras']
       const allNodes = Array.from(svg.querySelectorAll('g[data-person-id]'))
         .map((group) => {
           const rect = group.querySelector('rect[rx="18"]') as SVGRectElement | null
-          const label = group.querySelector('text.preview3-svg-name')
+          const label = group.querySelector('text.workspace-svg-name')
           if (!rect || !label) {
             return null
           }
@@ -496,8 +496,8 @@ test.describe('Mode R3C smoke', () => {
   })
 
   test('places a projected spouse beside the canonical owner', async ({ page }) => {
-    const pair = await page.locator('svg.preview3-graph g[data-projection-context]').evaluateAll((groups) => {
-      const projection = groups.find((group) => (group.querySelector('text.preview3-svg-name')?.textContent ?? '').trim() === 'Arwen')
+    const pair = await page.locator('svg.workspace-graph g[data-projection-context]').evaluateAll((groups) => {
+      const projection = groups.find((group) => (group.querySelector('text.workspace-svg-name')?.textContent ?? '').trim() === 'Arwen')
       if (!projection) {
         return null
       }
@@ -505,7 +505,7 @@ test.describe('Mode R3C smoke', () => {
       const projectionTransform = projection.getAttribute('transform') ?? ''
       const projectionMatch = projectionTransform.match(/translate\(([-\d.]+)\s+([-\d.]+)\)/)
       const projectionRect = projection.querySelector('rect') as SVGRectElement | null
-      const owner = ownerId ? document.querySelector(`svg.preview3-graph g[data-person-id="${ownerId}"]`) : null
+      const owner = ownerId ? document.querySelector(`svg.workspace-graph g[data-person-id="${ownerId}"]`) : null
       const ownerRect = owner?.querySelector('rect[rx="18"]') as SVGRectElement | null
       if (!projectionMatch || !projectionRect || !ownerRect) {
         return null
@@ -535,7 +535,7 @@ test.describe('Mode R3C smoke', () => {
   test('keeps parentless Elatan as one real tile beside Silmariën', async ({ page }) => {
     const silmarien = await findCanonicalNode(page, 'Silmariën')
     const elatan = await findCanonicalNode(page, 'Elatan')
-    const state = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const state = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const projectionCount = Array.from(svg.querySelectorAll('g[data-projection-context]'))
         .filter((group) => group.getAttribute('data-projection-relation-id') === '62b3b611-464d-4632-b02e-02a4e9c5b68f')
         .length
@@ -544,9 +544,9 @@ test.describe('Mode R3C smoke', () => {
         .map((group) => ({
           ownerId: group.getAttribute('data-projection-owner-id'),
           companionId: group.getAttribute('data-projection-companion-id'),
-          label: group.querySelector('text.preview3-svg-name')?.textContent?.trim(),
+          label: group.querySelector('text.workspace-svg-name')?.textContent?.trim(),
         }))
-      const elatanTiles = Array.from(svg.querySelectorAll('g[data-person-id] text.preview3-svg-name'))
+      const elatanTiles = Array.from(svg.querySelectorAll('g[data-person-id] text.workspace-svg-name'))
         .filter((label) => (label.textContent ?? '').trim() === 'Elatan')
         .length
       return { projectionCount, projectionContexts, elatanTiles }
@@ -568,10 +568,10 @@ test.describe('Mode R3C smoke', () => {
     const aredhel = await findCanonicalNode(page, 'Aredhel')
     const maeglin = await findCanonicalNode(page, 'Maeglin')
     const marriageId = 'dd85524f-1299-41e4-8c8c-4baa3aa13803'
-    const relationships = await page.locator('svg.preview3-graph g[data-projection-context]').evaluateAll((groups, expectedMarriageId) => {
+    const relationships = await page.locator('svg.workspace-graph g[data-projection-context]').evaluateAll((groups, expectedMarriageId) => {
       return groups
         .filter((group) => group.getAttribute('data-projection-relation-id') === expectedMarriageId)
-        .map((group) => group.querySelector('text.preview3-svg-name')?.textContent?.trim())
+        .map((group) => group.querySelector('text.workspace-svg-name')?.textContent?.trim())
     }, marriageId)
 
     expect(eol).not.toBeNull()
@@ -592,14 +592,14 @@ test.describe('Mode R3C smoke', () => {
   })
 
   test('keeps both Elrond and Celebrian projection contexts independently addressable', async ({ page }) => {
-    const projectionContexts = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const projectionContexts = await page.locator('svg.workspace-graph').evaluate((svg) => {
       type Box = { id: string; label: string; x: number; y: number; width: number; height: number }
       const readNumber = (element: Element, attribute: string) => Number(element.getAttribute(attribute) ?? 'NaN')
       const mainById = new Map<string, Box>()
       for (const group of Array.from(svg.querySelectorAll('g[data-person-id]'))) {
         const rect = group.querySelector(':scope > rect[rx="18"]')
         const id = group.getAttribute('data-person-id')
-        const label = group.querySelector(':scope > text.preview3-svg-name')?.textContent?.trim() ?? ''
+        const label = group.querySelector(':scope > text.workspace-svg-name')?.textContent?.trim() ?? ''
         if (!rect || !id) {
           continue
         }
@@ -630,7 +630,7 @@ test.describe('Mode R3C smoke', () => {
           companionLabel: companion?.label ?? companionId,
           owner,
           companion,
-          projected: group.querySelector(':scope > text.preview3-svg-name')?.textContent?.trim() ?? '',
+          projected: group.querySelector(':scope > text.workspace-svg-name')?.textContent?.trim() ?? '',
           x: Number(transform[1]),
           y: Number(transform[2]),
           width: readNumber(rect, 'width'),
@@ -667,13 +667,13 @@ test.describe('Mode R3C smoke', () => {
   })
 
   test('has no same-row overlaps between canonical and projected tiles', async ({ page }) => {
-    const overlaps = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const overlaps = await page.locator('svg.workspace-graph').evaluate((svg) => {
       type TileBounds = { label: string; x: number; y: number; width: number; height: number }
       const tiles: TileBounds[] = []
 
       for (const group of Array.from(svg.querySelectorAll('g[data-person-id]'))) {
         const rect = group.querySelector(':scope > rect[rx="18"]')
-        const label = group.querySelector(':scope > text.preview3-svg-name')?.textContent?.trim() ?? ''
+        const label = group.querySelector(':scope > text.workspace-svg-name')?.textContent?.trim() ?? ''
         if (!rect) {
           continue
         }
@@ -689,7 +689,7 @@ test.describe('Mode R3C smoke', () => {
       for (const group of Array.from(svg.querySelectorAll('g[data-projection-context]'))) {
         const rect = group.querySelector(':scope > rect[rx="16"]')
         const transform = /translate\(([-\d.]+)\s+([-\d.]+)\)/.exec(group.getAttribute('transform') ?? '')
-        const label = group.querySelector(':scope > text.preview3-svg-name')?.textContent?.trim() ?? ''
+        const label = group.querySelector(':scope > text.workspace-svg-name')?.textContent?.trim() ?? ''
         if (!rect || !transform) {
           continue
         }

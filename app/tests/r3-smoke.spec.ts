@@ -51,7 +51,7 @@ test.describe('Mode R3 smoke', () => {
   })
 
   test('renders in Mode R3', async ({ page }) => {
-    const mode = await page.locator('.preview3-mode-summary strong').textContent()
+    const mode = await page.locator('.workspace-mode-summary strong').textContent()
     expect(mode?.trim()).toBe('Mode R3: Structured Raster Engine')
   })
 
@@ -132,7 +132,7 @@ test.describe('Mode R3 smoke', () => {
 
   test('keeps downstream heirs on a stable axis (Valandil/Eärendur/Numendil)', async ({ page }) => {
     const findNodeXById = async (personId: string) => {
-      const x = await page.locator('svg.preview3-graph').evaluate((svg, id) => {
+      const x = await page.locator('svg.workspace-graph').evaluate((svg, id) => {
         const group = svg.querySelector(`g[data-person-id="${id}"]`)
         const rect = group?.querySelector('rect[rx="18"]') as SVGRectElement | null
         if (!rect) {
@@ -161,7 +161,7 @@ test.describe('Mode R3 smoke', () => {
   })
 
   test('renders Elrond and Elros as distinct sibling nodes (no overlap)', async ({ page }) => {
-    const positions = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const positions = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const centerByNameFragment = (fragment: string) => {
         const needle = fragment.toLowerCase()
         const labels = Array.from(svg.querySelectorAll('text'))
@@ -214,7 +214,7 @@ test.describe('Mode R3 smoke', () => {
   })
 
   test('keeps Halmir siblings compact on the sibling row (Haldir/Hundar/Hareth/Hiril)', async ({ page }) => {
-    const result = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const result = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const ids = [
         '18cbdafe-88b8-4e52-974f-62b74f99f1f9', // Haldir
         '5a58ea18-9a08-4d05-982c-de24706fffcc', // Hundar
@@ -271,7 +271,7 @@ test.describe('Mode R3 smoke', () => {
   })
 
   test('keeps two-child sibling groups compact even with heavy downstream trees', async ({ page }) => {
-    const result = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const result = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const centerXById = (personId: string) => {
         const group = svg.querySelector(`g[data-person-id="${personId}"]`)
         const rect = group?.querySelector('rect[rx="18"]') as SVGRectElement | null
@@ -307,7 +307,7 @@ test.describe('Mode R3 smoke', () => {
   })
 
   test('prevents same-row overlap for Idril and Turin', async ({ page }) => {
-    const result = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const result = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const findByName = (needle: string) => {
         const groups = Array.from(svg.querySelectorAll('g[data-person-id]'))
         for (const group of groups) {
@@ -403,7 +403,7 @@ test.describe('Mode R3 smoke', () => {
   })
 
   test('keeps Luthien main node anchored to Thingol/Melian lineage', async ({ page }) => {
-    const centers = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const centers = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const centerForId = (personId: string) => {
         const group = svg.querySelector(`g[data-person-id="${personId}"]`)
         const rect = group?.querySelector('rect[rx="18"]') as SVGRectElement | null
@@ -445,7 +445,7 @@ test.describe('Mode R3 smoke', () => {
   })
 
   test('keeps Ingwion centered under Ingwe/Ilwen', async ({ page }) => {
-    const result = await page.locator('svg.preview3-graph').evaluate((svg) => {
+    const result = await page.locator('svg.workspace-graph').evaluate((svg) => {
       const findCenterByName = (needle: string) => {
         const labels = Array.from(svg.querySelectorAll('text'))
         const match = labels.find((label) => (label.textContent || '').trim().toLowerCase() === needle)

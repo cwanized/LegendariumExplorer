@@ -37,7 +37,7 @@ test.describe.skip('Mode R2 regression (archived legacy suite)', () => {
   })
 
   test('renders in Mode R2', async ({ page }) => {
-    const mode = await page.locator('.preview3-mode-summary strong').textContent()
+    const mode = await page.locator('.workspace-mode-summary strong').textContent()
     expect(mode?.trim()).toBe('Mode R2: Virtual Raster Engine')
   })
 
@@ -167,7 +167,7 @@ async function captureSnapshot(page: { evaluate: <T>(fn: () => T, arg?: unknown)
       .filter((line) => (line.getAttribute('stroke-dasharray') || '').includes('5 7'))
       .length
 
-    const modeNode = document.querySelector('.preview3-mode-summary strong')
+    const modeNode = document.querySelector('.workspace-mode-summary strong')
 
     return {
       mode: modeNode ? (modeNode.textContent || '').trim() : null,
