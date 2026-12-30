@@ -1,14 +1,292 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
+import type { Person, Relation } from '../src/graph'
+import { validateDataset } from '../src/graph'
+import { buildTreeViewState } from '../src/tree/analysis'
+import { emptyFilters, type FilterState } from '../src/ui/workspaceTypes'
 
 const storageKey = 'legendarium.preview4.preferences.v1'
 const legacyStorageKey = 'legendarium.preview3.preferences.v1'
 type Scope = 'page' | 'tree'
 
+function searchView(persons: Person[], searchQuery: string, filters: FilterState = emptyFilters) {
+  return buildTreeViewState({
+    validation: validateDataset({ persons, relations: [], events: [], manifest: { scenarios: [] }, houseDefinitions: { version: 1, houses: [] } }),
+    filters, filterLogic: 'and', searchQuery, selectionA: null, selectionB: null, fadeMode: 'dim',
+  })
+}
+
+test('person search folds composed/decomposed accents and matches all query words', () => {
+  const persons: Person[] = [
+    { id: 'accent', name: 'F\u00ebanor', species: 'Elf', birth: null, death: null },
+    { id: 'decomposed', name: 'Fe\u0308anor', species: 'Elf', birth: null, death: null },
+    { id: 'human', name: 'F\u00ebanor', species: 'Man', birth: null, death: null },
+    { id: 'street', name: 'Stra\u00dfe', birth: null, death: null },
+    { id: 'negative-year', name: 'Early person', birth: { era: 'First Age', year: -400 }, death: null },
+    { id: 'positive-year', name: 'Later person', birth: { era: 'First Age', year: 400 }, death: null },
+  ]
+  expect(searchView(persons, ' FEANOR ').searchResults.map((person) => person.id)).toEqual(['accent', 'decomposed', 'human'])
+  expect(searchView(persons, 'elf feanor').searchResults.map((person) => person.id)).toEqual(['accent', 'decomposed'])
+  expect(searchView(persons, 'strasse').searchResults.map((person) => person.id)).toEqual(['street'])
+  expect(searchView(persons, '-400').searchResults.map((person) => person.id)).toEqual(['negative-year'])
+  expect(searchView(persons, '\u2212400').searchResults.map((person) => person.id)).toEqual(['negative-year'])
+})
+
+test('person search ranks exact names, prefixes and name words before metadata', () => {
+  const names = ['Aragorn', 'Curuf\u00ebanor', 'The F\u00ebanor', 'F\u00ebanorion', 'F\u00ebanor', 'F\u00ebanor apprentice']
+  const persons: Person[] = names.map((name, index) => ({
+    id: String(index), name, birth: null, death: null, metadata: { description: 'Related to F\u00ebanor' },
+  }))
+  const expected = ['F\u00ebanor', 'F\u00ebanor apprentice', 'F\u00ebanorion', 'The F\u00ebanor', 'Curuf\u00ebanor', 'Aragorn']
+  expect(searchView(persons, 'f\u00ebanor').searchResults.map((person) => person.name)).toEqual(expected)
+  expect(searchView([...persons].reverse(), 'feanor').searchResults.map((person) => person.name)).toEqual(expected)
+})
+
+test('person search ranks before limiting results and keeps all filtered matches for the tree', () => {
+  const persons: Person[] = Array.from({ length: 45 }, (_, index) => ({
+    id: `metadata-${index}`, name: `Metadata person ${index}`, species: 'Man', birth: null, death: null,
+    metadata: { description: 'F\u00ebanor' },
+  }))
+  persons.push({ id: 'zz-best', name: 'F\u00ebanor', species: 'Elf', birth: null, death: null })
+  const view = searchView(persons, 'f\u00ebanor')
+  expect(view.searchResults).toHaveLength(40)
+  expect(view.searchResults[0].id).toBe('zz-best')
+  expect(view.matchingNodeIds.size).toBe(46)
+  const filtered = searchView(persons, 'feanor', { ...emptyFilters, species: ['Man'] })
+  expect(filtered.matchingNodeIds.size).toBe(45)
+  expect(filtered.searchResults.some((person) => person.id === 'zz-best')).toBe(false)
+  expect(searchView(persons, '  ').searchResults.map((person) => person.id))
+    .toEqual(validateDataset({ persons, relations: [], events: [], manifest: { scenarios: [] }, houseDefinitions: { version: 1, houses: [] } }).persons.slice(0, 40).map((person) => person.id))
+})
+
+test('modern panels find Feanor first, retain filter scope and clear the search', async ({ page }) => {
+  await gotoPreview4(page)
+  const before = await geometry(page)
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  const left = page.locator('.workspace-primary-panel-left')
+  const input = page.getByRole('textbox', { name: 'Search people' })
+  await input.fill('feanor')
+  const results = left.locator('.workspace-result-main strong')
+  await expect(results.first()).toHaveText('F\u00ebanor')
+  const names = await results.allTextContents()
+  await input.fill('F\u00cbANOR')
+  await expect.poll(() => results.allTextContents()).toEqual(names)
+  await left.locator('.workspace-result-main').first().click()
+  await expect(page.locator('.workspace-primary-panel-right .workspace-person-name')).toHaveText('F\u00ebanor')
+  const filters = left.locator('.preview4-filter-section')
+  await filters.locator('summary').click()
+  await expect(filters).toHaveAttribute('open', '')
+  await filters.getByRole('button', { name: 'Man', exact: true }).click()
+  await expect(filters.locator('summary')).toContainText('1 active')
+  await expect(results.filter({ hasText: /^F\u00ebanor$/ })).toHaveCount(0)
+  await filters.getByRole('button', { name: 'Clear filters', exact: true }).click()
+  await expect(results.first()).toHaveText('F\u00ebanor')
+  await left.getByRole('button', { name: 'Clear search', exact: true }).click()
+  await expect(input).toHaveValue('')
+  await expect(input).toBeFocused()
+  const index = await page.request.get('/datasets/demo/persons/index.json')
+  expect(index.ok()).toBe(true)
+  const total = (await index.json()).items.length
+  await expect(left.getByRole('status')).toContainText(`${total} found`)
+  await expect(results).toHaveCount(40)
+  await expect(left).toContainText(`Showing the first 40 of ${total} matches.`)
+  expect(await geometry(page)).toEqual(before)
+})
+
+test('modern panels keep inspector and connected LCA readable in both tree themes and on mobile', async ({ page }) => {
+  await gotoPreview4(page)
+  const before = await geometry(page)
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  const input = page.getByRole('textbox', { name: 'Search people' })
+  for (const [name, slot] of [['Elrond', 'Add A'], ['Elros', 'Add B']]) {
+    await input.fill(name)
+    await page.locator('.workspace-result-card').filter({ has: page.locator('strong', { hasText: new RegExp(`^${name}$`) }) })
+      .getByRole('button', { name: slot, exact: true }).click()
+  }
+  const right = page.locator('.workspace-primary-panel-right')
+  await expect(right.locator('.workspace-person-card')).toHaveCount(2)
+  await expect(right.locator('.workspace-lca-state')).toHaveText('Connected')
+  await expect(right.locator('.workspace-lca-block')).toContainText('Relations')
+  for (const treeTheme of ['Light', 'Dark'] as const) {
+    await setMode(page, 'tree', treeTheme)
+    await setMode(page, 'page', treeTheme === 'Light' ? 'Dark' : 'Light')
+    expect((await colors(page, '.workspace-primary-panel-right .workspace-person-card:first-child')).contrast).toBeGreaterThanOrEqual(4.5)
+    expect((await colors(page, '.workspace-primary-panel-right .workspace-lca-state')).contrast).toBeGreaterThanOrEqual(4.5)
+    expect((await colors(page, '.workspace-search-input')).contrast).toBeGreaterThanOrEqual(4.5)
+    await expect(right.locator('.workspace-meta-grid').first()).toHaveCSS('border-top-width', '0px')
+    await expect(right.locator('.workspace-person-card').first()).toHaveCSS('border-radius', '10px')
+  }
+  expect(await geometry(page)).toEqual(before)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('button', { name: 'Inspector & LCA', exact: true }).click()
+  await expect(right).toBeVisible()
+  const bounds = (await right.boundingBox())!
+  expect(bounds.x).toBeGreaterThanOrEqual(0)
+  expect(bounds.x + bounds.width).toBeLessThanOrEqual(390)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  expect(await right.evaluate((panel) => panel.scrollWidth <= panel.clientWidth)).toBe(true)
+})
+
+test('person-tile lab uses the tree primary color and never overwrites workspace preferences', async ({ page }) => {
+  await gotoPreview4(page)
+  await page.evaluate(({ storageKey, legacyStorageKey }) => {
+    const settings = JSON.parse(localStorage.getItem(storageKey)!)
+    settings.treeTheme.custom.accent = '#70428c'
+    localStorage.setItem(storageKey, JSON.stringify(settings))
+    localStorage.setItem(legacyStorageKey, JSON.stringify({ version: 1, searchQuery: 'Keep this' }))
+  }, { storageKey, legacyStorageKey })
+  const before = await page.evaluate(({ storageKey, legacyStorageKey }) => [
+    localStorage.getItem(storageKey), localStorage.getItem(legacyStorageKey),
+  ], { storageKey, legacyStorageKey })
+  await page.goto('/preview4/persontile')
+  await expect(page.getByRole('heading', { name: 'Person tile lab', exact: true })).toBeVisible()
+  await expect(page.locator('.workspace-graph')).toHaveCount(0)
+  const border = page.locator('.person-tile-lab-comparison [data-tile-primary]')
+  await expect(border).toHaveAttribute('stroke', '#70428c')
+  await page.getByRole('combobox', { name: 'Page theme', exact: true }).selectOption('dark')
+  await expect(border).toHaveAttribute('stroke', '#70428c')
+  await page.getByRole('combobox', { name: 'Tree theme', exact: true }).selectOption('Dark')
+  expect(await border.evaluate((element) => getComputedStyle(element).stroke)).toBe(
+    await page.locator('.person-tile-lab-swatch').evaluate((element) => getComputedStyle(element).backgroundColor),
+  )
+  await page.getByRole('combobox', { name: 'Tree theme', exact: true }).selectOption('Rohan')
+  await expect(border).toHaveAttribute('stroke', '#785b28')
+  await page.getByRole('combobox', { name: 'Specimen', exact: true }).selectOption({ label: 'Elf' })
+  await page.getByRole('combobox', { name: 'Content', exact: true }).selectOption('long')
+  expect(await page.evaluate(({ storageKey, legacyStorageKey }) => [
+    localStorage.getItem(storageKey), localStorage.getItem(legacyStorageKey),
+  ], { storageKey, legacyStorageKey })).toEqual(before)
+})
+
+test('person-tile lab maps explicit species, embeds PNGs and uses neutral fallbacks', async ({ page }) => {
+  await page.goto('/preview4/persontile/')
+  const card = page.locator('.person-tile-lab-comparison [data-tile-design="illustrated"]')
+  const imageUrls = new Set<string>()
+  for (const [index, species] of ['dwarf', 'elf', 'hobbit', 'human', 'orc', 'unknown', 'unknown', 'unknown'].entries()) {
+    await page.getByRole('combobox', { name: 'Specimen', exact: true }).selectOption(String(index))
+    await expect(card).toHaveAttribute('data-species-key', species)
+    if (species === 'unknown') {
+      await expect(card.locator('[data-species-illustration]')).toHaveCount(0)
+    } else {
+      const image = card.locator('[data-species-illustration]')
+      await expect(image).toHaveAttribute('data-species-illustration', species)
+      imageUrls.add((await image.getAttribute('href'))!)
+    }
+  }
+  expect(await page.evaluate(async (urls) => {
+    return Promise.all(urls.map((url) => new Promise<boolean>((resolve, reject) => {
+      const image = new Image()
+      image.onload = () => resolve(image.naturalWidth === 512 && image.naturalHeight === 342)
+      image.onerror = () => reject(new Error('Embedded portrait did not decode'))
+      image.src = url
+    })))
+  }, [...imageUrls])).toEqual([true, true, true, true, true])
+  expect([...imageUrls].every((url) => url.startsWith('data:image/png;base64,'))).toBe(true)
+  await expect(page.locator('foreignObject')).toHaveCount(0)
+  await page.getByRole('combobox', { name: 'Content', exact: true }).selectOption('missing')
+  await expect(card.locator('[data-tile-symbol="unknown"]')).toHaveCount(2)
+  await expect(card).toContainText('Unknown')
+})
+
+test('person-tile SVG geometry follows content and typography without clipped text', async ({ page }) => {
+  await page.goto('/preview4/persontile')
+  const card = page.locator('.person-tile-lab-comparison [data-tile-design="illustrated"]')
+  const height = async () => Number(await card.getAttribute('data-tile-height'))
+  const standard = await height()
+  await page.getByRole('combobox', { name: 'Content', exact: true }).selectOption('missing')
+  expect(await height()).toBeLessThan(standard)
+  await page.getByRole('combobox', { name: 'Content', exact: true }).selectOption('long')
+  const long = await height()
+  expect(long).toBeGreaterThan(standard)
+  await page.getByRole('slider', { name: 'Text size', exact: true }).press('End')
+  expect(await height()).toBeGreaterThan(long)
+  for (const width of ['240', '440']) {
+    await page.getByRole('slider', { name: 'Illustrated width', exact: true }).press(width === '240' ? 'Home' : 'End')
+    const overflow = await page.locator('[data-tile-design="illustrated"]').evaluateAll((cards) => cards.flatMap((card) => {
+      const width = Number(card.getAttribute('data-tile-width'))
+      const height = Number(card.getAttribute('data-tile-height'))
+      return [...card.querySelectorAll('text')].filter((text) => {
+        const bounds = text.getBBox()
+        return bounds.x < 14 || bounds.y < 12 || bounds.x + bounds.width > width - 14 || bounds.y + bounds.height > height - 14
+      }).map((text) => text.textContent)
+    }))
+    expect(overflow).toEqual([])
+  }
+  await expect(page.locator('[data-tile-design="simple"]')).toHaveAttribute('data-tile-width', '176')
+  await expect(page.locator('[data-tile-design="simple"]')).toHaveAttribute('data-tile-height', '64')
+})
+
+test('person-tile lab stays within a mobile viewport and remains absent from normal navigation', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/preview4/persontile')
+  await expect(page.getByRole('combobox', { name: 'Specimen', exact: true })).toBeVisible()
+  await page.getByRole('slider', { name: 'Illustrated width', exact: true }).press('End')
+  await page.getByRole('combobox', { name: 'Display scale', exact: true }).selectOption('1.5')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  await page.getByRole('link', { name: 'Back to Preview4', exact: true }).click()
+  await expect(page.locator('.preview4-root')).toBeVisible()
+  await expect(page.locator('a[href*="persontile"]')).toHaveCount(0)
+})
+
+test('person-tile text keeps readable contrast over the actual light and dark watermark', async ({ page }) => {
+  await page.goto('/preview4/persontile')
+  for (const theme of ['Light', 'Dark']) {
+    await page.getByRole('combobox', { name: 'Tree theme', exact: true }).selectOption(theme)
+    const contrasts = await page.locator('.person-tile-lab-comparison svg').last().evaluate(async (svg: SVGSVGElement) => {
+      const labels = [...svg.querySelectorAll('text')].map((text) => ({
+        bounds: text.getBBox(), fill: getComputedStyle(text).fill, text: text.textContent,
+      }))
+      const clone = svg.cloneNode(true) as SVGSVGElement
+      clone.querySelectorAll('text').forEach((text) => text.remove())
+      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml' }))
+      const image = new Image()
+      image.src = url
+      try {
+        await image.decode()
+        const canvas = document.createElement('canvas')
+        canvas.width = svg.viewBox.baseVal.width
+        canvas.height = svg.viewBox.baseVal.height
+        const context = canvas.getContext('2d')
+        if (!context) throw new Error('Cannot inspect SVG text contrast')
+        context.drawImage(image, 0, 0)
+        const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data
+        const luminance = (values: number[]) => values.map((value) => {
+          const channel = value / 255
+          return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+        }).reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0)
+        return labels.map(({ bounds, fill, text }) => {
+          context.fillStyle = fill
+          context.fillRect(0, 0, 1, 1)
+          const foreground = luminance([...context.getImageData(0, 0, 1, 1).data].slice(0, 3))
+          let contrast = Infinity
+          for (let y = Math.floor(bounds.y); y < Math.ceil(bounds.y + bounds.height); y += 1) {
+            for (let x = Math.floor(bounds.x); x < Math.ceil(bounds.x + bounds.width); x += 1) {
+              const index = (y * canvas.width + x) * 4
+              const background = luminance([pixels[index], pixels[index + 1], pixels[index + 2]])
+              contrast = Math.min(contrast, (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05))
+            }
+          }
+          return { text, contrast }
+        })
+      } finally {
+        URL.revokeObjectURL(url)
+      }
+    })
+    expect(contrasts.filter((label) => label.contrast < 4.5)).toEqual([])
+  }
+})
+
+test('route dispatcher keeps the legacy start and preview surfaces working', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Deterministic graph MVP', exact: true })).toBeVisible()
+  await page.goto('/preview')
+  await expect(page.getByRole('heading', { name: 'Preview Redesign', exact: true })).toBeVisible()
+})
+
 async function gotoPreview4(page: Page) {
   await page.goto('/preview4')
-  await expect(page.locator('svg.preview3-graph g[data-person-id]').first()).toBeVisible()
+  await expect(page.locator('svg.workspace-graph g[data-person-id]').first()).toBeVisible()
 }
 
 async function appearance(page: Page, scope: Scope) {
@@ -65,19 +343,327 @@ async function geometry(page: Page) {
   }))
 }
 
+async function setTileDesign(page: Page, design: 'Simple' | 'Illustrated (R3C)') {
+  await page.getByRole('button', { name: 'Tools & diagnostics', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: 'Tools & diagnostics', exact: true })
+  await dialog.getByRole('combobox', { name: 'Person tile design', exact: true }).click()
+  await page.getByRole('option', { name: design, exact: true }).click()
+  await dialog.getByRole('button', { name: 'Close tools & diagnostics', exact: true }).click()
+  if (design === 'Illustrated (R3C)') {
+    await expect.poll(async () => page.locator('g[data-person-id] [data-tile-design="illustrated"]').count())
+      .toBe(await page.locator('g[data-person-id]').count())
+  } else await expect(page.locator('.workspace-graph [data-tile-design="illustrated"]')).toHaveCount(0)
+}
+
+async function illustratedGeometry(page: Page) {
+  return page.locator('.workspace-graph [data-person-id], .workspace-graph [data-projection-context]').evaluateAll((groups) => groups.map((group) => {
+    const card = group.querySelector('[data-tile-design="illustrated"]')
+    if (!card) throw new Error('Illustrated geometry requires every real/projection card')
+    const positioned = group.hasAttribute('data-projection-context') ? group : group.querySelector('g[transform]')!
+    const matrix = (positioned as SVGGElement).transform.baseVal.consolidate()!.matrix
+    return {
+      id: group.getAttribute('data-person-id') ?? group.getAttribute('data-projection-context')!,
+      projection: group.hasAttribute('data-projection-context'),
+      x: matrix.e, y: matrix.f,
+      width: Number(card.getAttribute('data-tile-width')),
+      height: Number(card.getAttribute('data-tile-height')),
+    }
+  }))
+}
+
+test('integrated Illustrated design persists, restricts other modes and restores Simple exactly', async ({ page }) => {
+  await gotoPreview4(page)
+  const baseline = await geometry(page)
+  await page.evaluate((key) => localStorage.setItem(key, 'unchanged-preview3'), legacyStorageKey)
+  await setTileDesign(page, 'Illustrated (R3C)')
+  await expect.poll(() => page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).personTileDesign, storageKey)).toBe('illustrated')
+  await page.reload()
+  await expect(page.locator('g[data-person-id] [data-tile-design="illustrated"]').first()).toBeVisible()
+  await page.getByRole('button', { name: 'Tools & diagnostics', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: 'Tools & diagnostics', exact: true })
+  await dialog.getByRole('combobox', { name: 'Tree layout mode', exact: true }).click()
+  await page.getByRole('option', { name: 'Mode R3B', exact: true }).click()
+  await expect(dialog).toContainText('This layout uses Simple tiles')
+  await expect(page.locator('.workspace-graph [data-tile-design="illustrated"]')).toHaveCount(0)
+  await dialog.getByRole('combobox', { name: 'Person tile design', exact: true }).click()
+  await expect(page.getByRole('option', { name: 'Illustrated (R3C)', exact: true })).toHaveAttribute('data-disabled', '')
+  await page.keyboard.press('Escape')
+  await dialog.getByRole('combobox', { name: 'Tree layout mode', exact: true }).click()
+  await page.getByRole('option', { name: 'Mode R3C', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Close tools & diagnostics', exact: true }).click()
+  await expect(page.locator('g[data-person-id] [data-tile-design="illustrated"]').first()).toBeVisible()
+  await setTileDesign(page, 'Simple')
+  expect(await geometry(page)).toEqual(baseline)
+  await setTileDesign(page, 'Illustrated (R3C)')
+  await page.getByRole('button', { name: 'Tools & diagnostics', exact: true }).click()
+  page.once('dialog', (confirmation) => confirmation.accept())
+  await dialog.getByRole('button', { name: 'Reset settings', exact: true }).click()
+  await expect.poll(() => page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).personTileDesign, storageKey)).toBe('simple')
+  await expect(page.locator('.workspace-graph [data-tile-design="illustrated"]')).toHaveCount(0)
+  expect(await page.evaluate((key) => localStorage.getItem(key), legacyStorageKey)).toBe('unchanged-preview3')
+})
+
+test('integrated Illustrated cards and projections do not overlap and remain reachable after off-centre zoom', async ({ page }) => {
+  await gotoPreview4(page)
+  const ids = await page.locator('g[data-person-id]').evaluateAll((groups) => Object.fromEntries(
+    groups.map((group) => [group.querySelector('text.workspace-svg-name')?.textContent, group.getAttribute('data-person-id')]),
+  ))
+  await setTileDesign(page, 'Illustrated (R3C)')
+  const nodes = await illustratedGeometry(page)
+  for (const [partner, host, parent, hostParent] of [
+    ['Gilraen', 'Arathorn II', 'Dírhael', 'Arador'],
+    ['Nerdanel', 'Fëanor', 'Mahtan', 'Finwë'],
+    ['Galdor', 'Hareth', 'Hador', 'Halmir'],
+  ]) {
+    const [a, b, c, d] = [partner, host, parent, hostParent].map((name) => {
+      const node = nodes.find((entry) => !entry.projection && entry.id === ids[name])
+      if (!node) throw new Error(`Missing Illustrated card: ${name}`)
+      return node
+    })
+    expect(a.y).toBe(b.y)
+    expect(c.y).toBe(d.y)
+    expect(c.y + c.height).toBeLessThan(a.y)
+    expect(nodes.some((node) => node.projection && (node.id.endsWith(`:${a.id}`) || node.id.endsWith(`:${b.id}`)))).toBe(false)
+  }
+  expect(nodes.some((node) => node.projection)).toBe(true)
+  expect(new Set(nodes.filter((node) => !node.projection).map((node) => node.height)).size).toBeGreaterThan(1)
+  expect(nodes.every((node) => node.width === 320)).toBe(true)
+  const overlaps = nodes.flatMap((node, index) => nodes.slice(index + 1).filter((other) => (
+    node.x < other.x + other.width - 0.5 && node.x + node.width > other.x + 0.5
+    && node.y < other.y + other.height - 0.5 && node.y + node.height > other.y + 0.5
+  )).map((other) => [node.id, other.id]))
+  expect(overlaps).toEqual([])
+  await setMode(page, 'tree', 'Dark')
+  expect(await illustratedGeometry(page)).toEqual(nodes)
+  await page.getByRole('button', { name: 'Fit tree', exact: true }).click()
+  const graph = page.locator('.workspace-graph')
+  const viewport = (await graph.boundingBox())!
+  await page.mouse.move(viewport.x + viewport.width * 0.8, viewport.y + viewport.height * 0.3)
+  await page.mouse.wheel(0, -600)
+  await page.getByRole('button', { name: 'Zoom out', exact: true }).click({ clickCount: 8 })
+  const [x, y, width, height] = (await graph.getAttribute('viewBox'))!.split(' ').map(Number)
+  expect(nodes.every((node) => node.x >= x - 1 && node.y >= y - 1 && node.x + node.width <= x + width + 1 && node.y + node.height <= y + height + 1)).toBe(true)
+  expect(await illustratedGeometry(page)).toEqual(nodes)
+})
+
+test('integrated Illustrated selection, spouse continuation and font rebuild keep real card dimensions', async ({ page }) => {
+  await gotoPreview4(page)
+  await setTileDesign(page, 'Illustrated (R3C)')
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Search people' }).fill('Elrond')
+  await page.locator('.workspace-result-main').filter({ has: page.locator('strong', { hasText: /^Elrond$/ }) }).click()
+  const person = page.locator('g[data-person-id]').filter({ has: page.locator('text', { hasText: /^Elrond$/ }) })
+  await person.focus()
+  await person.press('Enter')
+  await expect(person).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.workspace-primary-panel-right .workspace-person-name')).toHaveText('Elrond')
+  const before = await illustratedGeometry(page)
+  const appearanceDialog = await appearance(page, 'tree')
+  await appearanceDialog.getByRole('combobox', { name: 'tree heading font', exact: true }).click()
+  await page.getByRole('option', { name: 'Iowan Old Style', exact: true }).click()
+  await appearanceDialog.getByRole('button', { name: 'Close tree appearance', exact: true }).click()
+  await expect.poll(async () => JSON.stringify(await illustratedGeometry(page))).not.toBe(JSON.stringify(before))
+  const validSizes = await page.locator('g[data-person-id] [data-tile-design]').evaluateAll((cards) => cards.every((card) => (
+    Number(card.getAttribute('data-tile-width')) === 320 && Number(card.getAttribute('data-tile-height')) >= 180
+  )))
+  expect(validSizes).toBe(true)
+  const projection = page.locator('g[data-projection-context]').first()
+  const companionId = await projection.getAttribute('data-projection-companion-id')
+  await projection.focus()
+  await projection.press('Enter')
+  await expect(page.locator(`g[data-person-id="${companionId}"]`)).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('heading', { name: 'Preview4 could not start', exact: true })).toHaveCount(0)
+})
+
+test('integrated Illustrated PNG export includes the species illustration and SVG symbols', async ({ page }) => {
+  await gotoPreview4(page)
+  await setTileDesign(page, 'Illustrated (R3C)')
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Search people' }).fill('Galadriel')
+  await page.locator('.workspace-result-main').filter({ has: page.locator('strong', { hasText: /^Galadriel$/ }) }).click()
+  const regions = await page.locator('g[data-person-id]').filter({ has: page.locator('text', { hasText: /^Galadriel$/ }) }).evaluate((group) => {
+    const svg = group.closest('svg')!
+    const card = group.querySelector('[data-tile-design="illustrated"]')!
+    const viewport = svg.getBoundingClientRect()
+    const relative = (element: Element) => {
+      const bounds = element.getBoundingClientRect()
+      return { x: (bounds.x - viewport.x) / viewport.width, y: (bounds.y - viewport.y) / viewport.height, width: bounds.width / viewport.width, height: bounds.height / viewport.height }
+    }
+    const bounds = relative(card)
+    return {
+      portrait: { x: bounds.x + bounds.width * 0.83, y: bounds.y + bounds.height * 0.55, width: bounds.width * 0.12, height: bounds.height * 0.3 },
+      symbol: relative(card.querySelector('[data-tile-symbol="birth"]')!),
+    }
+  })
+  await page.evaluate(() => {
+    const createObjectURL = URL.createObjectURL
+    URL.createObjectURL = (blob) => {
+      if (blob instanceof Blob && blob.type.startsWith('image/svg+xml')) {
+        void blob.text().then((svg) => {
+          document.documentElement.dataset.exportedViewBox = svg.match(/viewBox="([^"]+)"/)?.[1]
+          document.documentElement.dataset.embeddedPngCount = String(svg.match(/data:image\/png;base64,/g)?.length ?? 0)
+        })
+      }
+      return createObjectURL(blob)
+    }
+  })
+  await page.getByRole('button', { name: 'More tree actions', exact: true }).click()
+  const pngReady = page.waitForEvent('download')
+  await page.getByRole('menuitem', { name: 'Export PNG - current view', exact: true }).click()
+  const png = await pngReady
+  const bytes = await readFile((await png.path())!)
+  expect(bytes.readUInt32BE(16)).toBeGreaterThan(1000)
+  const pixelsInRegions = await page.evaluate(async ({ data, regions }) => {
+    const url = URL.createObjectURL(new Blob([new Uint8Array(data)], { type: 'image/png' }))
+    const image = new Image()
+    image.src = url
+    try {
+      await image.decode()
+      const canvas = document.createElement('canvas')
+      canvas.width = image.naturalWidth
+      canvas.height = image.naturalHeight
+      const context = canvas.getContext('2d')
+      if (!context) throw new Error('Cannot inspect exported PNG')
+      context.drawImage(image, 0, 0)
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data
+      const counts = { portrait: 0, symbol: 0 }
+      for (const key of ['portrait', 'symbol'] as const) {
+        const region = regions[key]
+        for (let y = Math.max(0, Math.floor(region.y * canvas.height)); y < Math.min(canvas.height, (region.y + region.height) * canvas.height); y += 1) {
+          for (let x = Math.max(0, Math.floor(region.x * canvas.width)); x < Math.min(canvas.width, (region.x + region.width) * canvas.width); x += 1) {
+            const index = (y * canvas.width + x) * 4
+            const present = key === 'portrait'
+              ? pixels[index] > pixels[index + 2] + 8 && pixels[index] > pixels[index + 1] + 2
+              : pixels[index] < 150 && pixels[index + 1] < 150 && pixels[index + 2] < 150
+            if (present && pixels[index + 3] === 255) counts[key] += 1
+          }
+        }
+      }
+      return counts
+    } finally {
+      URL.revokeObjectURL(url)
+    }
+  }, { data: [...bytes], regions })
+  expect(pixelsInRegions.portrait).toBeGreaterThan(100)
+  expect(pixelsInRegions.symbol).toBeGreaterThan(10)
+  const embeddedImages = await page.evaluate(() => Number(document.documentElement.dataset.embeddedPngCount))
+  expect(embeddedImages).toBeGreaterThan(4)
+  expect(embeddedImages).toBeLessThanOrEqual(10)
+  await page.getByRole('button', { name: 'More tree actions', exact: true }).click()
+  const allReady = page.waitForEvent('download')
+  await page.getByRole('menuitem', { name: 'Export PNG - all filtered', exact: true }).click()
+  const all = await allReady
+  const allBytes = await readFile((await all.path())!)
+  expect(Math.max(allBytes.readUInt32BE(16), allBytes.readUInt32BE(20))).toBe(6400)
+  const [x, y, width, height] = (await page.evaluate(() => document.documentElement.dataset.exportedViewBox!)).split(' ').map(Number)
+  const nodes = await illustratedGeometry(page)
+  expect(nodes.every((node) => node.x >= x && node.y >= y && node.x + node.width <= x + width && node.y + node.height <= y + height)).toBe(true)
+  await expect(page.locator('.workspace-export-error')).toHaveCount(0)
+})
+
+test('rapid design changes settle on complete Illustrated cards and restore Simple geometry', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await gotoPreview4(page)
+  const baseline = await geometry(page)
+  await page.getByRole('button', { name: 'Tools & diagnostics', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: 'Tools & diagnostics', exact: true })
+  for (const design of ['Illustrated (R3C)', 'Simple', 'Illustrated (R3C)', 'Simple', 'Illustrated (R3C)']) {
+    await dialog.getByRole('combobox', { name: 'Person tile design', exact: true }).click()
+    await page.getByRole('option', { name: design, exact: true }).click()
+  }
+  await dialog.getByRole('button', { name: 'Close tools & diagnostics', exact: true }).click()
+  await expect(page.locator('g[data-person-id] [data-tile-design="illustrated"]')).toHaveCount(baseline.length)
+  const nodes = await illustratedGeometry(page)
+  expect(nodes.every((node) => node.width === 320 && node.height >= 180)).toBe(true)
+  await setTileDesign(page, 'Simple')
+  await expect.poll(() => geometry(page)).toEqual(baseline)
+  expect(errors).toEqual([])
+  await expect(page.getByRole('heading', { name: 'Preview4 could not start', exact: true })).toHaveCount(0)
+})
+
+test('a large Illustrated tree renders within budget and keeps long cards usable on mobile', async ({ page }) => {
+  test.setTimeout(90_000)
+  const count = 1023
+  const persons: Person[] = Array.from({ length: count }, (_, index) => ({
+    id: `final-person-${index}`,
+    name: index === 0 ? `Oversized fixture root ${'with an exceptionally long name '.repeat(12)}` : `Fixture person ${index}`,
+    species: ['Elf', 'Dwarf', 'Man', 'Hobbit', 'Orc', 'Maia'][index % 6],
+    gender: index % 2 === 0 ? 'male' : 'female',
+    birth: null,
+    death: null,
+    metadata: { description: index % 32 === 0 ? 'Long descriptive content to exercise measured wrapping. '.repeat(20) : '' },
+  }))
+  const relations: Relation[] = persons.slice(1).map((person, index) => ({
+    id: `final-relation-${index}`,
+    type: 'biological_parent',
+    from: persons[Math.floor(index / 2)].id,
+    to: person.id,
+  }))
+  const fixture = new Map<string, unknown>([
+    ['scenario-manifest.json', { scenarios: [] }],
+    ['house-definitions.json', { version: 1, houses: [] }],
+    ['persons/index.json', { items: persons.map((_, index) => `person-${index}.json`) }],
+    ['relations/index.json', { items: relations.map((_, index) => `relation-${index}.json`) }],
+    ['events/index.json', { items: [] }],
+  ])
+  persons.forEach((person, index) => fixture.set(`persons/person-${index}.json`, person))
+  relations.forEach((relation, index) => fixture.set(`relations/relation-${index}.json`, relation))
+  await page.route('**/datasets/demo/**', async (route) => {
+    const path = new URL(route.request().url()).pathname.split('/datasets/demo/')[1]
+    const payload = fixture.get(path)
+    if (payload === undefined) throw new Error(`Unexpected stress-fixture request: ${path}`)
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify(payload) })
+  })
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.goto('/preview4')
+  await expect(page.locator('g[data-person-id]')).toHaveCount(count, { timeout: 30_000 })
+  const start = Date.now()
+  await setTileDesign(page, 'Illustrated (R3C)')
+  await expect(page.locator('g[data-person-id] [data-tile-design="illustrated"]')).toHaveCount(count)
+  const illustratedMilliseconds = Date.now() - start
+  expect(illustratedMilliseconds).toBeLessThan(15_000)
+  console.info(`Illustrated stress fixture: ${count} people, ${relations.length} relations, design ready in ${illustratedMilliseconds} ms`)
+  const nodes = await illustratedGeometry(page)
+  expect(nodes.every((node) => Number.isFinite(node.x) && Number.isFinite(node.y) && node.width === 320 && node.height >= 180)).toBe(true)
+  expect(new Set(nodes.map((node) => node.height)).size).toBeGreaterThan(1)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Search people' }).fill('Oversized fixture root')
+  await page.locator('.workspace-result-main').filter({ has: page.locator('strong', { hasText: /^Oversized fixture root/ }) }).click()
+  const card = page.locator('[data-person-id="final-person-0"] [data-tile-design="illustrated"]')
+  const overflow = await card.evaluate((card) => {
+    const width = Number(card.getAttribute('data-tile-width'))
+    const height = Number(card.getAttribute('data-tile-height'))
+    return [...card.querySelectorAll('text')].filter((text) => {
+      const bounds = text.getBBox()
+      return bounds.x < 14 || bounds.y < 12 || bounds.x + bounds.width > width - 14 || bounds.y + bounds.height > height - 14
+    }).map((text) => text.textContent)
+  })
+  expect(overflow).toEqual([])
+  const viewport = (await page.locator('.workspace-graph').boundingBox())!
+  const bounds = (await card.boundingBox())!
+  expect(bounds.y).toBeGreaterThanOrEqual(viewport.y)
+  expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.y + viewport.height)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  expect(errors).toEqual([])
+  await expect(page.getByRole('heading', { name: 'Preview4 could not start', exact: true })).toHaveCount(0)
+})
+
 test('isolates preferences and leaves Preview3 as the existing comparison surface', async ({ page }) => {
   const legacy = JSON.stringify({ version: 1, treeMode: 'modeR3B', searchQuery: 'Elrond' })
   await page.goto('/preview4')
   await page.evaluate(({ key, value }) => localStorage.setItem(key, value), { key: legacyStorageKey, value: legacy })
   await expect(page.locator('.preview4-root')).toBeVisible()
   await expect(page.getByRole('dialog')).not.toBeVisible()
-  await expect(page.locator('.preview3-legend')).toHaveClass(/minimized/)
+  await expect(page.locator('.workspace-legend')).toHaveClass(/minimized/)
   await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
   await page.getByRole('textbox', { name: 'Search people' }).fill('Elros')
   await expect.poll(() => page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).searchQuery, storageKey)).toBe('Elros')
   expect(await page.evaluate((key) => localStorage.getItem(key), legacyStorageKey)).toBe(legacy)
   await page.goto('/preview3')
-  await expect(page.locator('.preview3-mode-summary strong')).toContainText('R3B')
+  await expect(page.locator('.workspace-mode-summary strong')).toContainText('R3B')
   await expect(page.locator('.preview4-root')).toHaveCount(0)
   await expect(page.getByPlaceholder('Search by name, house, species, era...')).toHaveValue('Elrond')
 })
@@ -104,6 +690,44 @@ test('keeps all four page/tree light-dark combinations readable without changing
   await expect(dialog.getByRole('button', { name: 'Dark', exact: true })).toHaveAttribute('aria-pressed', 'true')
 })
 
+test('shares the same R3C scene but keeps each surface camera and preferences independent', async ({ page, context }) => {
+  await gotoPreview4(page)
+  await page.evaluate(({ storageKey, legacyStorageKey }) => {
+    const settings = JSON.stringify({ version: 1, treeMode: 'modeR3C' })
+    localStorage.setItem(storageKey, settings)
+    localStorage.setItem(legacyStorageKey, settings)
+  }, { storageKey, legacyStorageKey })
+  await page.reload()
+  await expect(page.locator('svg.workspace-graph g[data-person-id]').first()).toBeVisible()
+  const legacy = await context.newPage()
+  await legacy.goto('/preview3')
+  await expect(legacy.locator('svg.workspace-graph g[data-person-id]').first()).toBeVisible()
+  expect(await geometry(page)).toEqual(await geometry(legacy))
+
+  await page.getByRole('button', { name: 'Fit tree', exact: true }).click()
+  await legacy.getByRole('button', { name: 'Reset View', exact: true }).click()
+  const camera = async (surface: Page) => (await surface.locator('.workspace-graph').getAttribute('viewBox'))!.split(/\s+/).map(Number)
+  const initial = await camera(page)
+  expect(await camera(legacy)).toEqual(initial)
+  expect(initial[2]).toBeGreaterThan(5000)
+  for (const surface of [page, legacy]) {
+    const box = (await surface.locator('.workspace-graph').boundingBox())!
+    await surface.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await surface.mouse.wheel(0, -100)
+    await expect.poll(async () => (await camera(surface))[2]).toBeLessThan(initial[2])
+  }
+  const modernCamera = await camera(page)
+  expect(modernCamera[2]).toBeCloseTo(initial[2] * 0.92, 5)
+  expect((await camera(legacy))[2]).toBeLessThanOrEqual(5000)
+  expect(await camera(page)).toEqual(modernCamera)
+
+  const legacyPreferences = await legacy.evaluate((key) => localStorage.getItem(key), legacyStorageKey)
+  await setMode(page, 'tree', 'Dark')
+  expect(await legacy.evaluate((key) => localStorage.getItem(key), legacyStorageKey)).toBe(legacyPreferences)
+  expect(await camera(page)).toEqual(modernCamera)
+  await legacy.close()
+})
+
 test('carries the tree theme through native-dialog portals and the atmospheric demo', async ({ page }) => {
   await gotoPreview4(page)
   await setMode(page, 'page', 'Dark')
@@ -113,20 +737,20 @@ test('carries the tree theme through native-dialog portals and the atmospheric d
   await dialog.getByRole('combobox', { name: 'tree palette', exact: true }).click()
   const list = page.getByRole('listbox')
   await expect(list).toBeVisible()
-  await expect(list).toHaveAttribute('data-preview4-scope', 'tree')
+  await expect(list).toHaveAttribute('data-ui-scope', 'tree')
   expect(await list.evaluate((element) => !!element.closest('dialog[open]'))).toBe(true)
   expect((await colors(page, '[role="listbox"]')).contrast).toBeGreaterThanOrEqual(4.5)
   await page.getByRole('option', { name: 'Mirkwood', exact: true }).click()
   await expect(dialog.getByRole('button', { name: 'Thematic', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await dialog.getByRole('button', { name: /Visit the archives/ }).click()
   await dialog.getByRole('button', { name: 'Close tree appearance', exact: true }).click()
-  await expect(page.locator('.preview3-workspace')).toHaveAttribute('data-atmospheric', 'true')
+  await expect(page.locator('.tree-workspace')).toHaveAttribute('data-atmospheric', 'true')
   await expect(page.locator('.preview4-root')).not.toHaveAttribute('data-atmospheric', 'true')
   expect((await colors(page, '.preview4-toolbar')).contrast).toBeGreaterThanOrEqual(4.5)
   expect(await colors(page, '.preview4-header')).toEqual(header)
   expect(await geometry(page)).toEqual(before)
   await page.reload()
-  await expect(page.locator('.preview3-workspace')).toHaveAttribute('data-atmospheric', 'true')
+  await expect(page.locator('.tree-workspace')).toHaveAttribute('data-atmospheric', 'true')
 })
 
 test('edits independent typography and custom colors, including portal typography', async ({ page }) => {
@@ -149,7 +773,7 @@ test('edits independent typography and custom colors, including portal typograph
   expect((await colors(page, '.preview4-toolbar')).font).toContain('Source Sans 3')
   expect(await colors(page, '.preview4-header')).toEqual(header)
   await page.reload()
-  await expect(page.locator('.preview3-workspace')).toBeVisible()
+  await expect(page.locator('.tree-workspace')).toBeVisible()
   expect((await colors(page, '.preview4-header')).font).toContain('Iowan Old Style')
   expect((await colors(page, '.preview4-toolbar')).font).toContain('Source Sans 3')
 })
@@ -161,11 +785,11 @@ test('supports keyboard A/B selection and closing appearance without clearing se
   await elrond.focus()
   await elrond.press('Enter')
   await expect(elrond).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.locator('.preview3-primary-panel-right')).toBeVisible()
+  await expect(page.locator('.workspace-primary-panel-right')).toBeVisible()
   await elros.focus()
   await elros.press('Shift+Enter')
   await expect(elros).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.locator('.preview3-lca-state')).toHaveText('Connected')
+  await expect(page.locator('.workspace-lca-state')).toHaveText('Connected')
   await appearance(page, 'tree')
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).not.toBeVisible()
@@ -182,24 +806,57 @@ test('reserves docked panel space, supports zoom and restores the canvas in focu
   await gotoPreview4(page)
   await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
   await page.getByRole('button', { name: 'Inspector & LCA', exact: true }).click()
-  const left = await page.locator('.preview3-primary-panel-left').boundingBox()
-  const right = await page.locator('.preview3-primary-panel-right').boundingBox()
-  const graph = await page.locator('.preview3-graph').boundingBox()
+  const left = await page.locator('.workspace-primary-panel-left').boundingBox()
+  const right = await page.locator('.workspace-primary-panel-right').boundingBox()
+  const graph = await page.locator('.workspace-graph').boundingBox()
   expect(graph!.x).toBeGreaterThanOrEqual(left!.x + left!.width - 1)
   expect(graph!.x + graph!.width).toBeLessThanOrEqual(right!.x + 1)
-  const legend = await page.locator('.preview3-legend').boundingBox()
+  const legend = await page.locator('.workspace-legend').boundingBox()
   expect(legend!.x + legend!.width).toBeLessThanOrEqual(right!.x)
-  const before = await page.locator('.preview3-graph').getAttribute('viewBox')
+  const before = await page.locator('.workspace-graph').getAttribute('viewBox')
   await page.getByRole('button', { name: 'Zoom in', exact: true }).click()
-  await expect(page.locator('.preview3-graph')).not.toHaveAttribute('viewBox', before!)
+  await expect(page.locator('.workspace-graph')).not.toHaveAttribute('viewBox', before!)
   await page.getByRole('button', { name: 'More tree actions', exact: true }).click()
   await page.getByRole('menuitemcheckbox', { name: 'Focus mode', exact: true }).click()
-  await expect(page.locator('.preview3-primary-panel')).toHaveCount(0)
-  const focusedGraph = await page.locator('.preview3-graph').boundingBox()
-  const workspace = await page.locator('.preview3-workspace').boundingBox()
+  await expect(page.locator('.workspace-primary-panel')).toHaveCount(0)
+  const focusedGraph = await page.locator('.workspace-graph').boundingBox()
+  const workspace = await page.locator('.tree-workspace').boundingBox()
   expect(focusedGraph!.width / workspace!.width).toBeGreaterThan(0.98)
   await page.getByRole('button', { name: 'Inspector & LCA', exact: true }).click()
-  await expect(page.locator('.preview3-primary-panel-right')).toBeVisible()
+  await expect(page.locator('.workspace-primary-panel-right')).toBeVisible()
+})
+
+test('zooms smoothly from the full scene and returns to it with the wheel without changing aspect ratio', async ({ page }) => {
+  await gotoPreview4(page)
+  await page.getByRole('button', { name: 'Fit tree', exact: true }).click()
+  const svg = page.locator('.workspace-graph')
+  const camera = async () => (await svg.getAttribute('viewBox'))!.split(/\s+/).map(Number)
+  const initial = await camera()
+  expect(initial[2]).toBeGreaterThan(5000)
+  const box = (await svg.boundingBox())!
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  const wheel = async (delta: number) => {
+    await page.mouse.wheel(0, delta)
+    await page.waitForTimeout(50)
+  }
+  await wheel(-100)
+  const first = await camera()
+  expect(first[2]).toBeCloseTo(initial[2] * 0.92, 5)
+  expect(first[3]).toBeCloseTo(initial[3] * 0.92, 5)
+  for (let index = 0; index < 8; index++) await wheel(-100)
+  for (let index = 0; index < 16; index++) await wheel(100)
+  const restored = await camera()
+  for (let index = 0; index < 4; index++) expect(restored[index]).toBeCloseTo(initial[index], 5)
+  await wheel(100)
+  expect(await camera()).toEqual(restored)
+
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Search people' }).fill('Elrond')
+  await page.locator('.workspace-result-main').filter({ has: page.locator('strong', { hasText: /^Elrond$/ }) }).click()
+  const focused = await camera()
+  await page.getByRole('button', { name: 'Zoom out', exact: true }).click()
+  const zoomed = await camera()
+  expect(zoomed[2] / zoomed[3]).toBeCloseTo(focused[2] / focused[3], 8)
 })
 
 test('focuses a search result at a readable scale without moving its tree coordinates', async ({ page }) => {
@@ -207,10 +864,10 @@ test('focuses a search result at a readable scale without moving its tree coordi
   await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
   await page.getByRole('textbox', { name: 'Search people' }).fill('Elrond')
   const before = await geometry(page)
-  await page.locator('.preview3-result-main').filter({ has: page.locator('strong', { hasText: /^Elrond$/ }) }).click()
+  await page.locator('.workspace-result-main').filter({ has: page.locator('strong', { hasText: /^Elrond$/ }) }).click()
   const person = page.locator('g[data-person-id]').filter({ has: page.locator('text', { hasText: /^Elrond$/ }) })
   expect((await person.boundingBox())!.width).toBeGreaterThanOrEqual(150)
-  await expect(page.locator('.preview3-primary-panel-right .preview3-person-name')).toHaveText('Elrond')
+  await expect(page.locator('.workspace-primary-panel-right .workspace-person-name')).toHaveText('Elrond')
   expect(await geometry(page)).toEqual(before)
 })
 
@@ -221,7 +878,7 @@ test('keeps diagnostics available, handles empty production data, and resets onl
   let dialog = page.getByRole('dialog', { name: 'Tools & diagnostics', exact: true })
   await dialog.getByRole('combobox', { name: 'Dataset', exact: true }).click()
   await page.getByRole('option', { name: 'Prod', exact: true }).click()
-  await expect(page.locator('.preview4-root .preview3-graph')).toBeVisible()
+  await expect(page.locator('.preview4-root .workspace-graph')).toBeVisible()
   await expect(page.locator('g[data-person-id]')).toHaveCount(0)
   dialog = page.getByRole('dialog', { name: 'Tools & diagnostics', exact: true })
   await expect(dialog.getByRole('combobox', { name: 'Tree layout mode', exact: true })).toHaveText('Mode R3C')
@@ -235,28 +892,28 @@ test('keeps diagnostics available, handles empty production data, and resets onl
 test('keeps the smartphone canvas usable and panels inside the viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await gotoPreview4(page)
-  const graph = await page.locator('.preview3-graph').boundingBox()
+  const graph = await page.locator('.workspace-graph').boundingBox()
   expect(graph!.y).toBeLessThan(150)
   expect(graph!.height).toBeGreaterThan(600)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-  const beforePan = await page.locator('.preview3-graph').getAttribute('viewBox')
+  const beforePan = await page.locator('.workspace-graph').getAttribute('viewBox')
   const touch = await page.context().newCDPSession(page)
   await touch.send('Emulation.setTouchEmulationEnabled', { enabled: true })
   await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 190, y: 380 }] })
   await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 225, y: 430 }] })
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
-  await expect(page.locator('.preview3-graph')).not.toHaveAttribute('viewBox', beforePan!)
+  await expect(page.locator('.workspace-graph')).not.toHaveAttribute('viewBox', beforePan!)
   await touch.detach()
   await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
-  const panel = await page.locator('.preview3-primary-panel-left').boundingBox()
+  const panel = await page.locator('.workspace-primary-panel-left').boundingBox()
   expect(panel!.x).toBeGreaterThanOrEqual(0)
   expect(panel!.x + panel!.width).toBeLessThanOrEqual(390)
   await page.getByRole('textbox', { name: 'Search people' }).fill('Elrond')
-  await page.locator('.preview3-result-card').filter({ has: page.locator('strong', { hasText: /^Elrond$/ }) }).getByRole('button', { name: 'Add A', exact: true }).click()
-  await expect(page.locator('.preview3-primary-panel-left')).toHaveCount(0)
-  await expect(page.locator('.preview3-primary-panel-right')).toBeVisible()
+  await page.locator('.workspace-result-card').filter({ has: page.locator('strong', { hasText: /^Elrond$/ }) }).getByRole('button', { name: 'Add A', exact: true }).click()
+  await expect(page.locator('.workspace-primary-panel-left')).toHaveCount(0)
+  await expect(page.locator('.workspace-primary-panel-right')).toBeVisible()
   await page.keyboard.press('f')
-  await expect(page.locator('.preview3-primary-panel-right')).toHaveCount(0)
+  await expect(page.locator('.workspace-primary-panel-right')).toHaveCount(0)
   await expect(page.getByRole('textbox', { name: 'Search people' })).toBeFocused()
   await page.getByRole('button', { name: 'Tree appearance', exact: true }).click()
   await expect(page.getByRole('dialog', { name: 'Tree appearance', exact: true })).toBeVisible()
@@ -274,7 +931,7 @@ test('exports themed PNG and JSON using Preview4 filenames', async ({ page }) =>
   const pngPath = await png.path()
   const bytes = await readFile(pngPath!)
   expect([...bytes.subarray(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10])
-  const size = await page.locator('.preview3-graph').boundingBox()
+  const size = await page.locator('.workspace-graph').boundingBox()
   const scale = Math.min(4, 6400 / Math.max(size!.width, size!.height))
   expect(bytes.readUInt32BE(16)).toBe(Math.round(size!.width * scale))
   expect(bytes.readUInt32BE(20)).toBe(Math.round(size!.height * scale))

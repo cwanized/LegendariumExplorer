@@ -1,10 +1,12 @@
-import type { ThemeState, WorkspaceDefaults } from '../preview3/state'
+import type { ThemeState, WorkspaceDefaults } from '../ui/workspaceTypes'
+import type { PersonTileDesign } from '../tree/personTile/model'
 
 export const preview4StorageKey = 'legendarium.preview4.preferences.v1'
 
 const bodyFont = 'Aptos, Segoe UI Variable, Trebuchet MS, sans-serif'
 
-export const preview4Defaults: WorkspaceDefaults = {
+export const preview4Defaults: WorkspaceDefaults & { personTileDesign: PersonTileDesign } = {
+  personTileDesign: 'simple',
   treeMode: 'modeR3C',
   legendMinimized: true,
   leftPanel: { collapsed: true, undocked: false, x: 16, y: 16, width: 320, height: 600 },

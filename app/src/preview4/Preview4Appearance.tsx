@@ -1,5 +1,5 @@
-import { AppSelect, Preview3Icon } from '../preview3/ui'
-import type { ThemeMode, ThemePalette, ThemePreset, ThemeScope, ThemeState } from '../preview3/state'
+import { AppSelect, WorkspaceIcon } from '../ui/controls'
+import type { ThemeMode, ThemePalette, ThemePreset, ThemeScope, ThemeState } from '../ui/workspaceTypes'
 import { Preview4Dialog } from './Preview4Dialog'
 
 type Preview4AppearanceProps = {
@@ -48,7 +48,7 @@ export function Preview4Appearance({ scope, theme, fontOptions, onClose, onModeC
         <div className="preview4-segmented" role="group" aria-label={`${scope} theme mode`}>
           {modes.map((mode) => (
             <button key={mode.value} type="button" aria-pressed={theme.mode === mode.value} onClick={() => onModeChange(mode.value)}>
-              <Preview3Icon name={mode.icon} />{mode.label}
+              <WorkspaceIcon name={mode.icon} />{mode.label}
             </button>
           ))}
         </div>
@@ -70,7 +70,7 @@ export function Preview4Appearance({ scope, theme, fontOptions, onClose, onModeC
           />
         </label>
         <button type="button" className="preview4-theme-demo" onClick={() => onPresetChange('tolkien')}>
-          <span className="preview4-parchment-swatch" aria-hidden="true"><Preview3Icon name="sparkle" /></span>
+          <span className="preview4-parchment-swatch" aria-hidden="true"><WorkspaceIcon name="sparkle" /></span>
           <span><strong>Visit the archives</strong><small>Try Tolkien: warm parchment, ink-blue details and literary headings.</small></span>
           <span aria-hidden="true">&rarr;</span>
         </button>
