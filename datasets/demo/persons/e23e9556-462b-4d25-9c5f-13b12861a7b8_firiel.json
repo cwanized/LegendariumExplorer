@@ -1,0 +1,25 @@
+{
+  "id": "e23e9556-462b-4d25-9c5f-13b12861a7b8",
+  "name": "Fíriel",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1896
+  },
+  "death": null,
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/F%C3%ADriel"
+    }
+  ],
+  "metadata": {
+    "description": "Daughter of Ondoher, wife of Arvedui and mother of Aranarth.",
+    "canonicity": "canonical"
+  }
+}

@@ -5,19 +5,20 @@
   "species": "Man",
   "birth": {
     "era": "Third Age",
-    "year": 450
+    "year": 640
   },
   "death": null,
   "houses": [
+    "Arnor",
     "Dunedain"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Eärendur"
+      "url": "https://tolkiengateway.net/wiki/E%C3%A4rendur_(King_of_Arnor)"
     }
   ],
   "metadata": {
-    "description": "Chieftain of the Dúnedain."
+    "description": "King of Arnor."
   }
 }

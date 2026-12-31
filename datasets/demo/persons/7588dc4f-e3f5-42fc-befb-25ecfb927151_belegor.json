@@ -1,0 +1,24 @@
+{
+  "id": "7588dc4f-e3f5-42fc-befb-25ecfb927151",
+  "name": "Belegor",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 340
+  },
+  "death": null,
+  "houses": [
+    "House of Bëor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Belegor"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Boron and brother of Boromir of Ladros.",
+    "canonicity": "canonical"
+  }
+}

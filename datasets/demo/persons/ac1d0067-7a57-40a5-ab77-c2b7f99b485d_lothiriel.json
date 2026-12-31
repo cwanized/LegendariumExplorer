@@ -1,0 +1,28 @@
+{
+  "id": "ac1d0067-7a57-40a5-ab77-c2b7f99b485d",
+  "name": "Lothíriel",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2999
+  },
+  "death": {
+    "era": "Fourth Age",
+    "year": null
+  },
+  "houses": [
+    "House of Dol Amroth",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Loth%C3%ADriel"
+    }
+  ],
+  "metadata": {
+    "description": "Daughter of Imrahil, Queen of Rohan as the wife of Éomer, and mother of Elfwine the Fair.",
+    "canonicity": "canonical"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "90fcc6d3-fc13-44a6-887b-7224c8878939",
+  "name": "Bregil",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 386
+  },
+  "death": null,
+  "houses": [
+    "House of Bëor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Bregil"
+    }
+  ],
+  "metadata": {
+    "description": "Eldest daughter of Bregor and wife of Arachon.",
+    "canonicity": "canonical"
+  }
+}

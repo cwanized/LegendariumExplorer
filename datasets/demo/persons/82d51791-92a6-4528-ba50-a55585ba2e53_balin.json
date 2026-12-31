@@ -1,0 +1,27 @@
+{
+  "id": "82d51791-92a6-4528-ba50-a55585ba2e53",
+  "name": "Balin",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2763
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2994
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Companion of Thorin Oakenshield who later led an expedition to reclaim Moria.",
+    "canonicity": "canonical"
+  }
+}

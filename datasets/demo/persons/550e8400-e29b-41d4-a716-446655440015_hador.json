@@ -4,20 +4,23 @@
   "gender": "male",
   "birth": {
     "era": "First Age",
-    "year": 410
+    "year": 390
   },
-  "death": null,
+  "death": {
+    "era": "First Age",
+    "year": 455
+  },
   "houses": [
     "House of Hador"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Hador"
+      "url": "https://tolkiengateway.net/wiki/Hador"
     }
   ],
   "metadata": {
-    "description": "Start of the House of Hador"
+    "description": "Son of Hathol and lord of Dor-lómin."
   },
   "species": "Man"
 }

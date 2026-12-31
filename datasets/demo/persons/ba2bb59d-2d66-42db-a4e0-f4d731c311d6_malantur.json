@@ -1,0 +1,25 @@
+{
+  "id": "ba2bb59d-2d66-42db-a4e0-f4d731c311d6",
+  "name": "Malantur",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 670
+  },
+  "death": null,
+  "houses": [
+    "Númenor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Malantur"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Caliondo and great-grandson of Tar-Amandil.",
+    "canonicity": "canonical"
+  }
+}

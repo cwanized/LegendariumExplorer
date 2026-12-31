@@ -1,0 +1,27 @@
+{
+  "id": "db387236-3e06-4c6e-86ad-07e3bb84b9fa",
+  "name": "Thorin II Oakenshield",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2746
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2941
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Led the Quest of Erebor and died of wounds sustained in the Battle of Five Armies.",
+    "canonicity": "canonical"
+  }
+}

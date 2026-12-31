@@ -1,0 +1,13 @@
+{
+  "id": "505ce115-890f-40d0-845a-019a63847982",
+  "type": "biological_parent",
+  "from": "06876c1a-d53b-4a00-8ddb-551e42fef3f4",
+  "to": "d1341192-c1fa-4d82-a3c1-af59450a8a8f",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 570
+    },
+    "source": "https://tolkiengateway.net/wiki/Siriondil_(King_of_Gondor)"
+  }
+}

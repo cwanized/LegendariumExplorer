@@ -1,0 +1,16 @@
+{
+  "id": "302cdcc4-fa4f-404d-acfb-dfbbe8f1c3ae",
+  "name": "Vidugavia",
+  "gender": "male",
+  "species": "Man",
+  "birth": { "era": "Third Age", "year": null },
+  "death": null,
+  "houses": ["Rhovanion"],
+  "sourceLinks": [
+    { "label": "Tolkien Gateway", "url": "https://tolkiengateway.net/wiki/Vidugavia" }
+  ],
+  "metadata": {
+    "description": "A prince of the Northmen who styled himself King of Rhovanion. His daughter Vidumavi married Valacar of Gondor.",
+    "canonicity": "canonical"
+  }
+}

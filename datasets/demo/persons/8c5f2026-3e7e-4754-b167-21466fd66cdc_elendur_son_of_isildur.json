@@ -1,0 +1,28 @@
+{
+  "id": "8c5f2026-3e7e-4754-b167-21466fd66cdc",
+  "name": "Elendur (son of Isildur)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 3299
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2
+  },
+  "houses": [
+    "Arnor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Elendur_(son_of_Isildur)"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Isildur who died in the Disaster of the Gladden Fields.",
+    "canonicity": "canonical"
+  }
+}

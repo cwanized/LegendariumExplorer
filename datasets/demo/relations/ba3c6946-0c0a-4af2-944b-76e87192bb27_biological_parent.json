@@ -1,0 +1,13 @@
+{
+  "id": "ba3c6946-0c0a-4af2-944b-76e87192bb27",
+  "type": "biological_parent",
+  "from": "1a830621-ed56-420f-a834-d5971335bab4",
+  "to": "aa4f7f47-6cf3-4203-a3e9-251a9c30fc8b",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 3117
+    },
+    "source": "https://tolkiengateway.net/wiki/Tar-M%C3%ADriel"
+  }
+}

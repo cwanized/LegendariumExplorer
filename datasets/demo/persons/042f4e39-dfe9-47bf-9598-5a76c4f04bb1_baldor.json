@@ -1,0 +1,17 @@
+{
+  "id": "042f4e39-dfe9-47bf-9598-5a76c4f04bb1",
+  "name": "Baldor",
+  "gender": "male",
+  "species": "Man",
+  "birth": { "era": "Third Age", "year": null },
+  "death": { "era": "Third Age", "year": 2570 },
+  "houses": ["House of Eorl"],
+  "sourceLinks": [
+    { "label": "Tolkien Gateway", "url": "https://tolkiengateway.net/wiki/Baldor" }
+  ],
+  "metadata": {
+    "order": 1,
+    "description": "Baldor the Hapless, eldest son of Brego, was born before T.A. 2544 and died on the Paths of the Dead.",
+    "canonicity": "canonical"
+  }
+}

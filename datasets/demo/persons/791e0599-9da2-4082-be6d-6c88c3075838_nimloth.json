@@ -2,22 +2,20 @@
   "id": "791e0599-9da2-4082-be6d-6c88c3075838",
   "name": "Nimloth",
   "gender": "female",
-  "birth": {
-    "era": "First Age",
-    "year": 485
-  },
+  "birth": null,
   "death": null,
   "houses": [
+    "Doriath",
     "Teleri"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Nimloth"
+      "url": "https://tolkiengateway.net/wiki/Nimloth_of_Doriath"
     }
   ],
   "metadata": {
-    "description": null
+    "description": "Daughter of Galathil and wife of Dior. Their children were Eluréd, Elurín and Elwing."
   },
   "species": "Elf"
 }

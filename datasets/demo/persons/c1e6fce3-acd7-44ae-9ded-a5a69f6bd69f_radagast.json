@@ -1,0 +1,28 @@
+{
+  "id": "c1e6fce3-acd7-44ae-9ded-a5a69f6bd69f",
+  "name": "Aiwendil (Radagast)",
+  "gender": "male",
+  "species": "Maia",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Maiar",
+    "Istari",
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Radagast"
+    },
+    {
+      "label": "Wizards",
+      "url": "https://tolkiengateway.net/wiki/Wizards"
+    }
+  ],
+  "metadata": {
+    "order": 6,
+    "description": "Aiwendil, a Maia of Yavanna, became known as Radagast the Brown. He had a particular knowledge of birds and beasts.",
+    "canonicity": "canonical"
+  }
+}

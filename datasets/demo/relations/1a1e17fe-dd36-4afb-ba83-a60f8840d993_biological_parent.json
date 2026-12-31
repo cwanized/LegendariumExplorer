@@ -1,0 +1,13 @@
+{
+  "id": "1a1e17fe-dd36-4afb-ba83-a60f8840d993",
+  "type": "biological_parent",
+  "from": "46239c9f-e894-4904-aa4c-910088b2bf2e",
+  "to": "f0d1c60f-3f0b-488e-967b-151118a1d47a",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2245
+    },
+    "source": "https://tolkiengateway.net/wiki/Hador_(Steward_of_Gondor)"
+  }
+}

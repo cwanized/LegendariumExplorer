@@ -5,19 +5,20 @@
   "species": "Man",
   "birth": {
     "era": "Third Age",
-    "year": 130
+    "year": 185
   },
   "death": null,
   "houses": [
+    "Arnor",
     "Dunedain"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Arantar"
+      "url": "https://tolkiengateway.net/wiki/Arantar"
     }
   ],
   "metadata": {
-    "description": "Chieftain of the Dúnedain."
+    "description": "King of Arnor."
   }
 }

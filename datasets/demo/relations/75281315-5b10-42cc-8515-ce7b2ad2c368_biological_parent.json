@@ -1,0 +1,13 @@
+{
+  "id": "75281315-5b10-42cc-8515-ce7b2ad2c368",
+  "type": "biological_parent",
+  "from": "e23e9556-462b-4d25-9c5f-13b12861a7b8",
+  "to": "971f96f9-aab5-4146-a486-5bbb9d128a12",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 1938
+    },
+    "source": "https://tolkiengateway.net/wiki/F%C3%ADriel"
+  }
+}

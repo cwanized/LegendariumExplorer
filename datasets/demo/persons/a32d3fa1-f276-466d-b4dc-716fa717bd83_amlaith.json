@@ -5,19 +5,20 @@
   "species": "Man",
   "birth": {
     "era": "Third Age",
-    "year": 530
+    "year": 726
   },
   "death": null,
   "houses": [
+    "Arthedain",
     "Dunedain"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Amlaith"
+      "url": "https://tolkiengateway.net/wiki/Amlaith"
     }
   ],
   "metadata": {
-    "description": "Chieftain of the Dúnedain."
+    "description": "King of Arthedain."
   }
 }

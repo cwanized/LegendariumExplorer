@@ -1,0 +1,13 @@
+{
+  "id": "7245de85-3959-490f-93a1-30474086a7fd",
+  "type": "biological_parent",
+  "from": "096ed771-bdf2-46fe-b3ca-e93ff5a70d69",
+  "to": "3641281d-9302-45cb-9a2a-ee1181c53e9f",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2983
+    },
+    "source": "https://tolkiengateway.net/wiki/Faramir"
+  }
+}

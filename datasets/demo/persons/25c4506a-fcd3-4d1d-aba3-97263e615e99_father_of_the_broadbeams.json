@@ -1,0 +1,23 @@
+{
+  "id": "25c4506a-fcd3-4d1d-aba3-97263e615e99",
+  "name": "Father of the Broadbeams",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Broadbeams",
+    "Seven Fathers of the Dwarves"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Fathers_of_the_Dwarves"
+    }
+  ],
+  "metadata": {
+    "order": 0,
+    "description": "The unnamed founder of the Broadbeams, one of the Seven Fathers of the Dwarves. He was laid to rest in the Blue Mountains.",
+    "canonicity": "canonical"
+  }
+}

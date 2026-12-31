@@ -1,0 +1,13 @@
+{
+  "id": "1393ea2a-8599-4cf5-948e-296dfc0fe006",
+  "type": "biological_parent",
+  "from": "9d14e3f7-500d-4865-8147-2401204b7cb1",
+  "to": "ba2bb59d-2d66-42db-a4e0-f4d731c311d6",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Malantur",
+    "date": {
+      "era": "Second Age",
+      "year": 670
+    }
+  }
+}

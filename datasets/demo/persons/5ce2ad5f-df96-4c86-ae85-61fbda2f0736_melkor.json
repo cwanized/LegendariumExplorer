@@ -1,0 +1,22 @@
+{
+  "id": "5ce2ad5f-df96-4c86-ae85-61fbda2f0736",
+  "name": "Melkor",
+  "gender": "male",
+  "species": "Ainu",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Morgoth"
+    }
+  ],
+  "metadata": {
+    "order": 0,
+    "description": "The mightiest of the Ainur in the beginning. Later called Morgoth, he was no longer counted among the Valar.",
+    "canonicity": "canonical"
+  }
+}

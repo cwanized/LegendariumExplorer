@@ -1,0 +1,24 @@
+{
+  "id": "f7e85c17-8b5b-402f-80e6-d663d1feb5d8",
+  "name": "Inzilbêth",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Inzilb%C3%AAth"
+    }
+  ],
+  "metadata": {
+    "description": "Daughter of Lindórië and an unnamed great-grandson of Gimilzagar. Wife of Ar-Gimilzôr and mother of Tar-Palantir and Gimilkhâd.",
+    "canonicity": "canonical"
+  }
+}

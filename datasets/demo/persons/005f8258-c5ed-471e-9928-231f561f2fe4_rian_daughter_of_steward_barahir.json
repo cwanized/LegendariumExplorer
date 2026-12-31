@@ -1,0 +1,25 @@
+{
+  "id": "005f8258-c5ed-471e-9928-231f561f2fe4",
+  "name": "Rían (daughter of Steward Barahir)",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/R%C3%ADan_(daughter_of_Steward_Barahir)"
+    }
+  ],
+  "metadata": {
+    "description": "Daughter of Barahir and mother of Denethor I in The Heirs of Elendil.",
+    "canonicity": "canonical"
+  }
+}

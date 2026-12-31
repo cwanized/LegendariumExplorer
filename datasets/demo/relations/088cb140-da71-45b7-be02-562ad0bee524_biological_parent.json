@@ -1,0 +1,13 @@
+{
+  "id": "088cb140-da71-45b7-be02-562ad0bee524",
+  "type": "biological_parent",
+  "from": "79d5355e-1de4-4be0-9b0c-794715427b17",
+  "to": "3375e786-49d4-481b-ba8a-0d3352d267d0",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": null
+    },
+    "source": "https://tolkiengateway.net/wiki/Isilmo"
+  }
+}

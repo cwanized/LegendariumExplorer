@@ -1,0 +1,25 @@
+{
+  "id": "a11cca84-f4fa-44de-a41f-4dd49a022c28",
+  "name": "Vëantur",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 451
+  },
+  "death": null,
+  "houses": [
+    "Númenor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/V%C3%ABantur"
+    }
+  ],
+  "metadata": {
+    "description": "Captain of the King’s Ships, father of Almarian and maternal grandfather of Tar-Aldarion.",
+    "canonicity": "canonical"
+  }
+}

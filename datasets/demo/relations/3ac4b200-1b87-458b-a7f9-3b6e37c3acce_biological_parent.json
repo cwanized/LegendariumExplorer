@@ -1,0 +1,13 @@
+{
+  "id": "3ac4b200-1b87-458b-a7f9-3b6e37c3acce",
+  "type": "biological_parent",
+  "from": "c5aaae87-ed66-489b-ab7c-79a9982a6c18",
+  "to": "b4b86340-5fe3-4bd1-94df-8100378d998c",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2480
+    },
+    "source": "https://tolkiengateway.net/wiki/Hallas"
+  }
+}

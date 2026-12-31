@@ -1,0 +1,27 @@
+{
+  "id": "191af85e-5edb-443c-9f7b-5890f273ac13",
+  "name": "Imrazôr",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1950
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2076
+  },
+  "houses": [
+    "House of Dol Amroth"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Imraz%C3%B4r"
+    }
+  ],
+  "metadata": {
+    "description": "Nobleman of Belfalas of Númenórean descent. According to the tradition of Dol Amroth, he married Mithrellas.",
+    "canonicity": "canonical"
+  }
+}

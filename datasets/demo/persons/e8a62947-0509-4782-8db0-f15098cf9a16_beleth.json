@@ -1,0 +1,24 @@
+{
+  "id": "e8a62947-0509-4782-8db0-f15098cf9a16",
+  "name": "Beleth",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 417
+  },
+  "death": null,
+  "houses": [
+    "House of Bëor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Beleth"
+    }
+  ],
+  "metadata": {
+    "description": "Eldest child of Bregolas and sister of Baragund and Belegund.",
+    "canonicity": "canonical"
+  }
+}

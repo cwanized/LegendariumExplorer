@@ -1,0 +1,28 @@
+{
+  "id": "de0ded1d-956f-4983-89fa-4c357d9e82dc",
+  "name": "Orodreth (Steward of Gondor)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2576
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2685
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Orodreth_(Steward_of_Gondor)"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Belecthor I and brother of Morwen. He was the sixteenth Ruling Steward of Gondor.",
+    "canonicity": "canonical"
+  }
+}

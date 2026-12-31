@@ -1,0 +1,27 @@
+{
+  "id": "6fb9d87c-b78a-4145-ab4e-33aba7898d7f",
+  "name": "Théodwyn",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2963
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 3002
+  },
+  "houses": [
+    "House of Eorl"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Th%C3%A9odwyn"
+    }
+  ],
+  "metadata": {
+    "description": "Youngest daughter of Thengel and Morwen of Lossarnach. She and Éomund were the parents of Éomer and Éowyn.",
+    "canonicity": "canonical"
+  }
+}

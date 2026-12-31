@@ -1,0 +1,13 @@
+{
+  "id": "9656608b-b335-4080-8548-aa884f43ebce",
+  "type": "biological_parent",
+  "from": "a3b9ba5b-d77e-47c8-8a73-91859042460c",
+  "to": "1f93552c-9d1e-458e-a36a-e2644019b47b",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 3339
+    },
+    "source": "https://tolkiengateway.net/wiki/Aratan"
+  }
+}

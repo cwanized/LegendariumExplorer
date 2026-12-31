@@ -1,0 +1,7 @@
+{
+  "id": "cd341d24-0103-4e38-a93e-e7fa07d9790e",
+  "type": "biological_parent",
+  "from": "fa716466-ebfb-4c49-942c-06390baa5503",
+  "to": "5fe47833-e88d-45b3-88bb-96e026e8bd66",
+  "attributes": { "source": "https://tolkiengateway.net/wiki/Elur%C3%ADn", "date": { "era": "First Age", "year": 500 } }
+}

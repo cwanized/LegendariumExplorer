@@ -1,0 +1,28 @@
+{
+  "id": "0fa088b2-5f2c-4cb1-be08-83223b3042cf",
+  "name": "Eärendil (King of Gondor)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 48
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 324
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/E%C3%A4rendil_(King_of_Gondor)"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Cemendur.",
+    "canonicity": "canonical"
+  }
+}

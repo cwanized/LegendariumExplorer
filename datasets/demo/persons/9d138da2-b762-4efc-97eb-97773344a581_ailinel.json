@@ -1,0 +1,25 @@
+{
+  "id": "9d138da2-b762-4efc-97eb-97773344a581",
+  "name": "Ailinel",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 712
+  },
+  "death": null,
+  "houses": [
+    "Númenor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Ailinel"
+    }
+  ],
+  "metadata": {
+    "description": "Elder daughter of Tar-Meneldur and Almarian.",
+    "canonicity": "canonical"
+  }
+}

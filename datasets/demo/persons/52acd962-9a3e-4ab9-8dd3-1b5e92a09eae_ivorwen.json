@@ -1,0 +1,24 @@
+{
+  "id": "52acd962-9a3e-4ab9-8dd3-1b5e92a09eae",
+  "name": "Ivorwen",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Ivorwen"
+    }
+  ],
+  "metadata": {
+    "description": "Wife of Dírhael and mother of Gilraen. She urged Dírhael to consent to the marriage of Gilraen and Arathorn II.",
+    "canonicity": "canonical"
+  }
+}

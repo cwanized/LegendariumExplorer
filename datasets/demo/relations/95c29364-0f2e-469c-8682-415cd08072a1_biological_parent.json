@@ -1,0 +1,13 @@
+{
+  "id": "95c29364-0f2e-469c-8682-415cd08072a1",
+  "type": "biological_parent",
+  "from": "f1d82cd3-819e-46c1-9672-1f509c2e21eb",
+  "to": "01c562d0-0d44-474c-8e49-708084debc8c",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2296
+    },
+    "source": "https://tolkiengateway.net/wiki/Araglas"
+  }
+}

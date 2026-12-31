@@ -8,7 +8,9 @@
     "year": 130
   },
   "death": null,
-  "houses": [],
+  "houses": [
+    "Imladris"
+  ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",

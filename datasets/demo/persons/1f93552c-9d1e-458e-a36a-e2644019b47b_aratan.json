@@ -1,0 +1,28 @@
+{
+  "id": "1f93552c-9d1e-458e-a36a-e2644019b47b",
+  "name": "Aratan",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 3339
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2
+  },
+  "houses": [
+    "Arnor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Aratan"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Isildur who died in the Disaster of the Gladden Fields.",
+    "canonicity": "canonical"
+  }
+}

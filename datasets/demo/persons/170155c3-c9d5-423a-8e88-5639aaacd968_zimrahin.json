@@ -1,0 +1,24 @@
+{
+  "id": "170155c3-c9d5-423a-8e88-5639aaacd968",
+  "name": "Zimrahin (Meldis)",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "House of Hador"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Zimrahin"
+    }
+  ],
+  "metadata": {
+    "description": "She took the name Meldis after marrying Malach Aradan in F.A. 337.",
+    "canonicity": "canonical"
+  }
+}

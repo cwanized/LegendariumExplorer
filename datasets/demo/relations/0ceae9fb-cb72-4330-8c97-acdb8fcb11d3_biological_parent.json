@@ -1,0 +1,13 @@
+{
+  "id": "0ceae9fb-cb72-4330-8c97-acdb8fcb11d3",
+  "type": "biological_parent",
+  "from": "35810b0a-c269-454a-a166-ed499db9de04",
+  "to": "ec844714-2b95-47b8-9715-01198b9f8f5d",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2990
+    },
+    "source": "https://tolkiengateway.net/wiki/Erchirion"
+  }
+}

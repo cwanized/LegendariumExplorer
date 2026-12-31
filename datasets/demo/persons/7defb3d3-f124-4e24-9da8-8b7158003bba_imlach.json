@@ -1,0 +1,24 @@
+{
+  "id": "7defb3d3-f124-4e24-9da8-8b7158003bba",
+  "name": "Imlach",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 310
+  },
+  "death": null,
+  "houses": [
+    "House of Hador"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Imlach"
+    }
+  ],
+  "metadata": {
+    "description": "Younger son of Marach and brother of Malach Aradan.",
+    "canonicity": "canonical"
+  }
+}

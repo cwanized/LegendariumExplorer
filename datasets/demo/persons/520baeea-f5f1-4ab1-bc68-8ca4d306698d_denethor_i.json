@@ -1,0 +1,28 @@
+{
+  "id": "520baeea-f5f1-4ab1-bc68-8ca4d306698d",
+  "name": "Denethor I",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2375
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2477
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Denethor_I"
+    }
+  ],
+  "metadata": {
+    "description": "Ruling Steward of Gondor and son of Rían.",
+    "canonicity": "canonical"
+  }
+}

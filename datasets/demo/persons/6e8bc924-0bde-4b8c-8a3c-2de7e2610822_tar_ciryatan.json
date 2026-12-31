@@ -5,16 +5,17 @@
   "species": "Man",
   "birth": {
     "era": "Second Age",
-    "year": 1490
+    "year": 1634
   },
   "death": null,
   "houses": [
+    "Númenor",
     "Dunedain"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Tar-Ciryatan"
+      "url": "https://tolkiengateway.net/wiki/Tar-Ciryatan"
     }
   ],
   "metadata": {

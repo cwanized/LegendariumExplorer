@@ -1,0 +1,13 @@
+{
+  "id": "b0ab3bfb-619e-4afb-8c90-605adbc82e20",
+  "type": "biological_parent",
+  "from": "e3565104-6e97-4650-b231-8751ce3e2a67",
+  "to": "7767bc60-9f62-4209-aecf-3dbb3ea6f8a7",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 361
+    },
+    "source": "https://tolkiengateway.net/wiki/E%C3%A4rendur_(son_of_Tar-Amandil)"
+  }
+}

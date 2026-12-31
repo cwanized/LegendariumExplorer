@@ -1,0 +1,13 @@
+{
+  "id": "91dcd33f-9cee-4303-ab44-dfdc07ffd12a",
+  "type": "biological_parent",
+  "from": "f1f42b57-ea18-4d82-a7ad-014fbb57a99e",
+  "to": "e5405d0e-b32b-440d-93b6-d4ecd58bc9e5",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2037
+    },
+    "source": "https://tolkiengateway.net/wiki/Herion"
+  }
+}

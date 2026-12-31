@@ -1,0 +1,27 @@
+{
+  "id": "71e0eff7-c315-49dd-877a-46bc6e927766",
+  "name": "Erendis",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 771
+  },
+  "death": {
+    "era": "Second Age",
+    "year": 985
+  },
+  "houses": [
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Erendis"
+    }
+  ],
+  "metadata": {
+    "description": "Wife of Tar-Aldarion and mother of Tar-Ancalimë, the first Ruling Queen of Númenor.",
+    "canonicity": "canonical"
+  }
+}

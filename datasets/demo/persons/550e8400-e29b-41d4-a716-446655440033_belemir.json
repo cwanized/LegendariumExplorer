@@ -4,7 +4,7 @@
   "gender": "male",
   "birth": {
     "era": "First Age",
-    "year": 340
+    "year": 339
   },
   "death": null,
   "houses": [
@@ -17,7 +17,7 @@
     }
   ],
   "metadata": {
-    "description": "Son of Beldir, father of Beren and Adanel. Grandfather of Emeldir.",
+    "description": "Son of Beldir and husband of Adanel. Their son Beren was the father of Emeldir.",
     "yOffset": 0
   },
   "species": "Man"

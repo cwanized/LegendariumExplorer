@@ -1,0 +1,22 @@
+{
+  "id": "acc8a583-866e-478a-8ea1-bfafaa00f110",
+  "name": "Yavanna",
+  "gender": "female",
+  "species": "Vala",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Yavanna"
+    }
+  ],
+  "metadata": {
+    "order": 15,
+    "description": "Giver of Fruits, guardian of growing things.",
+    "canonicity": "canonical"
+  }
+}

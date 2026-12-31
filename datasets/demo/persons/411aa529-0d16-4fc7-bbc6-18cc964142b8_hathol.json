@@ -1,0 +1,24 @@
+{
+  "id": "411aa529-0d16-4fc7-bbc6-18cc964142b8",
+  "name": "Hathol",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 365
+  },
+  "death": null,
+  "houses": [
+    "House of Hador"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Hathol"
+    }
+  ],
+  "metadata": {
+    "description": "Father of Hador Lórindol.",
+    "canonicity": "canonical"
+  }
+}

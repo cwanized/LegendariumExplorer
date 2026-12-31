@@ -1,0 +1,28 @@
+{
+  "id": "b6a1aba9-9ae4-42d3-8e8e-e7fa2c2c8c57",
+  "name": "Hyarmendacil I",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 899
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1149
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Hyarmendacil_I"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Ciryandil.",
+    "canonicity": "canonical"
+  }
+}

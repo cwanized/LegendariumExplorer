@@ -1,0 +1,13 @@
+{
+  "id": "ca130f89-c450-4c10-a2b9-d4a500ccad22",
+  "type": "biological_parent",
+  "from": "b5cc68ea-86e9-44b0-90fb-9dd5f7413065",
+  "to": "4cabbe55-ccdd-46fa-960b-c0650606fe8e",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Hallatan",
+    "date": {
+      "era": "Second Age",
+      "year": 852
+    }
+  }
+}

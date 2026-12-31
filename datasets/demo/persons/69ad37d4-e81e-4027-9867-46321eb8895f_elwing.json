@@ -8,6 +8,8 @@
   },
   "death": null,
   "houses": [
+    "Doriath",
+    "House of Bëor",
     "Teleri"
   ],
   "sourceLinks": [
@@ -17,7 +19,7 @@
     }
   ],
   "metadata": {
-    "description": null
+    "description": "Daughter of Dior and Nimloth of Doriath and younger sister of Eluréd and Elurín."
   },
   "species": "Half-elf"
 }

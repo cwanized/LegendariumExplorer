@@ -5,16 +5,17 @@
   "species": "Man",
   "birth": {
     "era": "Second Age",
-    "year": 2330
+    "year": 2709
   },
   "death": null,
   "houses": [
+    "Númenor",
     "Dunedain"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Ar-Adûnakhôr"
+      "url": "https://tolkiengateway.net/wiki/Ar-Ad%C3%BBnakh%C3%B4r"
     }
   ],
   "metadata": {

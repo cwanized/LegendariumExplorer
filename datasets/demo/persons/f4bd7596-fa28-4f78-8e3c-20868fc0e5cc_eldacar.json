@@ -5,19 +5,20 @@
   "species": "Man",
   "birth": {
     "era": "Third Age",
-    "year": 49
+    "year": 87
   },
   "death": null,
   "houses": [
+    "Arnor",
     "Dunedain"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Eldacar"
+      "url": "https://tolkiengateway.net/wiki/Eldacar_(King_of_Arnor)"
     }
   ],
   "metadata": {
-    "description": "Chieftain of the Dúnedain."
+    "description": "King of Arnor."
   }
 }

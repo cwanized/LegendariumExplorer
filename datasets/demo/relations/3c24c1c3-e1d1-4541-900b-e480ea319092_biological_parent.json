@@ -1,0 +1,13 @@
+{
+  "id": "3c24c1c3-e1d1-4541-900b-e480ea319092",
+  "type": "biological_parent",
+  "from": "9fbd19ed-cf59-4ec3-a498-4ad9c87284ee",
+  "to": "0fa088b2-5f2c-4cb1-be08-83223b3042cf",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 48
+    },
+    "source": "https://tolkiengateway.net/wiki/E%C3%A4rendil_(King_of_Gondor)"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "19fa26ab-9856-4c2c-a19b-531a076fec35",
+  "type": "biological_parent",
+  "from": "b7c4a2f1-6d9e-4b31-8f72-1a9c5e440101",
+  "to": "111ed76b-d968-4eca-aa98-daf2d6ab491e",
+  "attributes": { "source": "https://tolkiengateway.net/wiki/Lalaith", "date": { "era": "First Age", "year": 466 } }
+}

@@ -60,6 +60,13 @@ test('person search ranks before limiting results and keeps all filtered matches
     .toEqual(validateDataset({ persons, relations: [], events: [], manifest: { scenarios: [] }, houseDefinitions: { version: 1, houses: [] } }).persons.slice(0, 40).map((person) => person.id))
 })
 
+test('reports the dataset file when a network request fails', async ({ page }) => {
+  await page.route('**/datasets/demo/persons/index.json', (route) => route.abort('failed'))
+  await page.goto('/preview4')
+  await expect(page.getByRole('heading', { name: 'Preview4 could not start' })).toBeVisible()
+  await expect(page.getByText(/Failed to load .*datasets\/demo\/persons\/index\.json/)).toBeVisible()
+})
+
 test('modern panels find Feanor first, retain filter scope and clear the search', async ({ page }) => {
   await gotoPreview4(page)
   const before = await geometry(page)
@@ -85,9 +92,12 @@ test('modern panels find Feanor first, retain filter scope and clear the search'
   await left.getByRole('button', { name: 'Clear search', exact: true }).click()
   await expect(input).toHaveValue('')
   await expect(input).toBeFocused()
-  await expect(left.getByRole('status')).toContainText('181 found')
+  const index = await page.request.get('/datasets/demo/persons/index.json')
+  expect(index.ok()).toBe(true)
+  const total = (await index.json()).items.length
+  await expect(left.getByRole('status')).toContainText(`${total} found`)
   await expect(results).toHaveCount(40)
-  await expect(left).toContainText('Showing the first 40 of 181 matches.')
+  await expect(left).toContainText(`Showing the first 40 of ${total} matches.`)
   expect(await geometry(page)).toEqual(before)
 })
 
@@ -402,9 +412,28 @@ test('integrated Illustrated design persists, restricts other modes and restores
 
 test('integrated Illustrated cards and projections do not overlap and remain reachable after off-centre zoom', async ({ page }) => {
   await gotoPreview4(page)
+  const ids = await page.locator('g[data-person-id]').evaluateAll((groups) => Object.fromEntries(
+    groups.map((group) => [group.querySelector('text.workspace-svg-name')?.textContent, group.getAttribute('data-person-id')]),
+  ))
   await setTileDesign(page, 'Illustrated (R3C)')
   const nodes = await illustratedGeometry(page)
-  expect(nodes.some((node) => node.projection)).toBe(true)
+  for (const [partner, host, parent, hostParent] of [
+    ['Gilraen', 'Arathorn II', 'Dírhael', 'Arador'],
+    ['Nerdanel', 'Fëanor', 'Mahtan', 'Finwë'],
+  ]) {
+    const [a, b, c, d] = [partner, host, parent, hostParent].map((name) => {
+      const node = nodes.find((entry) => !entry.projection && entry.id === ids[name])
+      if (!node) throw new Error(`Missing Illustrated card: ${name}`)
+      return node
+    })
+    expect(a.y).toBe(b.y)
+    expect(c.y).toBe(d.y)
+    expect(c.y + c.height).toBeLessThan(a.y)
+    expect(nodes.some((node) => node.projection && (node.id.endsWith(`:${a.id}`) || node.id.endsWith(`:${b.id}`)))).toBe(false)
+  }
+  for (const name of ['Galdor', 'Hareth', 'Glóredhel', 'Haldir']) {
+    expect(nodes.some((node) => node.projection && node.id.endsWith(`:${ids[name]}`))).toBe(true)
+  }
   expect(new Set(nodes.filter((node) => !node.projection).map((node) => node.height)).size).toBeGreaterThan(1)
   expect(nodes.every((node) => node.width === 320)).toBe(true)
   const overlaps = nodes.flatMap((node, index) => nodes.slice(index + 1).filter((other) => (

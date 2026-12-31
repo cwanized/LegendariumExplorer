@@ -1,0 +1,25 @@
+{
+  "id": "03d39816-6009-4068-953c-84d53302eeb7",
+  "name": "Beregar",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Númenor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Beregar"
+    }
+  ],
+  "metadata": {
+    "description": "A nobleman of Andustar descended from Beleth of the House of Bëor. He and Núneth were the parents of Erendis.",
+    "canonicity": "canonical"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "d8f0b63d-afe4-460c-965a-f7168ff06ab9",
+  "type": "biological_parent",
+  "from": "7535551d-8e8f-4565-b1a8-037ec859401f",
+  "to": "46239c9f-e894-4904-aa4c-910088b2bf2e",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2165
+    },
+    "source": "https://tolkiengateway.net/wiki/T%C3%BArin_I"
+  }
+}

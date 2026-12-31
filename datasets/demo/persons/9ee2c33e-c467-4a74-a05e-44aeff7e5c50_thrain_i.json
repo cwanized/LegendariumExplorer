@@ -1,0 +1,27 @@
+{
+  "id": "9ee2c33e-c467-4a74-a05e-44aeff7e5c50",
+  "name": "Thráin I",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 1934
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2190
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Founded the kingdom under the Lonely Mountain and discovered the Arkenstone.",
+    "canonicity": "canonical"
+  }
+}

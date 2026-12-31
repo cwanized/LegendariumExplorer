@@ -1,0 +1,13 @@
+{
+  "id": "7ca804e4-b3ca-4162-90ca-3887398c1c66",
+  "type": "biological_parent",
+  "from": "e7bfe2d1-5931-4679-b6a5-fa55366845a8",
+  "to": "06879d58-72eb-4dc1-b271-97687564ad61",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 397
+    },
+    "source": "https://tolkiengateway.net/wiki/Turambar_(King_of_Gondor)"
+  }
+}

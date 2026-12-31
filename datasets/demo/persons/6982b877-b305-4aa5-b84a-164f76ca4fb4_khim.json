@@ -1,0 +1,16 @@
+{
+  "id": "6982b877-b305-4aa5-b84a-164f76ca4fb4",
+  "name": "Khîm",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": null,
+  "death": { "era": "First Age", "year": 486 },
+  "houses": ["Petty-dwarves"],
+  "sourceLinks": [
+    { "label": "Tolkien Gateway", "url": "https://tolkiengateway.net/wiki/Kh%C3%AEm" }
+  ],
+  "metadata": {
+    "description": "Son of Mîm and brother of Ibun. He died on Amon Rûdh after being wounded by an arrow from one of Túrin’s outlaws.",
+    "canonicity": "canonical"
+  }
+}

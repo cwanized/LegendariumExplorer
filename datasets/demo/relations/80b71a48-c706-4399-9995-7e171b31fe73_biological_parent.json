@@ -1,0 +1,13 @@
+{
+  "id": "80b71a48-c706-4399-9995-7e171b31fe73",
+  "type": "biological_parent",
+  "from": "a11cca84-f4fa-44de-a41f-4dd49a022c28",
+  "to": "56a77770-788d-4ec1-9d8e-038070251f44",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/V%C3%ABantur",
+    "date": {
+      "era": "Second Age",
+      "year": null
+    }
+  }
+}

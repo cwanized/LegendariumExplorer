@@ -1,0 +1,22 @@
+{
+  "id": "c94586b6-1bde-463e-8637-7e8c2a092979",
+  "name": "Elboron",
+  "gender": "male",
+  "species": "Man",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Elboron"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Faramir and Éowyn and second Prince of Ithilien.",
+    "canonicity": "canonical"
+  }
+}

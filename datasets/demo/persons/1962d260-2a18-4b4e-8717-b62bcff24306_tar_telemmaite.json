@@ -5,16 +5,17 @@
   "species": "Man",
   "birth": {
     "era": "Second Age",
-    "year": 1850
+    "year": 2136
   },
   "death": null,
   "houses": [
+    "Númenor",
     "Dunedain"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Tar-Telemmaitë"
+      "url": "https://tolkiengateway.net/wiki/Tar-Telemmait%C3%AB"
     }
   ],
   "metadata": {

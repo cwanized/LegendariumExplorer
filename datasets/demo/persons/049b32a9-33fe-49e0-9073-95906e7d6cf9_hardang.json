@@ -1,0 +1,27 @@
+{
+  "id": "049b32a9-33fe-49e0-9073-95906e7d6cf9",
+  "name": "Hardang",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 470
+  },
+  "death": {
+    "era": "First Age",
+    "year": 501
+  },
+  "houses": [
+    "House of Haleth"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Hardang"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Hundad and chieftain of the Haladin from F.A. 499 to 501.",
+    "canonicity": "canonical"
+  }
+}

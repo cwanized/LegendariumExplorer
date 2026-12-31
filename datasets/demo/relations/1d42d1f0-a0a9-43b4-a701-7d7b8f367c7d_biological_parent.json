@@ -1,0 +1,13 @@
+{
+  "id": "1d42d1f0-a0a9-43b4-a701-7d7b8f367c7d",
+  "type": "biological_parent",
+  "from": "550e8400-e29b-41d4-a716-446655440024",
+  "to": "1b45ea3d-af81-4c93-8c54-da940ea37b19",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Baranor_(son_of_Baran)",
+    "date": {
+      "era": "First Age",
+      "year": 317
+    }
+  }
+}

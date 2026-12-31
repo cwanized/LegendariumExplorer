@@ -1,0 +1,13 @@
+{
+  "id": "a9059764-a82c-4b4a-a5ed-97157b8ddd5b",
+  "type": "biological_parent",
+  "from": "411aa529-0d16-4fc7-bbc6-18cc964142b8",
+  "to": "550e8400-e29b-41d4-a716-446655440015",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Hador",
+    "date": {
+      "era": "First Age",
+      "year": 390
+    }
+  }
+}

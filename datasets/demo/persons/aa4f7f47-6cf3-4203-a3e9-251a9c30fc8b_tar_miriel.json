@@ -1,0 +1,28 @@
+{
+  "id": "aa4f7f47-6cf3-4203-a3e9-251a9c30fc8b",
+  "name": "Tar-Míriel",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 3117
+  },
+  "death": {
+    "era": "Second Age",
+    "year": 3319
+  },
+  "houses": [
+    "Númenor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Tar-M%C3%ADriel"
+    }
+  ],
+  "metadata": {
+    "description": "Daughter and heir of Tar-Palantir. Her cousin Ar-Pharazôn forced her into marriage and seized the Sceptre.",
+    "canonicity": "canonical"
+  }
+}

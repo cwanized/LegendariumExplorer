@@ -1,0 +1,21 @@
+{
+  "id": "67dd713e-cb64-47d2-8552-636ac8a6c610",
+  "name": "Durin V",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Fifth king of Khazad-dûm named Durin. His reign is undated.",
+    "canonicity": "canonical"
+  }
+}

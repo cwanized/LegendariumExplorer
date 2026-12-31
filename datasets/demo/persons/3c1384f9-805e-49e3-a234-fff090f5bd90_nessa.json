@@ -1,0 +1,22 @@
+{
+  "id": "3c1384f9-805e-49e3-a234-fff090f5bd90",
+  "name": "Nessa",
+  "gender": "female",
+  "species": "Vala",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Nessa"
+    }
+  ],
+  "metadata": {
+    "order": 12,
+    "description": "The Dancer, sister of Oromë and swift of foot.",
+    "canonicity": "canonical"
+  }
+}

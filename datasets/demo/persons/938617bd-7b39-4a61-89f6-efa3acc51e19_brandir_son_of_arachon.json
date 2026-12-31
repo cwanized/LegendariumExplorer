@@ -1,0 +1,24 @@
+{
+  "id": "938617bd-7b39-4a61-89f6-efa3acc51e19",
+  "name": "Brandir (son of Arachon)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 409
+  },
+  "death": null,
+  "houses": [
+    "House of Bëor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Brandir_(son_of_Arachon)"
+    }
+  ],
+  "metadata": {
+    "description": "Elder brother of Beldis and maternal uncle of Brandir the Lame.",
+    "canonicity": "canonical"
+  }
+}

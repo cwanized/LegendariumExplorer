@@ -1,0 +1,28 @@
+{
+  "id": "0179e577-22cf-4194-976f-80586818dfea",
+  "name": "Ostoher",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 222
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 492
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Ostoher"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Anardil.",
+    "canonicity": "canonical"
+  }
+}

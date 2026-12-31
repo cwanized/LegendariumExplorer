@@ -1,0 +1,23 @@
+{
+  "id": "9aa3b640-efc8-43c8-9f64-1a0f87d5c3d3",
+  "name": "Durin I",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Longbeards",
+    "Seven Fathers of the Dwarves"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Fathers_of_the_Dwarves"
+    }
+  ],
+  "metadata": {
+    "order": 3,
+    "description": "Durin the Deathless, eldest of the Seven Fathers and founder of the Longbeards. He awoke at Mount Gundabad and founded Khazad-dûm.",
+    "canonicity": "canonical"
+  }
+}

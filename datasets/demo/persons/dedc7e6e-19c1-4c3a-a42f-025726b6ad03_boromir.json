@@ -1,0 +1,28 @@
+{
+  "id": "dedc7e6e-19c1-4c3a-a42f-025726b6ad03",
+  "name": "Boromir",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2978
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 3019
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Boromir"
+    }
+  ],
+  "metadata": {
+    "description": "Elder son of Denethor II and Finduilas. A member of the Fellowship of the Ring, he died defending Merry and Pippin.",
+    "canonicity": "canonical"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "27d949b0-b08e-4fce-a372-e78314726ff6",
+  "type": "biological_parent",
+  "from": "276b9e47-901e-492e-8576-a8381539ce72",
+  "to": "f3591a63-f886-4da5-8515-7bc3fb1893fc",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2886
+    },
+    "source": "https://tolkiengateway.net/wiki/Ecthelion_II"
+  }
+}

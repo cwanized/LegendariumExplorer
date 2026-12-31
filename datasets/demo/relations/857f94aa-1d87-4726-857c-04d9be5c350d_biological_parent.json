@@ -1,0 +1,13 @@
+{
+  "id": "857f94aa-1d87-4726-857c-04d9be5c350d",
+  "type": "biological_parent",
+  "from": "42da4bc3-823c-4de2-b6cc-8faada609c50",
+  "to": "2030fd6a-0a22-4b85-9ea1-21cf9e0cad4b",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2004
+    },
+    "source": "https://tolkiengateway.net/wiki/Galador"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "4aa87b75-a026-4bf7-8152-1f5de44dbfe5",
+  "name": "Eofor",
+  "gender": "male",
+  "species": "Man",
+  "birth": { "era": "Third Age", "year": null },
+  "death": null,
+  "houses": ["House of Eorl"],
+  "sourceLinks": [
+    { "label": "Tolkien Gateway", "url": "https://tolkiengateway.net/wiki/Eofor" }
+  ],
+  "metadata": {
+    "order": 3,
+    "description": "Third son of Brego, born after T.A. 2544. Ancestor of Éomund of Aldburg.",
+    "canonicity": "canonical"
+  }
+}

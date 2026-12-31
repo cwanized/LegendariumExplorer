@@ -1,0 +1,13 @@
+{
+  "id": "6c1bea00-5e14-45ce-9195-956199c2a664",
+  "type": "biological_parent",
+  "from": "8ead4666-0110-43d0-b848-32054af3c0dd",
+  "to": "25b9f3db-db42-43ca-87dd-e79a8aa17aac",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 1126
+    },
+    "source": "https://tolkiengateway.net/wiki/R%C3%B3mendacil_II"
+  }
+}

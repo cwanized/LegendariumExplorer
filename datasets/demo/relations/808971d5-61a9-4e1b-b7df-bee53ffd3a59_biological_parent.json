@@ -1,0 +1,13 @@
+{
+  "id": "808971d5-61a9-4e1b-b7df-bee53ffd3a59",
+  "type": "biological_parent",
+  "from": "550e8400-e29b-41d4-a716-446655440027",
+  "to": "90fcc6d3-fc13-44a6-887b-7224c8878939",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Bregil",
+    "date": {
+      "era": "First Age",
+      "year": 386
+    }
+  }
+}

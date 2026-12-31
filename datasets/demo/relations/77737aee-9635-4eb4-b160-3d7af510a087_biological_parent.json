@@ -1,0 +1,13 @@
+{
+  "id": "77737aee-9635-4eb4-b160-3d7af510a087",
+  "type": "biological_parent",
+  "from": "5a58ea18-9a08-4d05-982c-de24706fffcc",
+  "to": "0500ed80-0370-40f7-8b4a-f06f72377759",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Hundad",
+    "date": {
+      "era": "First Age",
+      "year": 447
+    }
+  }
+}

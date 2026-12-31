@@ -4,20 +4,24 @@
   "gender": "male",
   "species": "Man",
   "birth": {
-    "era": "Third Age",
-    "year": 10
+    "era": "Second Age",
+    "year": 3430
   },
-  "death": null,
+  "death": {
+    "era": "Third Age",
+    "year": 249
+  },
   "houses": [
+    "Arnor",
     "Dunedain"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Valandil"
+      "url": "https://tolkiengateway.net/wiki/Valandil_(King_of_Arnor)"
     }
   ],
   "metadata": {
-    "description": "Chieftain of the Dúnedain."
+    "description": "Youngest son of Isildur and third King of Arnor."
   }
 }

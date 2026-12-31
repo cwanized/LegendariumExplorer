@@ -1,0 +1,16 @@
+{
+  "id": "9568595a-8a6d-495f-967e-ba33ddc4ebce",
+  "name": "Marhari",
+  "gender": "male",
+  "species": "Man",
+  "birth": { "era": "Third Age", "year": null },
+  "death": { "era": "Third Age", "year": 1856 },
+  "houses": ["Rhovanion"],
+  "sourceLinks": [
+    { "label": "Tolkien Gateway", "url": "https://tolkiengateway.net/wiki/Marhari" }
+  ],
+  "metadata": {
+    "description": "A distant descendant of Vidugavia, Marhari led the Northmen of Rhovanion and fell in the Battle of the Plains.",
+    "canonicity": "canonical"
+  }
+}

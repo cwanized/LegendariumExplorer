@@ -1,0 +1,13 @@
+{
+  "id": "2f45f95b-01f2-4dd8-8314-6a055b1f8b1b",
+  "type": "biological_parent",
+  "from": "32c3fe96-23ee-4a55-8780-2cc38fdc9d86",
+  "to": "52acd962-9a3e-4ab9-8dd3-1b5e92a09eae",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Gilbarad",
+    "date": {
+      "era": "Third Age",
+      "year": null
+    }
+  }
+}

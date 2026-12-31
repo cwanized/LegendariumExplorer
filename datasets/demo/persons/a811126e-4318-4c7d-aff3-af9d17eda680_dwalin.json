@@ -1,0 +1,27 @@
+{
+  "id": "a811126e-4318-4c7d-aff3-af9d17eda680",
+  "name": "Dwalin",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2772
+  },
+  "death": {
+    "era": "Fourth Age",
+    "year": 91
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Younger brother of Balin and a member of Thorin’s Company.",
+    "canonicity": "canonical"
+  }
+}

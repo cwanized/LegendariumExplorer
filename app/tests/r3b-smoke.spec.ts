@@ -109,13 +109,13 @@ test.describe('Mode R3B smoke', () => {
 
       return {
         beor: getAbsoluteTextY('House of Beor'),
-        eorl: getAbsoluteTextY('House of Eorl'),
+        eotheod: getAbsoluteTextY('Éothéod'),
       }
     })
 
     expect(positions.beor).not.toBeNull()
-    expect(positions.eorl).not.toBeNull()
-    expect(positions.eorl as number).toBeGreaterThan(positions.beor as number)
+    expect(positions.eotheod).not.toBeNull()
+    expect(positions.eotheod as number).toBeGreaterThan(positions.beor as number)
   })
 
   test('keeps Hurin and Huor family blocks local to their spouse projections', async ({ page }) => {
@@ -653,7 +653,7 @@ test.describe('Mode R3B smoke', () => {
       return {
         finwe: getCenterX('a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c01'),
         miriel: getCenterX('a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c02'),
-        indis: getCenterX('g7h8i9j0-k1l2-4m3n-4o5p-6q7r8s9t0u10'),
+        indis: getCenterX('0272a552-06d3-44ff-9ddd-703bb32f66a6'),
       }
     })
 

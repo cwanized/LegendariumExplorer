@@ -1,0 +1,28 @@
+{
+  "id": "2a1625e1-cb80-4180-8dc3-0a707dc7bf17",
+  "name": "Adrahil",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2917
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 3010
+  },
+  "houses": [
+    "House of Dol Amroth",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Adrahil"
+    }
+  ],
+  "metadata": {
+    "description": "Twenty-first Prince of Dol Amroth and father of Ivriniel, Finduilas and Imrahil.",
+    "canonicity": "canonical"
+  }
+}

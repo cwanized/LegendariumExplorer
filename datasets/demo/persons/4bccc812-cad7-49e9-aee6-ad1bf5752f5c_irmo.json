@@ -1,0 +1,22 @@
+{
+  "id": "4bccc812-cad7-49e9-aee6-ad1bf5752f5c",
+  "name": "Irmo",
+  "gender": "male",
+  "species": "Vala",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Irmo"
+    }
+  ],
+  "metadata": {
+    "order": 3,
+    "description": "Also called Lórien, master of visions and dreams.",
+    "canonicity": "canonical"
+  }
+}

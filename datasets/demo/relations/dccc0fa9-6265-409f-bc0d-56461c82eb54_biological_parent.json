@@ -1,0 +1,10 @@
+{
+  "id": "dccc0fa9-6265-409f-bc0d-56461c82eb54",
+  "type": "biological_parent",
+  "from": "302cdcc4-fa4f-404d-acfb-dfbbe8f1c3ae",
+  "to": "85c82433-accd-4a4b-b108-be3a2143d008",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Vidugavia",
+    "date": { "era": "Third Age", "year": null }
+  }
+}

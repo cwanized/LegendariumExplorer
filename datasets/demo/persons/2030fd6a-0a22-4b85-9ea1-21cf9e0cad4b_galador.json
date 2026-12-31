@@ -1,0 +1,27 @@
+{
+  "id": "2030fd6a-0a22-4b85-9ea1-21cf9e0cad4b",
+  "name": "Galador",
+  "gender": "male",
+  "species": "Half-elf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2004
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2129
+  },
+  "houses": [
+    "House of Dol Amroth"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Galador"
+    }
+  ],
+  "metadata": {
+    "description": "First Prince of Dol Amroth, son of Imrazôr and Mithrellas.",
+    "canonicity": "canonical"
+  }
+}

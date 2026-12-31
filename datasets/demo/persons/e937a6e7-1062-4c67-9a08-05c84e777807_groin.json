@@ -1,0 +1,27 @@
+{
+  "id": "e937a6e7-1062-4c67-9a08-05c84e777807",
+  "name": "Gróin",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2671
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2923
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Father of Óin and Glóin of Thorin’s Company and grandfather of Gimli.",
+    "canonicity": "canonical"
+  }
+}

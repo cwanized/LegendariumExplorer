@@ -1,0 +1,13 @@
+{
+  "id": "d89319b8-1ff3-47f8-95b2-031bc068021c",
+  "type": "biological_parent",
+  "from": "d1341192-c1fa-4d82-a3c1-af59450a8a8f",
+  "to": "ab13ddaa-3179-419e-bcd5-c9ffd6c0355c",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": null
+    },
+    "source": "https://tolkiengateway.net/wiki/Tarciryan"
+  }
+}

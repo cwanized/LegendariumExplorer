@@ -1,0 +1,28 @@
+{
+  "id": "af6d6860-38dd-4695-9455-fa6d0280a641",
+  "name": "Barahir (Steward of Gondor)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2290
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2412
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Barahir_(Steward_of_Gondor)"
+    }
+  ],
+  "metadata": {
+    "description": "Ruling Steward of Gondor and son of Hador.",
+    "canonicity": "canonical"
+  }
+}

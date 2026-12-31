@@ -1,0 +1,13 @@
+{
+  "id": "24a49bee-ddc9-4e7d-a6ed-5f09337811b8",
+  "type": "biological_parent",
+  "from": "90fcc6d3-fc13-44a6-887b-7224c8878939",
+  "to": "0b89a5e7-58f6-4338-9d67-5c64287b2f53",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Beldis",
+    "date": {
+      "era": "First Age",
+      "year": 411
+    }
+  }
+}

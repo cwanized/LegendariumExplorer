@@ -11,7 +11,7 @@ import type {
 } from '../graph'
 import { resolveContinuationOwner } from './continuation'
 import type { TreeHouseAnchorVerticalAlignment } from './modes'
-import { comparePersonsForLayout } from '../graph'
+import { comparePersonsForLayout, isLayoutParent } from '../graph'
 import {
   INLINE_MARRIAGE_MAX_CENTER_Y_DELTA,
   INLINE_MARRIAGE_MAX_GAP_FACTOR,
@@ -1523,7 +1523,7 @@ export function alignMarriagePairsToFamilyAxis(
   const minimumGap = 20
   const parentIdsByChild = new Map<UUID, UUID[]>()
 
-  for (const relation of biologicalRelations.filter((candidate) => candidate.type === 'biological_parent')) {
+  for (const relation of biologicalRelations.filter(isLayoutParent)) {
     const parentIds = parentIdsByChild.get(relation.to) ?? []
     parentIds.push(relation.from)
     parentIds.sort((left, right) => left.localeCompare(right))
@@ -1591,7 +1591,7 @@ export function alignTwoParentPairsToChildAxis(
   const marriedPairKeys = new Set<string>()
   const parentIdsByChild = new Map<UUID, UUID[]>()
 
-  for (const relation of relations.filter((candidate) => candidate.type === 'biological_parent')) {
+  for (const relation of relations.filter(isLayoutParent)) {
     const parentIds = parentIdsByChild.get(relation.to) ?? []
     parentIds.push(relation.from)
     parentIds.sort((left, right) => left.localeCompare(right))
@@ -1902,7 +1902,7 @@ export function alignMarriagePairs(
 function buildBiologicalDegreeMap(biologicalRelations: Relation[]): Map<UUID, number> {
   const biologicalDegree = new Map<UUID, number>()
 
-  for (const relation of biologicalRelations.filter((candidate) => candidate.type === 'biological_parent')) {
+  for (const relation of biologicalRelations.filter(isLayoutParent)) {
     biologicalDegree.set(relation.from, (biologicalDegree.get(relation.from) ?? 0) + 1)
     biologicalDegree.set(relation.to, (biologicalDegree.get(relation.to) ?? 0) + 1)
   }

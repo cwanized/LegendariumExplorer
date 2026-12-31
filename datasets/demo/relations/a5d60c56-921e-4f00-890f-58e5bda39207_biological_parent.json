@@ -1,0 +1,13 @@
+{
+  "id": "a5d60c56-921e-4f00-890f-58e5bda39207",
+  "type": "biological_parent",
+  "from": "1937f861-3209-4b6d-be7b-b3f128ba24d6",
+  "to": "6467dcda-4178-45f7-b041-3dce30bee257",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Magor",
+    "date": {
+      "era": "First Age",
+      "year": 341
+    }
+  }
+}

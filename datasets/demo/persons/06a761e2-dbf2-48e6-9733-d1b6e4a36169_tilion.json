@@ -1,0 +1,27 @@
+{
+  "id": "06a761e2-dbf2-48e6-9733-d1b6e4a36169",
+  "name": "Tilion",
+  "gender": "male",
+  "species": "Maia",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Maiar",
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Tilion"
+    },
+    {
+      "label": "Maiar",
+      "url": "https://tolkiengateway.net/wiki/Maiar"
+    }
+  ],
+  "metadata": {
+    "order": 10,
+    "description": "A hunter of Oromë who bore a silver bow and was chosen to guide the Moon.",
+    "canonicity": "canonical"
+  }
+}

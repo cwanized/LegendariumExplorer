@@ -1,0 +1,12 @@
+{
+  "id": "13f359bb-8bc5-4f8f-b59b-fbdedee71b78",
+  "type": "marriage",
+  "from": "550e8400-e29b-41d4-a716-446655440006",
+  "to": "fa40d5fc-c6d8-454a-bc42-7f827a767417",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": null
+    }
+  }
+}

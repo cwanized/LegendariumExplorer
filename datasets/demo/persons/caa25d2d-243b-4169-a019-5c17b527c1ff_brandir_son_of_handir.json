@@ -1,0 +1,27 @@
+{
+  "id": "caa25d2d-243b-4169-a019-5c17b527c1ff",
+  "name": "Brandir (son of Handir)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 465
+  },
+  "death": {
+    "era": "First Age",
+    "year": 499
+  },
+  "houses": [
+    "House of Haleth"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Brandir"
+    }
+  ],
+  "metadata": {
+    "description": "Brandir the Lame succeeded his father Handir as chieftain of the Haladin.",
+    "canonicity": "canonical"
+  }
+}

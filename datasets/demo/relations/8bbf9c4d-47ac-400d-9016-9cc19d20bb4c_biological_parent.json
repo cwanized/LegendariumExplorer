@@ -1,0 +1,13 @@
+{
+  "id": "8bbf9c4d-47ac-400d-9016-9cc19d20bb4c",
+  "type": "biological_parent",
+  "from": "52840d02-7684-44b8-afcf-4d6644b7573b",
+  "to": "eb61cb23-e697-4d19-8144-1bbbb50e1e14",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 1632
+    },
+    "source": "https://tolkiengateway.net/wiki/Telumehtar_Umbardacil"
+  }
+}

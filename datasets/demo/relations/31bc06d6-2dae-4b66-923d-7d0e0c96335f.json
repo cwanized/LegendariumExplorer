@@ -1,0 +1,12 @@
+{
+  "id": "31bc06d6-2dae-4b66-923d-7d0e0c96335f",
+  "type": "marriage",
+  "from": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c01",
+  "to": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c02",
+  "attributes": {
+    "date": {
+      "era": "Years of the Trees",
+      "year": null
+    }
+  }
+}

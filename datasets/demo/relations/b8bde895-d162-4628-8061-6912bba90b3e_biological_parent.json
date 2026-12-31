@@ -1,0 +1,13 @@
+{
+  "id": "b8bde895-d162-4628-8061-6912bba90b3e",
+  "type": "biological_parent",
+  "from": "f3754c31-986f-4282-a4ac-7f2ce3a40de1",
+  "to": "821fe141-7245-4f46-8f30-446d8383fb06",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Alphros",
+    "date": {
+      "era": "Third Age",
+      "year": 3017
+    }
+  }
+}

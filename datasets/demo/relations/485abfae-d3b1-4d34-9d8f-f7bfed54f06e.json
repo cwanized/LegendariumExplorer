@@ -1,0 +1,13 @@
+{
+  "id": "485abfae-d3b1-4d34-9d8f-f7bfed54f06e",
+  "type": "marriage",
+  "from": "07280f45-6f22-4806-9c1f-88874e5f8eef",
+  "to": "af691b3e-26d7-4e8a-a7c1-0e85cc60841d",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Tata",
+    "date": {
+      "era": "Years of the Trees",
+      "year": null
+    }
+  }
+}

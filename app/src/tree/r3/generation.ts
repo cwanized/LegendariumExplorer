@@ -32,6 +32,15 @@ export function buildGenerationRows({
   }
 
   const rowByPersonId = new Map<UUID, number>()
+  const ancestorSpans = new Map<UUID, number>()
+  for (const relation of validation.validBiologicalRelations) {
+    const span = relation.attributes?.layout?.rowSpan
+    if (relation.type !== 'ancestor' || span === undefined) continue
+    if (!Number.isSafeInteger(span) || span < 1) {
+      throw new Error(`Invalid ancestor rowSpan for relation ${relation.id}`)
+    }
+    ancestorSpans.set(relation.id, span)
+  }
   const remainingParents = new Map<UUID, number>()
   const queue: UUID[] = []
 
@@ -57,9 +66,12 @@ export function buildGenerationRows({
     }
 
     const parentIds = validation.parentsByChild.get(personId) ?? []
-    const parentRow = parentIds.reduce((maximum, parentId) => Math.max(maximum, rowByPersonId.get(parentId) ?? 1), 0)
-    const seededRow = seededRows.get(personId) ?? 1
-    rowByPersonId.set(personId, Math.max(seededRow, parentRow > 0 ? parentRow + 1 : seededRow))
+    const row = parentIds.reduce((maximum, parentId) => {
+      const relationId = validation.bioRelationByEndpoints.get(`${parentId}|${personId}`)
+      const span = relationId ? ancestorSpans.get(relationId) ?? 1 : 1
+      return Math.max(maximum, (rowByPersonId.get(parentId) ?? 1) + span)
+    }, seededRows.get(personId) ?? 1)
+    rowByPersonId.set(personId, row)
 
     for (const childId of validation.childrenByParent.get(personId) ?? []) {
       const nextRemaining = (remainingParents.get(childId) ?? 1) - 1

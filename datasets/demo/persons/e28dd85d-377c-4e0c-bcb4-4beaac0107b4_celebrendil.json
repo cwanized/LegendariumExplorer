@@ -1,23 +1,25 @@
 {
   "id": "e28dd85d-377c-4e0c-bcb4-4beaac0107b4",
-  "name": "Celebrendil",
+  "name": "Celebrindor",
   "gender": "male",
   "species": "Man",
   "birth": {
     "era": "Third Age",
-    "year": 850
+    "year": 1062
   },
   "death": null,
   "houses": [
+    "Arthedain",
     "Dunedain"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Celebrendil"
+      "url": "https://tolkiengateway.net/wiki/Celebrindor"
     }
   ],
   "metadata": {
-    "description": "Chieftain of the Dúnedain."
+    "description": "Fifth King of Arthedain, son of Celepharn and father of Malvegil.",
+    "canonicity": "canonical"
   }
 }

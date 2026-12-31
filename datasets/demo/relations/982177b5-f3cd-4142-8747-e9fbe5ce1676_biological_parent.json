@@ -1,0 +1,13 @@
+{
+  "id": "982177b5-f3cd-4142-8747-e9fbe5ce1676",
+  "type": "biological_parent",
+  "from": "d396a029-7d1f-4b8b-b930-d46fa61ea6c5",
+  "to": "18159bcc-86db-4a38-b565-63cc7844ea43",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 1919
+    },
+    "source": "https://tolkiengateway.net/wiki/Vorondil_the_Hunter"
+  }
+}

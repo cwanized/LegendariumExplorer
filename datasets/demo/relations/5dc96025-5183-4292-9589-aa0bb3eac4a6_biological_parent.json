@@ -1,0 +1,13 @@
+{
+  "id": "5dc96025-5183-4292-9589-aa0bb3eac4a6",
+  "type": "biological_parent",
+  "from": "4829a79e-972d-4a66-b0c1-59048480c458",
+  "to": "d362fe6e-a917-4363-b8fa-9f8ba4f5d11e",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2084
+    },
+    "source": "https://tolkiengateway.net/wiki/Aranuir"
+  }
+}

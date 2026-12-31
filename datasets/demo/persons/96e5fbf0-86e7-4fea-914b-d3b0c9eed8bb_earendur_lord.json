@@ -1,6 +1,6 @@
 {
   "id": "96e5fbf0-86e7-4fea-914b-d3b0c9eed8bb",
-  "name": "Eärendur",
+  "name": "Eärendur (Lord of Andúnië)",
   "gender": "male",
   "species": "Man",
   "birth": {
@@ -12,11 +12,17 @@
     "year": 1500
   },
   "houses": [
+    "Andúnië",
     "Dunedain"
   ],
-  "sourceLinks": [],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/E%C3%A4rendur_(Lord_of_And%C3%BAni%C3%AB)"
+    }
+  ],
   "metadata": {
-    "description": "Lord of Andúnie, ancestor of Amandil.",
-    "canonicity": "unfinished_tales"
+    "description": "Fifteenth Lord of Andúnië and brother of Lindórië.",
+    "canonicity": "canonical"
   }
 }

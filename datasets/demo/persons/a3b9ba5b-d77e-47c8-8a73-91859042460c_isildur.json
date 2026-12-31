@@ -1,0 +1,29 @@
+{
+  "id": "a3b9ba5b-d77e-47c8-8a73-91859042460c",
+  "name": "Isildur",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 3209
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2
+  },
+  "houses": [
+    "Arnor",
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Isildur"
+    }
+  ],
+  "metadata": {
+    "description": "Elder son of Elendil and father of Valandil. He founded Gondor with Anárion and succeeded Elendil as High King.",
+    "canonicity": "canonical"
+  }
+}

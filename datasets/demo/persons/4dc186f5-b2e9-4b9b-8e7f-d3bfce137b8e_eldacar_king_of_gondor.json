@@ -1,0 +1,28 @@
+{
+  "id": "4dc186f5-b2e9-4b9b-8e7f-d3bfce137b8e",
+  "name": "Eldacar (King of Gondor)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1255
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1490
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Eldacar_(King_of_Gondor)"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Valacar and Vidumavi, also known as Vinitharya. He regained the throne after the Kin-strife.",
+    "canonicity": "canonical"
+  }
+}

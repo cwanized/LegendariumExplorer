@@ -1,0 +1,13 @@
+{
+  "id": "83fbd561-b25c-4e77-b835-a322649c531d",
+  "type": "biological_parent",
+  "from": "b9381eb1-ea48-4443-8928-d9465862f609",
+  "to": "5ad71986-042e-43c8-a4a4-0b41f9445dd8",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Fram",
+    "date": {
+      "era": "Third Age",
+      "year": null
+    }
+  }
+}

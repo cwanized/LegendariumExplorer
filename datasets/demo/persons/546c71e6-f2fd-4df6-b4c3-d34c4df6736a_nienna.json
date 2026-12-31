@@ -1,0 +1,22 @@
+{
+  "id": "546c71e6-f2fd-4df6-b4c3-d34c4df6736a",
+  "name": "Nienna",
+  "gender": "female",
+  "species": "Vala",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Nienna"
+    }
+  ],
+  "metadata": {
+    "order": 14,
+    "description": "Lady of pity and mourning, who teaches endurance and wisdom.",
+    "canonicity": "canonical"
+  }
+}

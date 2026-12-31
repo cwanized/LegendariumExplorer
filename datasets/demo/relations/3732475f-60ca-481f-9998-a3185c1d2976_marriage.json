@@ -1,0 +1,13 @@
+{
+  "id": "3732475f-60ca-481f-9998-a3185c1d2976",
+  "type": "marriage",
+  "from": "1937f861-3209-4b6d-be7b-b3f128ba24d6",
+  "to": "170155c3-c9d5-423a-8e88-5639aaacd968",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Zimrahin",
+    "date": {
+      "era": "First Age",
+      "year": 337
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "c72d48e1-a612-49d7-8ef7-2c40996ac9dc",
+  "name": "Thráin II",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2644
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2850
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "King in exile and last holder of the Seven Rings of the Dwarves. Died in Dol Guldur.",
+    "canonicity": "canonical"
+  }
+}

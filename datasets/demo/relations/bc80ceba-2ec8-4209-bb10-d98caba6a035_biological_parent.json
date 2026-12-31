@@ -1,0 +1,13 @@
+{
+  "id": "bc80ceba-2ec8-4209-bb10-d98caba6a035",
+  "type": "biological_parent",
+  "from": "aa8908d6-de1d-45ad-bf63-cff230021047",
+  "to": "b686823f-99e8-4859-b6a2-a4944de309c7",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2545
+    },
+    "source": "https://tolkiengateway.net/wiki/Belecthor_I"
+  }
+}

@@ -5,16 +5,17 @@
   "species": "Man",
   "birth": {
     "era": "Second Age",
-    "year": 2570
+    "year": 2876
   },
   "death": null,
   "houses": [
+    "Númenor",
     "Dunedain"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Ar-Sakalthôr"
+      "url": "https://tolkiengateway.net/wiki/Ar-Sakalth%C3%B4r"
     }
   ],
   "metadata": {

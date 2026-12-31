@@ -1,0 +1,13 @@
+{
+  "id": "18d9d7f9-d5e3-4177-b015-a51eae16155f",
+  "type": "biological_parent",
+  "from": "9568595a-8a6d-495f-967e-ba33ddc4ebce",
+  "to": "f99c2d40-d52e-4840-a12b-3cfb5a17131c",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Marhwini",
+    "date": {
+      "era": "Third Age",
+      "year": null
+    }
+  }
+}

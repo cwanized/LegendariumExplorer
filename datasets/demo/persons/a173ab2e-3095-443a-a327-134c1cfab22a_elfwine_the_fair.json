@@ -4,8 +4,8 @@
   "gender": "male",
   "species": "Man",
   "birth": {
-    "era": "Third Age",
-    "year": 3019
+    "era": "Fourth Age",
+    "year": null
   },
   "death": {
     "era": "Fourth Age",
@@ -17,11 +17,11 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Elfwine_the_Fair"
+      "url": "https://tolkiengateway.net/wiki/Elfwine"
     }
   ],
   "metadata": {
-    "description": "Nineteenth King of Rohan, son of Éomer",
+    "description": "Son of Éomer and Lothíriel, born early in the Fourth Age. He succeeded his father as the nineteenth King of Rohan.",
     "canonicity": "canonical"
   }
 }

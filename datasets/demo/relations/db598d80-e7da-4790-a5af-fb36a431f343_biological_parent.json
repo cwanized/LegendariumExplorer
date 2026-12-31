@@ -1,0 +1,13 @@
+{
+  "id": "db598d80-e7da-4790-a5af-fb36a431f343",
+  "type": "biological_parent",
+  "from": "aefcbb98-25ac-40cb-b0b5-963f865124d9",
+  "to": "992b9e6f-2ec6-4466-bc90-6b526add33a7",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 1787
+    },
+    "source": "https://tolkiengateway.net/wiki/Ondoher"
+  }
+}

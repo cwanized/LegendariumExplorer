@@ -1,0 +1,13 @@
+{
+  "id": "41c20e87-3913-4194-a324-b5e78e0bb9eb",
+  "type": "biological_parent",
+  "from": "0ada2ae8-bcaa-40b6-84c9-d64fdb295dcf",
+  "to": "b306099b-6306-4735-9ffe-42519c396be2",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 2618
+    },
+    "source": "https://tolkiengateway.net/wiki/Tar-Ardamin"
+  }
+}

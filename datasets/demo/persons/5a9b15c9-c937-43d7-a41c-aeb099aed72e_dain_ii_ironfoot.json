@@ -1,0 +1,27 @@
+{
+  "id": "5a9b15c9-c937-43d7-a41c-aeb099aed72e",
+  "name": "Dáin II Ironfoot",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2767
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 3019
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Lord of the Iron Hills who succeeded Thorin Oakenshield as King under the Mountain. Fell at the Battle of Dale.",
+    "canonicity": "canonical"
+  }
+}

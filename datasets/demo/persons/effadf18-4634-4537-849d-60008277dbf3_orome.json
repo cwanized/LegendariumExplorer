@@ -1,0 +1,22 @@
+{
+  "id": "effadf18-4634-4537-849d-60008277dbf3",
+  "name": "Oromë",
+  "gender": "male",
+  "species": "Vala",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Orom%C3%AB"
+    }
+  ],
+  "metadata": {
+    "order": 9,
+    "description": "The Great Rider, who found the Elves at Cuiviénen.",
+    "canonicity": "canonical"
+  }
+}

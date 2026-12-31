@@ -1,0 +1,27 @@
+{
+  "id": "85c82433-accd-4a4b-b108-be3a2143d008",
+  "name": "Vidumavi",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": null
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1332
+  },
+  "houses": [
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Vidumavi"
+    }
+  ],
+  "metadata": {
+    "description": "Daughter of Vidugavia, wife of Valacar and mother of Eldacar of Gondor.",
+    "canonicity": "canonical"
+  }
+}

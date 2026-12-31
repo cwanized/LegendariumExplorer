@@ -1,0 +1,27 @@
+{
+  "id": "9ef517e2-70d6-4124-803a-068de0c2dc92",
+  "name": "Handir",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 441
+  },
+  "death": {
+    "era": "First Age",
+    "year": 495
+  },
+  "houses": [
+    "House of Haleth"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Handir"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Haldir and Glóredhel and fifth chieftain of the Haladin.",
+    "canonicity": "canonical"
+  }
+}

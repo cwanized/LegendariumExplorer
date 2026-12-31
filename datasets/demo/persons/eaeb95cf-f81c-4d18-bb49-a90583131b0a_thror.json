@@ -1,0 +1,27 @@
+{
+  "id": "eaeb95cf-f81c-4d18-bb49-a90583131b0a",
+  "name": "Thrór",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2542
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2790
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Restored the kingdom at Erebor before Smaug drove his people into exile. Killed by Azog at Moria.",
+    "canonicity": "canonical"
+  }
+}

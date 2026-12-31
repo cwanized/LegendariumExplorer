@@ -1,0 +1,28 @@
+{
+  "id": "7535551d-8e8f-4565-b1a8-037ec859401f",
+  "name": "Húrin I",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2124
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2244
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/H%C3%BArin_I"
+    }
+  ],
+  "metadata": {
+    "description": "Ruling Steward of Gondor and son of Belegorn.",
+    "canonicity": "canonical"
+  }
+}

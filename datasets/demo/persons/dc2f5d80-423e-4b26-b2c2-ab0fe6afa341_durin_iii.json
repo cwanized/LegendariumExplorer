@@ -1,0 +1,21 @@
+{
+  "id": "dc2f5d80-423e-4b26-b2c2-ab0fe6afa341",
+  "name": "Durin III",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "King of Khazad-dûm when the Rings of Power were forged. The Longbeards held that he received the first of the Seven.",
+    "canonicity": "canonical"
+  }
+}

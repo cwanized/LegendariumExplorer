@@ -2,6 +2,34 @@
   "version": 1,
   "houses": [
     {
+      "id": "creator",
+      "displayName": "The One",
+      "tier": "start",
+      "layout": { "yOffset": -11 },
+      "anchor": { "enabled": true, "order": 0 }
+    },
+    {
+      "id": "ainur",
+      "displayName": "Ainur",
+      "tier": "start",
+      "layout": { "yOffset": -5 },
+      "anchor": { "enabled": true, "order": 1 }
+    },
+    {
+      "id": "maiar",
+      "displayName": "Maiar",
+      "tier": "start",
+      "layout": { "yOffset": -2 },
+      "anchor": { "enabled": true, "order": 2 }
+    },
+    {
+      "id": "istari",
+      "displayName": "Istari",
+      "aliases": ["Wizards"],
+      "tier": "later",
+      "anchor": { "enabled": false, "order": 3 }
+    },
+    {
       "id": "minyar",
       "displayName": "Minyar and Vanyar line",
       "aliases": ["Minyar"],
@@ -62,16 +90,65 @@
       }
     },
     {
+      "id": "dwarf-fathers",
+      "displayName": "Seven Fathers of the Dwarves",
+      "tier": "later",
+      "anchor": { "enabled": false, "order": 40 }
+    },
+    {
+      "id": "broadbeams", "displayName": "Broadbeams", "tier": "start",
+      "anchor": { "enabled": true, "order": 200 }
+    },
+    {
+      "id": "firebeards", "displayName": "Firebeards", "tier": "start",
+      "anchor": { "enabled": true, "order": 210 }
+    },
+    {
+      "id": "ironfists", "displayName": "Ironfists", "tier": "start",
+      "anchor": { "enabled": true, "order": 220 }
+    },
+    {
+      "id": "longbeards", "displayName": "Longbeards", "tier": "start",
+      "aliases": ["Durin's Folk", "Durin’s Folk"],
+      "anchor": { "enabled": true, "order": 230 }
+    },
+    {
+      "id": "stiffbeards", "displayName": "Stiffbeards", "tier": "start",
+      "anchor": { "enabled": true, "order": 240 }
+    },
+    {
+      "id": "blacklocks", "displayName": "Blacklocks", "tier": "start",
+      "anchor": { "enabled": true, "order": 250 }
+    },
+    {
+      "id": "stonefoots", "displayName": "Stonefoots", "tier": "start",
+      "anchor": { "enabled": true, "order": 260 }
+    },
+    {
+      "id": "petty-dwarves",
+      "displayName": "Petty-dwarves",
+      "tier": "start",
+      "layout": { "yOffset": 17 },
+      "anchor": { "enabled": true, "order": 270 }
+    },
+    {
+      "id": "nogrod",
+      "displayName": "Nogrod",
+      "tier": "later",
+      "anchor": { "enabled": false, "order": 280 }
+    },
+    {
       "id": "house-of-beor",
       "displayName": "House of Beor",
       "aliases": ["House of Beor", "House of Bëor"],
       "tier": "start",
       "layout": {
+        "xOffset": 5,
         "yOffset": 10
       },
       "anchor": {
         "enabled": true,
-        "order": 40
+        "order": 60
       }
     },
     {
@@ -80,11 +157,11 @@
       "aliases": ["Hador", "House of Hador"],
       "tier": "start",
       "layout": {
-        "yOffset": 10
+        "yOffset": 11
       },      
       "anchor": {
         "enabled": true,
-        "order": 50
+        "order": 65
       }
     },
     {
@@ -93,11 +170,11 @@
       "aliases": ["House of Haleth"],
       "tier": "start",
       "layout": {
-        "yOffset": 10
+        "yOffset": 12
       },
       "anchor": {
         "enabled": true,
-        "order": 60
+        "order": 68
       }
     },
     {
@@ -114,13 +191,160 @@
       "id": "house-of-eorl",
       "displayName": "House of Eorl",
       "aliases": ["House of Eorl", "Rohan"],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 112
+      }
+    },
+    {
+      "id": "eotheod",
+      "displayName": "Éothéod",
+      "aliases": ["Éothéod"],
       "tier": "start",
       "layout": {
-        "yOffset": 25
+        "yOffset": 60
       },
       "anchor": {
         "enabled": true,
         "order": 110
+      }
+    },
+    {
+      "id": "doriath",
+      "displayName": "Doriath",
+      "aliases": ["Doriath"],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 115
+      }
+    },
+    {
+      "id": "imladris",
+      "displayName": "Imladris",
+      "aliases": [
+        "Imladris"
+      ],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 120
+      }
+    },
+    {
+      "id": "numenor",
+      "displayName": "Númenor",
+      "aliases": [
+        "Númenor",
+        "Numenor"
+      ],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 130
+      }
+    },
+    {
+      "id": "andunie",
+      "displayName": "Andúnië",
+      "aliases": [
+        "Andúnië",
+        "Andunie"
+      ],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 140
+      }
+    },
+    {
+      "id": "arnor",
+      "displayName": "Arnor",
+      "aliases": [
+        "Arnor"
+      ],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 150
+      }
+    },
+    {
+      "id": "gondor",
+      "displayName": "Gondor",
+      "aliases": [
+        "Gondor"
+      ],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 160
+      }
+    },
+    {
+      "id": "arthedain",
+      "displayName": "Arthedain",
+      "aliases": [
+        "Arthedain"
+      ],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 170
+      }
+    },
+    {
+      "id": "chieftains-of-the-dunedain",
+      "displayName": "Chieftains of the Dúnedain",
+      "aliases": [
+        "Chieftains of the Dúnedain",
+        "Chieftains of the Dunedain"
+      ],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 180
+      }
+    },
+    {
+      "id": "rhovanion",
+      "displayName": "Rhovanion/Éothéod(Eorlingas)/Rohan-Line",
+      "aliases": ["Rhovanion"],
+      "tier": "start",
+      "layout": {
+        "xOffset": 11,
+        "yOffset": 47
+      },
+      "anchor": {
+        "enabled": true,
+        "order": 111
+      }
+    },
+    {
+      "id": "house-of-hurin",
+      "displayName": "House of Húrin",
+      "aliases": ["House of Húrin", "House of Hurin"],
+      "tier": "start",
+      "layout": {
+        "yOffset": 57
+      },
+      "anchor": {
+        "enabled": true,
+        "order": 70
+      }
+    },
+    {
+      "id": "house-of-dol-amroth",
+      "displayName": "House of Dol Amroth",
+      "aliases": ["House of Dol Amroth", "Dol Amroth"],
+      "tier": "start",
+      "layout": {
+        "yOffset": 81
+      },
+      "anchor": {
+        "enabled": true,
+        "order": 80
       }
     }
   ]

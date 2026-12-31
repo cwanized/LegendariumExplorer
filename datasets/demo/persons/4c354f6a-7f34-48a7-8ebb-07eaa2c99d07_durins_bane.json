@@ -1,0 +1,27 @@
+{
+  "id": "4c354f6a-7f34-48a7-8ebb-07eaa2c99d07",
+  "name": "Durin's Bane",
+  "gender": "unknown",
+  "species": "Maia",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Maiar",
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Durin%27s_Bane"
+    },
+    {
+      "label": "Maiar",
+      "url": "https://tolkiengateway.net/wiki/Maiar"
+    }
+  ],
+  "metadata": {
+    "order": 14,
+    "description": "A Balrog of Morgoth that hid beneath Khazad-dûm, slew Durin VI and later fought Gandalf on Zirakzigil.",
+    "canonicity": "canonical"
+  }
+}

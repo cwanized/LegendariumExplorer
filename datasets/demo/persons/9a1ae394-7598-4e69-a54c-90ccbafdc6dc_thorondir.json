@@ -1,0 +1,28 @@
+{
+  "id": "9a1ae394-7598-4e69-a54c-90ccbafdc6dc",
+  "name": "Thorondir",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2782
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2882
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Thorondir"
+    }
+  ],
+  "metadata": {
+    "description": "Ruling Steward of Gondor and son of Belecthor II.",
+    "canonicity": "canonical"
+  }
+}

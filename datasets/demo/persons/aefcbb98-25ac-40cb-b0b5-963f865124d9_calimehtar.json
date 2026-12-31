@@ -1,0 +1,28 @@
+{
+  "id": "aefcbb98-25ac-40cb-b0b5-963f865124d9",
+  "name": "Calimehtar",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1736
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1936
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Calimehtar_(King_of_Gondor)"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Narmacil II.",
+    "canonicity": "canonical"
+  }
+}

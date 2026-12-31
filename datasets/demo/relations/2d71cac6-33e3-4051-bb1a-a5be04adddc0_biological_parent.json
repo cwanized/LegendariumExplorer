@@ -1,0 +1,13 @@
+{
+  "id": "2d71cac6-33e3-4051-bb1a-a5be04adddc0",
+  "type": "biological_parent",
+  "from": "ab13ddaa-3179-419e-bcd5-c9ffd6c0355c",
+  "to": "3b08f30a-1c34-4047-891d-b01f9871697c",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 736
+    },
+    "source": "https://tolkiengateway.net/wiki/E%C3%A4rnil_I"
+  }
+}

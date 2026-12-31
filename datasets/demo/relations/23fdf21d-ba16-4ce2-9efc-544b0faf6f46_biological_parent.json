@@ -1,0 +1,13 @@
+{
+  "id": "23fdf21d-ba16-4ce2-9efc-544b0faf6f46",
+  "type": "biological_parent",
+  "from": "6fb9d87c-b78a-4145-ab4e-33aba7898d7f",
+  "to": "d43332b4-fe30-4277-94e4-58d20f5ee63a",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2995
+    },
+    "source": "https://tolkiengateway.net/wiki/%C3%89owyn"
+  }
+}

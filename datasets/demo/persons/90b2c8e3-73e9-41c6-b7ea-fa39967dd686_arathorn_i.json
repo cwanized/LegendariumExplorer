@@ -5,16 +5,17 @@
   "species": "Man",
   "birth": {
     "era": "Third Age",
-    "year": 1650
+    "year": 2693
   },
   "death": null,
   "houses": [
+    "Chieftains of the Dúnedain",
     "Dunedain"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Arathorn_I"
+      "url": "https://tolkiengateway.net/wiki/Arathorn_I"
     }
   ],
   "metadata": {

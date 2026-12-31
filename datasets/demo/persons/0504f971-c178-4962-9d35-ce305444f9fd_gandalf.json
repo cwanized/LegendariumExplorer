@@ -1,0 +1,28 @@
+{
+  "id": "0504f971-c178-4962-9d35-ce305444f9fd",
+  "name": "Olórin (Gandalf)",
+  "gender": "male",
+  "species": "Maia",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Maiar",
+    "Istari",
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Gandalf"
+    },
+    {
+      "label": "Wizards",
+      "url": "https://tolkiengateway.net/wiki/Wizards"
+    }
+  ],
+  "metadata": {
+    "order": 4,
+    "description": "Known as Olórin in Aman, he served Manwë and Varda and learned pity and patience from Nienna. In Middle-earth he was known as Mithrandir and Gandalf the Grey, later the White.",
+    "canonicity": "canonical"
+  }
+}

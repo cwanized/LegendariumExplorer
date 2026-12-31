@@ -1,0 +1,27 @@
+{
+  "id": "f1859dbb-d660-4726-a7f8-bfe7f0138c19",
+  "name": "Náin (son of Grór)",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2665
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2799
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Father of Dáin Ironfoot, slain by Azog at the Battle of Azanulbizar.",
+    "canonicity": "canonical"
+  }
+}

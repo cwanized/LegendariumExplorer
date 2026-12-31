@@ -1,0 +1,25 @@
+{
+  "id": "b1255795-53fb-4e36-a582-6056fc682751",
+  "name": "Morwen (daughter of Belecthor)",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Morwen_(daughter_of_Belecthor)"
+    }
+  ],
+  "metadata": {
+    "description": "Daughter of Belecthor I and grandmother of Egalmoth in The Heirs of Elendil.",
+    "canonicity": "canonical"
+  }
+}

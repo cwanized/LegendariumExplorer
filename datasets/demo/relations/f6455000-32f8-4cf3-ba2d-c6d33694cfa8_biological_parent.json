@@ -1,0 +1,13 @@
+{
+  "id": "f6455000-32f8-4cf3-ba2d-c6d33694cfa8",
+  "type": "biological_parent",
+  "from": "2846b473-637d-4239-b880-dd4d2c47c16c",
+  "to": "63623010-cbfb-4af4-801e-4dd3c60ea1fe",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Eorl",
+    "date": {
+      "era": "Third Age",
+      "year": 2485
+    }
+  }
+}

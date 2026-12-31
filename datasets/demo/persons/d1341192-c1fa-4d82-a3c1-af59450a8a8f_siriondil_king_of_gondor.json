@@ -1,0 +1,28 @@
+{
+  "id": "d1341192-c1fa-4d82-a3c1-af59450a8a8f",
+  "name": "Siriondil (King of Gondor)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 570
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 830
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Siriondil_(King_of_Gondor)"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Atanatar I.",
+    "canonicity": "canonical"
+  }
+}

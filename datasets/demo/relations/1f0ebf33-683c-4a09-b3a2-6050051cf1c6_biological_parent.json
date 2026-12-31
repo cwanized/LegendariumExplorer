@@ -1,0 +1,13 @@
+{
+  "id": "1f0ebf33-683c-4a09-b3a2-6050051cf1c6",
+  "type": "biological_parent",
+  "from": "af6d6860-38dd-4695-9455-fa6d0280a641",
+  "to": "005f8258-c5ed-471e-9928-231f561f2fe4",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": null
+    },
+    "source": "https://tolkiengateway.net/wiki/R%C3%ADan_(daughter_of_Steward_Barahir)"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "2fae4851-e1e3-402c-803a-f7e97956bd74",
+  "name": "Aragost",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2431
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2588
+  },
+  "houses": [
+    "Chieftains of the Dúnedain",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Aragost"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Arahad I and eighth Chieftain of the Dúnedain of the North.",
+    "canonicity": "canonical"
+  }
+}

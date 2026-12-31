@@ -1,0 +1,13 @@
+{
+  "id": "1f68c060-ecc7-4f15-8244-377d7ac23295",
+  "type": "biological_parent",
+  "from": "9d138da2-b762-4efc-97eb-97773344a581",
+  "to": "ea2a7042-6536-42c1-9c3e-b829b6e44520",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Soronto",
+    "date": {
+      "era": "Second Age",
+      "year": 799
+    }
+  }
+}

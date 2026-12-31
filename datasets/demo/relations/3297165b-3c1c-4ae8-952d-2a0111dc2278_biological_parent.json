@@ -1,0 +1,13 @@
+{
+  "id": "3297165b-3c1c-4ae8-952d-2a0111dc2278",
+  "type": "biological_parent",
+  "from": "b6dd90ca-6c77-48e2-a627-77d0a0a7ff6a",
+  "to": "0179e577-22cf-4194-976f-80586818dfea",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 222
+    },
+    "source": "https://tolkiengateway.net/wiki/Ostoher"
+  }
+}

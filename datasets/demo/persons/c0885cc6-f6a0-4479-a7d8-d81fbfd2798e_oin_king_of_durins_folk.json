@@ -1,0 +1,27 @@
+{
+  "id": "c0885cc6-f6a0-4479-a7d8-d81fbfd2798e",
+  "name": "Óin (King of Durin’s Folk)",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2238
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2488
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "King in the Grey Mountains and father of Náin II.",
+    "canonicity": "canonical"
+  }
+}

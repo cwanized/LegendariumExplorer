@@ -1,0 +1,13 @@
+{
+  "id": "b4370949-cb6b-4e2d-933a-09cc2cc63a67",
+  "type": "biological_parent",
+  "from": "0500ed80-0370-40f7-8b4a-f06f72377759",
+  "to": "049b32a9-33fe-49e0-9073-95906e7d6cf9",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Hardang",
+    "date": {
+      "era": "First Age",
+      "year": 470
+    }
+  }
+}

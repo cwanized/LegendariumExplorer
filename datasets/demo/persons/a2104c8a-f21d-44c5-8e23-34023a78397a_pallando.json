@@ -1,0 +1,28 @@
+{
+  "id": "a2104c8a-f21d-44c5-8e23-34023a78397a",
+  "name": "Pallando",
+  "gender": "male",
+  "species": "Maia",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Maiar",
+    "Istari",
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Pallando"
+    },
+    {
+      "label": "Wizards",
+      "url": "https://tolkiengateway.net/wiki/Wizards"
+    }
+  ],
+  "metadata": {
+    "order": 8,
+    "description": "One of the Blue Wizards in the account in Unfinished Tales. He travelled east with Alatar.",
+    "canonicity": "canonical"
+  }
+}

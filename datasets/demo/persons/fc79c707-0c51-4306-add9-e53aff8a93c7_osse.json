@@ -1,0 +1,23 @@
+{
+  "id": "fc79c707-0c51-4306-add9-e53aff8a93c7",
+  "name": "Ossë",
+  "gender": "male",
+  "species": "Maia",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Maiar",
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Oss%C3%AB"
+    }
+  ],
+  "metadata": {
+    "order": 2,
+    "description": "A Maia of Ulmo who delighted in storms and the coasts and islands of Middle-earth. Husband of Uinen.",
+    "canonicity": "canonical"
+  }
+}

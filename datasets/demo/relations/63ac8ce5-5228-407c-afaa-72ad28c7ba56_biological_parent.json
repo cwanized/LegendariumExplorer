@@ -1,0 +1,13 @@
+{
+  "id": "63ac8ce5-5228-407c-afaa-72ad28c7ba56",
+  "type": "biological_parent",
+  "from": "971f96f9-aab5-4146-a486-5bbb9d128a12",
+  "to": "4829a79e-972d-4a66-b0c1-59048480c458",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2012
+    },
+    "source": "https://tolkiengateway.net/wiki/Arahael"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "42da4bc3-823c-4de2-b6cc-8faada609c50",
+  "name": "Mithrellas",
+  "gender": "female",
+  "species": "Elf",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "House of Dol Amroth"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Mithrellas"
+    }
+  ],
+  "metadata": {
+    "description": "Silvan Elf of Lothlórien and companion of Nimrodel. The tradition of Dol Amroth names her as the mother of Galador and Gilmith.",
+    "canonicity": "canonical"
+  }
+}

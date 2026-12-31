@@ -1,0 +1,10 @@
+{
+  "id": "2fefba27-2960-4024-ab0e-29bdff21f965",
+  "type": "biological_parent",
+  "from": "3641281d-9302-45cb-9a2a-ee1181c53e9f",
+  "to": "c94586b6-1bde-463e-8637-7e8c2a092979",
+  "attributes": {
+    "date": null,
+    "source": "https://tolkiengateway.net/wiki/Elboron"
+  }
+}

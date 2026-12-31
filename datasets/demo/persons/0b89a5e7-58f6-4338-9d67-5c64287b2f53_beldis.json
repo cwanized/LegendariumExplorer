@@ -1,0 +1,24 @@
+{
+  "id": "0b89a5e7-58f6-4338-9d67-5c64287b2f53",
+  "name": "Beldis",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 411
+  },
+  "death": null,
+  "houses": [
+    "House of Bëor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Beldis"
+    }
+  ],
+  "metadata": {
+    "description": "Daughter of Bregil and Arachon, wife of Handir and mother of Brandir the Lame.",
+    "canonicity": "canonical"
+  }
+}

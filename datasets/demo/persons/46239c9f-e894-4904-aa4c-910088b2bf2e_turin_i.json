@@ -1,0 +1,28 @@
+{
+  "id": "46239c9f-e894-4904-aa4c-910088b2bf2e",
+  "name": "Túrin I",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2165
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2278
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/T%C3%BArin_I"
+    }
+  ],
+  "metadata": {
+    "description": "Ruling Steward of Gondor and son of Húrin I.",
+    "canonicity": "canonical"
+  }
+}
