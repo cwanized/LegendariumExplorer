@@ -15,17 +15,17 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 346 | 992 |
-| Relationen | 438 (372 Eltern, 14 Vorfahren, 49 Ehen, 3 Geschwister) | nur `parents` |
-| Eindeutig matchbar | 270 | |
-| Eltern identisch | 250 | |
+| Personen | 351 | 992 |
+| Relationen | 445 (378 Eltern, 14 Vorfahren, 50 Ehen, 3 Geschwister) | nur `parents` |
+| Eindeutig matchbar | 275 | |
+| Eltern identisch | 255 | |
 | Eltern abweichend | 20 | |
 | Lokal ohne Match | 21 | |
-| Online ohne lokal | 584 verschiedene normalisierte Namen | 26 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
+| Online ohne lokal | 579 verschiedene normalisierte Namen | 22 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
 
 ## Korrekt
 
-250 von 270 eindeutig gematchten Personen haben identische Eltern. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
+255 von 275 eindeutig gematchten Personen haben identische Eltern. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
 
 ## Todo-Liste
 
@@ -118,7 +118,7 @@ Stand nach 9d: Die 38 direkt anschliessenden Online-Einträge sind keine 38 fehl
 |---|---|---|
 | 10a – Gondor, Arnor und Dol Amroth (7) | Orodreth (Truchsess), Narmacil I, Telemnar, Artamir, Arciryas, Gilbarad, Alphros | [Orodreth](https://tolkiengateway.net/wiki/Orodreth_(Steward_of_Gondor)) ist Belecthors I. Sohn und Morwens Bruder. Sein kinderloser Sohn [Ecthelion I](https://tolkiengateway.net/wiki/Ecthelion_I) ist ein zusätzlicher Anschluss ausserhalb der 38 Treffer. [Gilbarad](https://tolkiengateway.net/wiki/Gilbarad) ist Ivorwens Vater. |
 | 10b – Númenor (7, umgesetzt) | Malantur, Hallatan, Vëantur, Beregar, Núneth, Lindórië, Soronto | [Hallatans](https://tolkiengateway.net/wiki/Hallatan) Vater ist Cemendur **Sohn Axanturs**, nicht der vorhandene König von Gondor. Anschluss über Hallacar. |
-| 10c – Edain (4) | Hardang, Hunthor, Manthor, Amlach | Agathor als möglichen zusätzlichen Elternteil von Meleths Kindern mitprüfen. |
+| 10c – Edain (4, umgesetzt) | Hardang, Hunthor, Manthor, Amlach | [Agathor](https://tolkiengateway.net/wiki/Agathor) zusätzlich als Ehemann Meleths und Vater beider Söhne erfasst. |
 | 10d – Rhovanion (1) | Marhari | [Marhari](https://tolkiengateway.net/wiki/Marhari) ist ein entfernter Nachfahre Vidugavias, nicht sein Sohn. Auswirkung auf Vidumavis kompakten Zweig prüfen. |
 
 ## Vorschlag für Implementations-Batches
@@ -143,6 +143,7 @@ Reihenfolge nach Risiko und Abhängigkeit; je Batch eigenes Review (Schema-Valid
 | 10 | Bestehende Familien priorisiert, Prüfliste 10a–10d erstellt | E7 | mittel |
 | 10a | Gondor, Arnor und Dol Amroth: sieben Kandidaten und Ecthelion I ergänzt | E7 | mittel |
 | 10b | Númenor: sieben Personen und neun Relationen ergänzt | E1, E7 | mittel |
+| 10c | Edain: fünf Personen und sieben Relationen ergänzt | E5, E7 | niedrig |
 
 Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5–8 → 9/10.
 
@@ -155,6 +156,8 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 - Analyse (Vergleich mit Online-Referenz) neu laufen lassen; Kennzahlen oben aktualisieren.
 
 ## Changelog
+
+- 2026-12-31: Phase 10c: Hundad → Hardang, Imlach → Amlach sowie Meleth und Agathor → Hunthor und Manthor ergänzt. Agathors Herkunft bleibt offen; eine [Abstammung aus dem Haus Hador](https://tolkiengateway.net/wiki/Enthor) ist weder ihm noch Enthor eindeutig zuzuordnen.
 
 - 2026-12-31: Phase 10b: Neben den unter E1 genannten Elternrelationen Caliondo → Malantur und Ailinel → Soronto ergänzt. Beregar und Núneth sind als Ehepaar erfasst. Lindórië ist die Schwester Eärendurs (15. Herr von Andúnië), nicht die Ehefrau Gimilzagars.
 
