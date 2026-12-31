@@ -163,12 +163,21 @@ test.describe('Mode R3C smoke', () => {
     await gotoR3C(page)
   })
 
-  test('centres Eru over the Ainur with individual straight connections and adjacent spouses', async ({ page }) => {
+  test('centres Eru over the Ainur and uses the same double bend for all eternal connections', async ({ page }) => {
     const eru = await findCanonicalNode(page, 'Eru Ilúvatar')
-    const lines = await page.locator('line[data-eternal-role="created"]').evaluateAll((links) => links.map((line) => ({
-      x: Number(line.getAttribute('x1')), y: Number(line.getAttribute('y1')),
-      target: Number(line.getAttribute('x2')), top: Number(line.getAttribute('y2')),
-    })))
+    const manwe = await findCanonicalNode(page, 'Manwë')
+    await page.locator('g[data-person-id]').filter({ has: page.getByText('Eru Ilúvatar', { exact: true }) }).dispatchEvent('click')
+    await expect(page.locator('path[data-eternal-role="created"]')).toHaveCount(33)
+    await expect(page.locator('path[data-eternal-role="gave_life"]')).toHaveCount(7)
+    const curves = await page.locator('path[data-eternal-role]').evaluateAll((links) => links.map((element) => {
+      const path = element as SVGPathElement
+      const { x, y } = path.getPointAtLength(0)
+      const length = path.getTotalLength()
+      const end = path.getPointAtLength(length)
+      const mid = path.getPointAtLength(length / 2)
+      return { role: path.dataset.eternalRole, x, y, target: end.x, top: end.y, midX: mid.x, midY: mid.y }
+    }))
+    const lines = curves.filter((line) => line.role === 'created' && Math.abs(line.top - manwe!.y) < 0.01)
     expect(lines).toHaveLength(15)
     const targets = lines.map((line) => line.target)
     expect(new Set(targets).size).toBe(15)
@@ -179,10 +188,43 @@ test.describe('Mode R3C smoke', () => {
       expect(line.y).toBeGreaterThan(eru!.y)
       expect(line.y).toBeLessThan(line.top)
     }
+    const formed = curves.filter((line) => line.role === 'formed')
+    expect(formed).toHaveLength(7)
+    for (const line of curves) {
+      if (line.target !== line.x) {
+        const progressX = (line.midX - line.x) / (line.target - line.x)
+        const progressY = (line.midY - line.y) / (line.top - line.y)
+        expect(progressY).toBeGreaterThan(progressX + 0.1)
+      }
+    }
     for (const pair of [['Manwë', 'Varda'], ['Aulë', 'Yavanna'], ['Oromë', 'Vána'], ['Námo', 'Vairë'], ['Irmo', 'Estë'], ['Tulkas', 'Nessa']]) {
       const [a, b] = await Promise.all(pair.map((name) => findCanonicalNode(page, name)))
       expect(a!.y).toBe(b!.y)
       expect(Math.abs(a!.x - b!.x)).toBeLessThan(a!.width * 1.25)
+    }
+  })
+
+  test('connects Eru to each Elf-father at the centre of his shared house heading', async ({ page }) => {
+    const graph = page.locator('svg.workspace-graph')
+    const eru = await findCanonicalNode(page, 'Eru Ilúvatar')
+    for (const [name, label] of [['Imin', 'Minyar and Vanyar line'], ['Tata', 'Tatyar and Noldor line'], ['Enel', 'Nelyar and Teleri line']]) {
+      const id = await graph.locator('g[data-person-id]').filter({ has: page.getByText(name, { exact: true }) }).getAttribute('data-person-id')
+      const line = graph.locator(`path[data-eternal-role="created"][data-eternal-to="${id}"]`)
+      await expect(line).toHaveCount(1)
+      const heading = await graph.getByText(label, { exact: true }).evaluate((text) => {
+        const rect = text.parentElement!.querySelector('rect')!
+        const box = rect.getBBox()
+        const point = new DOMPoint(box.x + box.width / 2, box.y).matrixTransform(rect.getScreenCTM()!)
+        return { x: point.x, y: point.y }
+      })
+      const end = await line.evaluate((element) => {
+        const link = element as SVGPathElement
+        const point = link.getPointAtLength(link.getTotalLength()).matrixTransform(link.getScreenCTM()!)
+        return { x: point.x, y: point.y, startX: link.getPointAtLength(0).x }
+      })
+      expect(end.startX).toBeCloseTo(eru!.x + eru!.width / 2)
+      expect(end.x).toBeCloseTo(heading.x)
+      expect(end.y).toBeCloseTo(heading.y)
     }
   })
 
@@ -192,15 +234,18 @@ test.describe('Mode R3C smoke', () => {
     )
     expect(eonwe!.y).toBeGreaterThan(manwe!.y)
     expect(gandalf!.x).toBeCloseTo((manwe!.x + varda!.x) / 2)
-    expect(eonwe!.x + eonwe!.width).toBeLessThan(gandalf!.x)
-    expect(ilmare!.x).toBeGreaterThan(gandalf!.x + gandalf!.width)
-    expect(osse!.y).toBe(uinen!.y)
-    expect((osse!.x + salmar!.x) / 2).toBeCloseTo(ulmo!.x)
-    expect(uinen!.x).toBeCloseTo(ulmo!.x)
-    const service = page.locator('line[data-served]')
+    expect(eonwe!.x + eonwe!.width).toBeLessThan(manwe!.x)
+    expect(ilmare!.x).toBeGreaterThan(varda!.x + varda!.width)
+    expect(osse!.x).toBeGreaterThan(ulmo!.x + ulmo!.width)
+    expect(osse!.x).toBeCloseTo(uinen!.x)
+    expect(uinen!.x).toBeCloseTo(salmar!.x)
+    expect(osse!.y).toBeLessThan(uinen!.y)
+    expect(uinen!.y).toBeLessThan(salmar!.y)
+    const service = page.locator('[data-served]')
+    await expect(page.locator('path[data-served]')).toHaveCount(14)
     await expect(service).toHaveCount(16)
     const card = page.locator('g[data-person-id]').filter({ has: page.getByText('Eönwë', { exact: true }) })
-    const creation = page.locator(`line[data-eternal-to="${await card.getAttribute('data-person-id')}"]`)
+    const creation = page.locator(`path[data-eternal-to="${await card.getAttribute('data-person-id')}"]`)
     await expect(creation).toHaveCount(0)
     await card.dispatchEvent('click')
     await expect(creation).toHaveCount(1)
@@ -223,9 +268,9 @@ test.describe('Mode R3C smoke', () => {
     const [yavanna, aule, radagast, saruman, orome, alatar, pallando] = await Promise.all(
       ['Yavanna', 'Aulë', 'Aiwendil (Radagast)', 'Curumo (Saruman)', 'Oromë', 'Alatar', 'Pallando'].map((name) => findCanonicalNode(page, name)),
     )
-    expect(radagast!.x).toBeCloseTo(yavanna!.x)
-    expect(saruman!.x).toBeGreaterThan(aule!.x + aule!.width / 2)
-    expect(saruman!.x - aule!.x).toBeLessThan(aule!.width)
+    expect(radagast!.x + radagast!.width).toBeLessThan(yavanna!.x)
+    expect(saruman!.x).toBeGreaterThan(aule!.x + aule!.width)
+    expect(saruman!.x - aule!.x).toBeLessThan(2 * aule!.width)
     for (const wizard of [alatar!, pallando!]) {
       expect(Math.abs(wizard.x - orome!.x)).toBeLessThan(2 * orome!.width)
     }
@@ -237,9 +282,14 @@ test.describe('Mode R3C smoke', () => {
       ['Melkor', 'Námo', 'Vairë', 'Irmo', 'Aulë', 'Durin I', 'Éowyn'].map((name) => findCanonicalNode(page, name)),
     )
     expect(aule!.x).toBeCloseTo(durin!.x)
+    const imin = await findCanonicalNode(page, 'Imin')
+    expect(durin!.y).toBe(imin!.y)
     expect(namo!.x - melkor!.x).toBeGreaterThan(irmo!.x - vaire!.x)
-    const ends = await page.locator('line[data-eternal-role="formed"]').evaluateAll((lines) =>
-      lines.map((line) => Number(line.getAttribute('x2'))).sort((a, b) => a - b))
+    const ends = await page.locator('path[data-eternal-role="formed"]').evaluateAll((lines) =>
+      lines.map((element) => {
+        const path = element as SVGPathElement
+        return path.getPointAtLength(path.getTotalLength()).x
+      }).sort((a, b) => a - b))
     expect(ends[0]).toBeGreaterThan(eowyn!.x + eowyn!.width)
     expect(ends[3]).toBeCloseTo(durin!.x + durin!.width / 2)
     for (const clan of ['Broadbeams', 'Firebeards', 'Ironfists', 'Longbeards', 'Stiffbeards', 'Blacklocks', 'Stonefoots']) {
@@ -248,8 +298,8 @@ test.describe('Mode R3C smoke', () => {
   })
 
   test('shows formation continuously and the gift of life only for selected endpoints', async ({ page }) => {
-    const formed = page.locator('line[data-eternal-role="formed"]')
-    const life = page.locator('line[data-eternal-role="gave_life"]')
+    const formed = page.locator('path[data-eternal-role="formed"]')
+    const life = page.locator('path[data-eternal-role="gave_life"]')
     await expect(formed).toHaveCount(7)
     await expect(life).toHaveCount(0)
     const cards = page.locator('g[data-person-id]')

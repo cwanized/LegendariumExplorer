@@ -1,0 +1,11 @@
+{
+  "id": "cf659fab-0db7-4c5f-b29b-f7b02e0303a0",
+  "type": "eternal_connection",
+  "from": "0d08ebc3-dbdc-4381-bef3-e3887e483b9a",
+  "to": "07280f45-6f22-4806-9c1f-88874e5f8eef",
+  "attributes": {
+    "role": "created",
+    "source": "https://tolkiengateway.net/wiki/Elf-fathers",
+    "date": null
+  }
+}

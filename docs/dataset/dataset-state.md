@@ -16,7 +16,7 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 | | Lokal | Online |
 |---|---|---|
 | Personen | 433 | 992 |
-| Relationen | 556 (412 Eltern, 22 Vorfahren, 57 Ehen, 3 Geschwister, 44 Schöpfungsverbindungen, 17 Dienstverhältnisse, 1 Lehrbeziehung) | nur `parents` |
+| Relationen | 559 (412 Eltern, 22 Vorfahren, 57 Ehen, 3 Geschwister, 47 Schöpfungsverbindungen, 17 Dienstverhältnisse, 1 Lehrbeziehung) | nur `parents` |
 | Eindeutig matchbar | 332 | |
 | Eltern identisch | 307 | |
 | Eltern abweichend | 25 | |
@@ -158,6 +158,8 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 - Analyse (Vergleich mit Online-Referenz) neu laufen lassen; Kennzahlen oben aktualisieren.
 
 ## Changelog
+
+- 2026-12-31: **11c – [Elbenväter](https://tolkiengateway.net/wiki/Elf-fathers)**. Drei `eternal_connection` mit Rolle `created` von Eru zu Imin, Tata und Enel. Die Linien enden an den gemeinsamen Hausüberschriften, die Relationen gelten jeweils dem Elbenvater und zählen nicht als Elternschaft. Die Namen stammen aus der *Cuivienyarna* in *The War of the Jewels*, ausserhalb der drei Core-Werke.
 
 - 2026-12-31: **Aman-Namen**: Olórin (Gandalf), Curumo (Saruman), Aiwendil (Radagast), Mairon (Sauron). [Nienna lehrte Olórin Mitgefühl und Geduld](https://tolkiengateway.net/wiki/Maiar). `teacher` verläuft von Nienna zu Olórin und erscheint nur bei Auswahl eines Endpunkts. Die beiden Dienstbeziehungen zu Manwë und Varda bleiben unverändert.
 

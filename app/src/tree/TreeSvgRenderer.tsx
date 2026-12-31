@@ -215,6 +215,16 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
         const selectionOnly = eternalRole === 'gave_life' || relation.attributes?.layout?.selectionOnly
         if (selectionOnly && !selectedSet.has(relation.from) && !selectedSet.has(relation.to)) return null
         if (relation.type === 'served' && modeDefinition.id === 'modeR3C') {
+          const onRight = fromNode.x >= toNode.x + toNode.width
+          if (!selectionOnly && (onRight || fromNode.x + fromNode.width <= toNode.x)) {
+            const sourceX = onRight ? fromNode.x : fromNode.x + fromNode.width
+            const targetX = onRight ? toNode.x + toNode.width : toNode.x
+            return (
+              <path key={relation.id} data-served-by={relation.from} data-served={relation.to}
+                d={`M ${targetX} ${y2} H ${(sourceX + targetX) / 2} V ${y1} H ${sourceX}`}
+                fill="none" stroke="#12658a" strokeWidth={2} strokeOpacity={isDimmed ? 0.22 : 1} />
+            )
+          }
           return (
             <line key={relation.id} data-served-by={relation.from} data-served={relation.to}
               x1={x1} y1={fromNode.y} x2={x2} y2={toNode.y + toNode.height}
@@ -232,13 +242,18 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
         }
         if (eternalRole && modeDefinition.id === 'modeR3C') {
           const heading = modeDefinition.render.showHouseAnchors
-            ? houseAnchors.find((anchor) => anchor.connectorNodeIds.length === 1 && anchor.connectorNodeIds[0] === relation.to)
+            ? houseAnchors.find((anchor) => anchor.connectorNodeIds.includes(relation.to))
             : undefined
+          const startY = fromNode.y + fromNode.height
+          const endX = heading ? heading.x + heading.width / 2 : x2
+          const endY = heading?.y ?? toNode.y
+          const bendY = startY + (endY - startY) * 0.8
           return (
-            <line key={relation.id} data-eternal-to={relation.to} data-eternal-role={eternalRole}
+            <path key={relation.id} data-eternal-to={relation.to} data-eternal-role={eternalRole}
+              d={`M ${x1} ${startY} C ${x1} ${bendY} ${endX} ${bendY} ${endX} ${endY}`}
+              fill="none" pointerEvents="none"
               strokeDasharray={eternalRole === 'gave_life' ? '7 7' : undefined}
-              x1={x1} y1={fromNode.y + fromNode.height} x2={x2} y2={heading?.y ?? toNode.y}
-              stroke="var(--workspace-tree-overlay)" strokeWidth={1.6} strokeOpacity={isDimmed ? 0.22 : 0.74} />
+              stroke="#c4c3c3" strokeWidth={13} strokeLinejoin="round" strokeOpacity={isDimmed ? 0.22 : 1} />
           )
         }
 
