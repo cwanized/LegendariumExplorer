@@ -482,45 +482,32 @@ test.describe('Mode R3C smoke', () => {
 
       const tata = personBounds('Tata')
       const tatie = personBounds('Tatië')
-      const childBounds = ['Finwë', 'Maidros', 'Nurwe']
-        .map(personBounds)
-        .filter((bounds): bounds is NonNullable<typeof bounds> => bounds !== null)
-      if (!tata || !tatie || childBounds.length !== 3) {
+      const finwe = personBounds('Finwë')
+      const descent = svg.querySelector<SVGPathElement>('path[data-ancestor-to="a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c01"]')
+      if (!tata || !tatie || !finwe || !descent) {
         return null
       }
       const tataCenter = tata.x + tata.width / 2
       const tatieCenter = tatie.x + tatie.width / 2
       const founderPairCenter = (tataCenter + tatieCenter) / 2
-      const childCenters = childBounds.map((bounds) => bounds.x + bounds.width / 2)
-      const childTopY = Math.min(...childBounds.map((bounds) => bounds.y))
-      const parentBottomY = Math.max(tata.y + tata.height, tatie.y + tatie.height)
-      const junctionY = Math.min(childTopY - 52, parentBottomY + 48)
-      const siblingY = Math.max(junctionY + 18, childTopY - 20)
-      const lines = Array.from(svg.querySelectorAll('line')).map((line) => ({
-        x1: Number(line.getAttribute('x1')),
-        y1: Number(line.getAttribute('y1')),
-        x2: Number(line.getAttribute('x2')),
-        y2: Number(line.getAttribute('y2')),
-      }))
+      const start = descent.getPointAtLength(0)
+      const end = descent.getPointAtLength(descent.getTotalLength())
       return {
         founderPairCenter,
         anchorCenter: Number(transform[1]) + Number(anchorRect.getAttribute('width')) / 2,
-        childBandCenter: (Math.min(...childCenters) + Math.max(...childCenters)) / 2,
-        connectorJoined: lines.some((line) => Math.abs(line.x1 - founderPairCenter) < 0.5
-          && Math.abs(line.x2 - founderPairCenter) < 0.5
-          && Math.abs(line.y1 - junctionY) < 0.5
-          && Math.abs(line.y2 - siblingY) < 0.5)
-          && lines.some((line) => Math.abs(line.y1 - siblingY) < 0.5
-            && Math.abs(line.y2 - siblingY) < 0.5
-            && line.x1 <= founderPairCenter
-            && line.x2 >= founderPairCenter),
+        descendantCenter: finwe.x + finwe.width / 2,
+        connectorJoined: Math.abs(start.x - founderPairCenter) < 0.5
+          && Math.abs(end.x - founderPairCenter) < 0.5
+          && (Math.abs(end.y - finwe.y) < 0.5 || Array.from(svg.querySelectorAll('line')).some((line) =>
+            Math.abs(line.x1.baseVal.value - end.x) < 0.5 && Math.abs(line.y1.baseVal.value - end.y) < 0.5
+            && Math.abs(line.x2.baseVal.value - end.x) < 0.5 && Math.abs(line.y2.baseVal.value - finwe.y) < 0.5)),
       }
     })
 
-    expect(geometry).not.toBeNull()
-    expect(Math.abs((geometry as { founderPairCenter: number }).founderPairCenter - (geometry as { anchorCenter: number }).anchorCenter), JSON.stringify(geometry)).toBeLessThanOrEqual(1)
-    expect(Math.abs((geometry as { founderPairCenter: number }).founderPairCenter - (geometry as { childBandCenter: number }).childBandCenter), JSON.stringify(geometry)).toBeLessThanOrEqual(1)
-    expect((geometry as { connectorJoined: boolean }).connectorJoined).toBe(true)
+    if (!geometry) throw new Error('Missing Tatyar founders, anchor or Finwë ancestry connector')
+    expect(Math.abs(geometry.founderPairCenter - geometry.anchorCenter)).toBeLessThanOrEqual(1)
+    expect(Math.abs(geometry.founderPairCenter - geometry.descendantCenter)).toBeLessThanOrEqual(1)
+    expect(geometry.connectorJoined).toBe(true)
   })
 
   test('keeps the Minyar anchor on actual top-row founders, not spouse-placed Indis', async ({ page }) => {

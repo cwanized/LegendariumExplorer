@@ -1,0 +1,21 @@
+{
+  "id": "c24eaf45-dd2e-42ae-9379-39407c014657",
+  "name": "Ilion",
+  "gender": "male",
+  "species": "Elf",
+  "birth": {
+    "era": "Years of the Trees",
+    "year": null
+  },
+  "death": null,
+  "houses": ["Minyar"],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Ilion"
+    }
+  ],
+  "metadata": {
+    "description": "A Minya of the fourth generation, great-grandson of Imin and Iminyë and father of Ingwë."
+  }
+}

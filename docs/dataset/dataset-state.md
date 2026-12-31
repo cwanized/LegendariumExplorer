@@ -15,17 +15,17 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 314 | 992 |
-| Relationen | 396 (346 Eltern, 5 Vorfahren, 43 Ehen, 2 Geschwister) | nur `parents` |
+| Personen | 315 | 992 |
+| Relationen | 393 (335 Eltern, 13 Vorfahren, 43 Ehen, 2 Geschwister) | nur `parents` |
 | Eindeutig matchbar | 244 | |
-| Eltern identisch | 218 | |
-| Eltern abweichend | 26 | |
-| Lokal ohne Match | 18 | |
+| Eltern identisch | 220 | |
+| Eltern abweichend | 24 | |
+| Lokal ohne Match | 19 | |
 | Online ohne lokal | 612 verschiedene normalisierte Namen | 41 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
 
 ## Korrekt
 
-218 von 244 eindeutig gematchten Personen haben identische Eltern. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
+220 von 244 eindeutig gematchten Personen haben identische Eltern. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
 
 ## Todo-Liste
 
@@ -34,11 +34,11 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 ### A. Namen / Duplikate / Bereinigung
 
 - [x] A1 Ausführliche Namen behalten: Elwë (Thingol), Finrod Felagund, Eorl the Young, Fréaláf Hildeson, Helm Hammerhand, Elfwine the Fair. Gidlis → Gildis. Beleg Cúthalion ist nicht Beleg von Arthedain.
-- [?] A2 In *The Book of Lost Tales* ist [Maidros](https://tolkiengateway.net/wiki/Maidros_(grandfather_of_F%C3%ABanor)) über [Bruithwir](https://tolkiengateway.net/wiki/Bruithwir) Fëanors Grossvater. Das belegt weder die lokale Elternzuordnung Tata + Tatië noch eine Identität mit Fëanors Sohn Maedhros. Lokalen Eintrag bis B10 unverändert lassen; frühe Linie als separate Quellenvariante prüfen.
+- [?] A2 In *The Book of Lost Tales* ist [Maidros](https://tolkiengateway.net/wiki/Maidros_(grandfather_of_F%C3%ABanor)) über [Bruithwir](https://tolkiengateway.net/wiki/Bruithwir) Fëanors Grossvater. Die unbelegte Elternzuordnung Tata + Tatië ist archiviert. Frühe Linie als separate Quellenvariante prüfen; keine Gleichsetzung mit Maedhros.
 - [x] A3 [Beren (son of Belemir)](https://tolkiengateway.net/wiki/Beren_(son_of_Belemir)) ist der Grossvater von Beren Erchamion. Keine Zusammenführung.
 - [x] A3b „Beren (the Elder)“ und die Relation Beor → Beren archiviert. Die Beschreibung nennt abweichend Boron als Vater und wiederholt die Rolle des Grossvaters aus A3.
 - [x] A4 Haleth (Haladin/Rohan), Valandil (Andúnië/Arnor) und Eärendur (Andúnië/Arnor) getrennt. Je eine unverbundene Kopie von Eärendur und Númendil aus Andúnië archiviert.
-- [x] A5 Celebrindor und Vardamir Nólimon korrigiert. [Lalwen](https://tolkiengateway.net/wiki/Lalwen) ist Írimë, [Ilwen](https://tolkiengateway.net/wiki/Ilwen) Ingwës Frau. [Nurwë](https://tolkiengateway.net/wiki/Nurw%C3%AB) ist als Avari-Anführer belegt, seine lokale Abstammung bleibt mit B10 zu prüfen.
+- [x] A5 Celebrindor und Vardamir Nólimon korrigiert. [Lalwen](https://tolkiengateway.net/wiki/Lalwen) ist Írimë, [Ilwen](https://tolkiengateway.net/wiki/Ilwen) Ingwës Frau. [Nurwë](https://tolkiengateway.net/wiki/Nurw%C3%AB) ist in einer frühen Fassung Avari-Anführer; seine Eltern sind unbekannt.
 - [x] Andúnië: [Eärendur](https://tolkiengateway.net/wiki/E%C3%A4rendur_(Lord_of_And%C3%BAni%C3%AB)) ist der 15. Herr, [Númendil](https://tolkiengateway.net/wiki/N%C3%BAmendil) der 17. und sein Enkel. Valandil → Eärendur und Eärendur → Númendil archiviert, keine erfundenen Zwischengenerationen.
 - [x] Phase 4 Review: Valandil → Eärendur als `ancestor` (belegte Abstammung, direkte Elternfolge unbekannt). Platzierung und Linienführung wie `biological_parent`, aber keine direkte Elternschaft im Datenvergleich. Eärendur → [16. Herr von Andúnië](https://tolkiengateway.net/wiki/N%C3%BAmendil#Genealogy) → Númendil als direkte Elternfolge.
 - `ancestor`: Ein kleiner Zickzack im senkrechten Linienabschnitt markiert übersprungene Generationen. Die Kartenpositionen bleiben unverändert.
@@ -55,7 +55,8 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 - [x] B7 Galathil und Celeborn sind Söhne von Galadhon, Enkel von Elmo.
 - [x] B8 Tar-Amandil: Vater Vardamir Nólimon, Namenskorrektur genügt.
 - [x] B9 Hild ist Tochter von Gram und Schwester von Helm Hammerhand.
-- [ ] B10 Finwë (lokal Tata+Tatië), Olwë (Enel+Enelyë), Ingwë (Imin+Iminyë), Ingwion (Ingwë+Ilwen): online keine/andere Eltern. Entscheidung `[?]`: Elfen-Urahnen als bewusste Ergänzung behalten und als `noncanon` markieren, oder entfernen. Imin online: Elf, noncanon, ohne Relationen.
+- [x] B10 `ancestor`: Tata und Tatië → Finwë; Enel und Enelyë → Elwë und Olwë; Imin und Iminyë → [Ilion](https://tolkiengateway.net/wiki/Ilion). Ilion ist Ingwës Vater. Ingwë und Ilwen bleiben direkte Eltern Ingwions.
+- [ ] B10a [Elmo](https://tolkiengateway.net/wiki/Elmo): Bis zur Umsetzung des Canonicity-Features bleiben seine Geschwisterbeziehungen zu Elwë und Olwë sowie der bestehende Zweig unverändert. Erst dann die beiden möglichen `ancestor`-Verbindungen von Enel und Enelyë im jeweiligen Quellenkontext prüfen.
 - [ ] B11 Lúthien: lokal Half-elf, online Elf (Tolkien: Elfe/Maia-Mutter → fachlich prüfen). Melian Maia↔Ainur nur Label-Unterschied (kein Fix nötig).
 - [ ] B12 [Indis](https://tolkiengateway.net/wiki/Indis#Other_versions_of_the_legendarium) als Canonicity-Testfall: Im Core bleiben ihre Eltern bewusst offen. Die Zugehörigkeit zu den Minyar/Vanyar belegt keine direkte Abstammung. Für Replace und Compare prüfen, dass die unterschiedlichen Verwandtschaftsverhältnisse zu Ingwë nur im jeweiligen Quellenkontext erscheinen und nicht vermischt werden.
 
@@ -127,6 +128,10 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 - Analyse (Vergleich mit Online-Referenz) neu laufen lassen; Kennzahlen oben aktualisieren.
 
 ## Changelog
+
+- 2026-12-31: UUID-Migration im aktiven Demo-Dataset: 12 Personen- und 37 Relations-IDs durch UUIDv4 ersetzt, Dateinamen, Indizes und Verweise angepasst. Alle 315 Personen und 393 Relationen bleiben inhaltlich unverändert. Ilion → Ingwë entspricht nun dem Relationsschema.
+
+- 2026-12-31: Phase 9, B10: Acht direkte Elternrelationen durch Vorfahrenrelationen ersetzt, Ilion und seine Vaterschaft ergänzt. Vier unbelegte Elternrelationen zu Maidros und Nurwë nach `_disabledData` verschoben. Beide Personen bleiben aktiv. Elmo unverändert (B10a). Gesamt: 315 Personen, 393 Relationen.
 
 - 2026-12-31: Edain von links nach rechts: Haleth (60), Hador (65), Bëor (67). Vertikale Startpunkte unverändert. Platzbedarf der versetzten Häuser pro Generation statt über die gesamte Breite des Nachbarbaums berechnet.
 
