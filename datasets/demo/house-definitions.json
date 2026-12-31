@@ -225,9 +225,12 @@
       "id": "rhovanion",
       "displayName": "Rhovanion",
       "aliases": ["Rhovanion"],
-      "tier": "later",
+      "tier": "start",
+      "layout": {
+        "yOffset": 47
+      },
       "anchor": {
-        "enabled": false,
+        "enabled": true,
         "order": 69
       }
     },

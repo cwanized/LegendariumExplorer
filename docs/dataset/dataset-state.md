@@ -15,17 +15,17 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 351 | 992 |
-| Relationen | 445 (378 Eltern, 14 Vorfahren, 50 Ehen, 3 Geschwister) | nur `parents` |
-| Eindeutig matchbar | 275 | |
+| Personen | 352 | 992 |
+| Relationen | 446 (378 Eltern, 15 Vorfahren, 50 Ehen, 3 Geschwister) | nur `parents` |
+| Eindeutig matchbar | 276 | |
 | Eltern identisch | 255 | |
-| Eltern abweichend | 20 | |
+| Eltern abweichend | 21 | |
 | Lokal ohne Match | 21 | |
-| Online ohne lokal | 579 verschiedene normalisierte Namen | 22 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
+| Online ohne lokal | 578 verschiedene normalisierte Namen | 22 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
 
 ## Korrekt
 
-255 von 275 eindeutig gematchten Personen haben identische Eltern. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
+255 von 276 eindeutig gematchten Personen haben identische Eltern. Bei Marhari ist die Abweichung beabsichtigt: Vidugavia ist ein entfernter Vorfahr, kein belegter Vater. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
 
 ## Todo-Liste
 
@@ -119,7 +119,7 @@ Stand nach 9d: Die 38 direkt anschliessenden Online-Einträge sind keine 38 fehl
 | 10a – Gondor, Arnor und Dol Amroth (7) | Orodreth (Truchsess), Narmacil I, Telemnar, Artamir, Arciryas, Gilbarad, Alphros | [Orodreth](https://tolkiengateway.net/wiki/Orodreth_(Steward_of_Gondor)) ist Belecthors I. Sohn und Morwens Bruder. Sein kinderloser Sohn [Ecthelion I](https://tolkiengateway.net/wiki/Ecthelion_I) ist ein zusätzlicher Anschluss ausserhalb der 38 Treffer. [Gilbarad](https://tolkiengateway.net/wiki/Gilbarad) ist Ivorwens Vater. |
 | 10b – Númenor (7, umgesetzt) | Malantur, Hallatan, Vëantur, Beregar, Núneth, Lindórië, Soronto | [Hallatans](https://tolkiengateway.net/wiki/Hallatan) Vater ist Cemendur **Sohn Axanturs**, nicht der vorhandene König von Gondor. Anschluss über Hallacar. |
 | 10c – Edain (4, umgesetzt) | Hardang, Hunthor, Manthor, Amlach | [Agathor](https://tolkiengateway.net/wiki/Agathor) zusätzlich als Ehemann Meleths und Vater beider Söhne erfasst. |
-| 10d – Rhovanion (1) | Marhari | [Marhari](https://tolkiengateway.net/wiki/Marhari) ist ein entfernter Nachfahre Vidugavias, nicht sein Sohn. Auswirkung auf Vidumavis kompakten Zweig prüfen. |
+| 10d – Rhovanion (1, umgesetzt) | Marhari | [Marhari](https://tolkiengateway.net/wiki/Marhari) ist ein entfernter Nachfahre Vidugavias. Nur Vidumavi ist als direktes Kind erfasst. |
 
 ## Vorschlag für Implementations-Batches
 
@@ -144,6 +144,7 @@ Reihenfolge nach Risiko und Abhängigkeit; je Batch eigenes Review (Schema-Valid
 | 10a | Gondor, Arnor und Dol Amroth: sieben Kandidaten und Ecthelion I ergänzt | E7 | mittel |
 | 10b | Númenor: sieben Personen und neun Relationen ergänzt | E1, E7 | mittel |
 | 10c | Edain: fünf Personen und sieben Relationen ergänzt | E5, E7 | niedrig |
+| 10d | Rhovanion: Marhari und eine Vorfahrenrelation ergänzt | E7 | niedrig |
 
 Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5–8 → 9/10.
 
@@ -156,6 +157,8 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 - Analyse (Vergleich mit Online-Referenz) neu laufen lassen; Kennzahlen oben aktualisieren.
 
 ## Changelog
+
+- 2026-12-31: Phase 10d: Vidugavia → Marhari als `ancestor`. Rhovanion hat nun einen eigenen Startanker (`order: 69`, `yOffset: 47`), da Vidugavias Zweig nicht mehr nur Vidumavi umfasst. Vidumavi und Valacar bleiben auf gleicher Höhe. Marhari steht wegen der komprimierten Vorfahrenrelation in Vidumavis Reihe, nicht als ihr Bruder.
 
 - 2026-12-31: Phase 10c: Hundad → Hardang, Imlach → Amlach sowie Meleth und Agathor → Hunthor und Manthor ergänzt. Agathors Herkunft bleibt offen; eine [Abstammung aus dem Haus Hador](https://tolkiengateway.net/wiki/Enthor) ist weder ihm noch Enthor eindeutig zuzuordnen.
 
