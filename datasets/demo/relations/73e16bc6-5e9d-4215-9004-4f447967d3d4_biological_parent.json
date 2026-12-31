@@ -1,0 +1,13 @@
+{
+  "id": "73e16bc6-5e9d-4215-9004-4f447967d3d4",
+  "type": "biological_parent",
+  "from": "550e8400-e29b-41d4-a716-446655440025",
+  "to": "7588dc4f-e3f5-42fc-befb-25ecfb927151",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Belegor",
+    "date": {
+      "era": "First Age",
+      "year": 340
+    }
+  }
+}

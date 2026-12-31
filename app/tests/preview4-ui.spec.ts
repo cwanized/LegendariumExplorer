@@ -420,7 +420,6 @@ test('integrated Illustrated cards and projections do not overlap and remain rea
   for (const [partner, host, parent, hostParent] of [
     ['Gilraen', 'Arathorn II', 'Dírhael', 'Arador'],
     ['Nerdanel', 'Fëanor', 'Mahtan', 'Finwë'],
-    ['Galdor', 'Hareth', 'Hador', 'Halmir'],
   ]) {
     const [a, b, c, d] = [partner, host, parent, hostParent].map((name) => {
       const node = nodes.find((entry) => !entry.projection && entry.id === ids[name])
@@ -432,7 +431,9 @@ test('integrated Illustrated cards and projections do not overlap and remain rea
     expect(c.y + c.height).toBeLessThan(a.y)
     expect(nodes.some((node) => node.projection && (node.id.endsWith(`:${a.id}`) || node.id.endsWith(`:${b.id}`)))).toBe(false)
   }
-  expect(nodes.some((node) => node.projection)).toBe(true)
+  for (const name of ['Galdor', 'Hareth', 'Glóredhel', 'Haldir']) {
+    expect(nodes.some((node) => node.projection && node.id.endsWith(`:${ids[name]}`))).toBe(true)
+  }
   expect(new Set(nodes.filter((node) => !node.projection).map((node) => node.height)).size).toBeGreaterThan(1)
   expect(nodes.every((node) => node.width === 320)).toBe(true)
   const overlaps = nodes.flatMap((node, index) => nodes.slice(index + 1).filter((other) => (

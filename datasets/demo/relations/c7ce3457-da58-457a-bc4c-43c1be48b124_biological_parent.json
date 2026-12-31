@@ -1,0 +1,13 @@
+{
+  "id": "c7ce3457-da58-457a-bc4c-43c1be48b124",
+  "type": "biological_parent",
+  "from": "550e8400-e29b-41d4-a716-446655440016",
+  "to": "71d000ce-f164-4a7d-870b-98af4e96c6eb",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Gl%C3%B3redhel",
+    "date": {
+      "era": "First Age",
+      "year": 415
+    }
+  }
+}

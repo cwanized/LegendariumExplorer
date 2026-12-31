@@ -80,11 +80,11 @@
       "aliases": ["Hador", "House of Hador"],
       "tier": "start",
       "layout": {
-        "yOffset": 10
+        "yOffset": 12
       },      
       "anchor": {
         "enabled": true,
-        "order": 50
+        "order": 65
       }
     },
     {

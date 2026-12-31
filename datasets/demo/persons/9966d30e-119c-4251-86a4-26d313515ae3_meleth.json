@@ -1,0 +1,24 @@
+{
+  "id": "9966d30e-119c-4251-86a4-26d313515ae3",
+  "name": "Meleth",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "House of Haleth"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Meleth"
+    }
+  ],
+  "metadata": {
+    "description": "Daughter of Hiril and Enthor and wife of Agathor.",
+    "canonicity": "canonical"
+  }
+}

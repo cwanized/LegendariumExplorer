@@ -4,6 +4,10 @@
   "from": "550e8400-e29b-41d4-a716-446655440017",
   "to": "550e8400-e29b-41d4-a716-446655440018",
   "attributes": {
-    "date": null
+    "source": "https://tolkiengateway.net/wiki/First_Age_436",
+    "date": {
+      "era": "First Age",
+      "year": 436
+    }
   }
 }

@@ -11,21 +11,21 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 - Matching per Name (ohne Diakritika, ohne Klammerzusatz). Mehrdeutige Namen (Haleth, Beren, Númendil, Valandil, Eärendur) sind **nicht** automatisch verglichen → manuell prüfen.
 - Stand der Analyse: 2026-12-30. Online ist nicht Wahrheit, nur Referenz; Abweichungen gegen Tolkien-Quellen (Tolkien Gateway) gegenprüfen.
 
-## Kennzahlen (Stand 2026-12-30)
+## Kennzahlen (Stand 2026-12-31)
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 301 | 992 |
-| Relationen | 379 (330 Eltern, 5 Vorfahren, 42 Ehen, 2 Geschwister) | nur `parents` |
-| Eindeutig matchbar | 232 | |
-| Eltern identisch | 208 | |
-| Eltern abweichend | 24 | |
+| Personen | 314 | 992 |
+| Relationen | 396 (346 Eltern, 5 Vorfahren, 43 Ehen, 2 Geschwister) | nur `parents` |
+| Eindeutig matchbar | 244 | |
+| Eltern identisch | 218 | |
+| Eltern abweichend | 26 | |
 | Lokal ohne Match | 18 | |
-| Online ohne lokal | 625 verschiedene normalisierte Namen | 74 direkt verwandte Personen |
+| Online ohne lokal | 612 verschiedene normalisierte Namen | 41 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
 
 ## Korrekt
 
-208 von 232 eindeutig gematchten Personen haben identische Eltern. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) ist wegen des gleichnamigen Hobbits online nicht eindeutig über den normalisierten Namen matchbar.
+218 von 244 eindeutig gematchten Personen haben identische Eltern. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
 
 ## Todo-Liste
 
@@ -77,7 +77,7 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 - [x] D3 Ehen für C1–C8 erfasst. Zusätzlich die erzwungene Ehe von [Tar-Míriel](https://tolkiengateway.net/wiki/Tar-M%C3%ADriel) mit Ar-Pharazôn dokumentiert.
 - [ ] D4 Lokale Ehen ohne Online-Beleg prüfen: Elwë+Melian (nur Namensvariante?), Gildis+Hador, Beren Erchamion+Lúthien, Enel+Enelyë, Imin+Iminyë, Ilwen+Ingwë, Tata+Tatië (Letztere vier siehe B10).
 
-### E. Fehlende Personen (74 direkt verwandte, Auswahl)
+### E. Fehlende Personen (41 mit eindeutigem Anschluss, Auswahl)
 
 - [x] E1 Elros-Linie / Númenor: Manwendil, Atanalcar, Tindómiel, Isilmë, Mairen, Gimilzagar, Inzilbêth, Tar-Míriel, Almiel, Ailinel, Hallacar, Herucalmo, Almarian, Erendis.
 - [ ] E1 Folgeprüfung: Vëantur (Almarian), Beregar und Núneth (Erendis), Hallatan (Hallacar), Lindórië und der unbenannte Urenkel Gimilzagars ([Inzilbêth](https://tolkiengateway.net/wiki/Inzilb%C3%AAth)). Gimilzagar → Inzilbêth ist als `ancestor` erfasst, nicht als Vater. Für Herucalmo keinen Online-Platzhalter „?“ übernehmen.
@@ -90,7 +90,8 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 - [x] E3 Rohan: Baldor, Eofor, Fastred (son of Folcwine), Folcred. Eofor → Éomund als `ancestor`, nicht als Vater. Die unbenannte Schwester der Zwillinge ist nicht Teil dieses Namensabgleichs.
 - [x] E3/E6 Ecthelion II → [Denethor II](https://tolkiengateway.net/wiki/Denethor). Mit Finduilas von Dol Amroth Vater von Boromir und [Faramir](https://tolkiengateway.net/wiki/Faramir). Faramir und [Éowyn](https://tolkiengateway.net/wiki/%C3%89owyn), Tochter von Éomund und Théodwyn, sind Eltern von Elboron.
 - [ ] E4 Erstes Zeitalter / Eldar: Orodreth, Eluréd, Elurín, Lalaith, Galathilion, Ingil.
-- [ ] E5 Haus Bëor / Hador / Haleth: Baranor, Belegor, Hirwen, Gilwen, Bregil, Hathol, Glóredhel, Gundor, Handir, Hunleth, Hundad, Beleth, Meleth.
+- [x] E5 Haus Bëor / Hador / Haleth: Baranor (son of Baran), Belegor, Hirwen, Gilwen, Bregil, Hathol, Glóredhel, Gundor, Handir, Hunleth, Hundad, Beleth, Meleth.
+- [ ] E5 Folgeprüfung: Magor → Hathol und Enthor → Meleth fehlen im Elternvergleich. Bregil und Arachon → Beldis; Beldis und Handir → Brandir. Brandir (Sohn Arachons) nicht mit Brandir (Sohn Handirs) verwechseln.
 - [x] E6 Eigenständiges Haus Húrin von Pelendur bis Ecthelion II, keine künstliche Elternverbindung zum Königshaus. [Rían](https://tolkiengateway.net/wiki/R%C3%ADan_(daughter_of_Steward_Barahir)) und [Morwen](https://tolkiengateway.net/wiki/Morwen_(daughter_of_Belecthor)) nach *The Heirs of Elendil*. Morwen → Egalmoth als `ancestor` (Grossmutter, Elternteil unbekannt).
 - [x] E6 [Vidumavi](https://tolkiengateway.net/wiki/Vidumavi) als Frau Valacars und Mutter Eldacars von Gondor. [Caliondo](https://tolkiengateway.net/wiki/Caliondo) gehört nach Númenor: Tar-Amandil → Eärendur → Caliondo.
 - [ ] Folgeprüfung: Vidugavia → Vidumavi, Húrin von Emyn Arnen als indirekter Vorfahr Pelendurs. Online-Namensabweichungen bei Eärnil I und Mardil Voronwë nicht als zusätzliche Personen importieren.
@@ -111,7 +112,7 @@ Reihenfolge nach Risiko und Abhängigkeit; je Batch eigenes Review (Schema-Valid
 | 6 | Gondor/Arnor (Elendil-Linie) | E2, E6 | mittel |
 | 6b | Dol Amroth: Gründungsfamilie bis Imrahils Kinder, Verbindungen zu den Truchsessen und Rohan | E2b | mittel |
 | 7 | Rohan-Linie (umgesetzt) | E3 | niedrig |
-| 8 | Haus Bëor/Hador/Haleth | E5 | mittel (Namensduplikate) |
+| 8 | Haus Bëor/Hador/Haleth (umgesetzt) | E5 | mittel (Namensduplikate) |
 | 9 | Elfen-Urahnen/Canon-Entscheidung und Rassen-Labels | B10, B11, D4, E8 | `[?]` |
 | 10 | Scope-Entscheidung für Restmenge | E7 | `[?]` |
 
@@ -126,6 +127,8 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 - Analyse (Vergleich mit Online-Referenz) neu laufen lassen; Kennzahlen oben aktualisieren.
 
 ## Changelog
+
+- 2026-12-31: Phase 8: 13 Personen, 16 Elternrelationen und die Ehe Haldir–Glóredhel ergänzt. [Doppelhochzeit 436](https://tolkiengateway.net/wiki/First_Age_436) mit Galdor–Hareth. Hador, Galdor, Haldir, Hundar und Barahir zeitlich abgeglichen. Für Gundor gilt [455](https://tolkiengateway.net/wiki/First_Age_455) wie für Hador, abweichend von der Angabe 456 im Fliesstext zu Gundor. Hador startet mit Hathol (`yOffset: 12`, `anchor.order: 65`) zwischen Haleth und den Truchsessen. Gesamt: 314 Personen, 396 Relationen.
 
 - 2026-12-30: Phase 7: Bregos Söhne [Baldor](https://tolkiengateway.net/wiki/Baldor) und [Eofor](https://tolkiengateway.net/wiki/Eofor) sowie Folcwines [Zwillinge](https://tolkiengateway.net/wiki/Folcred_and_Fastred) ergänzt. Reihenfolge Baldor – Aldor – Eofor ohne erfundene Geburtsjahre. Geburtsjahre Fréaláf bis Folcwine korrigiert, Hilds unbelegte Lebensdaten entfernt. Gesamt: 301 Personen, 379 Relationen. Layout-Testfall: Der eine `ancestor`-Schritt von Eofor zu Éomund setzt dessen Original weit oberhalb Théodwyns; Éomer und Éowyn bleiben auf Höhe ihrer Partner. Bei späterer variabler Vorfahrenlänge berücksichtigen.
 

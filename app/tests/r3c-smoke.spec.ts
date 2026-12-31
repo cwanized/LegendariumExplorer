@@ -373,7 +373,6 @@ test.describe('Mode R3C smoke', () => {
     for (const [partner, host, parent, hostParent] of [
       ['Gilraen', 'Arathorn II', 'Dírhael', 'Arador'],
       ['Nerdanel', 'Fëanor', 'Mahtan', 'Finwë'],
-      ['Galdor', 'Hareth', 'Hador', 'Halmir'],
     ]) {
       const [a, b, c, d] = await Promise.all([partner, host, parent, hostParent].map((name) => findCanonicalNode(page, name)))
       expect(projections).not.toContain(partner)
@@ -383,10 +382,14 @@ test.describe('Mode R3C smoke', () => {
       expect(c!.y).toBe(d!.y)
       expect(c!.y).toBeLessThan(a!.y)
     }
-    const hareth = await findCanonicalNode(page, 'Hareth')
-    for (const name of ['Haldir', 'Hundar', 'Hiril']) {
-      expect((await findCanonicalNode(page, name))!.x).toBeGreaterThan(hareth!.x)
-    }
+  })
+
+  test('keeps both sibling groups independent at the Edain double wedding', async ({ page }) => {
+    const couples = ['Galdor', 'Hareth', 'Glóredhel', 'Haldir']
+    const projections = await page.locator('g[data-projection-context] text.workspace-svg-name').allTextContents()
+    expect(projections).toEqual(expect.arrayContaining(couples))
+    const originals = await Promise.all(couples.map((name) => findCanonicalNode(page, name)))
+    expect(new Set(originals.map((node) => node!.y)).size).toBe(1)
   })
 
   test('packs late houses beside Gondor and aligns the Rohan marriages', async ({ page }) => {

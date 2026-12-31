@@ -5,11 +5,11 @@
   "species": "Man",
   "birth": {
     "era": "First Age",
-    "year": null
+    "year": 418
   },
   "death": {
     "era": "First Age",
-    "year": null
+    "year": 472
   },
   "houses": [
     "House of Haleth"
@@ -21,7 +21,7 @@
     }
   ],
   "metadata": {
-    "description": "Son of Halmir and younger brother of Hareth. Little is known of his life. He remained in Brethil with the House of Haleth while his sister Hareth married Galdor of the House of Hador, uniting the two houses.",
+    "description": "Son of Halmir and father of Hunleth and Hundad.",
     "order": 200
   }
 }

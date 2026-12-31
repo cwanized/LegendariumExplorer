@@ -1,0 +1,13 @@
+{
+  "id": "6814b77c-12eb-4cab-84ec-2a4e1fc038e7",
+  "type": "biological_parent",
+  "from": "71d000ce-f164-4a7d-870b-98af4e96c6eb",
+  "to": "9ef517e2-70d6-4124-803a-068de0c2dc92",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Handir",
+    "date": {
+      "era": "First Age",
+      "year": 441
+    }
+  }
+}

@@ -2,6 +2,10 @@
 
 **Last Updated: 30 December 2026 (Phase 5 review: branch labels and Elendil's sons; source/variant work remains design only)**
 
+## R3C Edain double wedding (31 December 2026)
+
+Galdor now has siblings and is no longer docked at Hareth. The two marriages Galdor–Hareth and Glóredhel–Haldir use reciprocal projections. Hathol starts the House of Hador at offset 12, aligning both sibling groups. The royal branch now follows Galdor, so Hador (65) follows Haleth (60) immediately before Húrin (70).
+
 ## R3C late start houses (30 December 2026)
 
 Offset start houses reserve the occupied right edge from the row above their founders downward, including partner projections and crossing family axes. Founder order and the incoming tree's left extent remain reserved. Eorl starts at offset 68 to align Éowyn and Éomer with Faramir and Lothíriel; Dol Amroth stays at 81.

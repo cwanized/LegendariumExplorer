@@ -1,0 +1,24 @@
+{
+  "id": "55d8743e-41f6-41f6-87b6-f30d52c6bf41",
+  "name": "Gilwen",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 397
+  },
+  "death": null,
+  "houses": [
+    "House of Bëor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Gilwen"
+    }
+  ],
+  "metadata": {
+    "description": "Third daughter of Bregor.",
+    "canonicity": "canonical"
+  }
+}

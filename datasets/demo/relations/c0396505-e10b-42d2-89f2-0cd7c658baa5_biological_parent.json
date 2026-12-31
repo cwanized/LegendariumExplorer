@@ -1,0 +1,13 @@
+{
+  "id": "c0396505-e10b-42d2-89f2-0cd7c658baa5",
+  "type": "biological_parent",
+  "from": "5a58ea18-9a08-4d05-982c-de24706fffcc",
+  "to": "402f26b7-50d3-4af3-b7bf-378d827fe3d0",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Hunleth",
+    "date": {
+      "era": "First Age",
+      "year": 443
+    }
+  }
+}

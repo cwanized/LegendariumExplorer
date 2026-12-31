@@ -1,0 +1,13 @@
+{
+  "id": "f8c5d13f-6992-4fc1-9ec0-c34bf6e4a733",
+  "type": "biological_parent",
+  "from": "550e8400-e29b-41d4-a716-446655440027",
+  "to": "55d8743e-41f6-41f6-87b6-f30d52c6bf41",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Gilwen",
+    "date": {
+      "era": "First Age",
+      "year": 397
+    }
+  }
+}
