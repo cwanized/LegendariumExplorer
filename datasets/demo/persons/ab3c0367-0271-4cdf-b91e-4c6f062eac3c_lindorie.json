@@ -1,0 +1,25 @@
+{
+  "id": "ab3c0367-0271-4cdf-b91e-4c6f062eac3c",
+  "name": "Lindórië",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Andúnië",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Lind%C3%B3ri%C3%AB"
+    }
+  ],
+  "metadata": {
+    "description": "One of the Faithful, sister of Eärendur, the fifteenth Lord of Andúnië, and mother of Inzilbêth.",
+    "canonicity": "canonical"
+  }
+}

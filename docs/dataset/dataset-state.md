@@ -15,17 +15,17 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 339 | 992 |
-| Relationen | 429 (365 Eltern, 14 Vorfahren, 48 Ehen, 2 Geschwister) | nur `parents` |
-| Eindeutig matchbar | 263 | |
-| Eltern identisch | 241 | |
-| Eltern abweichend | 22 | |
+| Personen | 346 | 992 |
+| Relationen | 438 (372 Eltern, 14 Vorfahren, 49 Ehen, 3 Geschwister) | nur `parents` |
+| Eindeutig matchbar | 270 | |
+| Eltern identisch | 250 | |
+| Eltern abweichend | 20 | |
 | Lokal ohne Match | 21 | |
-| Online ohne lokal | 591 verschiedene normalisierte Namen | 31 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
+| Online ohne lokal | 584 verschiedene normalisierte Namen | 26 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
 
 ## Korrekt
 
-241 von 263 eindeutig gematchten Personen haben identische Eltern. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
+250 von 270 eindeutig gematchten Personen haben identische Eltern. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
 
 ## Todo-Liste
 
@@ -81,7 +81,8 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 ### E. Fehlende Personen (41 mit eindeutigem Anschluss, Auswahl)
 
 - [x] E1 Elros-Linie / Númenor: Manwendil, Atanalcar, Tindómiel, Isilmë, Mairen, Gimilzagar, Inzilbêth, Tar-Míriel, Almiel, Ailinel, Hallacar, Herucalmo, Almarian, Erendis.
-- [ ] E1 Folgeprüfung: Vëantur (Almarian), Beregar und Núneth (Erendis), Hallatan (Hallacar), Lindórië und der unbenannte Urenkel Gimilzagars ([Inzilbêth](https://tolkiengateway.net/wiki/Inzilb%C3%AAth)). Gimilzagar → Inzilbêth ist als `ancestor` erfasst, nicht als Vater. Für Herucalmo keinen Online-Platzhalter „?“ übernehmen.
+- [x] E1 Folgeprüfung: Vëantur → Almarian, Beregar und Núneth → Erendis, Hallatan → Hallacar, Lindórië → [Inzilbêth](https://tolkiengateway.net/wiki/Inzilb%C3%AAth). Der unbenannte Vater Inzilbêths ist nicht als Person angelegt. Gimilzagar bleibt `ancestor`, nicht Vater. Für Herucalmo keinen Online-Platzhalter „?“ übernehmen.
+- [ ] E1 Weitere Anschlüsse separat prüfen: Orchaldor als Vater Sorontos, Cemendur (Sohn Axanturs) als Vater Hallatans und Beleth → [Beregar](https://tolkiengateway.net/wiki/Beregar) als indirekte Abstammung über die Zeitalter hinweg.
 - [x] E2 vorgezogen: Elendil → [Isildur](https://tolkiengateway.net/wiki/Isildur) → [Valandil](https://tolkiengateway.net/wiki/Valandil_(King_of_Arnor)) und Elendil → [Anárion](https://tolkiengateway.net/wiki/An%C3%A1rion).
 - [x] E2 Arnor: [Elendur, Sohn Isildurs](https://tolkiengateway.net/wiki/Elendur_(son_of_Isildur)), Aratan und Ciryon ergänzt. Davon getrennt Valandur → [Elendur, König von Arnor](https://tolkiengateway.net/wiki/Elendur_(King_of_Arnor)) → Eärendur. Geburtsjahre der betroffenen Nordlinie und Elternrelationen abgeglichen.
 - [x] E2 Gondor: Abstammung von Anárion über Meneldil bis Ondoher und [Fíriel](https://tolkiengateway.net/wiki/F%C3%ADriel), einschliesslich Ornendil. Fíriel und Arvedui als Eltern Aranarths. Ehejahr offen gelassen: 1940 D. Z. liegt nach Aranarths überliefertem Geburtsjahr 1938.
@@ -116,7 +117,7 @@ Stand nach 9d: Die 38 direkt anschliessenden Online-Einträge sind keine 38 fehl
 | Runde | Kandidaten aus dem Vergleich | Besonders beachten |
 |---|---|---|
 | 10a – Gondor, Arnor und Dol Amroth (7) | Orodreth (Truchsess), Narmacil I, Telemnar, Artamir, Arciryas, Gilbarad, Alphros | [Orodreth](https://tolkiengateway.net/wiki/Orodreth_(Steward_of_Gondor)) ist Belecthors I. Sohn und Morwens Bruder. Sein kinderloser Sohn [Ecthelion I](https://tolkiengateway.net/wiki/Ecthelion_I) ist ein zusätzlicher Anschluss ausserhalb der 38 Treffer. [Gilbarad](https://tolkiengateway.net/wiki/Gilbarad) ist Ivorwens Vater. |
-| 10b – Númenor (7) | Malantur, Hallatan, Vëantur, Beregar, Núneth, Lindórië, Soronto | [Hallatans](https://tolkiengateway.net/wiki/Hallatan) Vater ist Cemendur **Sohn Axanturs**, nicht der vorhandene König von Gondor. Hallacar als Anschluss prüfen. |
+| 10b – Númenor (7, umgesetzt) | Malantur, Hallatan, Vëantur, Beregar, Núneth, Lindórië, Soronto | [Hallatans](https://tolkiengateway.net/wiki/Hallatan) Vater ist Cemendur **Sohn Axanturs**, nicht der vorhandene König von Gondor. Anschluss über Hallacar. |
 | 10c – Edain (4) | Hardang, Hunthor, Manthor, Amlach | Agathor als möglichen zusätzlichen Elternteil von Meleths Kindern mitprüfen. |
 | 10d – Rhovanion (1) | Marhari | [Marhari](https://tolkiengateway.net/wiki/Marhari) ist ein entfernter Nachfahre Vidugavias, nicht sein Sohn. Auswirkung auf Vidumavis kompakten Zweig prüfen. |
 
@@ -141,6 +142,7 @@ Reihenfolge nach Risiko und Abhängigkeit; je Batch eigenes Review (Schema-Valid
 | 9d | Gondor: Vidugavia und Húrin von Emyn Arnen (umgesetzt) | E6 | niedrig |
 | 10 | Bestehende Familien priorisiert, Prüfliste 10a–10d erstellt | E7 | mittel |
 | 10a | Gondor, Arnor und Dol Amroth: sieben Kandidaten und Ecthelion I ergänzt | E7 | mittel |
+| 10b | Númenor: sieben Personen und neun Relationen ergänzt | E1, E7 | mittel |
 
 Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5–8 → 9/10.
 
@@ -153,6 +155,8 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 - Analyse (Vergleich mit Online-Referenz) neu laufen lassen; Kennzahlen oben aktualisieren.
 
 ## Changelog
+
+- 2026-12-31: Phase 10b: Neben den unter E1 genannten Elternrelationen Caliondo → Malantur und Ailinel → Soronto ergänzt. Beregar und Núneth sind als Ehepaar erfasst. Lindórië ist die Schwester Eärendurs (15. Herr von Andúnië), nicht die Ehefrau Gimilzagars.
 
 - 2026-12-31: Phase 10a: Belecthor I → Orodreth (Truchsess) → Ecthelion I, Atanatar II → Narmacil I, Minardil → Telemnar, Ondoher → Artamir, Telumehtar → Arciryas, Gilbarad → Ivorwen und Elphir → Alphros. Arciryas folgt seinem älteren Bruder Narmacil II in der Anzeige, ohne ein Geburtsjahr zu erfinden. Der gleichnamige Elb Orodreth bleibt bei E4 zurückgestellt.
 

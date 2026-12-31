@@ -1,0 +1,13 @@
+{
+  "id": "098cc9d9-5539-4f92-88b2-3e63d5f79b99",
+  "type": "biological_parent",
+  "from": "03d39816-6009-4068-953c-84d53302eeb7",
+  "to": "71e0eff7-c315-49dd-877a-46bc6e927766",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Beregar",
+    "date": {
+      "era": "Second Age",
+      "year": 771
+    }
+  }
+}

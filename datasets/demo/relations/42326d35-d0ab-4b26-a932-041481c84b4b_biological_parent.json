@@ -1,0 +1,13 @@
+{
+  "id": "42326d35-d0ab-4b26-a932-041481c84b4b",
+  "type": "biological_parent",
+  "from": "a4e94678-3e7d-4a8c-88c4-3f2b2055adcd",
+  "to": "71e0eff7-c315-49dd-877a-46bc6e927766",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/N%C3%BAneth",
+    "date": {
+      "era": "Second Age",
+      "year": 771
+    }
+  }
+}
