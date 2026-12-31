@@ -1,0 +1,22 @@
+{
+  "id": "0d08ebc3-dbdc-4381-bef3-e3887e483b9a",
+  "name": "Eru Ilúvatar",
+  "gender": "male",
+  "species": "The One",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "The One"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Il%C3%BAvatar"
+    }
+  ],
+  "metadata": {
+    "order": 0,
+    "description": "The One, creator of the Ainur and of Eä.",
+    "canonicity": "canonical"
+  }
+}

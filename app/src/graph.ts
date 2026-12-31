@@ -60,6 +60,7 @@ export type Person = {
 export type RelationType =
   | 'biological_parent'
   | 'ancestor'
+  | 'eternal_connection'
   | 'marriage'
   | 'mentor'
   | 'step_parent'
@@ -72,6 +73,7 @@ export type Relation = {
   from: UUID
   to: UUID
   attributes?: {
+    role?: 'created'
     date?: TimeValue
     layout?: {
       continuationOwner?: 'from' | 'to'

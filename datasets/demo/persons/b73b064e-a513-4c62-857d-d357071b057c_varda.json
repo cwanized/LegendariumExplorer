@@ -1,0 +1,22 @@
+{
+  "id": "b73b064e-a513-4c62-857d-d357071b057c",
+  "name": "Varda",
+  "gender": "female",
+  "species": "Vala",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Varda"
+    }
+  ],
+  "metadata": {
+    "order": 8,
+    "description": "Queen of the Stars, known to the Sindar as Elbereth.",
+    "canonicity": "canonical"
+  }
+}

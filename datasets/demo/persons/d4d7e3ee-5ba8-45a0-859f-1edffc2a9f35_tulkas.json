@@ -1,0 +1,22 @@
+{
+  "id": "d4d7e3ee-5ba8-45a0-859f-1edffc2a9f35",
+  "name": "Tulkas",
+  "gender": "male",
+  "species": "Vala",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Tulkas"
+    }
+  ],
+  "metadata": {
+    "order": 11,
+    "description": "Champion of the Valar, renowned for his strength and laughter.",
+    "canonicity": "canonical"
+  }
+}

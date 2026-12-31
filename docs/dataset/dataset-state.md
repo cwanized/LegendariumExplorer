@@ -15,17 +15,17 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 357 | 992 |
-| Relationen | 451 (382 Eltern, 16 Vorfahren, 50 Ehen, 3 Geschwister) | nur `parents` |
-| Eindeutig matchbar | 281 | |
-| Eltern identisch | 258 | |
+| Personen | 373 | 992 |
+| Relationen | 472 (382 Eltern, 16 Vorfahren, 56 Ehen, 3 Geschwister, 15 Schöpfungsverbindungen) | nur `parents` |
+| Eindeutig matchbar | 294 | |
+| Eltern identisch | 271 | |
 | Eltern abweichend | 23 | |
-| Lokal ohne Match | 21 | |
-| Online ohne lokal | 573 verschiedene normalisierte Namen | 22 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
+| Lokal ohne Match | 24 | |
+| Online ohne lokal | 560 verschiedene normalisierte Namen | 22 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
 
 ## Korrekt
 
-258 von 281 eindeutig gematchten Personen haben identische Eltern. Bei Marhari ist die Abweichung beabsichtigt: Vidugavia ist ein entfernter Vorfahr, kein belegter Vater. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
+271 von 294 eindeutig gematchten Personen haben identische Eltern. Bei Marhari ist die Abweichung beabsichtigt: Vidugavia ist ein entfernter Vorfahr, kein belegter Vater. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
 
 ## Todo-Liste
 
@@ -158,6 +158,8 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 - Analyse (Vergleich mit Online-Referenz) neu laufen lassen; Kennzahlen oben aktualisieren.
 
 ## Changelog
+
+- 2026-12-31: **11a – Eru Ilúvatar, die [14 Valar und Melkor](https://tolkiengateway.net/wiki/Valar)**. Melkor ist als Ainu erfasst, nicht als fünfzehnter Vala. Sechs Ehen und 15 gerichtete `eternal_connection` mit `attributes.role: "created"` von Eru zu den einzelnen Ainur. Keine Eltern- oder Geschwisterbeziehungen aus der Schöpfung ableiten. Maiar, Elbenväter und Zwergenväter folgen separat.
 
 - 2026-12-31: Rhovanion/Éothéod(Eorlingas)/Rohan-Line: Marhari → [Marhwini](https://tolkiengateway.net/wiki/Marhwini) → Forthwini sowie Frumgar → Fram, Fram → [Léod](https://tolkiengateway.net/wiki/L%C3%A9od) (`ancestor`) und Léod → Eorl. [Frumgars](https://tolkiengateway.net/wiki/Frumgar) mögliche Abstammung von Forthwini bleibt ohne Relation. Die beiden Abschnitte sind optisch ausgerichtet. Vidugavia → Marhari und Fram → Léod überspannen neun bzw. sechs Layoutreihen, keine behaupteten Generationenzahlen.
 

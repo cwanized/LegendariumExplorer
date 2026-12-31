@@ -1,0 +1,22 @@
+{
+  "id": "9db81f1e-f12f-43bb-a071-6142a56c0543",
+  "name": "Námo",
+  "gender": "male",
+  "species": "Vala",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Mandos"
+    }
+  ],
+  "metadata": {
+    "order": 1,
+    "description": "Known as Mandos, the Doomsman of the Valar and keeper of the Houses of the Dead.",
+    "canonicity": "canonical"
+  }
+}

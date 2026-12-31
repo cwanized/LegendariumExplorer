@@ -1,0 +1,22 @@
+{
+  "id": "eae5f28b-9050-48ec-ac23-90e98345a7b4",
+  "name": "Aulë",
+  "gender": "male",
+  "species": "Vala",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Aul%C3%AB"
+    }
+  ],
+  "metadata": {
+    "order": 5,
+    "description": "The Smith, master of crafts, who formed the Seven Fathers of the Dwarves.",
+    "canonicity": "canonical"
+  }
+}

@@ -3,6 +3,7 @@ import { buildBiologicalFamilies } from '../r3/families'
 import { createHouseLookup } from '../r3/houses'
 import { sortPersonIdsForR3 } from '../r3/sorting'
 import { buildGenerationRows } from '../r3/generation'
+import { placeCreationRows } from './creationRows'
 import type { R3FamilyGroup, R3HouseAnchorPlacement } from '../r3/types'
 import { buildR3CProjectionPlan } from './projections'
 import { planCompactBranches } from './compactBranches'
@@ -500,7 +501,16 @@ export function buildModeR3CLayout(
     for (const box of incoming) box.x += shift
     for (const family of familyPlacements.slice(firstFamily)) family.axisX += shift
   }
-  const globalFirstGenerationY = Math.min(...orderedPersonIds.map((personId) => rowTops.get(rowByPersonId.get(personId) ?? 1) ?? ROW_HEIGHT))
+  const creationIds = new Set<UUID>()
+  for (const relation of validation.validOverlayRelations) {
+    if (relation.type !== 'eternal_connection') continue
+    for (const id of [relation.from, relation.to]) {
+      if ((rowByPersonId.get(id) ?? 1) < 1 && !validation.parentsByChild.get(id)?.length && !validation.childrenByParent.get(id)?.length) {
+        creationIds.add(id)
+      }
+    }
+  }
+  const globalFirstGenerationY = Math.min(...orderedPersonIds.filter((id) => !creationIds.has(id)).map((personId) => rowTops.get(rowByPersonId.get(personId) ?? 1) ?? ROW_HEIGHT))
   const isolatedByHouseId = new Map<string, UUID[]>()
   const isolatedWithoutHouse: UUID[] = []
   for (const personId of isolatedPersonIds) {
@@ -515,6 +525,7 @@ export function buildModeR3CLayout(
   }
   const rootsByHouseKey = new Map<string, { houseId: string | null; rootIds: UUID[] }>()
   for (const rootId of roots) {
+    if (creationIds.has(rootId)) continue
     const houseId = houseLookup.getPrimaryHouse(rootId)?.id ?? null
     const key = houseId ?? `root:${rootId}`
     const group = rootsByHouseKey.get(key) ?? { houseId, rootIds: [] }
@@ -583,6 +594,13 @@ export function buildModeR3CLayout(
   }
   placeUnconnectedStack(isolatedWithoutHouse)
 
+  if (creationIds.size) {
+    const founders = [...positionedNodes.values()].filter((node) => node.y === globalFirstGenerationY)
+    const right = Math.max(OUTER_PADDING, ...founders.map((node) => node.x + node.width))
+    placeCreationRows(orderedPersonIds.filter((id) => creationIds.has(id)), rowByPersonId,
+      validation.validOverlayRelations, (OUTER_PADDING + right) / 2, TILE_WIDTH, PARTNER_GAP, ROOT_GAP, placePerson)
+  }
+
   for (const personId of orderedPersonIds) {
     if (!positionedNodes.has(personId)) {
       const footprint = resolveFootprint(personId)
@@ -644,6 +662,7 @@ export function buildModeR3CLayout(
     .map((house) => {
       const memberIds = orderedPersonIds.filter((personId) => (
         !isolatedPersonIds.has(personId)
+        && !creationIds.has(personId)
         && houseLookup.getPrimaryStartHouse(personId)?.id === house.id
       ))
       if (memberIds.length === 0) {

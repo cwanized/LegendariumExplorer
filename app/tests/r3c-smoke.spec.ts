@@ -94,6 +94,19 @@ test('shares descendant space with a sibling and their partner but not a second 
   expect(gap('partner')).toBeCloseTo(44)
 })
 
+test('creation does not imply shared ancestry or siblinghood', () => {
+  const validation = validateDataset({
+    persons: ['creator', 'a', 'b'].map((id) => ({ id, name: id, birth: null, death: null })),
+    relations: ['a', 'b'].map((to) => ({
+      id: `creates-${to}`, from: 'creator', to, type: 'eternal_connection', attributes: { role: 'created' },
+    })),
+    houseDefinitions: { version: 1, houses: [] }, events: [], manifest: { scenarios: [] },
+  })
+  expect(validation.validOverlayRelations).toHaveLength(2)
+  expect(validation.validBiologicalRelations).toHaveLength(0)
+  expect(validation.parentsByChild.size).toBe(0)
+})
+
 test('places an ancestor gap as one parent step without changing the relation type', () => {
   function build(type: 'ancestor' | 'biological_parent') {
     const houseDefinitions = { version: 1, houses: [] }
@@ -148,6 +161,29 @@ test('docks a short lineage but restores both projections for a sibling or a tie
 test.describe('Mode R3C smoke', () => {
   test.beforeEach(async ({ page }) => {
     await gotoR3C(page)
+  })
+
+  test('centres Eru over the Ainur with individual straight connections and adjacent spouses', async ({ page }) => {
+    const eru = await findCanonicalNode(page, 'Eru Ilúvatar')
+    const lines = await page.locator('line[data-eternal-to]').evaluateAll((links) => links.map((line) => ({
+      x: Number(line.getAttribute('x1')), y: Number(line.getAttribute('y1')),
+      target: Number(line.getAttribute('x2')), top: Number(line.getAttribute('y2')),
+    })))
+    expect(lines).toHaveLength(15)
+    const targets = lines.map((line) => line.target)
+    expect(new Set(targets).size).toBe(15)
+    const center = eru!.x + eru!.width / 2
+    expect((Math.min(...targets) + Math.max(...targets)) / 2).toBeCloseTo(center)
+    for (const line of lines) {
+      expect(line.x).toBeCloseTo(center)
+      expect(line.y).toBeGreaterThan(eru!.y)
+      expect(line.y).toBeLessThan(line.top)
+    }
+    for (const pair of [['Manwë', 'Varda'], ['Aulë', 'Yavanna'], ['Oromë', 'Vána'], ['Námo', 'Vairë'], ['Irmo', 'Estë'], ['Tulkas', 'Nessa']]) {
+      const [a, b] = await Promise.all(pair.map((name) => findCanonicalNode(page, name)))
+      expect(a!.y).toBe(b!.y)
+      expect(Math.abs(a!.x - b!.x)).toBeLessThan(a!.width * 1.25)
+    }
   })
 
   test('marks the ancestor gap with a small zigzag ending at Eärendur', async ({ page }) => {

@@ -5,6 +5,16 @@
   "description": "Schema for validating relationship records in LegendariumExplorer datasets",
   "type": "object",
   "required": ["id", "type", "from", "to"],
+  "if": { "properties": { "type": { "const": "eternal_connection" } } },
+  "then": {
+    "required": ["attributes"],
+    "properties": {
+      "attributes": {
+        "required": ["role"],
+        "properties": { "role": { "const": "created" } }
+      }
+    }
+  },
   "properties": {
     "id": {
       "type": "string",
@@ -34,6 +44,7 @@
         "niece",
         "cousin",
         "ancestor",
+        "eternal_connection",
         "descendant",
         "teacher",
         "student",

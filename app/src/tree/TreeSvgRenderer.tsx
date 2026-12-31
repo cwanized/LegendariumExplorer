@@ -211,6 +211,13 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
         const y2 = renderInlineMarriage ? rightNode.y + rightNode.height / 2 : toNode.y + toNode.height / 2
         const isDimmed = Boolean(lcaAnalysis && fadeMode === 'dim' && !highlightedEdgeIds.has(relation.id))
         const isRigidMarriage = modeDefinition.render.marriageOverlayStyle === 'rigid' && relation.type === 'marriage'
+        if (relation.type === 'eternal_connection' && modeDefinition.id === 'modeR3C') {
+          return (
+            <line key={relation.id} data-eternal-to={relation.to}
+              x1={x1} y1={fromNode.y + fromNode.height} x2={x2} y2={toNode.y}
+              stroke="var(--workspace-tree-overlay)" strokeWidth={1.6} strokeOpacity={isDimmed ? 0.22 : 0.74} />
+          )
+        }
 
         return (
           <line

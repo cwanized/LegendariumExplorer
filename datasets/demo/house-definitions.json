@@ -2,6 +2,20 @@
   "version": 1,
   "houses": [
     {
+      "id": "creator",
+      "displayName": "The One",
+      "tier": "start",
+      "layout": { "yOffset": -3 },
+      "anchor": { "enabled": true, "order": 0 }
+    },
+    {
+      "id": "ainur",
+      "displayName": "Ainur",
+      "tier": "start",
+      "layout": { "yOffset": -2 },
+      "anchor": { "enabled": true, "order": 1 }
+    },
+    {
       "id": "minyar",
       "displayName": "Minyar and Vanyar line",
       "aliases": ["Minyar"],
