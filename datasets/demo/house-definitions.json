@@ -222,12 +222,22 @@
       }
     },
     {
+      "id": "rhovanion",
+      "displayName": "Rhovanion",
+      "aliases": ["Rhovanion"],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 69
+      }
+    },
+    {
       "id": "house-of-hurin",
       "displayName": "House of Húrin",
       "aliases": ["House of Húrin", "House of Hurin"],
       "tier": "start",
       "layout": {
-        "yOffset": 58
+        "yOffset": 57
       },
       "anchor": {
         "enabled": true,

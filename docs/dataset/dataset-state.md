@@ -15,17 +15,17 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 329 | 992 |
-| Relationen | 419 (356 Eltern, 13 Vorfahren, 48 Ehen, 2 Geschwister) | nur `parents` |
-| Eindeutig matchbar | 255 | |
-| Eltern identisch | 231 | |
-| Eltern abweichend | 24 | |
-| Lokal ohne Match | 20 | |
-| Online ohne lokal | 600 verschiedene normalisierte Namen | 38 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
+| Personen | 331 | 992 |
+| Relationen | 421 (357 Eltern, 14 Vorfahren, 48 Ehen, 2 Geschwister) | nur `parents` |
+| Eindeutig matchbar | 256 | |
+| Eltern identisch | 233 | |
+| Eltern abweichend | 23 | |
+| Lokal ohne Match | 21 | |
+| Online ohne lokal | 599 verschiedene normalisierte Namen | 38 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
 
 ## Korrekt
 
-231 von 255 eindeutig gematchten Personen haben identische Eltern. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
+233 von 256 eindeutig gematchten Personen haben identische Eltern. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
 
 ## Todo-Liste
 
@@ -96,7 +96,7 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 - [x] E5 Folgeprüfung: [Magor](https://tolkiengateway.net/wiki/Magor) → Hathol, [Enthor](https://tolkiengateway.net/wiki/Enthor) und Hiril → Meleth. Bregil und [Arachon](https://tolkiengateway.net/wiki/Arachon) → Brandir (409) und [Beldis](https://tolkiengateway.net/wiki/Beldis); Beldis und Handir → [Brandir](https://tolkiengateway.net/wiki/Brandir) (465–499). Enthors mögliche Hador-Abstammung ist nicht gesichert.
 - [x] E6 Eigenständiges Haus Húrin von Pelendur bis Ecthelion II, keine künstliche Elternverbindung zum Königshaus. [Rían](https://tolkiengateway.net/wiki/R%C3%ADan_(daughter_of_Steward_Barahir)) und [Morwen](https://tolkiengateway.net/wiki/Morwen_(daughter_of_Belecthor)) nach *The Heirs of Elendil*. Morwen → Egalmoth als `ancestor` (Grossmutter, Elternteil unbekannt).
 - [x] E6 [Vidumavi](https://tolkiengateway.net/wiki/Vidumavi) als Frau Valacars und Mutter Eldacars von Gondor. [Caliondo](https://tolkiengateway.net/wiki/Caliondo) gehört nach Númenor: Tar-Amandil → Eärendur → Caliondo.
-- [ ] Folgeprüfung: Vidugavia → Vidumavi, Húrin von Emyn Arnen als indirekter Vorfahr Pelendurs. Online-Namensabweichungen bei Eärnil I und Mardil Voronwë nicht als zusätzliche Personen importieren.
+- [x] E6 Folgeprüfung: [Vidugavia](https://tolkiengateway.net/wiki/Vidugavia) → Vidumavi als `biological_parent`, [Húrin von Emyn Arnen](https://tolkiengateway.net/wiki/H%C3%BArin_of_Emyn_Arnen) → [Pelendur](https://tolkiengateway.net/wiki/Pelendur) als `ancestor`. Online-Namensabweichungen bei Eärnil I und Mardil Voronwë nicht als zusätzliche Personen importieren.
 - [ ] E7 Übrige Online-Namen: Scope entscheiden `[?]` (Demo klein halten vs. Vollimport; Hobbits, Zwerge, Orks usw. nicht Teil von „demo“?).
 - [ ] E8 Canon-Handling `[?]`: Online markiert `noncanon`, `fanfiction`, `nonconsistent`. Vor Import Mapping auf `metadata.canonicity` festlegen (Thorondur, Aldarion, Eldathorn, Forodacil sind online fanfiction).
 
@@ -118,6 +118,7 @@ Reihenfolge nach Risiko und Abhängigkeit; je Batch eigenes Review (Schema-Valid
 | 9 | Elfen-Urahnen/Canon-Entscheidung und Rassen-Labels | B10, B11, D4, E8 | `[?]` |
 | 9b | Erstes Zeitalter (geprüft, Varianten zurückgestellt) | E4 | mittel |
 | 9c | Edain: beide Brandirs, Magor und Enthor (umgesetzt) | E5 | mittel |
+| 9d | Gondor: Vidugavia und Húrin von Emyn Arnen (umgesetzt) | E6 | niedrig |
 | 10 | Scope-Entscheidung für Restmenge | E7 | `[?]` |
 
 Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5–8 → 9/10.
@@ -131,6 +132,8 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 - Analyse (Vergleich mit Online-Referenz) neu laufen lassen; Kennzahlen oben aktualisieren.
 
 ## Changelog
+
+- 2026-12-31: Phase 9d: Vidugavia als Vater Vidumavis am Königshaus von Gondor ergänzt (Rhovanion ohne eigenen Startanker). Das Haus Húrin beginnt mit Húrin von Emyn Arnen bei `yOffset: 57`. Die unbekannten Generationen bis Pelendur werden durch eine Vorfahrenverbindung überbrückt. Pelendur bleibt auf Höhe Ondohers.
 
 - 2026-12-31: Phase 9c erweitert: [Marach](https://tolkiengateway.net/wiki/Marach) als Gründer des späteren Hauses Hador (`yOffset: 11`), seine Söhne Malach Aradan und Imlach sowie [Zimrahin (Meldis)](https://tolkiengateway.net/wiki/Zimrahin) und [Adanel](https://tolkiengateway.net/wiki/Adanel) ergänzt. Adanel war Belemirs Frau, nicht seine Tochter. Geburt von Belemir auf 339 und von ihrem Sohn Beren auf 374 korrigiert, einschliesslich Elternrelationen.
 

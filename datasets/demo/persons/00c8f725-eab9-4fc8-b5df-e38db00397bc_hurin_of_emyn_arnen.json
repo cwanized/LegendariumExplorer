@@ -1,0 +1,16 @@
+{
+  "id": "00c8f725-eab9-4fc8-b5df-e38db00397bc",
+  "name": "Húrin of Emyn Arnen",
+  "gender": "male",
+  "species": "Man",
+  "birth": { "era": "Third Age", "year": null },
+  "death": null,
+  "houses": ["House of Húrin", "Gondor"],
+  "sourceLinks": [
+    { "label": "Tolkien Gateway", "url": "https://tolkiengateway.net/wiki/H%C3%BArin_of_Emyn_Arnen" }
+  ],
+  "metadata": {
+    "description": "The first recorded Steward of Gondor, Húrin served King Minardil. Pelendur was among his descendants.",
+    "canonicity": "canonical"
+  }
+}
