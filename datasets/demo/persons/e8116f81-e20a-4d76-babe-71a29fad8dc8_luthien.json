@@ -13,11 +13,11 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Luthien"
+      "url": "https://tolkiengateway.net/wiki/L%C3%BAthien"
     }
   ],
   "metadata": {
-    "description": null
+    "description": "Lúthien Tinúviel was a Sindarin Elf, daughter of Thingol and Melian the Maia. She chose mortality to share Beren's fate."
   },
-  "species": "Half-elf"
+  "species": "Elf"
 }

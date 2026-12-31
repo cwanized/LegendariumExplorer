@@ -57,7 +57,7 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 - [x] B9 Hild ist Tochter von Gram und Schwester von Helm Hammerhand.
 - [x] B10 `ancestor`: Tata und Tatië → Finwë; Enel und Enelyë → Elwë und Olwë; Imin und Iminyë → [Ilion](https://tolkiengateway.net/wiki/Ilion). Ilion ist Ingwës Vater. Ingwë und Ilwen bleiben direkte Eltern Ingwions.
 - [ ] B10a [Elmo](https://tolkiengateway.net/wiki/Elmo): Bis zur Umsetzung des Canonicity-Features bleiben seine Geschwisterbeziehungen zu Elwë und Olwë sowie der bestehende Zweig unverändert. Erst dann die beiden möglichen `ancestor`-Verbindungen von Enel und Enelyë im jeweiligen Quellenkontext prüfen.
-- [ ] B11 Lúthien: lokal Half-elf, online Elf (Tolkien: Elfe/Maia-Mutter → fachlich prüfen). Melian Maia↔Ainur nur Label-Unterschied (kein Fix nötig).
+- [x] B11 [Lúthien](https://tolkiengateway.net/wiki/L%C3%BAthien): `Elf` (Sinda), Tochter von Thingol und der Maia Melian. [Half-elven](https://tolkiengateway.net/wiki/Half-elven) bezeichnet elbisch-menschliche Abstammung. Die Wahl der Sterblichkeit ändert ihre Herkunft nicht. Melian bleibt Maia.
 - [ ] B12 [Indis](https://tolkiengateway.net/wiki/Indis#Other_versions_of_the_legendarium) als Canonicity-Testfall: Im Core bleiben ihre Eltern bewusst offen. Die Zugehörigkeit zu den Minyar/Vanyar belegt keine direkte Abstammung. Für Replace und Compare prüfen, dass die unterschiedlichen Verwandtschaftsverhältnisse zu Ingwë nur im jeweiligen Quellenkontext erscheinen und nicht vermischt werden.
 
 ### C. Fehlende zweite Elternteile (Relation + ggf. Person)
@@ -76,7 +76,7 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 - [x] D1 Beren Erchamion + Lúthien: Ehe bereits vorhanden.
 - [x] D2 Morwen of Lossarnach + Thengel.
 - [x] D3 Ehen für C1–C8 erfasst. Zusätzlich die erzwungene Ehe von [Tar-Míriel](https://tolkiengateway.net/wiki/Tar-M%C3%ADriel) mit Ar-Pharazôn dokumentiert.
-- [ ] D4 Lokale Ehen ohne Online-Beleg prüfen: Elwë+Melian (nur Namensvariante?), Gildis+Hador, Beren Erchamion+Lúthien, Enel+Enelyë, Imin+Iminyë, Ilwen+Ingwë, Tata+Tatië (Letztere vier siehe B10).
+- [x] D4 Alle sieben im Vergleich fehlenden Ehen bei Tolkien Gateway bestätigt und in `attributes.source` belegt: Elwë (Thingol) + Melian, Gildis + Hador, Beren Erchamion + Lúthien, Enel + Enelyë, Imin + Iminyë, Ilwen + Ingwë, Tata + Tatië. Bestehende Datierungen unverändert.
 
 ### E. Fehlende Personen (41 mit eindeutigem Anschluss, Auswahl)
 
@@ -128,6 +128,8 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 - Analyse (Vergleich mit Online-Referenz) neu laufen lassen; Kennzahlen oben aktualisieren.
 
 ## Changelog
+
+- 2026-12-31: Phase 9, B11 und D4: Lúthien als Elbin eingeordnet und sieben bestehende Ehen mit Quellen versehen. Keine Änderung der Verwandtschaften (315 Personen, 393 Relationen).
 
 - 2026-12-31: UUID-Migration im aktiven Demo-Dataset: 12 Personen- und 37 Relations-IDs durch UUIDv4 ersetzt, Dateinamen, Indizes und Verweise angepasst. Alle 315 Personen und 393 Relationen bleiben inhaltlich unverändert. Ilion → Ingwë entspricht nun dem Relationsschema.
 
