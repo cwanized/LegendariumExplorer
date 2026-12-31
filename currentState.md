@@ -10,7 +10,9 @@ For R3C houses starting below the first row, `layout.xOffset` adds non-negative 
 
 ## R3C late start houses (30 December 2026)
 
-Offset start houses reserve the occupied right edge from the row above their founders downward, including partner projections and crossing family axes. Founder order and the incoming tree's left extent remain reserved. Eorl starts at offset 68 to align Éowyn and Éomer with Faramir and Lothíriel; Dol Amroth stays at 81.
+Offset start houses reserve the occupied right edge from the row above their founders downward, including partner projections and crossing family axes. Founder order and the incoming tree's left extent remain reserved. The Éothéod branch starts with Frumgar at offset 60. Eorl remains at offset 68 to align Éowyn and Éomer with Faramir and Lothíriel; Dol Amroth stays at 81.
+
+R3 generation planning accepts `attributes.layout.rowSpan` on `ancestor` relations (positive integer, default 1). It specifies a minimum visual distance, not a count of known generations. Vidugavia → Marhari spans 9 rows and Fram → Léod spans 6. Rhovanion is packed after the Éothéod with 11 extra tile widths to align Forthwini above Frumgar without asserting a genealogical link.
 
 ## Dataset startup (30 December 2026)
 
