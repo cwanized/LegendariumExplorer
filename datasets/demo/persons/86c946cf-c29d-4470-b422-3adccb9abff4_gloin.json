@@ -1,0 +1,27 @@
+{
+  "id": "86c946cf-c29d-4470-b422-3adccb9abff4",
+  "name": "Glóin",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2783
+  },
+  "death": {
+    "era": "Fourth Age",
+    "year": 15
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Companion of Thorin Oakenshield and father of Gimli. Attended the Council of Elrond.",
+    "canonicity": "canonical"
+  }
+}

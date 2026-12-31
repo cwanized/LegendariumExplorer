@@ -1,0 +1,27 @@
+{
+  "id": "004ff907-7562-4a9b-91c1-f9d1c3a6222a",
+  "name": "Thorin I",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2035
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2289
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Led the Longbeards from Erebor to the Grey Mountains.",
+    "canonicity": "canonical"
+  }
+}

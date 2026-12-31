@@ -1,0 +1,16 @@
+{
+  "id": "b1e73eb7-97e1-4eea-8c19-a6c31246f555",
+  "name": "Mîm",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": null,
+  "death": { "era": "First Age", "year": 502 },
+  "houses": ["Petty-dwarves"],
+  "sourceLinks": [
+    { "label": "Tolkien Gateway", "url": "https://tolkiengateway.net/wiki/M%C3%AEm" }
+  ],
+  "metadata": {
+    "description": "A chieftain of the Petty-dwarves who lived with his sons Ibun and Khîm on Amon Rûdh. Húrin killed him in Nargothrond.",
+    "canonicity": "canonical"
+  }
+}

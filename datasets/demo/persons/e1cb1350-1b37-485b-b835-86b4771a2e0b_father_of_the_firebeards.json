@@ -1,0 +1,23 @@
+{
+  "id": "e1cb1350-1b37-485b-b835-86b4771a2e0b",
+  "name": "Father of the Firebeards",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Firebeards",
+    "Seven Fathers of the Dwarves"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Fathers_of_the_Dwarves"
+    }
+  ],
+  "metadata": {
+    "order": 1,
+    "description": "The unnamed founder of the Firebeards, one of the Seven Fathers of the Dwarves. He was laid to rest in the Blue Mountains.",
+    "canonicity": "canonical"
+  }
+}

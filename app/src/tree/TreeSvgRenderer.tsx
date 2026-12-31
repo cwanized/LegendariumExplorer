@@ -211,10 +211,16 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
         const y2 = renderInlineMarriage ? rightNode.y + rightNode.height / 2 : toNode.y + toNode.height / 2
         const isDimmed = Boolean(lcaAnalysis && fadeMode === 'dim' && !highlightedEdgeIds.has(relation.id))
         const isRigidMarriage = modeDefinition.render.marriageOverlayStyle === 'rigid' && relation.type === 'marriage'
-        if (relation.type === 'eternal_connection' && modeDefinition.id === 'modeR3C') {
+        const eternalRole = relation.type === 'eternal_connection' ? relation.attributes?.role : undefined
+        if (eternalRole === 'gave_life' && !selectedSet.has(relation.from) && !selectedSet.has(relation.to)) return null
+        if (eternalRole && modeDefinition.id === 'modeR3C') {
+          const heading = modeDefinition.render.showHouseAnchors
+            ? houseAnchors.find((anchor) => anchor.connectorNodeIds.length === 1 && anchor.connectorNodeIds[0] === relation.to)
+            : undefined
           return (
-            <line key={relation.id} data-eternal-to={relation.to}
-              x1={x1} y1={fromNode.y + fromNode.height} x2={x2} y2={toNode.y}
+            <line key={relation.id} data-eternal-to={relation.to} data-eternal-role={eternalRole}
+              strokeDasharray={eternalRole === 'gave_life' ? '7 7' : undefined}
+              x1={x1} y1={fromNode.y + fromNode.height} x2={x2} y2={heading?.y ?? toNode.y}
               stroke="var(--workspace-tree-overlay)" strokeWidth={1.6} strokeOpacity={isDimmed ? 0.22 : 0.74} />
           )
         }

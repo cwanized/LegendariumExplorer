@@ -73,7 +73,7 @@ export type Relation = {
   from: UUID
   to: UUID
   attributes?: {
-    role?: 'created'
+    role?: 'created' | 'formed' | 'gave_life'
     date?: TimeValue
     layout?: {
       continuationOwner?: 'from' | 'to'

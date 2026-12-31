@@ -1,0 +1,16 @@
+{
+  "id": "e07ee0e2-21e8-4bb3-bc7f-0c2eb9fd44f7",
+  "name": "Telchar",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": { "era": "First Age", "year": null },
+  "death": null,
+  "houses": ["Nogrod"],
+  "sourceLinks": [
+    { "label": "Tolkien Gateway", "url": "https://tolkiengateway.net/wiki/Telchar" }
+  ],
+  "metadata": {
+    "description": "Dwarven smith of Nogrod in the Blue Mountains. He forged Narsil, the sword of Elendil later reforged as Andúril for Aragorn. He also made the knife Angrist and the Dragon-helm of Dor-lómin.",
+    "canonicity": "canonical"
+  }
+}

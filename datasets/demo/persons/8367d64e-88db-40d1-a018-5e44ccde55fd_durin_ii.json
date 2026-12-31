@@ -1,0 +1,21 @@
+{
+  "id": "8367d64e-88db-40d1-a018-5e44ccde55fd",
+  "name": "Durin II",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Second king of Khazad-dûm to bear the name Durin. No dates of his reign are recorded.",
+    "canonicity": "canonical"
+  }
+}

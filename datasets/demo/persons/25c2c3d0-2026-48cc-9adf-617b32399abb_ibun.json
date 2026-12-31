@@ -1,0 +1,16 @@
+{
+  "id": "25c2c3d0-2026-48cc-9adf-617b32399abb",
+  "name": "Ibun",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": null,
+  "death": null,
+  "houses": ["Petty-dwarves"],
+  "sourceLinks": [
+    { "label": "Tolkien Gateway", "url": "https://tolkiengateway.net/wiki/Ibun" }
+  ],
+  "metadata": {
+    "description": "Son of Mîm and brother of Khîm, one of the last Petty-dwarves of Beleriand.",
+    "canonicity": "canonical"
+  }
+}

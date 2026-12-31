@@ -1,0 +1,24 @@
+{
+  "id": "273fb623-d4a0-4f6f-9427-97bf8d040ed0",
+  "name": "Gimli",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2879
+  },
+  "death": null,
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Member of the Fellowship of the Ring and Lord of the Glittering Caves. He is said to have sailed West with Legolas.",
+    "canonicity": "canonical"
+  }
+}

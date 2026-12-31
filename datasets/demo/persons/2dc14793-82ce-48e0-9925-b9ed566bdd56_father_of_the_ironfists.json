@@ -1,0 +1,23 @@
+{
+  "id": "2dc14793-82ce-48e0-9925-b9ed566bdd56",
+  "name": "Father of the Ironfists",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Ironfists",
+    "Seven Fathers of the Dwarves"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Fathers_of_the_Dwarves"
+    }
+  ],
+  "metadata": {
+    "order": 2,
+    "description": "The unnamed founder of the Ironfists, one of the Seven Fathers of the Dwarves. He was laid to rest in Rhûn.",
+    "canonicity": "canonical"
+  }
+}

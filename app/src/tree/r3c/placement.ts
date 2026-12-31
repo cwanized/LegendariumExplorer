@@ -598,7 +598,7 @@ export function buildModeR3CLayout(
     const founders = [...positionedNodes.values()].filter((node) => node.y === globalFirstGenerationY)
     const right = Math.max(OUTER_PADDING, ...founders.map((node) => node.x + node.width))
     placeCreationRows(orderedPersonIds.filter((id) => creationIds.has(id)), rowByPersonId,
-      validation.validOverlayRelations, (OUTER_PADDING + right) / 2, TILE_WIDTH, PARTNER_GAP, ROOT_GAP, placePerson)
+      validation.validOverlayRelations, positionedNodes, (OUTER_PADDING + right) / 2, TILE_WIDTH, PARTNER_GAP, ROOT_GAP, placePerson)
   }
 
   for (const personId of orderedPersonIds) {

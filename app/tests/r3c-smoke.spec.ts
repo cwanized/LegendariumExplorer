@@ -165,7 +165,7 @@ test.describe('Mode R3C smoke', () => {
 
   test('centres Eru over the Ainur with individual straight connections and adjacent spouses', async ({ page }) => {
     const eru = await findCanonicalNode(page, 'Eru Ilúvatar')
-    const lines = await page.locator('line[data-eternal-to]').evaluateAll((links) => links.map((line) => ({
+    const lines = await page.locator('line[data-eternal-role="created"]').evaluateAll((links) => links.map((line) => ({
       x: Number(line.getAttribute('x1')), y: Number(line.getAttribute('y1')),
       target: Number(line.getAttribute('x2')), top: Number(line.getAttribute('y2')),
     })))
@@ -184,6 +184,36 @@ test.describe('Mode R3C smoke', () => {
       expect(a!.y).toBe(b!.y)
       expect(Math.abs(a!.x - b!.x)).toBeLessThan(a!.width * 1.25)
     }
+  })
+
+  test('places the seven clans beyond Rohan with Aulë above Durin and Melkor apart', async ({ page }) => {
+    const [melkor, namo, vaire, irmo, aule, durin, eowyn] = await Promise.all(
+      ['Melkor', 'Námo', 'Vairë', 'Irmo', 'Aulë', 'Durin I', 'Éowyn'].map((name) => findCanonicalNode(page, name)),
+    )
+    expect(aule!.x).toBeCloseTo(durin!.x)
+    expect(namo!.x - melkor!.x).toBeGreaterThan(irmo!.x - vaire!.x)
+    const ends = await page.locator('line[data-eternal-role="formed"]').evaluateAll((lines) =>
+      lines.map((line) => Number(line.getAttribute('x2'))).sort((a, b) => a - b))
+    expect(ends[0]).toBeGreaterThan(eowyn!.x + eowyn!.width)
+    expect(ends[3]).toBeCloseTo(durin!.x + durin!.width / 2)
+    for (const clan of ['Broadbeams', 'Firebeards', 'Ironfists', 'Longbeards', 'Stiffbeards', 'Blacklocks', 'Stonefoots']) {
+      await expect(page.locator('svg.workspace-graph').getByText(clan, { exact: true }).first()).toBeVisible()
+    }
+  })
+
+  test('shows formation continuously and the gift of life only for selected endpoints', async ({ page }) => {
+    const formed = page.locator('line[data-eternal-role="formed"]')
+    const life = page.locator('line[data-eternal-role="gave_life"]')
+    await expect(formed).toHaveCount(7)
+    await expect(life).toHaveCount(0)
+    const cards = page.locator('g[data-person-id]')
+    const durin = cards.filter({ has: page.getByText('Durin I', { exact: true }) })
+    await durin.dispatchEvent('click')
+    await expect(life).toHaveCount(1)
+    await expect(life).toHaveAttribute('data-eternal-to', (await durin.getAttribute('data-person-id'))!)
+    await cards.filter({ has: page.getByText('Eru Ilúvatar', { exact: true }) }).dispatchEvent('click')
+    await expect(life).toHaveCount(7)
+    await expect(formed).toHaveCount(7)
   })
 
   test('marks the ancestor gap with a small zigzag ending at Eärendur', async ({ page }) => {

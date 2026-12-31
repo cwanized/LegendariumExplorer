@@ -11,7 +11,7 @@
     "properties": {
       "attributes": {
         "required": ["role"],
-        "properties": { "role": { "const": "created" } }
+        "properties": { "role": { "enum": ["created", "formed", "gave_life"] } }
       }
     }
   },

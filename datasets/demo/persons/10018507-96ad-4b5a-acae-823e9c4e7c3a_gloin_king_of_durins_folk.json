@@ -1,0 +1,27 @@
+{
+  "id": "10018507-96ad-4b5a-acae-823e9c4e7c3a",
+  "name": "Glóin (King of Durin’s Folk)",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2136
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2385
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "King in the Grey Mountains and father of King Óin.",
+    "canonicity": "canonical"
+  }
+}

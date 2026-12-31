@@ -1,0 +1,27 @@
+{
+  "id": "2f674e7c-1d46-40c1-9206-800708a7c273",
+  "name": "Fíli",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2859
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2941
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Elder son of Dís. Fell defending his uncle Thorin in the Battle of Five Armies.",
+    "canonicity": "canonical"
+  }
+}

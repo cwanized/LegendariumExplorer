@@ -1,0 +1,10 @@
+{
+  "id": "86ceba49-3965-40cc-91a4-7a84a9cd4fed",
+  "type": "biological_parent",
+  "from": "b1e73eb7-97e1-4eea-8c19-a6c31246f555",
+  "to": "6982b877-b305-4aa5-b84a-164f76ca4fb4",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Kh%C3%AEm",
+    "date": null
+  }
+}

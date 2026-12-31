@@ -15,17 +15,17 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 373 | 992 |
-| Relationen | 472 (382 Eltern, 16 Vorfahren, 56 Ehen, 3 Geschwister, 15 Schöpfungsverbindungen) | nur `parents` |
-| Eindeutig matchbar | 294 | |
-| Eltern identisch | 271 | |
-| Eltern abweichend | 23 | |
-| Lokal ohne Match | 24 | |
-| Online ohne lokal | 560 verschiedene normalisierte Namen | 22 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
+| Personen | 418 | 992 |
+| Relationen | 522 (412 Eltern, 22 Vorfahren, 56 Ehen, 3 Geschwister, 29 Schöpfungsverbindungen) | nur `parents` |
+| Eindeutig matchbar | 321 | |
+| Eltern identisch | 296 | |
+| Eltern abweichend | 25 | |
+| Lokal ohne Match | 38 | |
+| Online ohne lokal | 531 verschiedene normalisierte Namen | 26 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
 
 ## Korrekt
 
-271 von 294 eindeutig gematchten Personen haben identische Eltern. Bei Marhari ist die Abweichung beabsichtigt: Vidugavia ist ein entfernter Vorfahr, kein belegter Vater. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
+296 von 321 eindeutig gematchten Personen haben identische Eltern. Bei Marhari ist die Abweichung beabsichtigt: Vidugavia ist ein entfernter Vorfahr, kein belegter Vater. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
 
 ## Todo-Liste
 
@@ -158,6 +158,16 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 - Analyse (Vergleich mit Online-Referenz) neu laufen lassen; Kennzahlen oben aktualisieren.
 
 ## Changelog
+
+- 2026-12-31: [Telchar](https://tolkiengateway.net/wiki/Telchar), Schmied von Narsil, als Einzelperson ergänzt. Nogrod bezeichnet seine Herkunft, keine belegte Abstammung von einem der sieben Zwergenväter.
+
+- 2026-12-31: **[Petty-dwarves](https://tolkiengateway.net/wiki/Petty-dwarves)** als eigener Zweig im Ersten Zeitalter mit [Mîm](https://tolkiengateway.net/wiki/M%C3%AEm) und seinen Söhnen Ibun und Khîm. Der Startanker dient nur der Darstellung, nicht als achtes ursprüngliches Zwergenhaus. Mîms Abstammung von einem bestimmten Zwergenvater ist nicht belegt.
+
+- 2026-12-31: **Longbeards – [Haus Durin](https://tolkiengateway.net/wiki/House_of_Durin)** nach der Stammtafel in HdR, Anhang A: 34 neue Personen, 28 direkte Elternbeziehungen und sechs `ancestor`-Verbindungen. Die fünf Abschnitte von Durin I bis VI und Thorin III → [Durin VII](https://tolkiengateway.net/wiki/Durin_VII) überbrücken unbekannte Generationen. Die alternative direkte Vaterschaft Thorins bleibt dem Canonicity-Feature vorbehalten. Die Könige Glóin und Óin sind nicht die gleichnamigen Söhne Gróins. Gimlis Überfahrt ist kein Todesdatum. Dori, Nori und Ori sind entferntere Verwandte ohne belegten Anschluss an einen konkreten Seitenzweig und nicht Teil dieser Stammtafel.
+
+- 2026-12-31: **Zwergenhäuser** rechts der Menschen (Reihenfolge 200–260). Broadbeams, Firebeards, Ironfists, Longbeards (Durin’s Folk), Stiffbeards, Blacklocks und Stonefoots sind eigene Starthäuser. *Seven Fathers of the Dwarves* bleibt Zweitzuordnung der Gründer. Aulë steht über Durin I, Melkor links mit zusätzlichem Abstand.
+
+- 2026-12-31: **Zwischenphase 11d – [Sieben Zwergenväter](https://tolkiengateway.net/wiki/Fathers_of_the_Dwarves)**. Durin I (Longbeards) und sechs nach ihren Stämmen bezeichnete, namentlich unbekannte Gründer. Die Clanbezeichnungen stammen teilweise aus ergänzender Überlieferung. Aulë formte sie (`formed`), Eru verlieh ihnen eigenes Leben (`gave_life`). Keine biologischen Eltern. Melkor steht links, Yavanna und Aulë rechts. Die horizontale Ausrichtung über dem Zwergenblock ist noch offen.
 
 - 2026-12-31: **11a – Eru Ilúvatar, die [14 Valar und Melkor](https://tolkiengateway.net/wiki/Valar)**. Melkor ist als Ainu erfasst, nicht als fünfzehnter Vala. Sechs Ehen und 15 gerichtete `eternal_connection` mit `attributes.role: "created"` von Eru zu den einzelnen Ainur. Keine Eltern- oder Geschwisterbeziehungen aus der Schöpfung ableiten. Maiar, Elbenväter und Zwergenväter folgen separat.
 

@@ -14,7 +14,9 @@ Offset start houses reserve the occupied right edge from the row above their fou
 
 R3 generation planning accepts `attributes.layout.rowSpan` on `ancestor` relations (positive integer, default 1). It specifies a minimum visual distance, not a count of known generations. Vidugavia → Marhari spans 9 rows and Fram → Léod spans 6. Rhovanion is packed after the Éothéod with 11 extra tile widths to align Forthwini above Frumgar without asserting a genealogical link.
 
-R3C centres creation rows above the original founders. Negative house offsets place Eru at −3 and the Ainur at −2, leaving −1 for Maiar. Only endpoints of `eternal_connection` without genealogical parents or children use these separate rows. Couples occupy adjacent slots. `created` is a straight, non-genealogical overlay from the creator's bottom edge to each recipient's top edge, not a parent link.
+R3C centres creation rows above the original founders. Negative house offsets place Eru at −8 and the Valar and Melkor at −5, leaving room for Maiar above the founders at 0. Only endpoints of `eternal_connection` without genealogical parents or children use these separate rows. Couples occupy adjacent slots. `created` is a straight, non-genealogical overlay from the creator's bottom edge to each recipient's top edge, not a parent link.
+
+The seven Dwarf-fathers start separate houses after the human branches. R3C aligns the rightmost creator with the centre of its `formed` targets, expanding gaps between groups rather than spouses and leaving extra space after Melkor. Eru remains centred above the row. With overlays enabled, `formed` connects Aulë to each house heading, which leads to its founder. Dashed `gave_life` links appear only when Eru or the corresponding Dwarf-father is selected.
 
 ## Dataset startup (30 December 2026)
 

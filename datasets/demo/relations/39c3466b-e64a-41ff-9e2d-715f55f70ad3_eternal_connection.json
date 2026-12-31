@@ -1,0 +1,11 @@
+{
+  "id": "39c3466b-e64a-41ff-9e2d-715f55f70ad3",
+  "type": "eternal_connection",
+  "from": "0d08ebc3-dbdc-4381-bef3-e3887e483b9a",
+  "to": "107a252e-2e0c-4a43-8464-2c577e46a909",
+  "attributes": {
+    "role": "gave_life",
+    "source": "https://tolkiengateway.net/wiki/Fathers_of_the_Dwarves",
+    "date": null
+  }
+}

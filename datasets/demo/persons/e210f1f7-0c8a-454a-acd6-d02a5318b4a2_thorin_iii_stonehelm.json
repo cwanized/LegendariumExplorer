@@ -1,0 +1,24 @@
+{
+  "id": "e210f1f7-0c8a-454a-acd6-d02a5318b4a2",
+  "name": "Thorin III Stonehelm",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2866
+  },
+  "death": null,
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Succeeded his father as King under the Mountain during the War of the Ring.",
+    "canonicity": "canonical"
+  }
+}

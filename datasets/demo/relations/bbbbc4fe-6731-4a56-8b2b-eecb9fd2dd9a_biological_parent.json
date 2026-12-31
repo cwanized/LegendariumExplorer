@@ -1,0 +1,10 @@
+{
+  "id": "bbbbc4fe-6731-4a56-8b2b-eecb9fd2dd9a",
+  "type": "biological_parent",
+  "from": "b1e73eb7-97e1-4eea-8c19-a6c31246f555",
+  "to": "25c2c3d0-2026-48cc-9adf-617b32399abb",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Ibun",
+    "date": null
+  }
+}

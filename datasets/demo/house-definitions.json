@@ -5,14 +5,14 @@
       "id": "creator",
       "displayName": "The One",
       "tier": "start",
-      "layout": { "yOffset": -3 },
+      "layout": { "yOffset": -8 },
       "anchor": { "enabled": true, "order": 0 }
     },
     {
       "id": "ainur",
       "displayName": "Ainur",
       "tier": "start",
-      "layout": { "yOffset": -2 },
+      "layout": { "yOffset": -5 },
       "anchor": { "enabled": true, "order": 1 }
     },
     {
@@ -74,6 +74,54 @@
         "enabled": true,
         "order": 35
       }
+    },
+    {
+      "id": "dwarf-fathers",
+      "displayName": "Seven Fathers of the Dwarves",
+      "tier": "later",
+      "anchor": { "enabled": false, "order": 40 }
+    },
+    {
+      "id": "broadbeams", "displayName": "Broadbeams", "tier": "start",
+      "anchor": { "enabled": true, "order": 200 }
+    },
+    {
+      "id": "firebeards", "displayName": "Firebeards", "tier": "start",
+      "anchor": { "enabled": true, "order": 210 }
+    },
+    {
+      "id": "ironfists", "displayName": "Ironfists", "tier": "start",
+      "anchor": { "enabled": true, "order": 220 }
+    },
+    {
+      "id": "longbeards", "displayName": "Longbeards", "tier": "start",
+      "aliases": ["Durin's Folk", "Durin’s Folk"],
+      "anchor": { "enabled": true, "order": 230 }
+    },
+    {
+      "id": "stiffbeards", "displayName": "Stiffbeards", "tier": "start",
+      "anchor": { "enabled": true, "order": 240 }
+    },
+    {
+      "id": "blacklocks", "displayName": "Blacklocks", "tier": "start",
+      "anchor": { "enabled": true, "order": 250 }
+    },
+    {
+      "id": "stonefoots", "displayName": "Stonefoots", "tier": "start",
+      "anchor": { "enabled": true, "order": 260 }
+    },
+    {
+      "id": "petty-dwarves",
+      "displayName": "Petty-dwarves",
+      "tier": "start",
+      "layout": { "yOffset": 17 },
+      "anchor": { "enabled": true, "order": 270 }
+    },
+    {
+      "id": "nogrod",
+      "displayName": "Nogrod",
+      "tier": "later",
+      "anchor": { "enabled": false, "order": 280 }
     },
     {
       "id": "house-of-beor",

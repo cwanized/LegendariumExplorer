@@ -1,0 +1,27 @@
+{
+  "id": "b3988819-d55a-495e-a273-487e5524502b",
+  "name": "Óin",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2774
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2994
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Companion of Thorin and later of Balin. Taken by the Watcher in the Water.",
+    "canonicity": "canonical"
+  }
+}
