@@ -15,17 +15,17 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 418 | 992 |
-| Relationen | 522 (412 Eltern, 22 Vorfahren, 56 Ehen, 3 Geschwister, 29 Schöpfungsverbindungen) | nur `parents` |
-| Eindeutig matchbar | 321 | |
-| Eltern identisch | 296 | |
+| Personen | 433 | 992 |
+| Relationen | 556 (412 Eltern, 22 Vorfahren, 57 Ehen, 3 Geschwister, 44 Schöpfungsverbindungen, 17 Dienstverhältnisse, 1 Lehrbeziehung) | nur `parents` |
+| Eindeutig matchbar | 332 | |
+| Eltern identisch | 307 | |
 | Eltern abweichend | 25 | |
-| Lokal ohne Match | 38 | |
-| Online ohne lokal | 531 verschiedene normalisierte Namen | 26 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
+| Lokal ohne Match | 42 | |
+| Online ohne lokal | 520 verschiedene normalisierte Namen | 26 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
 
 ## Korrekt
 
-296 von 321 eindeutig gematchten Personen haben identische Eltern. Bei Marhari ist die Abweichung beabsichtigt: Vidugavia ist ein entfernter Vorfahr, kein belegter Vater. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
+307 von 332 eindeutig gematchten Personen haben identische Eltern. Der Vergleich erkennt die vier Maiar mit vorangestelltem Aman-Namen nicht automatisch. Bei Marhari ist die Abweichung beabsichtigt: Vidugavia ist ein entfernter Vorfahr, kein belegter Vater. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
 
 ## Todo-Liste
 
@@ -158,6 +158,12 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 - Analyse (Vergleich mit Online-Referenz) neu laufen lassen; Kennzahlen oben aktualisieren.
 
 ## Changelog
+
+- 2026-12-31: **Aman-Namen**: Olórin (Gandalf), Curumo (Saruman), Aiwendil (Radagast), Mairon (Sauron). [Nienna lehrte Olórin Mitgefühl und Geduld](https://tolkiengateway.net/wiki/Maiar). `teacher` verläuft von Nienna zu Olórin und erscheint nur bei Auswahl eines Endpunkts. Die beiden Dienstbeziehungen zu Manwë und Varda bleiben unverändert.
+
+- 2026-12-31: **11b.2 – [Istari](https://tolkiengateway.net/wiki/Wizards) und weitere [Maiar](https://tolkiengateway.net/wiki/Maiar)**. Istari ist eine zusätzliche Hauszuordnung ohne eigenen Startanker. Gandalf dient Manwë und Varda, Saruman Aulë, Radagast Yavanna, Alatar und Pallando Oromë. Die Namen und Zuordnungen der Blauen Zauberer folgen *Unfinished Tales*, nicht einer Gleichsetzung mit den späteren Überlieferungen. Tilion steht bei Oromë, Arien bei Vána und Salmar bei Ulmo. Sauron, Gothmog und Durin's Bane stehen bei Melkor. Saurons frühere Zugehörigkeit zu Aulë ist nur bei Auswahl sichtbar. Melian bleibt in Doriath. Lungorthin und die Einordnung der Adler als Maiar bleiben für Canonicity offen.
+
+- 2026-12-31: **11b.1 – [Maiar](https://tolkiengateway.net/wiki/Maiar)**. `served` verläuft vom Maia zum Vala: Eönwë → Manwë, Ilmarë → Varda, Ossë und Uinen → Ulmo. Die [Ehe von Ossë und Uinen](https://tolkiengateway.net/wiki/Uinen) ist separat erfasst. Die vier `created`-Linien von Eru erscheinen bei Auswahl eines Endpunkts. Melian bleibt in Doriath.
 
 - 2026-12-31: [Telchar](https://tolkiengateway.net/wiki/Telchar), Schmied von Narsil, als Einzelperson ergänzt. Nogrod bezeichnet seine Herkunft, keine belegte Abstammung von einem der sieben Zwergenväter.
 

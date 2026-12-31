@@ -186,6 +186,52 @@ test.describe('Mode R3C smoke', () => {
     }
   })
 
+  test('aligns Maiar with their Valar and reveals creation separately from service', async ({ page }) => {
+    const [manwe, varda, ulmo, eonwe, ilmare, osse, uinen, salmar, gandalf] = await Promise.all(
+      ['Manwë', 'Varda', 'Ulmo', 'Eönwë', 'Ilmarë', 'Ossë', 'Uinen', 'Salmar', 'Olórin (Gandalf)'].map((name) => findCanonicalNode(page, name)),
+    )
+    expect(eonwe!.y).toBeGreaterThan(manwe!.y)
+    expect(gandalf!.x).toBeCloseTo((manwe!.x + varda!.x) / 2)
+    expect(eonwe!.x + eonwe!.width).toBeLessThan(gandalf!.x)
+    expect(ilmare!.x).toBeGreaterThan(gandalf!.x + gandalf!.width)
+    expect(osse!.y).toBe(uinen!.y)
+    expect((osse!.x + salmar!.x) / 2).toBeCloseTo(ulmo!.x)
+    expect(uinen!.x).toBeCloseTo(ulmo!.x)
+    const service = page.locator('line[data-served]')
+    await expect(service).toHaveCount(16)
+    const card = page.locator('g[data-person-id]').filter({ has: page.getByText('Eönwë', { exact: true }) })
+    const creation = page.locator(`line[data-eternal-to="${await card.getAttribute('data-person-id')}"]`)
+    await expect(creation).toHaveCount(0)
+    await card.dispatchEvent('click')
+    await expect(creation).toHaveCount(1)
+    await expect(service).toHaveCount(16)
+  })
+
+  test('reveals Nienna as Olórin’s teacher without adding a third patron', async ({ page }) => {
+    const cards = page.locator('g[data-person-id]')
+    const teacher = cards.filter({ has: page.getByText('Nienna', { exact: true }) })
+    const student = cards.filter({ has: page.getByText('Olórin (Gandalf)', { exact: true }) })
+    const studentId = await student.getAttribute('data-person-id')
+    const link = page.locator(`line[data-teacher="${await teacher.getAttribute('data-person-id')}"][data-student="${studentId}"]`)
+    await expect(link).toHaveCount(0)
+    await student.dispatchEvent('click')
+    await expect(link).toHaveCount(1)
+    await expect(page.locator(`line[data-served-by="${studentId}"]`)).toHaveCount(2)
+  })
+
+  test('keeps the Istari with their patrons instead of a separate order anchor', async ({ page }) => {
+    const [yavanna, aule, radagast, saruman, orome, alatar, pallando] = await Promise.all(
+      ['Yavanna', 'Aulë', 'Aiwendil (Radagast)', 'Curumo (Saruman)', 'Oromë', 'Alatar', 'Pallando'].map((name) => findCanonicalNode(page, name)),
+    )
+    expect(radagast!.x).toBeCloseTo(yavanna!.x)
+    expect(saruman!.x).toBeGreaterThan(aule!.x + aule!.width / 2)
+    expect(saruman!.x - aule!.x).toBeLessThan(aule!.width)
+    for (const wizard of [alatar!, pallando!]) {
+      expect(Math.abs(wizard.x - orome!.x)).toBeLessThan(2 * orome!.width)
+    }
+    await expect(page.locator('svg.workspace-graph').getByText('Istari', { exact: true })).toHaveCount(0)
+  })
+
   test('places the seven clans beyond Rohan with Aulë above Durin and Melkor apart', async ({ page }) => {
     const [melkor, namo, vaire, irmo, aule, durin, eowyn] = await Promise.all(
       ['Melkor', 'Námo', 'Vairë', 'Irmo', 'Aulë', 'Durin I', 'Éowyn'].map((name) => findCanonicalNode(page, name)),

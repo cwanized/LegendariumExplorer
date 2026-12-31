@@ -212,7 +212,24 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
         const isDimmed = Boolean(lcaAnalysis && fadeMode === 'dim' && !highlightedEdgeIds.has(relation.id))
         const isRigidMarriage = modeDefinition.render.marriageOverlayStyle === 'rigid' && relation.type === 'marriage'
         const eternalRole = relation.type === 'eternal_connection' ? relation.attributes?.role : undefined
-        if (eternalRole === 'gave_life' && !selectedSet.has(relation.from) && !selectedSet.has(relation.to)) return null
+        const selectionOnly = eternalRole === 'gave_life' || relation.attributes?.layout?.selectionOnly
+        if (selectionOnly && !selectedSet.has(relation.from) && !selectedSet.has(relation.to)) return null
+        if (relation.type === 'served' && modeDefinition.id === 'modeR3C') {
+          return (
+            <line key={relation.id} data-served-by={relation.from} data-served={relation.to}
+              x1={x1} y1={fromNode.y} x2={x2} y2={toNode.y + toNode.height}
+              stroke="var(--workspace-tree-overlay)" strokeWidth={1.8} strokeDasharray="4 5"
+              strokeOpacity={isDimmed ? 0.22 : 0.85} />
+          )
+        }
+        if (relation.type === 'teacher' && modeDefinition.id === 'modeR3C') {
+          return (
+            <line key={relation.id} data-teacher={relation.from} data-student={relation.to}
+              x1={x1} y1={fromNode.y + fromNode.height} x2={x2} y2={toNode.y}
+              stroke="var(--workspace-tree-overlay)" strokeWidth={2} strokeDasharray="10 4 2 4"
+              strokeOpacity={isDimmed ? 0.22 : 0.9} />
+          )
+        }
         if (eternalRole && modeDefinition.id === 'modeR3C') {
           const heading = modeDefinition.render.showHouseAnchors
             ? houseAnchors.find((anchor) => anchor.connectorNodeIds.length === 1 && anchor.connectorNodeIds[0] === relation.to)

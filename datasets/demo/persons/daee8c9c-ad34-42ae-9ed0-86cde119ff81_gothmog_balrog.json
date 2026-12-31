@@ -1,0 +1,27 @@
+{
+  "id": "daee8c9c-ad34-42ae-9ed0-86cde119ff81",
+  "name": "Gothmog (Balrog)",
+  "gender": "male",
+  "species": "Maia",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Maiar",
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Gothmog_(balrog)"
+    },
+    {
+      "label": "Maiar",
+      "url": "https://tolkiengateway.net/wiki/Maiar"
+    }
+  ],
+  "metadata": {
+    "order": 13,
+    "description": "Lord of the Balrogs and high-captain of Angband. He fought Ecthelion of the Fountain at the fall of Gondolin.",
+    "canonicity": "canonical"
+  }
+}

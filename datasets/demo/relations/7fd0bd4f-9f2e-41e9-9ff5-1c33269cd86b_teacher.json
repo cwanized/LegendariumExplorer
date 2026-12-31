@@ -1,0 +1,12 @@
+{
+  "id": "7fd0bd4f-9f2e-41e9-9ff5-1c33269cd86b",
+  "type": "teacher",
+  "from": "546c71e6-f2fd-4df6-b4c3-d34c4df6736a",
+  "to": "0504f971-c178-4962-9d35-ce305444f9fd",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Maiar",
+    "notes": "Olórin learned pity and patience from Nienna.",
+    "layout": { "selectionOnly": true },
+    "date": null
+  }
+}

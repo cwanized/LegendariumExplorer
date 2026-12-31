@@ -1,0 +1,27 @@
+{
+  "id": "25e0b4fb-92f6-46f5-ae6e-c91d7fa9122e",
+  "name": "Arien",
+  "gender": "female",
+  "species": "Maia",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Maiar",
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Arien"
+    },
+    {
+      "label": "Maiar",
+      "url": "https://tolkiengateway.net/wiki/Maiar"
+    }
+  ],
+  "metadata": {
+    "order": 9,
+    "description": "A Maia who cared for the golden flowers in the gardens of Vána. She was chosen to guide the Sun.",
+    "canonicity": "canonical"
+  }
+}

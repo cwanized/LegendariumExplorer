@@ -61,8 +61,10 @@ export type RelationType =
   | 'biological_parent'
   | 'ancestor'
   | 'eternal_connection'
+  | 'served'
   | 'marriage'
   | 'mentor'
+  | 'teacher'
   | 'step_parent'
   | 'member_of'
   | 'custom'
@@ -78,6 +80,7 @@ export type Relation = {
     layout?: {
       continuationOwner?: 'from' | 'to'
       rowSpan?: number
+      selectionOnly?: boolean
     }
   }
 }

@@ -1,0 +1,23 @@
+{
+  "id": "3a1d2a8b-b07c-4bf9-b2c3-43ff6a6d5802",
+  "name": "Ilmarë",
+  "gender": "female",
+  "species": "Maia",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Maiar",
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Ilmar%C3%AB"
+    }
+  ],
+  "metadata": {
+    "order": 1,
+    "description": "Handmaiden of Varda and one of the chiefs of the Maiar.",
+    "canonicity": "canonical"
+  }
+}

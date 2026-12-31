@@ -26,7 +26,13 @@ export function placeCreationRows(
     members.add(id)
     rows.set(row, members)
   }
-  for (const members of rows.values()) {
+  for (const [, members] of [...rows].sort(([a], [b]) => a - b)) {
+    const attendants = planAttendants(members, relations, placedNodes, width + partnerGap)
+    for (const { id, x } of attendants) {
+      place(id, x)
+      members.delete(id)
+    }
+    if (!members.size) continue
     const offsets = new Map<UUID, number>()
     const groupStarts = new Set<UUID>()
     let x = 0
@@ -39,6 +45,7 @@ export function placeCreationRows(
         x += width + partnerGap
         offsets.set(partner, x)
       }
+
       x += width + groupGap
     }
     const minimumSpan = x - width - groupGap
@@ -61,4 +68,53 @@ export function placeCreationRows(
       place(id, firstCenter + offset + shift)
     }
   }
+}
+
+function planAttendants(members: Set<UUID>, relations: Relation[], nodes: Map<UUID, PositionedNode>, step: number) {
+  const patrons = new Map<UUID, number[]>()
+  const verticalAxes = new Set<number>()
+  for (const { type, from, to, attributes } of relations) {
+    const target = nodes.get(to)
+    if (!target || attributes?.layout?.selectionOnly) continue
+    const center = target.x + target.width / 2
+    if (type === 'eternal_connection' && attributes?.role === 'formed') {
+      const source = nodes.get(from)
+      if (source && Math.abs(source.x + source.width / 2 - center) < 0.01) verticalAxes.add(center)
+    }
+    if (type !== 'served' || !members.has(from)) continue
+    const centers = patrons.get(from) ?? []
+    centers.push(center)
+    patrons.set(from, centers)
+  }
+
+  // Centre shared attendants between their patrons, leaving vertical formation lines clear.
+  const ordered = [...members].flatMap((id) => {
+    const xs = patrons.get(id)
+    if (!xs) return []
+    let x = (Math.min(...xs) + Math.max(...xs)) / 2
+    for (const axis of verticalAxes) {
+      if (Math.abs(x - axis) < step / 2) x = axis + step / 2
+    }
+    return [{ id, x }]
+  }).sort((a, b) => a.x - b.x)
+
+  // Merge neighbouring groups only when their centred cards would overlap.
+  const groups: { ids: UUID[]; center: number }[] = []
+  for (const { id, x } of ordered) {
+    let group = { ids: [id], center: x }
+    while (groups.length) {
+      const left = groups[groups.length - 1]
+      const count = left.ids.length + group.ids.length
+      if (group.center - left.center >= count * step / 2) break
+      groups.pop()
+      group = {
+        ids: [...left.ids, ...group.ids],
+        center: (left.center * left.ids.length + group.center * group.ids.length) / count,
+      }
+    }
+    groups.push(group)
+  }
+  return groups.flatMap(({ ids, center }) => ids.map((id, i) => ({
+    id, x: center + (i - (ids.length - 1) / 2) * step,
+  })))
 }

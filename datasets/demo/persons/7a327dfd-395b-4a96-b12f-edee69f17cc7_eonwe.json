@@ -1,0 +1,23 @@
+{
+  "id": "7a327dfd-395b-4a96-b12f-edee69f17cc7",
+  "name": "Eönwë",
+  "gender": "male",
+  "species": "Maia",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Maiar",
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/E%C3%B6nw%C3%AB"
+    }
+  ],
+  "metadata": {
+    "order": 0,
+    "description": "Herald and banner-bearer of Manwë. He led the Host of the West in the War of Wrath.",
+    "canonicity": "canonical"
+  }
+}

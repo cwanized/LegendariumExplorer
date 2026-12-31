@@ -45,6 +45,7 @@
         "cousin",
         "ancestor",
         "eternal_connection",
+        "served",
         "descendant",
         "teacher",
         "student",
@@ -75,6 +76,10 @@
         "layout": {
           "type": "object",
           "properties": {
+            "selectionOnly": {
+              "type": "boolean",
+              "description": "Show the overlay only when either endpoint is selected."
+            },
             "rowSpan": {
               "type": "integer",
               "minimum": 1,

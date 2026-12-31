@@ -5,7 +5,7 @@
       "id": "creator",
       "displayName": "The One",
       "tier": "start",
-      "layout": { "yOffset": -8 },
+      "layout": { "yOffset": -11 },
       "anchor": { "enabled": true, "order": 0 }
     },
     {
@@ -14,6 +14,20 @@
       "tier": "start",
       "layout": { "yOffset": -5 },
       "anchor": { "enabled": true, "order": 1 }
+    },
+    {
+      "id": "maiar",
+      "displayName": "Maiar",
+      "tier": "start",
+      "layout": { "yOffset": -2 },
+      "anchor": { "enabled": true, "order": 2 }
+    },
+    {
+      "id": "istari",
+      "displayName": "Istari",
+      "aliases": ["Wizards"],
+      "tier": "later",
+      "anchor": { "enabled": false, "order": 3 }
     },
     {
       "id": "minyar",
