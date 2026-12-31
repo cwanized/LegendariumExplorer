@@ -1,0 +1,13 @@
+{
+  "id": "c086134e-bf91-4fe9-92cd-c7d9e51def0c",
+  "type": "biological_parent",
+  "from": "8e7b6834-3c49-4ec0-ad55-f98f22043960",
+  "to": "938617bd-7b39-4a61-89f6-efa3acc51e19",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Brandir_(son_of_Arachon)",
+    "date": {
+      "era": "First Age",
+      "year": 409
+    }
+  }
+}

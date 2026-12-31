@@ -1,0 +1,13 @@
+{
+  "id": "deecdaaa-7d46-4ecc-99de-450a6a6b4e90",
+  "type": "biological_parent",
+  "from": "9ef517e2-70d6-4124-803a-068de0c2dc92",
+  "to": "caa25d2d-243b-4169-a019-5c17b527c1ff",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Brandir",
+    "date": {
+      "era": "First Age",
+      "year": 465
+    }
+  }
+}

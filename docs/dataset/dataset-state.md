@@ -15,17 +15,17 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 318 | 992 |
-| Relationen | 399 (341 Eltern, 13 Vorfahren, 43 Ehen, 2 Geschwister) | nur `parents` |
-| Eindeutig matchbar | 247 | |
-| Eltern identisch | 223 | |
+| Personen | 329 | 992 |
+| Relationen | 419 (356 Eltern, 13 Vorfahren, 48 Ehen, 2 Geschwister) | nur `parents` |
+| Eindeutig matchbar | 255 | |
+| Eltern identisch | 231 | |
 | Eltern abweichend | 24 | |
-| Lokal ohne Match | 19 | |
-| Online ohne lokal | 609 verschiedene normalisierte Namen | 41 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
+| Lokal ohne Match | 20 | |
+| Online ohne lokal | 600 verschiedene normalisierte Namen | 38 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
 
 ## Korrekt
 
-223 von 247 eindeutig gematchten Personen haben identische Eltern. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
+231 von 255 eindeutig gematchten Personen haben identische Eltern. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
 
 ## Todo-Liste
 
@@ -93,7 +93,7 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 - [x] E4 Sechs Namen geprüft. [Eluréd und Elurín](https://tolkiengateway.net/wiki/Elur%C3%A9d_and_Elur%C3%ADn) als Söhne Diors und Nimloths ergänzt, Todesjahr wegen ungewissem Schicksal offen. [Lalaith (Urwen)](https://tolkiengateway.net/wiki/Lalaith) ist eine Person, Tochter Húrins und Morwens. [Galathilion](https://tolkiengateway.net/wiki/Galathilion) ist der Weisse Baum von Tirion, nicht der Elf Galathil.
 - [ ] E4 Quellenvarianten für Canonicity: [Orodreth](https://tolkiengateway.net/wiki/Orodreth#Parentage_and_children) ist im veröffentlichten *Silmarillion* Finarfins Sohn, in Tolkiens späterer Genealogie Angrods Sohn. [Ingil](https://tolkiengateway.net/wiki/Ingil) ist Inwës Sohn in *The Book of Lost Tales*. Weder als weiteren Sohn Ingwës anlegen noch ungeprüft mit Ingwion gleichsetzen.
 - [x] E5 Haus Bëor / Hador / Haleth: Baranor (son of Baran), Belegor, Hirwen, Gilwen, Bregil, Hathol, Glóredhel, Gundor, Handir, Hunleth, Hundad, Beleth, Meleth.
-- [ ] E5 Folgeprüfung: Magor → Hathol und Enthor → Meleth fehlen im Elternvergleich. Bregil und Arachon → Beldis; Beldis und Handir → Brandir. Brandir (Sohn Arachons) nicht mit Brandir (Sohn Handirs) verwechseln.
+- [x] E5 Folgeprüfung: [Magor](https://tolkiengateway.net/wiki/Magor) → Hathol, [Enthor](https://tolkiengateway.net/wiki/Enthor) und Hiril → Meleth. Bregil und [Arachon](https://tolkiengateway.net/wiki/Arachon) → Brandir (409) und [Beldis](https://tolkiengateway.net/wiki/Beldis); Beldis und Handir → [Brandir](https://tolkiengateway.net/wiki/Brandir) (465–499). Enthors mögliche Hador-Abstammung ist nicht gesichert.
 - [x] E6 Eigenständiges Haus Húrin von Pelendur bis Ecthelion II, keine künstliche Elternverbindung zum Königshaus. [Rían](https://tolkiengateway.net/wiki/R%C3%ADan_(daughter_of_Steward_Barahir)) und [Morwen](https://tolkiengateway.net/wiki/Morwen_(daughter_of_Belecthor)) nach *The Heirs of Elendil*. Morwen → Egalmoth als `ancestor` (Grossmutter, Elternteil unbekannt).
 - [x] E6 [Vidumavi](https://tolkiengateway.net/wiki/Vidumavi) als Frau Valacars und Mutter Eldacars von Gondor. [Caliondo](https://tolkiengateway.net/wiki/Caliondo) gehört nach Númenor: Tar-Amandil → Eärendur → Caliondo.
 - [ ] Folgeprüfung: Vidugavia → Vidumavi, Húrin von Emyn Arnen als indirekter Vorfahr Pelendurs. Online-Namensabweichungen bei Eärnil I und Mardil Voronwë nicht als zusätzliche Personen importieren.
@@ -117,6 +117,7 @@ Reihenfolge nach Risiko und Abhängigkeit; je Batch eigenes Review (Schema-Valid
 | 8 | Haus Bëor/Hador/Haleth (umgesetzt) | E5 | mittel (Namensduplikate) |
 | 9 | Elfen-Urahnen/Canon-Entscheidung und Rassen-Labels | B10, B11, D4, E8 | `[?]` |
 | 9b | Erstes Zeitalter (geprüft, Varianten zurückgestellt) | E4 | mittel |
+| 9c | Edain: beide Brandirs, Magor und Enthor (umgesetzt) | E5 | mittel |
 | 10 | Scope-Entscheidung für Restmenge | E7 | `[?]` |
 
 Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5–8 → 9/10.
@@ -130,6 +131,10 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 - Analyse (Vergleich mit Online-Referenz) neu laufen lassen; Kennzahlen oben aktualisieren.
 
 ## Changelog
+
+- 2026-12-31: Phase 9c erweitert: [Marach](https://tolkiengateway.net/wiki/Marach) als Gründer des späteren Hauses Hador (`yOffset: 11`), seine Söhne Malach Aradan und Imlach sowie [Zimrahin (Meldis)](https://tolkiengateway.net/wiki/Zimrahin) und [Adanel](https://tolkiengateway.net/wiki/Adanel) ergänzt. Adanel war Belemirs Frau, nicht seine Tochter. Geburt von Belemir auf 339 und von ihrem Sohn Beren auf 374 korrigiert, einschliesslich Elternrelationen.
+
+- 2026-12-31: Phase 9c: sechs Personen, acht Elternrelationen und drei Ehen ergänzt. Magor startet Haus Hador eine Reihe höher (`yOffset: 13`). Bregolas steht zur Darstellung links vor Bregil, damit Morwens Zweig nahe bei Húrin bleibt. Bëors Zusatzabstand bleibt bei fünf Kartenbreiten.
 
 - 2026-12-31: Doriath als primäre Anzeige für Thingol, Melian, Lúthien, Dior, Nimloth und ihre drei Kinder, ohne eigenen Startanker. Dior und seine Kinder behalten House of Bëor und Teleri als Herkunft. [Diors Thronfolge](https://tolkiengateway.net/wiki/Dior) ist in der Beschreibung vermerkt, nicht als zusätzliche Abstammungsrelation.
 

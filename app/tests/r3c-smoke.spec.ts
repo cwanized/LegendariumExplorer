@@ -406,14 +406,18 @@ test.describe('Mode R3C smoke', () => {
 
   test('packs Hador between Haleth and Bëor without displacing the later Stewards', async ({ page }) => {
     const [haleth, hador, beor, haldir, gloredhel, hurin, morwen, king, steward] = await Promise.all(
-      ['Haldad', 'Hathol', 'Beor', 'Haldir', 'Glóredhel', 'Hurin', 'Morwen', 'Ondoher', 'Pelendur']
+      ['Haldad', 'Marach', 'Beor', 'Haldir', 'Glóredhel', 'Hurin', 'Morwen', 'Ondoher', 'Pelendur']
         .map((name) => findCanonicalNode(page, name)),
     )
     expect(haleth!.x).toBeLessThan(hador!.x)
     expect(hador!.x).toBeLessThan(beor!.x)
     expect(gloredhel!.x - haldir!.x).toBeLessThan(haldir!.width * 18)
-    expect(morwen!.x - hurin!.x).toBeGreaterThan(hurin!.width * 3)
-    expect(morwen!.x - hurin!.x).toBeLessThan(hurin!.width * 5)
+    const response = await page.request.get('/datasets/demo/house-definitions.json')
+    const definitions: HouseDefinitions = await response.json()
+    const extra = definitions.houses.find(house => house.id === 'house-of-beor')?.layout?.xOffset ?? 0
+    const automaticSpacing = (morwen!.x - hurin!.x) / hurin!.width - extra
+    expect(automaticSpacing).toBeGreaterThan(2)
+    expect(automaticSpacing).toBeLessThan(4)
     expect(steward!.x - king!.x).toBeLessThan(king!.width * 5)
   })
 
