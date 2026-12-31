@@ -94,19 +94,27 @@ export function buildModeR3CLayout(
     familiesByOwnerId.set(family.ownerId, owned)
   }
 
-  const pairedIds = new Set(families.flatMap((family) => family.parentIds.length === 2 ? family.parentIds : []))
-  for (const relation of validation.validOverlayRelations) {
-    if (relation.type === 'marriage') {
-      pairedIds.add(relation.from)
-      pairedIds.add(relation.to)
-    }
-  }
-
   function siblingRow(childIds: UUID[]) {
-    const compact = childIds.length > 1
-      && !childIds.some((id) => pairedIds.has(id))
-      && childIds.filter((id) => validation.childrenByParent.get(id)?.length).length === 1
-    return layoutSiblingRow(childIds.map(resolveFootprint), SIBLING_GAP, compact ? TILE_WIDTH : undefined)
+    const profiles = childIds.map(resolveFootprint)
+    const continuing = childIds.filter((id) => familiesByOwnerId.get(id)?.length)
+    if (childIds.length < 2 || continuing.length !== 1 || childIds.some((id) => byHost.has(id))) {
+      return layoutSiblingRow(profiles, SIBLING_GAP)
+    }
+
+    // Only the local owner needs a narrower profile. Other siblings already reserve just their slots.
+    const ownerId = continuing[0]
+    const contexts = [...getFamilyContextPlans(ownerId).values()]
+    // A child's docked parents also occupy this row, outside the partner slots.
+    if (contexts.some((context) => context.attachedRoot)) return layoutSiblingRow(profiles, SIBLING_GAP)
+    const slots = contexts.flatMap(({ ownerSlotX, companionSlotX }) => [ownerSlotX, companionSlotX ?? ownerSlotX])
+    const mirroredCount = [...projectionPlan.mirroredOwnerSlotsByFamily.values()]
+      .filter((slot) => slot.ownerId === ownerId).length
+    const rowProfiles = profiles.slice()
+    rowProfiles[childIds.indexOf(ownerId)] = {
+      left: TILE_WIDTH / 2 - Math.min(0, ...slots),
+      right: TILE_WIDTH / 2 + Math.max(mirroredCount * (TILE_WIDTH + PARTNER_GAP), ...slots),
+    }
+    return layoutSiblingRow(profiles, SIBLING_GAP, rowProfiles)
   }
 
   const footprintCache = new Map<UUID, Footprint>()
@@ -669,7 +677,7 @@ export function transferModeR3CLayoutArtifacts(sourceLayout: LayoutResult, targe
 function layoutSiblingRow(
   profiles: Footprint[],
   siblingGap: number,
-  compactWidth?: number,
+  rowProfiles = profiles,
 ): SiblingRowLayout {
   if (profiles.length === 0) {
     return { left: 0, right: 0, centerOffsets: [] }
@@ -678,7 +686,7 @@ function layoutSiblingRow(
   const rawCenterOffsets = [0]
   for (let index = 1; index < profiles.length; index += 1) {
     // Only the sibling row can share space. Reserve the full descendant bounds below.
-    const span = compactWidth ?? (profiles[index - 1].right + profiles[index].left)
+    const span = rowProfiles[index - 1].right + rowProfiles[index].left
     rawCenterOffsets.push(rawCenterOffsets[index - 1] + span + siblingGap)
   }
   const centerShift = (rawCenterOffsets[0] + rawCenterOffsets[rawCenterOffsets.length - 1]) / 2

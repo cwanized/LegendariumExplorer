@@ -128,6 +128,8 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 
 ## Changelog
 
+- 2026-12-31: Phase 8 Review: Hador `yOffset: 14`, Haleth `yOffset: 12`. Doppelhochzeit unverändert ausgerichtet, Huor/Rían und Húrin/Morwen direkt über ihren Kindern. Die Geschwisterreihe berücksichtigt sichtbare Partnerkarten statt der Breite von Galdors gesamter Nachkommenschaft.
+
 - 2026-12-31: Phase 8: 13 Personen, 16 Elternrelationen und die Ehe Haldir–Glóredhel ergänzt. [Doppelhochzeit 436](https://tolkiengateway.net/wiki/First_Age_436) mit Galdor–Hareth. Hador, Galdor, Haldir, Hundar und Barahir zeitlich abgeglichen. Für Gundor gilt [455](https://tolkiengateway.net/wiki/First_Age_455) wie für Hador, abweichend von der Angabe 456 im Fliesstext zu Gundor. Hador startet mit Hathol (`yOffset: 12`, `anchor.order: 65`) zwischen Haleth und den Truchsessen. Gesamt: 314 Personen, 396 Relationen.
 
 - 2026-12-30: Phase 7: Bregos Söhne [Baldor](https://tolkiengateway.net/wiki/Baldor) und [Eofor](https://tolkiengateway.net/wiki/Eofor) sowie Folcwines [Zwillinge](https://tolkiengateway.net/wiki/Folcred_and_Fastred) ergänzt. Reihenfolge Baldor – Aldor – Eofor ohne erfundene Geburtsjahre. Geburtsjahre Fréaláf bis Folcwine korrigiert, Hilds unbelegte Lebensdaten entfernt. Gesamt: 301 Personen, 379 Relationen. Layout-Testfall: Der eine `ancestor`-Schritt von Eofor zu Éomund setzt dessen Original weit oberhalb Théodwyns; Éomer und Éowyn bleiben auf Höhe ihrer Partner. Bei späterer variabler Vorfahrenlänge berücksichtigen.

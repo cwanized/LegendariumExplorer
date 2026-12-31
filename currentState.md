@@ -1,10 +1,10 @@
 # Current State
 
-**Last Updated: 30 December 2026 (Phase 5 review: branch labels and Elendil's sons; source/variant work remains design only)**
+**Last Updated: 31 December 2026 (Phase 8 review: Edain sibling spacing and generation alignment)**
 
 ## R3C Edain double wedding (31 December 2026)
 
-Galdor now has siblings and is no longer docked at Hareth. The two marriages Galdor–Hareth and Glóredhel–Haldir use reciprocal projections. Hathol starts the House of Hador at offset 12, aligning both sibling groups. The royal branch now follows Galdor, so Hador (65) follows Haleth (60) immediately before Húrin (70).
+Galdor now has siblings and is no longer docked at Hareth. The two marriages Galdor–Hareth and Glóredhel–Haldir use reciprocal projections. Hador starts with Hathol at offset 14 and Haleth at 12, aligning both sibling groups and placing Huor and Húrin on the same row as Rían and Morwen. The royal branch now follows Galdor, so Hador (65) follows Haleth (60) immediately before Húrin (70).
 
 ## R3C late start houses (30 December 2026)
 
@@ -16,7 +16,7 @@ Concurrent requests for the same dataset share only the in-flight load. Indexed 
 
 ## R3C sibling spacing (30 December 2026)
 
-For siblings with exactly one continuing branch and no spouses or co-parents in the row, R3C uses the measured tile width and normal gap between siblings. The complete descendant bounds remain reserved against other subtrees. Planning and placement use the same calculation. A second continuing branch or a partner restores the regular footprint-based spacing.
+For siblings with exactly one local family owner, R3C spaces the visible cards including partners and projections, rather than counting children placed under a partner elsewhere. The complete descendant bounds remain reserved against other subtrees. Planning and placement use the same calculation. Multiple local branches or a docked parent branch retain full footprint spacing.
 
 Elros's children use `metadata.order` independently of placement: Vardamir, Tindómiel, Manwendil, Atanalcar. The three gaps measure 44 px in Simple and 80 px at Illustrated width 320.
 

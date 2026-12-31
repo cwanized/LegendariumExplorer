@@ -80,7 +80,7 @@
       "aliases": ["Hador", "House of Hador"],
       "tier": "start",
       "layout": {
-        "yOffset": 12
+        "yOffset": 14
       },      
       "anchor": {
         "enabled": true,
@@ -93,7 +93,7 @@
       "aliases": ["House of Haleth"],
       "tier": "start",
       "layout": {
-        "yOffset": 10
+        "yOffset": 12
       },
       "anchor": {
         "enabled": true,

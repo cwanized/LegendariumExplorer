@@ -70,7 +70,7 @@ async function findCanonicalNode(page: import('@playwright/test').Page, name: st
   }, name)
 }
 
-test('shares descendant space only with unpaired siblings without children', () => {
+test('shares descendant space with a sibling and their partner but not a second local branch', () => {
   function gap(extra: 'none' | 'child' | 'partner') {
     const edges = [['root', 'a'], ['root', 'b'], ['a', 'c'], ['a', 'd'], ['a', 'e']]
     if (extra === 'child') edges.push(['b', 'f'])
@@ -91,7 +91,7 @@ test('shares descendant space only with unpaired siblings without children', () 
   }
   expect(gap('none')).toBeCloseTo(44)
   expect(gap('child')).toBeGreaterThan(44)
-  expect(gap('partner')).toBeGreaterThan(44)
+  expect(gap('partner')).toBeCloseTo(44)
 })
 
 test('places an ancestor gap as one parent step without changing the relation type', () => {
@@ -390,6 +390,18 @@ test.describe('Mode R3C smoke', () => {
     expect(projections).toEqual(expect.arrayContaining(couples))
     const originals = await Promise.all(couples.map((name) => findCanonicalNode(page, name)))
     expect(new Set(originals.map((node) => node!.y)).size).toBe(1)
+    const [galdor, , gloredhel] = originals
+    const gundor = await findCanonicalNode(page, 'Gundor')
+    expect(galdor!.x - gloredhel!.x).toBeCloseTo(620)
+    expect(gundor!.x - galdor!.x).toBeCloseTo(220)
+  })
+
+  test('aligns the Edain parents one row above their children', async ({ page }) => {
+    for (const [father, mother, ...children] of [['Huor', 'Rían', 'Tuor'], ['Hurin', 'Morwen', 'Turin', 'Nienor']]) {
+      const [a, b, ...descendants] = await Promise.all([father, mother, ...children].map((name) => findCanonicalNode(page, name)))
+      expect(a!.y).toBe(b!.y)
+      for (const child of descendants) expect(child!.y - a!.y).toBe(192)
+    }
   })
 
   test('packs late houses beside Gondor and aligns the Rohan marriages', async ({ page }) => {
