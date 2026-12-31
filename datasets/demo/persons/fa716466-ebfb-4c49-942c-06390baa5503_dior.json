@@ -11,13 +11,14 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Dior"
+      "url": "https://tolkiengateway.net/wiki/Dior"
     }
   ],
   "metadata": {
-    "description": null
+    "description": "Dior Eluchíl, grandson and heir of Thingol, ruled Doriath from F.A. 503 to 506."
   },
   "houses": [
+    "Doriath",
     "House of Bëor",
     "Teleri"
   ]

@@ -125,6 +125,16 @@
       }
     },
     {
+      "id": "doriath",
+      "displayName": "Doriath",
+      "aliases": ["Doriath"],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 115
+      }
+    },
+    {
       "id": "imladris",
       "displayName": "Imladris",
       "aliases": [

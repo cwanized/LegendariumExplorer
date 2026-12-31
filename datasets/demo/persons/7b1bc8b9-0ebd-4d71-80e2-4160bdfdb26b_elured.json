@@ -1,0 +1,16 @@
+{
+  "id": "7b1bc8b9-0ebd-4d71-80e2-4160bdfdb26b",
+  "name": "Eluréd",
+  "gender": "male",
+  "species": "Half-elf",
+  "birth": { "era": "First Age", "year": 500 },
+  "death": null,
+  "houses": ["Doriath", "House of Bëor", "Teleri"],
+  "sourceLinks": [
+    { "label": "Tolkien Gateway", "url": "https://tolkiengateway.net/wiki/Elur%C3%A9d_and_Elur%C3%ADn" }
+  ],
+  "metadata": {
+    "description": "Twin brother of Elurín and elder brother of Elwing. The twins disappeared during the Second Kinslaying and their fate is unknown.",
+    "canonicity": "canonical"
+  }
+}
