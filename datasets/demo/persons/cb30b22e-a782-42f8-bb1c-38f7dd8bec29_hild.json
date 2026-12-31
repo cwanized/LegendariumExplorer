@@ -5,12 +5,9 @@
   "species": "Man",
   "birth": {
     "era": "Third Age",
-    "year": 2720
+    "year": null
   },
-  "death": {
-    "era": "Third Age",
-    "year": 2800
-  },
+  "death": null,
   "houses": [
     "House of Eorl"
   ],

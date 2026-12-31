@@ -15,17 +15,17 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 297 | 992 |
-| Relationen | 374 (326 Eltern, 4 Vorfahren, 42 Ehen, 2 Geschwister) | nur `parents` |
-| Eindeutig matchbar | 229 | |
-| Eltern identisch | 205 | |
+| Personen | 301 | 992 |
+| Relationen | 379 (330 Eltern, 5 Vorfahren, 42 Ehen, 2 Geschwister) | nur `parents` |
+| Eindeutig matchbar | 232 | |
+| Eltern identisch | 208 | |
 | Eltern abweichend | 24 | |
 | Lokal ohne Match | 18 | |
-| Online ohne lokal | 629 verschiedene normalisierte Namen | 78 direkt verwandte Personen |
+| Online ohne lokal | 625 verschiedene normalisierte Namen | 74 direkt verwandte Personen |
 
 ## Korrekt
 
-205 von 229 eindeutig gematchten Personen haben identische Eltern. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt.
+208 von 232 eindeutig gematchten Personen haben identische Eltern. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) ist wegen des gleichnamigen Hobbits online nicht eindeutig über den normalisierten Namen matchbar.
 
 ## Todo-Liste
 
@@ -77,7 +77,7 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 - [x] D3 Ehen für C1–C8 erfasst. Zusätzlich die erzwungene Ehe von [Tar-Míriel](https://tolkiengateway.net/wiki/Tar-M%C3%ADriel) mit Ar-Pharazôn dokumentiert.
 - [ ] D4 Lokale Ehen ohne Online-Beleg prüfen: Elwë+Melian (nur Namensvariante?), Gildis+Hador, Beren Erchamion+Lúthien, Enel+Enelyë, Imin+Iminyë, Ilwen+Ingwë, Tata+Tatië (Letztere vier siehe B10).
 
-### E. Fehlende Personen (78 direkt verwandte, Auswahl)
+### E. Fehlende Personen (74 direkt verwandte, Auswahl)
 
 - [x] E1 Elros-Linie / Númenor: Manwendil, Atanalcar, Tindómiel, Isilmë, Mairen, Gimilzagar, Inzilbêth, Tar-Míriel, Almiel, Ailinel, Hallacar, Herucalmo, Almarian, Erendis.
 - [ ] E1 Folgeprüfung: Vëantur (Almarian), Beregar und Núneth (Erendis), Hallatan (Hallacar), Lindórië und der unbenannte Urenkel Gimilzagars ([Inzilbêth](https://tolkiengateway.net/wiki/Inzilb%C3%AAth)). Gimilzagar → Inzilbêth ist als `ancestor` erfasst, nicht als Vater. Für Herucalmo keinen Online-Platzhalter „?“ übernehmen.
@@ -87,7 +87,7 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 - [ ] E2 [R3C-Testfall Arvedui, Fíriel und Aranarth](../../currentState.md#deferred-test-case-arvedui-fíriel-and-aranarth) – zurückgestellt. Fíriels Original steht fünf Reihen unter Arvedui, Aranarth sechs. Keine fehlenden Generationen. Wie bei Ar-Gimilzôr und Inzilbêth eine direkte Verbindung der Originale statt beider Projektionen prüfen. Zusätzlich die Fortsetzung direkt unter Arvedui gegen die Platzierung unter beiden Eltern abwägen. Keine Datenkorrektur nötig.
 - [x] E2b Dol Amroth: [Adrahil](https://tolkiengateway.net/wiki/Adrahil) → Ivriniel, Finduilas und [Imrahil](https://tolkiengateway.net/wiki/Imrahil) → Elphir, Erchirion, Amrothos und [Lothíriel](https://tolkiengateway.net/wiki/Loth%C3%ADriel). Finduilas bleibt mit Denethor II verbunden. Lothíriel und Éomer heirateten 3021 D. Z.; [Elfwine](https://tolkiengateway.net/wiki/Elfwine) wurde im frühen Vierten Zeitalter geboren, genaues Jahr unbekannt.
 - [x] E2b Core-Entscheidung: [Imrazôr](https://tolkiengateway.net/wiki/Imraz%C3%B4r) und [Mithrellas](https://tolkiengateway.net/wiki/Mithrellas) mit ihren Kindern [Galador](https://tolkiengateway.net/wiki/Galador) und [Gilmith](https://tolkiengateway.net/wiki/Gilmith) als `canonical` erfasst. Legolas erkennt Imrahils elbische Abstammung in *Die Rückkehr des Königs*. Die konkrete Familie ist in *Nachrichten aus Mittelerde* als Überlieferung des Hauses beschrieben. Galador → Adrahil ist eine `ancestor`-Verbindung, keine direkte Vaterschaft.
-- [ ] E3 Rohan: Baldor, Eofor, Fastred, Folcred.
+- [x] E3 Rohan: Baldor, Eofor, Fastred (son of Folcwine), Folcred. Eofor → Éomund als `ancestor`, nicht als Vater. Die unbenannte Schwester der Zwillinge ist nicht Teil dieses Namensabgleichs.
 - [x] E3/E6 Ecthelion II → [Denethor II](https://tolkiengateway.net/wiki/Denethor). Mit Finduilas von Dol Amroth Vater von Boromir und [Faramir](https://tolkiengateway.net/wiki/Faramir). Faramir und [Éowyn](https://tolkiengateway.net/wiki/%C3%89owyn), Tochter von Éomund und Théodwyn, sind Eltern von Elboron.
 - [ ] E4 Erstes Zeitalter / Eldar: Orodreth, Eluréd, Elurín, Lalaith, Galathilion, Ingil.
 - [ ] E5 Haus Bëor / Hador / Haleth: Baranor, Belegor, Hirwen, Gilwen, Bregil, Hathol, Glóredhel, Gundor, Handir, Hunleth, Hundad, Beleth, Meleth.
@@ -110,7 +110,7 @@ Reihenfolge nach Risiko und Abhängigkeit; je Batch eigenes Review (Schema-Valid
 | 5 | Númenor-Königslinie (Elros-Linie) | C7, C8, E1 | mittel |
 | 6 | Gondor/Arnor (Elendil-Linie) | E2, E6 | mittel |
 | 6b | Dol Amroth: Gründungsfamilie bis Imrahils Kinder, Verbindungen zu den Truchsessen und Rohan | E2b | mittel |
-| 7 | Rohan-Linie | E3 | niedrig |
+| 7 | Rohan-Linie (umgesetzt) | E3 | niedrig |
 | 8 | Haus Bëor/Hador/Haleth | E5 | mittel (Namensduplikate) |
 | 9 | Elfen-Urahnen/Canon-Entscheidung und Rassen-Labels | B10, B11, D4, E8 | `[?]` |
 | 10 | Scope-Entscheidung für Restmenge | E7 | `[?]` |
@@ -126,6 +126,8 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 - Analyse (Vergleich mit Online-Referenz) neu laufen lassen; Kennzahlen oben aktualisieren.
 
 ## Changelog
+
+- 2026-12-30: Phase 7: Bregos Söhne [Baldor](https://tolkiengateway.net/wiki/Baldor) und [Eofor](https://tolkiengateway.net/wiki/Eofor) sowie Folcwines [Zwillinge](https://tolkiengateway.net/wiki/Folcred_and_Fastred) ergänzt. Reihenfolge Baldor – Aldor – Eofor ohne erfundene Geburtsjahre. Geburtsjahre Fréaláf bis Folcwine korrigiert, Hilds unbelegte Lebensdaten entfernt. Gesamt: 301 Personen, 379 Relationen. Layout-Testfall: Der eine `ancestor`-Schritt von Eofor zu Éomund setzt dessen Original weit oberhalb Théodwyns; Éomer und Éowyn bleiben auf Höhe ihrer Partner. Bei späterer variabler Vorfahrenlänge berücksichtigen.
 
 - 2026-12-30: Phase 6b Review: Gründungsfamilie von Dol Amroth ergänzt. `yOffset` von 83 auf 81 reduziert, damit Adrahil und Ecthelion II auf derselben Höhe bleiben. Gesamt: 297 Personen, 374 Relationen.
 - 2026-12-30: Layout Phase 6b: Tar-Elendils Kinder bewusst nach Anzeige statt Geburt sortiert (`metadata.order`: Tar-Meneldur, Isilmë, Silmariën). Andúnië liegt rechts der númenórischen Königslinie. Elrond und Elros unverändert. House of Húrin jetzt rechts von Gondor (`anchor.order: 70`), danach Dol Amroth (80) und Eorl (110). Ersetzt die frühere Vorgabe „Truchsessen links“; vertikale Versätze unverändert.

@@ -1,0 +1,7 @@
+{
+  "id": "c4ce34a0-9875-4509-b955-86b4e6cad4f8",
+  "type": "biological_parent",
+  "from": "4fb75996-fb5d-41e1-9028-7b61405b0623",
+  "to": "4aa87b75-a026-4bf7-8152-1f5de44dbfe5",
+  "attributes": { "source": "https://tolkiengateway.net/wiki/Eofor", "date": { "era": "Third Age", "year": null } }
+}
