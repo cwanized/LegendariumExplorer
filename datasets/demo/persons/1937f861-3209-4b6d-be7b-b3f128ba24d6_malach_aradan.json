@@ -1,0 +1,27 @@
+{
+  "id": "1937f861-3209-4b6d-be7b-b3f128ba24d6",
+  "name": "Malach Aradan",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 307
+  },
+  "death": {
+    "era": "First Age",
+    "year": 398
+  },
+  "houses": [
+    "House of Hador"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Malach_Aradan"
+    }
+  ],
+  "metadata": {
+    "description": "Son and successor of Marach and father of Adanel and Magor.",
+    "canonicity": "canonical"
+  }
+}

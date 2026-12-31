@@ -1,0 +1,24 @@
+{
+  "id": "5590fbb3-ac60-4774-82ea-4a00b719094f",
+  "name": "Adanel",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 339
+  },
+  "death": null,
+  "houses": [
+    "House of Hador"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Adanel"
+    }
+  ],
+  "metadata": {
+    "description": "Elder sister of Magor and wife of Belemir of the House of Bëor. Their son was Beren.",
+    "canonicity": "canonical"
+  }
+}

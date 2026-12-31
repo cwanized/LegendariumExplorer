@@ -1,0 +1,13 @@
+{
+  "id": "346e574e-8ddb-40c5-9ed6-c88796ed80d5",
+  "type": "biological_parent",
+  "from": "b50eb7b3-5fba-45fc-8854-d08c3ce94b11",
+  "to": "7defb3d3-f124-4e24-9da8-8b7158003bba",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Imlach",
+    "date": {
+      "era": "First Age",
+      "year": 310
+    }
+  }
+}

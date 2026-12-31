@@ -1,0 +1,13 @@
+{
+  "id": "de82fb1e-8819-42f0-a09c-a00236b6f152",
+  "type": "biological_parent",
+  "from": "5590fbb3-ac60-4774-82ea-4a00b719094f",
+  "to": "550e8400-e29b-41d4-a716-446655440034",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Adanel",
+    "date": {
+      "era": "First Age",
+      "year": 374
+    }
+  }
+}
