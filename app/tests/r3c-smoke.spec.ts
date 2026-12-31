@@ -404,6 +404,19 @@ test.describe('Mode R3C smoke', () => {
     }
   })
 
+  test('packs Hador between Haleth and Bëor without displacing the later Stewards', async ({ page }) => {
+    const [haleth, hador, beor, haldir, gloredhel, hurin, morwen, king, steward] = await Promise.all(
+      ['Haldad', 'Hathol', 'Beor', 'Haldir', 'Glóredhel', 'Hurin', 'Morwen', 'Ondoher', 'Pelendur']
+        .map((name) => findCanonicalNode(page, name)),
+    )
+    expect(haleth!.x).toBeLessThan(hador!.x)
+    expect(hador!.x).toBeLessThan(beor!.x)
+    expect(gloredhel!.x - haldir!.x).toBeLessThan(haldir!.width * 18)
+    expect(morwen!.x - hurin!.x).toBeGreaterThan(hurin!.width * 3)
+    expect(morwen!.x - hurin!.x).toBeLessThan(hurin!.width * 5)
+    expect(steward!.x - king!.x).toBeLessThan(king!.width * 5)
+  })
+
   test('packs late houses beside Gondor and aligns the Rohan marriages', async ({ page }) => {
     await gotoR3C(page)
     const [king, steward, faramir, eowyn, eomer, lothiriel] = await Promise.all(

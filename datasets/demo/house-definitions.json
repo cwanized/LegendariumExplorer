@@ -67,11 +67,12 @@
       "aliases": ["House of Beor", "House of Bëor"],
       "tier": "start",
       "layout": {
+        "xOffset": 5,
         "yOffset": 10
       },
       "anchor": {
         "enabled": true,
-        "order": 40
+        "order":68
       }
     },
     {

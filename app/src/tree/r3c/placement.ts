@@ -456,23 +456,45 @@ export function buildModeR3CLayout(
   }
 
   let rootCursor = OUTER_PADDING
-  const getPlacedMaxRight = (fromRow = -Infinity): number => {
-    const top = rowTops.get(fromRow) ?? fromRow * ROW_HEIGHT
-    let right = OUTER_PADDING
-    const reserve = (box: Pick<PositionedNode, 'x' | 'y' | 'width' | 'height'>) => {
-      if (box.y + box.height >= top) right = Math.max(right, box.x + box.width)
+  const placedBoxes = () => [
+    ...positionedNodes.values(), ...[...visibleParentSlotsByFamily.values()].flat(),
+    ...marriageOnlySlotsByContext.values(), ...mirroredOwnerSlotsByFamily.values(),
+  ]
+  const getPlacedMaxRight = () => Math.max(OUTER_PADDING, ...placedBoxes().map((box) => box.x + box.width))
+
+  const rowsByTop = new Map([...rowTops].map(([row, top]) => [top, row]))
+  const rowOf = (y: number) => rowsByTop.get(y) ?? Math.round(y / ROW_HEIGHT)
+  let startHouseLeft = OUTER_PADDING
+  // Pack the complete root as one unit. Reserve connector corridors as well as card rows.
+  function packRoot(rootId: UUID, previousBoxes: Set<PositionedNode | R3CVisibleParentSlot>, firstFamily: number) {
+    const boxes = placedBoxes()
+    const incoming = boxes.filter((box) => !previousBoxes.has(box))
+    const boundary = new Map<number, number>()
+    const reserve = (row: number, right: number) => boundary.set(row, Math.max(boundary.get(row) ?? OUTER_PADDING, right))
+    for (const box of previousBoxes) reserve(rowOf(box.y), box.x + box.width)
+    let shift = -Infinity
+    const fit = (row: number, left: number) => {
+      shift = Math.max(shift, Math.max(startHouseLeft, (boundary.get(row) ?? OUTER_PADDING) + ROOT_GAP) - left)
     }
-    positionedNodes.forEach(reserve)
-    visibleParentSlotsByFamily.forEach((slots) => slots.forEach(reserve))
-    marriageOnlySlotsByContext.forEach(reserve)
-    mirroredOwnerSlotsByFamily.forEach(reserve)
-    // A long descent may cross the start row even when both parents are above it.
-    for (const family of familyPlacements) {
-      if (family.parentRow < fromRow && family.childIds.some((id) => (rowByPersonId.get(id) ?? 1) >= fromRow)) {
-        right = Math.max(right, family.axisX)
+    for (const [index, family] of familyPlacements.entries()) {
+      for (const id of family.childIds) {
+        const child = positionedNodes.get(id)!
+        const center = child.x + child.width / 2
+        for (let row = family.parentRow; row <= rowOf(child.y); row++) {
+          if (index < firstFamily) reserve(row, Math.max(family.axisX, center))
+          else fit(row, Math.min(family.axisX, center))
+        }
       }
     }
-    return right
+    for (const box of incoming) fit(rowOf(box.y), box.x)
+    const founder = positionedNodes.get(rootId)!
+    fit(rowOf(founder.y) - 1, founder.x)
+    // Extra clearance in tile widths, never reducing the collision-free minimum.
+    const extra = houseLookup.getPrimaryStartHouse(rootId)?.layout?.xOffset ?? 0
+    if (!Number.isFinite(extra) || extra < 0) throw new Error(`Invalid house xOffset for root ${rootId}`)
+    shift += extra * TILE_WIDTH
+    for (const box of incoming) box.x += shift
+    for (const family of familyPlacements.slice(firstFamily)) family.axisX += shift
   }
   const globalFirstGenerationY = Math.min(...orderedPersonIds.map((personId) => rowTops.get(rowByPersonId.get(personId) ?? 1) ?? ROW_HEIGHT))
   const isolatedByHouseId = new Map<string, UUID[]>()
@@ -526,23 +548,23 @@ export function buildModeR3CLayout(
   }
 
   const placedHouseStacks = new Set<string>()
-  let previousFounderAxis = -Infinity
   for (const group of rootGroups) {
     for (const rootId of sortPersonIdsForR3(group.rootIds, validation.personById)) {
       const footprint = resolveFootprint(rootId)
       const axisOffset = getFounderAxisOffset(rootId)
       const radius = getSymmetricFootprintRadius(rootId, footprint)
       const row = rowByPersonId.get(rootId) ?? 1
-      let axis = rootCursor + radius
       if (row > 1 && houseLookup.getPrimaryStartHouse(rootId)?.anchor.enabled) {
-        // Keep the preceding row clear for the house header and preserve founder order.
-        const boundary = getPlacedMaxRight(row - 1)
-        const start = Math.max(previousFounderAxis, boundary) + ROOT_GAP
-        axis = Math.min(axis, start + footprint.left + axisOffset)
+        const previousBoxes = new Set(placedBoxes())
+        const firstFamily = familyPlacements.length
+        placePerson(rootId, 0)
+        packRoot(rootId, previousBoxes, firstFamily)
+      } else {
+        placePerson(rootId, rootCursor + radius - axisOffset)
+        // Do not move offset dynasties beneath the earlier, unshifted founder houses.
+        startHouseLeft = getPlacedMaxRight() + ROOT_GAP
       }
-      placePerson(rootId, axis - axisOffset)
-      previousFounderAxis = axis
-      rootCursor = Math.max(axis + radius + ROOT_GAP, getPlacedMaxRight() + ROOT_GAP)
+      rootCursor = Math.max(positionedNodes.get(rootId)!.x + TILE_WIDTH / 2 + axisOffset + radius + ROOT_GAP, getPlacedMaxRight() + ROOT_GAP)
     }
     if (group.houseId) {
       placeUnconnectedStack(isolatedByHouseId.get(group.houseId) ?? [])

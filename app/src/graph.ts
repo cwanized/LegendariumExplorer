@@ -22,6 +22,7 @@ export type HouseDefinition = {
   aliases?: string[]
   tier: HouseTier
   layout?: {
+    xOffset?: number
     yOffset?: number
   }
   anchor: {

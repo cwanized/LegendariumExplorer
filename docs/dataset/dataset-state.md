@@ -128,6 +128,8 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 
 ## Changelog
 
+- 2026-12-31: Edain von links nach rechts: Haleth (60), Hador (65), Bëor (67). Vertikale Startpunkte unverändert. Platzbedarf der versetzten Häuser pro Generation statt über die gesamte Breite des Nachbarbaums berechnet.
+
 - 2026-12-31: Phase 8 Review: Hador `yOffset: 14`, Haleth `yOffset: 12`. Doppelhochzeit unverändert ausgerichtet, Huor/Rían und Húrin/Morwen direkt über ihren Kindern. Die Geschwisterreihe berücksichtigt sichtbare Partnerkarten statt der Breite von Galdors gesamter Nachkommenschaft.
 
 - 2026-12-31: Phase 8: 13 Personen, 16 Elternrelationen und die Ehe Haldir–Glóredhel ergänzt. [Doppelhochzeit 436](https://tolkiengateway.net/wiki/First_Age_436) mit Galdor–Hareth. Hador, Galdor, Haldir, Hundar und Barahir zeitlich abgeglichen. Für Gundor gilt [455](https://tolkiengateway.net/wiki/First_Age_455) wie für Hador, abweichend von der Angabe 456 im Fliesstext zu Gundor. Hador startet mit Hathol (`yOffset: 12`, `anchor.order: 65`) zwischen Haleth und den Truchsessen. Gesamt: 314 Personen, 396 Relationen.
