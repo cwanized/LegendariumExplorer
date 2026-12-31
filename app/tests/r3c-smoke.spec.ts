@@ -426,6 +426,20 @@ test.describe('Mode R3C smoke', () => {
     expect(steward!.x - king!.x).toBeLessThan(king!.width * 5)
   })
 
+  test('aligns the two Éothéod branches without closing the gap before Frumgar', async ({ page }) => {
+    const [vidugavia, vidumavi, valacar, marhari, forthwini, frumgar, fram, leod, eorl] = await Promise.all(
+      ['Vidugavia', 'Vidumavi', 'Valacar', 'Marhari', 'Forthwini', 'Frumgar', 'Fram', 'Léod', 'Eorl the Young']
+        .map((name) => findCanonicalNode(page, name)),
+    )
+    const step = vidumavi!.y - vidugavia!.y
+    expect(vidumavi!.y).toBe(valacar!.y)
+    expect(marhari!.y - vidugavia!.y).toBeGreaterThan(step)
+    expect(Math.abs(forthwini!.x - frumgar!.x)).toBeLessThan(frumgar!.width / 4)
+    expect(frumgar!.y - forthwini!.y).toBe(2 * step)
+    expect(leod!.y - fram!.y).toBeGreaterThan(step)
+    expect(eorl!.y - leod!.y).toBe(step)
+  })
+
   test('packs late houses beside Gondor and aligns the Rohan marriages', async ({ page }) => {
     await gotoR3C(page)
     const [king, steward, faramir, eowyn, eomer, lothiriel] = await Promise.all(

@@ -75,11 +75,12 @@ export type Relation = {
     date?: TimeValue
     layout?: {
       continuationOwner?: 'from' | 'to'
+      rowSpan?: number
     }
   }
 }
 
-// An ancestry gap occupies one layout step without asserting direct parentage.
+// An ancestry gap participates in placement without asserting direct parentage.
 export function isLayoutParent(relation: Relation): boolean {
   return relation.type === 'biological_parent' || relation.type === 'ancestor'
 }

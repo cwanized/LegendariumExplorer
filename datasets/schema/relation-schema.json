@@ -61,6 +61,16 @@
       "type": "object",
       "description": "Optional additional attributes for the relationship",
       "properties": {
+        "layout": {
+          "type": "object",
+          "properties": {
+            "rowSpan": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Minimum visual row distance for an ancestor link, not a generation count."
+            }
+          }
+        },
         "notes": {
           "type": "string",
           "description": "Additional notes about this relationship"

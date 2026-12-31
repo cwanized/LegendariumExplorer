@@ -15,17 +15,17 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 352 | 992 |
-| Relationen | 446 (378 Eltern, 15 Vorfahren, 50 Ehen, 3 Geschwister) | nur `parents` |
-| Eindeutig matchbar | 276 | |
-| Eltern identisch | 255 | |
-| Eltern abweichend | 21 | |
+| Personen | 357 | 992 |
+| Relationen | 451 (382 Eltern, 16 Vorfahren, 50 Ehen, 3 Geschwister) | nur `parents` |
+| Eindeutig matchbar | 281 | |
+| Eltern identisch | 258 | |
+| Eltern abweichend | 23 | |
 | Lokal ohne Match | 21 | |
-| Online ohne lokal | 578 verschiedene normalisierte Namen | 22 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
+| Online ohne lokal | 573 verschiedene normalisierte Namen | 22 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
 
 ## Korrekt
 
-255 von 276 eindeutig gematchten Personen haben identische Eltern. Bei Marhari ist die Abweichung beabsichtigt: Vidugavia ist ein entfernter Vorfahr, kein belegter Vater. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
+258 von 281 eindeutig gematchten Personen haben identische Eltern. Bei Marhari ist die Abweichung beabsichtigt: Vidugavia ist ein entfernter Vorfahr, kein belegter Vater. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
 
 ## Todo-Liste
 
@@ -97,6 +97,7 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
   - **Spätere Genealogie (1965):** Angrod und Eldalótë → Orodreth; Orodreth → Gil-galad. Diese Variante getrennt von Core abbilden, ohne Personen zu duplizieren.
   - **Offener Widerspruch:** [Angrods Beschreibung](../../datasets/demo/persons/d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f02_angrod.json) nennt ihn bereits als Vater Orodreths. Bei der Prüfung Beschreibung und Elternrelationen je Quelle abgleichen. Bis dahin keine Datenänderung. Der gleichnamige Truchsess von Gondor ist nicht betroffen.
 - [ ] E4 [Ingil](https://tolkiengateway.net/wiki/Ingil) ist Inwës Sohn in *The Book of Lost Tales*. Weder als weiteren Sohn Ingwës anlegen noch ungeprüft mit Ingwion gleichsetzen.
+- [ ] **Prüffall für das [Canonicity-Feature](../diagramms/canoncity.md): Forthwini → Frumgar (Éothéod).** [Frumgar](https://tolkiengateway.net/wiki/Frumgar) war möglicherweise Forthwinis Enkel. Die Abstammung selbst ist ungesichert, nicht nur die Zahl der Zwischengenerationen. Bis dahin keine Relation anlegen. Sobald das Feature verfügbar ist, prüfen, ob sich die Hypothese als `ancestor` mit `canonicity: uncertain` darstellen lässt, ohne sie bei Verwandtschaftsberechnungen als gesichert zu behandeln.
 - [x] E5 Haus Bëor / Hador / Haleth: Baranor (son of Baran), Belegor, Hirwen, Gilwen, Bregil, Hathol, Glóredhel, Gundor, Handir, Hunleth, Hundad, Beleth, Meleth.
 - [x] E5 Folgeprüfung: [Magor](https://tolkiengateway.net/wiki/Magor) → Hathol, [Enthor](https://tolkiengateway.net/wiki/Enthor) und Hiril → Meleth. Bregil und [Arachon](https://tolkiengateway.net/wiki/Arachon) → Brandir (409) und [Beldis](https://tolkiengateway.net/wiki/Beldis); Beldis und Handir → [Brandir](https://tolkiengateway.net/wiki/Brandir) (465–499). Enthors mögliche Hador-Abstammung ist nicht gesichert.
 - [x] E6 Eigenständiges Haus Húrin von Pelendur bis Ecthelion II, keine künstliche Elternverbindung zum Königshaus. [Rían](https://tolkiengateway.net/wiki/R%C3%ADan_(daughter_of_Steward_Barahir)) und [Morwen](https://tolkiengateway.net/wiki/Morwen_(daughter_of_Belecthor)) nach *The Heirs of Elendil*. Morwen → Egalmoth als `ancestor` (Grossmutter, Elternteil unbekannt).
@@ -157,6 +158,8 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 - Analyse (Vergleich mit Online-Referenz) neu laufen lassen; Kennzahlen oben aktualisieren.
 
 ## Changelog
+
+- 2026-12-31: Rhovanion/Éothéod(Eorlingas)/Rohan-Line: Marhari → [Marhwini](https://tolkiengateway.net/wiki/Marhwini) → Forthwini sowie Frumgar → Fram, Fram → [Léod](https://tolkiengateway.net/wiki/L%C3%A9od) (`ancestor`) und Léod → Eorl. [Frumgars](https://tolkiengateway.net/wiki/Frumgar) mögliche Abstammung von Forthwini bleibt ohne Relation. Die beiden Abschnitte sind optisch ausgerichtet. Vidugavia → Marhari und Fram → Léod überspannen neun bzw. sechs Layoutreihen, keine behaupteten Generationenzahlen.
 
 - 2026-12-31: Phase 10d: Vidugavia → Marhari als `ancestor`. Rhovanion hat nun einen eigenen Startanker (`order: 69`, `yOffset: 47`), da Vidugavias Zweig nicht mehr nur Vidumavi umfasst. Vidumavi und Valacar bleiben auf gleicher Höhe. Marhari steht wegen der komprimierten Vorfahrenrelation in Vidumavis Reihe, nicht als ihr Bruder.
 

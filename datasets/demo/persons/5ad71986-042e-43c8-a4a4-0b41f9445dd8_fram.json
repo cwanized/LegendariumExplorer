@@ -1,0 +1,24 @@
+{
+  "id": "5ad71986-042e-43c8-a4a4-0b41f9445dd8",
+  "name": "Fram",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Éothéod"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Fram"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Frumgar and slayer of the dragon Scatha.",
+    "canonicity": "canonical"
+  }
+}

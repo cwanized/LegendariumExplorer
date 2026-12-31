@@ -115,9 +115,19 @@
       "id": "house-of-eorl",
       "displayName": "House of Eorl",
       "aliases": ["House of Eorl", "Rohan"],
+      "tier": "later",
+      "anchor": {
+        "enabled": false,
+        "order": 112
+      }
+    },
+    {
+      "id": "eotheod",
+      "displayName": "Éothéod",
+      "aliases": ["Éothéod"],
       "tier": "start",
       "layout": {
-        "yOffset": 68
+        "yOffset": 60
       },
       "anchor": {
         "enabled": true,
@@ -223,15 +233,16 @@
     },
     {
       "id": "rhovanion",
-      "displayName": "Rhovanion",
+      "displayName": "Rhovanion/Éothéod(Eorlingas)/Rohan-Line",
       "aliases": ["Rhovanion"],
       "tier": "start",
       "layout": {
+        "xOffset": 11,
         "yOffset": 47
       },
       "anchor": {
         "enabled": true,
-        "order": 69
+        "order": 111
       }
     },
     {

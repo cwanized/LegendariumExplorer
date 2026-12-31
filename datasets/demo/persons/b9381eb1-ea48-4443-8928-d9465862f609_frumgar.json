@@ -1,0 +1,24 @@
+{
+  "id": "b9381eb1-ea48-4443-8928-d9465862f609",
+  "name": "Frumgar",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Éothéod"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Frumgar"
+    }
+  ],
+  "metadata": {
+    "description": "Chieftain who led the Éothéod north in T.A. 1977. His relationship to Forthwini is uncertain.",
+    "canonicity": "canonical"
+  }
+}
