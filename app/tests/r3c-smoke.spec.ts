@@ -167,7 +167,7 @@ test.describe('Mode R3C smoke', () => {
     const eru = await findCanonicalNode(page, 'Eru Ilúvatar')
     const manwe = await findCanonicalNode(page, 'Manwë')
     await page.locator('g[data-person-id]').filter({ has: page.getByText('Eru Ilúvatar', { exact: true }) }).dispatchEvent('click')
-    await expect(page.locator('path[data-eternal-role="created"]')).toHaveCount(33)
+    await expect(page.locator('path[data-eternal-role="created"]')).toHaveCount(36)
     await expect(page.locator('path[data-eternal-role="gave_life"]')).toHaveCount(7)
     const curves = await page.locator('path[data-eternal-role]').evaluateAll((links) => links.map((element) => {
       const path = element as SVGPathElement
@@ -204,10 +204,13 @@ test.describe('Mode R3C smoke', () => {
     }
   })
 
-  test('connects Eru to each Elf-father at the centre of his shared house heading', async ({ page }) => {
+  test('connects Eru to each Elf-father and Edain representative at the centre of the house heading', async ({ page }) => {
     const graph = page.locator('svg.workspace-graph')
     const eru = await findCanonicalNode(page, 'Eru Ilúvatar')
-    for (const [name, label] of [['Imin', 'Minyar and Vanyar line'], ['Tata', 'Tatyar and Noldor line'], ['Enel', 'Nelyar and Teleri line']]) {
+    for (const [name, label] of [
+      ['Imin', 'Minyar and Vanyar line'], ['Tata', 'Tatyar and Noldor line'], ['Enel', 'Nelyar and Teleri line'],
+      ['Beor', 'House of Beor'], ['Marach', 'House of Hador'], ['Haldad', 'House of Haleth'],
+    ]) {
       const id = await graph.locator('g[data-person-id]').filter({ has: page.getByText(name, { exact: true }) }).getAttribute('data-person-id')
       const line = graph.locator(`path[data-eternal-role="created"][data-eternal-to="${id}"]`)
       await expect(line).toHaveCount(1)

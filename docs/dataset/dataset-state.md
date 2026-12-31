@@ -16,7 +16,7 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 | | Lokal | Online |
 |---|---|---|
 | Personen | 433 | 992 |
-| Relationen | 559 (412 Eltern, 22 Vorfahren, 57 Ehen, 3 Geschwister, 47 Schöpfungsverbindungen, 17 Dienstverhältnisse, 1 Lehrbeziehung) | nur `parents` |
+| Relationen | 562 (412 Eltern, 22 Vorfahren, 57 Ehen, 3 Geschwister, 50 Schöpfungsverbindungen, 17 Dienstverhältnisse, 1 Lehrbeziehung) | nur `parents` |
 | Eindeutig matchbar | 332 | |
 | Eltern identisch | 307 | |
 | Eltern abweichend | 25 | |
@@ -158,6 +158,8 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 - Analyse (Vergleich mit Online-Referenz) neu laufen lassen; Kennzahlen oben aktualisieren.
 
 ## Changelog
+
+- 2026-12-31: Drei `eternal_connection` mit Rolle `created` von Eru zu den Häusern der [Edain](https://tolkiengateway.net/wiki/Edain). Bëor, Marach und Haldad stehen stellvertretend für Bëor, Hador und Haleth. Die Bögen zeigen die Erschaffung der [Menschen](https://tolkiengateway.net/wiki/Men), keine individuelle Erschaffung oder Elternschaft.
 
 - 2026-12-31: **11c – [Elbenväter](https://tolkiengateway.net/wiki/Elf-fathers)**. Drei `eternal_connection` mit Rolle `created` von Eru zu Imin, Tata und Enel. Die Linien enden an den gemeinsamen Hausüberschriften, die Relationen gelten jeweils dem Elbenvater und zählen nicht als Elternschaft. Die Namen stammen aus der *Cuivienyarna* in *The War of the Jewels*, ausserhalb der drei Core-Werke.
 
