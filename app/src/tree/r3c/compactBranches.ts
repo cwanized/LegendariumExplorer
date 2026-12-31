@@ -5,6 +5,7 @@ export type CompactBranch = {
   hostId: UUID
   partnerId: UUID
   origin: R3FamilyGroup
+  grandparentId?: UUID
 }
 
 // Decide on the complete validated graph, never on the filtered set of visible cards.
@@ -39,14 +40,26 @@ export function planCompactBranches(validation: ValidationResult, families: R3Fa
       if (marriage.attributes?.layout?.continuationOwner && family.ownerId !== hostId) continue
       if ((overlays.get(partnerId) ?? []).some((link) => link.id !== marriage.id)) continue
       if (!origin.parentIds.every((id) =>
-        !originByChild.has(id)
-        && validation.childrenByParent.get(id)?.length === 1
+        validation.childrenByParent.get(id)?.length === 1
         && (overlays.get(id) ?? []).every((link) => link.id === origin.marriage?.id)
+      )) continue
+
+      // A single closed grandparent can sit directly over the parent who owns the branch.
+      const ancestors = origin.parentIds.flatMap((id) => originByChild.get(id)?.parentIds ?? [])
+      if (ancestors.length > 1) continue
+      const grandparentId = ancestors[0]
+      if (grandparentId && (
+        originByChild.has(grandparentId)
+        || validation.childrenByParent.get(grandparentId)?.length !== 1
+        || overlays.has(grandparentId)
+        || !hostOrigin.parentIds.some((id) =>
+          originByChild.get(id)?.parentIds.some((parent) => originByChild.has(parent))
+        )
       )) continue
 
       // Two short founder families are a tie, not a reason to pick a new main line.
       if (hostOrigin.childIds.length === 1 && !hostOrigin.parentIds.some((id) => originByChild.has(id))) continue
-      branches.set(family.key, { hostId, partnerId, origin })
+      branches.set(family.key, { hostId, partnerId, origin, grandparentId })
     }
   }
   // Only one branch can occupy the outside edge of a given sibling row.

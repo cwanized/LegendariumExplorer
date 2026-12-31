@@ -15,17 +15,17 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 331 | 992 |
-| Relationen | 421 (357 Eltern, 14 Vorfahren, 48 Ehen, 2 Geschwister) | nur `parents` |
-| Eindeutig matchbar | 256 | |
-| Eltern identisch | 233 | |
-| Eltern abweichend | 23 | |
+| Personen | 339 | 992 |
+| Relationen | 429 (365 Eltern, 14 Vorfahren, 48 Ehen, 2 Geschwister) | nur `parents` |
+| Eindeutig matchbar | 263 | |
+| Eltern identisch | 241 | |
+| Eltern abweichend | 22 | |
 | Lokal ohne Match | 21 | |
-| Online ohne lokal | 599 verschiedene normalisierte Namen | 38 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
+| Online ohne lokal | 591 verschiedene normalisierte Namen | 31 direkt verwandte Personen mit eindeutig zugeordnetem Elternteil oder Kind |
 
 ## Korrekt
 
-233 von 256 eindeutig gematchten Personen haben identische Eltern. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
+241 von 263 eindeutig gematchten Personen haben identische Eltern. „Malach Aradan“ entspricht online „Malach“, wird aber vom Namensvergleich nicht erkannt. „Morwen of Lossarnach“ wird bewusst nicht automatisch mit einer der drei online als „Morwen“ bezeichneten Personen gleichgesetzt. Fastred (son of Folcwine) und Baranor (son of Baran) haben online Namensvetter. Der engere Abgleich direkt verwandter fehlender Personen zählt nur online fehlende lokale Entsprechungen mit eindeutigem Anschluss (Phase 7 nach dieser Definition: 44 statt 74).
 
 ## Todo-Liste
 
@@ -91,14 +91,34 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 - [x] E3 Rohan: Baldor, Eofor, Fastred (son of Folcwine), Folcred. Eofor → Éomund als `ancestor`, nicht als Vater. Die unbenannte Schwester der Zwillinge ist nicht Teil dieses Namensabgleichs.
 - [x] E3/E6 Ecthelion II → [Denethor II](https://tolkiengateway.net/wiki/Denethor). Mit Finduilas von Dol Amroth Vater von Boromir und [Faramir](https://tolkiengateway.net/wiki/Faramir). Faramir und [Éowyn](https://tolkiengateway.net/wiki/%C3%89owyn), Tochter von Éomund und Théodwyn, sind Eltern von Elboron.
 - [x] E4 Sechs Namen geprüft. [Eluréd und Elurín](https://tolkiengateway.net/wiki/Elur%C3%A9d_and_Elur%C3%ADn) als Söhne Diors und Nimloths ergänzt, Todesjahr wegen ungewissem Schicksal offen. [Lalaith (Urwen)](https://tolkiengateway.net/wiki/Lalaith) ist eine Person, Tochter Húrins und Morwens. [Galathilion](https://tolkiengateway.net/wiki/Galathilion) ist der Weisse Baum von Tirion, nicht der Elf Galathil.
-- [ ] E4 Quellenvarianten für Canonicity: [Orodreth](https://tolkiengateway.net/wiki/Orodreth#Parentage_and_children) ist im veröffentlichten *Silmarillion* Finarfins Sohn, in Tolkiens späterer Genealogie Angrods Sohn. [Ingil](https://tolkiengateway.net/wiki/Ingil) ist Inwës Sohn in *The Book of Lost Tales*. Weder als weiteren Sohn Ingwës anlegen noch ungeprüft mit Ingwion gleichsetzen.
+- [ ] E4 **Prüffall für das [Canonicity-Feature](../diagramms/canoncity.md): [Orodreth von Nargothrond](https://tolkiengateway.net/wiki/Orodreth#Parentage_and_children) und [Gil-galad](https://tolkiengateway.net/wiki/Gil-galad#Parentage).** Sobald das Feature verfügbar ist, beide Abstammungen gemeinsam prüfen:
+  - **Core** umfasst *Der Herr der Ringe*, *Der Hobbit* und das veröffentlichte *Silmarillion*. Nach letzterem gilt: Finarfin → Orodreth und Fingon → Gil-galad.
+  - **Spätere Genealogie (1965):** Angrod und Eldalótë → Orodreth; Orodreth → Gil-galad. Diese Variante getrennt von Core abbilden, ohne Personen zu duplizieren.
+  - **Offener Widerspruch:** [Angrods Beschreibung](../../datasets/demo/persons/d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f02_angrod.json) nennt ihn bereits als Vater Orodreths. Bei der Prüfung Beschreibung und Elternrelationen je Quelle abgleichen. Bis dahin keine Datenänderung. Der gleichnamige Truchsess von Gondor ist nicht betroffen.
+- [ ] E4 [Ingil](https://tolkiengateway.net/wiki/Ingil) ist Inwës Sohn in *The Book of Lost Tales*. Weder als weiteren Sohn Ingwës anlegen noch ungeprüft mit Ingwion gleichsetzen.
 - [x] E5 Haus Bëor / Hador / Haleth: Baranor (son of Baran), Belegor, Hirwen, Gilwen, Bregil, Hathol, Glóredhel, Gundor, Handir, Hunleth, Hundad, Beleth, Meleth.
 - [x] E5 Folgeprüfung: [Magor](https://tolkiengateway.net/wiki/Magor) → Hathol, [Enthor](https://tolkiengateway.net/wiki/Enthor) und Hiril → Meleth. Bregil und [Arachon](https://tolkiengateway.net/wiki/Arachon) → Brandir (409) und [Beldis](https://tolkiengateway.net/wiki/Beldis); Beldis und Handir → [Brandir](https://tolkiengateway.net/wiki/Brandir) (465–499). Enthors mögliche Hador-Abstammung ist nicht gesichert.
 - [x] E6 Eigenständiges Haus Húrin von Pelendur bis Ecthelion II, keine künstliche Elternverbindung zum Königshaus. [Rían](https://tolkiengateway.net/wiki/R%C3%ADan_(daughter_of_Steward_Barahir)) und [Morwen](https://tolkiengateway.net/wiki/Morwen_(daughter_of_Belecthor)) nach *The Heirs of Elendil*. Morwen → Egalmoth als `ancestor` (Grossmutter, Elternteil unbekannt).
 - [x] E6 [Vidumavi](https://tolkiengateway.net/wiki/Vidumavi) als Frau Valacars und Mutter Eldacars von Gondor. [Caliondo](https://tolkiengateway.net/wiki/Caliondo) gehört nach Númenor: Tar-Amandil → Eärendur → Caliondo.
 - [x] E6 Folgeprüfung: [Vidugavia](https://tolkiengateway.net/wiki/Vidugavia) → Vidumavi als `biological_parent`, [Húrin von Emyn Arnen](https://tolkiengateway.net/wiki/H%C3%BArin_of_Emyn_Arnen) → [Pelendur](https://tolkiengateway.net/wiki/Pelendur) als `ancestor`. Online-Namensabweichungen bei Eärnil I und Mardil Voronwë nicht als zusätzliche Personen importieren.
-- [ ] E7 Übrige Online-Namen: Scope entscheiden `[?]` (Demo klein halten vs. Vollimport; Hobbits, Zwerge, Orks usw. nicht Teil von „demo“?).
+- [x] E7 Phase 10: Für die nächste Ausbaurunde bestehende Familien priorisieren. Kein Vollimport; neue eigenständige Stammbäume (z. B. Hobbits, Zwerge, Orks) separat entscheiden.
 - [ ] E8 Canon-Handling `[?]`: Online markiert `noncanon`, `fanfiction`, `nonconsistent`. Vor Import Mapping auf `metadata.canonicity` festlegen (Thorondur, Aldarion, Eldathorn, Forodacil sind online fanfiction).
+
+## Phase 10 – Umfang und Prüfliste
+
+Stand nach 9d: Die 38 direkt anschliessenden Online-Einträge sind keine 38 fehlenden Personen. Die Zahl zählt Datensätze, nicht eindeutige Namen. Die folgende Einteilung ist eine Arbeitsliste, keine Importfreigabe.
+
+- **11 bereits vorhanden:** Vardamir, Finrod, Thingol, Malach, Eärnil (Vater Ciryandils), Eorl, Helm, Fréalaf, Elfwine, Mardil und Adrahil II (Vater Imrahils). Keine Duplikate für Kurzformen oder abweichende Nummerierung anlegen.
+- **6 unbenannte Platzhalter:** `?` bei Andúnië, Rohan, Dol Amroth (2) und Númenor (2). Nicht pauschal als Personen importieren. Bestehende Zwischenpersonen und `ancestor`-Relationen zuerst prüfen.
+- **2 Quellenvarianten:** Ingil und Orodreth von Nargothrond bleiben bei E4 zurückgestellt.
+- **19 benannte Kandidaten:** Nachfolgend je Gruppe Quellen, Identitäten und Familienanschluss prüfen. Nur belegte Ergänzungen übernehmen, danach jeweils visuelle Abnahme.
+
+| Runde | Kandidaten aus dem Vergleich | Besonders beachten |
+|---|---|---|
+| 10a – Gondor, Arnor und Dol Amroth (7) | Orodreth (Truchsess), Narmacil I, Telemnar, Artamir, Arciryas, Gilbarad, Alphros | [Orodreth](https://tolkiengateway.net/wiki/Orodreth_(Steward_of_Gondor)) ist Belecthors I. Sohn und Morwens Bruder. Sein kinderloser Sohn [Ecthelion I](https://tolkiengateway.net/wiki/Ecthelion_I) ist ein zusätzlicher Anschluss ausserhalb der 38 Treffer. [Gilbarad](https://tolkiengateway.net/wiki/Gilbarad) ist Ivorwens Vater. |
+| 10b – Númenor (7) | Malantur, Hallatan, Vëantur, Beregar, Núneth, Lindórië, Soronto | [Hallatans](https://tolkiengateway.net/wiki/Hallatan) Vater ist Cemendur **Sohn Axanturs**, nicht der vorhandene König von Gondor. Hallacar als Anschluss prüfen. |
+| 10c – Edain (4) | Hardang, Hunthor, Manthor, Amlach | Agathor als möglichen zusätzlichen Elternteil von Meleths Kindern mitprüfen. |
+| 10d – Rhovanion (1) | Marhari | [Marhari](https://tolkiengateway.net/wiki/Marhari) ist ein entfernter Nachfahre Vidugavias, nicht sein Sohn. Auswirkung auf Vidumavis kompakten Zweig prüfen. |
 
 ## Vorschlag für Implementations-Batches
 
@@ -119,7 +139,8 @@ Reihenfolge nach Risiko und Abhängigkeit; je Batch eigenes Review (Schema-Valid
 | 9b | Erstes Zeitalter (geprüft, Varianten zurückgestellt) | E4 | mittel |
 | 9c | Edain: beide Brandirs, Magor und Enthor (umgesetzt) | E5 | mittel |
 | 9d | Gondor: Vidugavia und Húrin von Emyn Arnen (umgesetzt) | E6 | niedrig |
-| 10 | Scope-Entscheidung für Restmenge | E7 | `[?]` |
+| 10 | Bestehende Familien priorisiert, Prüfliste 10a–10d erstellt | E7 | mittel |
+| 10a | Gondor, Arnor und Dol Amroth: sieben Kandidaten und Ecthelion I ergänzt | E7 | mittel |
 
 Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5–8 → 9/10.
 
@@ -132,6 +153,8 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 - Analyse (Vergleich mit Online-Referenz) neu laufen lassen; Kennzahlen oben aktualisieren.
 
 ## Changelog
+
+- 2026-12-31: Phase 10a: Belecthor I → Orodreth (Truchsess) → Ecthelion I, Atanatar II → Narmacil I, Minardil → Telemnar, Ondoher → Artamir, Telumehtar → Arciryas, Gilbarad → Ivorwen und Elphir → Alphros. Arciryas folgt seinem älteren Bruder Narmacil II in der Anzeige, ohne ein Geburtsjahr zu erfinden. Der gleichnamige Elb Orodreth bleibt bei E4 zurückgestellt.
 
 - 2026-12-31: Phase 9d: Vidugavia als Vater Vidumavis am Königshaus von Gondor ergänzt (Rhovanion ohne eigenen Startanker). Das Haus Húrin beginnt mit Húrin von Emyn Arnen bei `yOffset: 57`. Die unbekannten Generationen bis Pelendur werden durch eine Vorfahrenverbindung überbrückt. Pelendur bleibt auf Höhe Ondohers.
 

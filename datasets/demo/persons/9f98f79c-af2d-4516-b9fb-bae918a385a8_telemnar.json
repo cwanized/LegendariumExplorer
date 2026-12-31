@@ -1,0 +1,28 @@
+{
+  "id": "9f98f79c-af2d-4516-b9fb-bae918a385a8",
+  "name": "Telemnar",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1516
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1636
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Telemnar"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Minardil and King of Gondor. He and his children died in the Great Plague.",
+    "canonicity": "canonical"
+  }
+}

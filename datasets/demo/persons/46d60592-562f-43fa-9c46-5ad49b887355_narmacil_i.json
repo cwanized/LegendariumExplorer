@@ -1,0 +1,28 @@
+{
+  "id": "46d60592-562f-43fa-9c46-5ad49b887355",
+  "name": "Narmacil I",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1049
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1294
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Narmacil_I"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Atanatar II. His younger brother Calmacil succeeded him as King of Gondor.",
+    "canonicity": "canonical"
+  }
+}

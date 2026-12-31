@@ -70,9 +70,13 @@ export function buildModeR3CLayout(
   const houseLookup = createHouseLookup(houseDefinitions, validation.personById)
   const rowByPersonId = buildGenerationRows({ validation, orderedPersonIds, houseDefinitions, houseLookup })
   const attachedRoots = new Set<UUID>()
-  for (const { hostId, partnerId, origin } of branches.values()) {
+  for (const { hostId, partnerId, origin, grandparentId } of branches.values()) {
     const row = rowByPersonId.get(hostId)!
     rowByPersonId.set(partnerId, row)
+    if (grandparentId) {
+      rowByPersonId.set(grandparentId, row - 2)
+      attachedRoots.add(grandparentId)
+    }
     for (const id of origin.parentIds) {
       rowByPersonId.set(id, row - 1)
       attachedRoots.add(id)
@@ -211,7 +215,7 @@ export function buildModeR3CLayout(
         const span = (branch.origin.parentIds.length - 1) * (TILE_WIDTH + PARTNER_GAP)
         const partnerCenter = familyAxisX + childBounds.centerOffsets[0] - TILE_WIDTH - PARTNER_GAP
         const axis = Math.min(partnerCenter, leftEdge - SIBLING_GAP - (span + TILE_WIDTH) / 2)
-        attachedRoot = { id: branch.origin.ownerId, centerOffset: axis + span / 2 }
+        attachedRoot = { id: branch.grandparentId ?? branch.origin.ownerId, centerOffset: axis + span / 2 }
         leftEdge = axis - (span + TILE_WIDTH) / 2
       }
       const contextMinX = Math.min(leftEdge, familyAxisX - childBounds.left)

@@ -1,0 +1,13 @@
+{
+  "id": "5b98b283-837b-4428-be7b-d4ee78bfb150",
+  "type": "biological_parent",
+  "from": "e6f208b5-4fe9-494f-bca5-effdfbc7d8b0",
+  "to": "9f98f79c-af2d-4516-b9fb-bae918a385a8",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Telemnar",
+    "date": {
+      "era": "Third Age",
+      "year": 1516
+    }
+  }
+}

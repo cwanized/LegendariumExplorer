@@ -1,0 +1,13 @@
+{
+  "id": "d708192e-f31d-4114-a24d-97d83795c1d8",
+  "type": "biological_parent",
+  "from": "8eec7e88-703a-4923-9b76-aec719663678",
+  "to": "46d60592-562f-43fa-9c46-5ad49b887355",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Narmacil_I",
+    "date": {
+      "era": "Third Age",
+      "year": 1049
+    }
+  }
+}

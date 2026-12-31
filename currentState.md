@@ -34,6 +34,8 @@ Compare with Ar-Gimilzôr and Inzilbêth above, but neither branch from Elendil 
 
 ## R3C Compact Parent Branches (30 December 2026)
 
+- Phase 10a: A closed branch may include one grandparent with one child, no recorded parents and no overlay links when the host lineage extends further. Gilbarad sits directly above Ivorwen, keeping Gilraen beside Arathorn II. The additional row is assigned before measuring card heights.
+
 - [Compact branch planning](app/src/tree/r3c/compactBranches.ts) runs on the validated graph before projection and placement. A couple with shared children may attach one partner and their one or two otherwise unconnected founder parents to the other partner's deeper or branching lineage. Ties, competing attachments on the same sibling row, additional partnerships and conflicting explicit continuation choices keep normal projections.
 - The shared R3C engine assigns attached generations before reserving measured row heights. Both Simple and Illustrated use the same attachment decisions.
 - The host moves to the left edge of its sibling row, preserving the relative order of the remaining siblings. The partner's parents occupy reserved space one generation above the couple. Neither genealogy nor other layout modes change.

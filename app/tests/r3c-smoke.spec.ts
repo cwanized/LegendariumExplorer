@@ -384,6 +384,15 @@ test.describe('Mode R3C smoke', () => {
     }
   })
 
+  test('keeps a single grandparent above the docked Gilraen branch', async ({ page }) => {
+    const [gilbarad, ivorwen, gilraen] = await Promise.all(
+      ['Gilbarad', 'Ivorwen', 'Gilraen'].map((name) => findCanonicalNode(page, name)),
+    )
+    expect(ivorwen!.y - gilbarad!.y).toBe(192)
+    expect(gilraen!.y - ivorwen!.y).toBe(192)
+    expect(gilbarad!.x).toBeCloseTo(ivorwen!.x)
+  })
+
   test('keeps both sibling groups independent at the Edain double wedding', async ({ page }) => {
     const couples = ['Galdor', 'Hareth', 'Glóredhel', 'Haldir']
     const projections = await page.locator('g[data-projection-context] text.workspace-svg-name').allTextContents()

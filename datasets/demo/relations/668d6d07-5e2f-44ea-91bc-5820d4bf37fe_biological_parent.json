@@ -1,0 +1,13 @@
+{
+  "id": "668d6d07-5e2f-44ea-91bc-5820d4bf37fe",
+  "type": "biological_parent",
+  "from": "eb61cb23-e697-4d19-8144-1bbbb50e1e14",
+  "to": "29a98da0-c563-4c2d-b6b2-053709a14f23",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Arciryas",
+    "date": {
+      "era": "Third Age",
+      "year": null
+    }
+  }
+}

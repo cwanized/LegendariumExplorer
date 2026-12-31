@@ -1,0 +1,13 @@
+{
+  "id": "a40f7ca5-7dee-454c-99a5-16709b9589a7",
+  "type": "biological_parent",
+  "from": "992b9e6f-2ec6-4466-bc90-6b526add33a7",
+  "to": "a91a67d3-89ba-48d9-8a8d-5e8cdc2b5f78",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Artamir",
+    "date": {
+      "era": "Third Age",
+      "year": null
+    }
+  }
+}

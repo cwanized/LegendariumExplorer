@@ -1,0 +1,28 @@
+{
+  "id": "821fe141-7245-4f46-8f30-446d8383fb06",
+  "name": "Alphros",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 3017
+  },
+  "death": {
+    "era": "Fourth Age",
+    "year": 95
+  },
+  "houses": [
+    "House of Dol Amroth",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Alphros"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Elphir and his successor as Prince of Dol Amroth.",
+    "canonicity": "canonical"
+  }
+}

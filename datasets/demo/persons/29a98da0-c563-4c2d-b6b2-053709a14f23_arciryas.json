@@ -1,0 +1,26 @@
+{
+  "id": "29a98da0-c563-4c2d-b6b2-053709a14f23",
+  "name": "Arciryas",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Arciryas"
+    }
+  ],
+  "metadata": {
+    "order": 2,
+    "description": "Younger brother of Narmacil II and great-grandfather of King Eärnil II.",
+    "canonicity": "canonical"
+  }
+}
