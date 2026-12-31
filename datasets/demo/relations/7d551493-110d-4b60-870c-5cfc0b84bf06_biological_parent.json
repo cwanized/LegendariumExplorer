@@ -1,0 +1,13 @@
+{
+  "id": "7d551493-110d-4b60-870c-5cfc0b84bf06",
+  "type": "biological_parent",
+  "from": "f5289deb-17a0-4186-bd36-3a02a74cdf30",
+  "to": "e42890a5-b189-4a22-9acf-7dc4e316931f",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 3219
+    },
+    "source": "https://tolkiengateway.net/wiki/An%C3%A1rion"
+  }
+}

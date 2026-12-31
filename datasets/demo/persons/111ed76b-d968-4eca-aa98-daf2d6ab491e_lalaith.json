@@ -1,0 +1,16 @@
+{
+  "id": "111ed76b-d968-4eca-aa98-daf2d6ab491e",
+  "name": "Lalaith (Urwen)",
+  "gender": "female",
+  "species": "Man",
+  "birth": { "era": "First Age", "year": 466 },
+  "death": { "era": "First Age", "year": 469 },
+  "houses": ["House of Hador"],
+  "sourceLinks": [
+    { "label": "Tolkien Gateway", "url": "https://tolkiengateway.net/wiki/Lalaith" }
+  ],
+  "metadata": {
+    "description": "Urwen, called Lalaith, was the second child of Húrin and Morwen. She died of the Evil Breath in Dor-lómin.",
+    "canonicity": "canonical"
+  }
+}

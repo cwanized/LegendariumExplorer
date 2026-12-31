@@ -1,0 +1,13 @@
+{
+  "id": "202f927a-ac03-4893-b61c-e1865e5e42ab",
+  "type": "biological_parent",
+  "from": "56a77770-788d-4ec1-9d8e-038070251f44",
+  "to": "e6292bf2-bf17-4041-a70c-f1e172a186a1",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 700
+    },
+    "source": "https://tolkiengateway.net/wiki/Almarian"
+  }
+}

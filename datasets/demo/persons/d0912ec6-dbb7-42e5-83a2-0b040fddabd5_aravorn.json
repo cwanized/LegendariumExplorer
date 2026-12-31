@@ -1,0 +1,28 @@
+{
+  "id": "d0912ec6-dbb7-42e5-83a2-0b040fddabd5",
+  "name": "Aravorn",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2497
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2654
+  },
+  "houses": [
+    "Chieftains of the Dúnedain",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Aravorn"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Aragost and ninth Chieftain of the Dúnedain of the North.",
+    "canonicity": "canonical"
+  }
+}

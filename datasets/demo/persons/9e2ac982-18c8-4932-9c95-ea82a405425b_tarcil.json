@@ -5,19 +5,20 @@
   "species": "Man",
   "birth": {
     "era": "Third Age",
-    "year": 210
+    "year": 280
   },
   "death": null,
   "houses": [
+    "Arnor",
     "Dunedain"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Tarcil"
+      "url": "https://tolkiengateway.net/wiki/Tarcil"
     }
   ],
   "metadata": {
-    "description": "Chieftain of the Dúnedain."
+    "description": "King of Arnor."
   }
 }

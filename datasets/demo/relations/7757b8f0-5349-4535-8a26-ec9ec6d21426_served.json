@@ -1,0 +1,14 @@
+{
+  "id": "7757b8f0-5349-4535-8a26-ec9ec6d21426",
+  "type": "served",
+  "from": "cd95e775-6c78-4f63-83b5-f3c0fd5e935c",
+  "to": "eae5f28b-9050-48ec-ac23-90e98345a7b4",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Sauron",
+    "date": null,
+    "layout": {
+      "selectionOnly": true
+    },
+    "notes": "Earlier affiliation, before he entered the service of Melkor."
+  }
+}

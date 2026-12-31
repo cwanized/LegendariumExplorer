@@ -1,0 +1,13 @@
+{
+  "id": "99fd7ff5-d2f1-4c29-b496-fa36c35f3693",
+  "type": "biological_parent",
+  "from": "dcbebbbc-c74c-40c4-bcfb-254d38bb21f1",
+  "to": "72c5d031-ac28-458e-9d5f-6fff47cb8f7b",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Manthor",
+    "date": {
+      "era": "First Age",
+      "year": 469
+    }
+  }
+}

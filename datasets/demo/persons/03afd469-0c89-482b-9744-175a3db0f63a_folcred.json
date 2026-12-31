@@ -1,0 +1,16 @@
+{
+  "id": "03afd469-0c89-482b-9744-175a3db0f63a",
+  "name": "Folcred",
+  "gender": "male",
+  "species": "Man",
+  "birth": { "era": "Third Age", "year": 2858 },
+  "death": { "era": "Third Age", "year": 2885 },
+  "houses": ["House of Eorl"],
+  "sourceLinks": [
+    { "label": "Tolkien Gateway", "url": "https://tolkiengateway.net/wiki/Folcred_and_Fastred" }
+  ],
+  "metadata": {
+    "description": "Son of Folcwine and twin brother of Fastred. Both fell at the Crossings of Poros.",
+    "canonicity": "canonical"
+  }
+}

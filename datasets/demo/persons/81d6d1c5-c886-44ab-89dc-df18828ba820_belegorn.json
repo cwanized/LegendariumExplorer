@@ -1,0 +1,28 @@
+{
+  "id": "81d6d1c5-c886-44ab-89dc-df18828ba820",
+  "name": "Belegorn",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2074
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2204
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Belegorn"
+    }
+  ],
+  "metadata": {
+    "description": "Ruling Steward of Gondor and son of Herion.",
+    "canonicity": "canonical"
+  }
+}

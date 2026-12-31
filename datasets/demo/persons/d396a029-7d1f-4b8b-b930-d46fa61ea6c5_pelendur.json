@@ -1,0 +1,28 @@
+{
+  "id": "d396a029-7d1f-4b8b-b930-d46fa61ea6c5",
+  "name": "Pelendur",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1879
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1998
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Pelendur"
+    }
+  ],
+  "metadata": {
+    "description": "Steward of Gondor who served Ondoher and Eärnil II.",
+    "canonicity": "canonical"
+  }
+}

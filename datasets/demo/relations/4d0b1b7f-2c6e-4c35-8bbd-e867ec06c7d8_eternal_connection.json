@@ -1,0 +1,11 @@
+{
+  "id": "4d0b1b7f-2c6e-4c35-8bbd-e867ec06c7d8",
+  "type": "eternal_connection",
+  "from": "0d08ebc3-dbdc-4381-bef3-e3887e483b9a",
+  "to": "effadf18-4634-4537-849d-60008277dbf3",
+  "attributes": {
+    "role": "created",
+    "source": "https://tolkiengateway.net/wiki/Creation_of_the_Ainur",
+    "date": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "1cf0d47b-553e-4e8b-a53d-aade09b457f5",
+  "name": "Vána",
+  "gender": "female",
+  "species": "Vala",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/V%C3%A1na"
+    }
+  ],
+  "metadata": {
+    "order": 10,
+    "description": "The Ever-young, younger sister of Yavanna.",
+    "canonicity": "canonical"
+  }
+}

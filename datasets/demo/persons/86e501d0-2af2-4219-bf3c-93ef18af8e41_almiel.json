@@ -1,0 +1,25 @@
+{
+  "id": "86e501d0-2af2-4219-bf3c-93ef18af8e41",
+  "name": "Almiel",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 729
+  },
+  "death": null,
+  "houses": [
+    "Númenor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Almiel"
+    }
+  ],
+  "metadata": {
+    "description": "Youngest child of Tar-Meneldur and Almarian.",
+    "canonicity": "canonical"
+  }
+}

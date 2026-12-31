@@ -1,0 +1,13 @@
+{
+  "id": "cdfffd8d-bcaf-40fa-8d13-a9e44288290e",
+  "type": "biological_parent",
+  "from": "35810b0a-c269-454a-a166-ed499db9de04",
+  "to": "e9389944-e683-4e94-a556-a7b6dae3fba2",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2994
+    },
+    "source": "https://tolkiengateway.net/wiki/Amrothos"
+  }
+}

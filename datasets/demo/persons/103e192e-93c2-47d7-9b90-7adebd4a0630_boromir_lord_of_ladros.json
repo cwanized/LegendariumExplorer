@@ -1,0 +1,27 @@
+{
+  "id": "103e192e-93c2-47d7-9b90-7adebd4a0630",
+  "name": "Boromir (Lord of Ladros)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 338
+  },
+  "death": {
+    "era": "First Age",
+    "year": 432
+  },
+  "houses": [
+    "House of Bëor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Boromir_(Lord_of_Ladros)"
+    }
+  ],
+  "metadata": {
+    "description": "First Lord of Ladros, son of Boron and father of Bregor.",
+    "canonicity": "canonical"
+  }
+}

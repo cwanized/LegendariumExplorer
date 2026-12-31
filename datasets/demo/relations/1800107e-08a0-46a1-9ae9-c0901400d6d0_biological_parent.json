@@ -1,0 +1,13 @@
+{
+  "id": "1800107e-08a0-46a1-9ae9-c0901400d6d0",
+  "type": "biological_parent",
+  "from": "dcbebbbc-c74c-40c4-bcfb-254d38bb21f1",
+  "to": "cada3c6e-9123-47c2-8a86-2af116392bd5",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Hunthor",
+    "date": {
+      "era": "First Age",
+      "year": 467
+    }
+  }
+}

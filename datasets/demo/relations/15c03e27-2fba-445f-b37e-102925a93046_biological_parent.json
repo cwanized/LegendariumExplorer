@@ -1,0 +1,13 @@
+{
+  "id": "15c03e27-2fba-445f-b37e-102925a93046",
+  "type": "biological_parent",
+  "from": "01c562d0-0d44-474c-8e49-708084debc8c",
+  "to": "069e9c88-ab1e-49fe-bd98-8fb307b9ff78",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2365
+    },
+    "source": "https://tolkiengateway.net/wiki/Arahad_I"
+  }
+}

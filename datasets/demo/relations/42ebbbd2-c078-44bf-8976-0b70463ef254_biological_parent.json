@@ -1,0 +1,13 @@
+{
+  "id": "42ebbbd2-c078-44bf-8976-0b70463ef254",
+  "type": "biological_parent",
+  "from": "7defb3d3-f124-4e24-9da8-8b7158003bba",
+  "to": "f594891f-0710-410f-aef3-2263f883fa58",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Amlach",
+    "date": {
+      "era": "First Age",
+      "year": 337
+    }
+  }
+}

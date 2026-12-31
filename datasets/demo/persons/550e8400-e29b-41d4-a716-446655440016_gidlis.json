@@ -1,6 +1,6 @@
 {
   "id": "550e8400-e29b-41d4-a716-446655440016",
-  "name": "Gidlis",
+  "name": "Gildis",
   "gender": "female",
   "birth": null,
   "death": null,
@@ -8,11 +8,12 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Gidlis"
+      "url": "https://tolkiengateway.net/wiki/Gildis"
     }
   ],
   "metadata": {
-    "description": "Mother of Galdor"
+    "description": "Wife of Hador and mother of Galdor, Gundor and Glóredhel.",
+    "canonicity": "canonical"
   },
   "species": "Man"
 }

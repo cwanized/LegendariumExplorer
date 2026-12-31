@@ -1,0 +1,13 @@
+{
+  "id": "e57a51dc-7fbb-4793-860b-a5da14a6cfd1",
+  "type": "biological_parent",
+  "from": "de0ded1d-956f-4983-89fa-4c357d9e82dc",
+  "to": "a1306f45-2a80-4102-8af8-ef5bc794ec47",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Ecthelion_I",
+    "date": {
+      "era": "Third Age",
+      "year": 2600
+    }
+  }
+}

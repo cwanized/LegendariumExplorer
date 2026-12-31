@@ -1,0 +1,26 @@
+{
+  "id": "6ef5d5ff-c5a1-486d-9502-15a167d4ff47",
+  "name": "Isilmë",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 532
+  },
+  "death": null,
+  "houses": [
+    "Númenor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Isilm%C3%AB"
+    }
+  ],
+  "metadata": {
+    "order": 2,
+    "description": "Second daughter of Tar-Elendil, younger than Silmariën and older than Tar-Meneldur.",
+    "canonicity": "canonical"
+  }
+}

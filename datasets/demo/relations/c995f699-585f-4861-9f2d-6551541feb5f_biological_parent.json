@@ -1,0 +1,13 @@
+{
+  "id": "c995f699-585f-4861-9f2d-6551541feb5f",
+  "type": "biological_parent",
+  "from": "b686823f-99e8-4859-b6a2-a4944de309c7",
+  "to": "de0ded1d-956f-4983-89fa-4c357d9e82dc",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Orodreth_(Steward_of_Gondor)",
+    "date": {
+      "era": "Third Age",
+      "year": 2576
+    }
+  }
+}

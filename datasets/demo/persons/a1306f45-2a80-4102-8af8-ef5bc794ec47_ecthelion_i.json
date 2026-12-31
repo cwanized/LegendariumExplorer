@@ -1,0 +1,28 @@
+{
+  "id": "a1306f45-2a80-4102-8af8-ef5bc794ec47",
+  "name": "Ecthelion I",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2600
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2698
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Ecthelion_I"
+    }
+  ],
+  "metadata": {
+    "description": "He succeeded his father Orodreth as Ruling Steward of Gondor and died without children.",
+    "canonicity": "canonical"
+  }
+}

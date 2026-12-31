@@ -1,0 +1,13 @@
+{
+  "id": "ecb19aeb-1406-47df-b577-9ba0f8678593",
+  "type": "biological_parent",
+  "from": "17784242-abb9-4495-aaa9-9a7717d63226",
+  "to": "e6f208b5-4fe9-494f-bca5-effdfbc7d8b0",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 1454
+    },
+    "source": "https://tolkiengateway.net/wiki/Minardil"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "6e8961ab-93b0-4e65-8c26-391eb2c26933",
+  "name": "Ivriniel",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2947
+  },
+  "death": null,
+  "houses": [
+    "House of Dol Amroth",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Ivriniel"
+    }
+  ],
+  "metadata": {
+    "description": "Eldest child of Adrahil and sister of Finduilas and Imrahil.",
+    "canonicity": "canonical"
+  }
+}

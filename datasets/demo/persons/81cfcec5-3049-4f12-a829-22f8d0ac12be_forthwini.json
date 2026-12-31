@@ -1,0 +1,25 @@
+{
+  "id": "81cfcec5-3049-4f12-a829-22f8d0ac12be",
+  "name": "Forthwini",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Rhovanion",
+    "Éothéod"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Forthwini"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Marhwini and second Lord of the Éothéod.",
+    "canonicity": "canonical"
+  }
+}

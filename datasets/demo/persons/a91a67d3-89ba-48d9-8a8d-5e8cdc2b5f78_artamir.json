@@ -1,0 +1,28 @@
+{
+  "id": "a91a67d3-89ba-48d9-8a8d-5e8cdc2b5f78",
+  "name": "Artamir",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": null
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1944
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Artamir"
+    }
+  ],
+  "metadata": {
+    "description": "Son and heir of Ondoher. He died alongside his father at the Morannon.",
+    "canonicity": "canonical"
+  }
+}

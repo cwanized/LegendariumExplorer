@@ -1,0 +1,28 @@
+{
+  "id": "35810b0a-c269-454a-a166-ed499db9de04",
+  "name": "Imrahil",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2955
+  },
+  "death": {
+    "era": "Fourth Age",
+    "year": 34
+  },
+  "houses": [
+    "House of Dol Amroth",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Imrahil"
+    }
+  ],
+  "metadata": {
+    "description": "Twenty-second Prince of Dol Amroth and maternal uncle of Boromir and Faramir.",
+    "canonicity": "canonical"
+  }
+}

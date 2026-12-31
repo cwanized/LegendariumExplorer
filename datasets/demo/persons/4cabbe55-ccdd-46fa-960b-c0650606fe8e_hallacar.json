@@ -1,0 +1,27 @@
+{
+  "id": "4cabbe55-ccdd-46fa-960b-c0650606fe8e",
+  "name": "Hallacar",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 852
+  },
+  "death": {
+    "era": "Second Age",
+    "year": 1211
+  },
+  "houses": [
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Hallacar"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Hallatan, husband of Tar-Ancalimë and father of Tar-Anárion.",
+    "canonicity": "canonical"
+  }
+}

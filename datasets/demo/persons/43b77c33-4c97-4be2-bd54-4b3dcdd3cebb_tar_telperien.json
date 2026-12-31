@@ -5,19 +5,20 @@
   "species": "Man",
   "birth": {
     "era": "Second Age",
-    "year": 1250
+    "year": 1320
   },
   "death": null,
   "houses": [
+    "Númenor",
     "Dunedain"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Tar-Telperiën"
+      "url": "https://tolkiengateway.net/wiki/Tar-Telperi%C3%ABn"
     }
   ],
   "metadata": {
-    "description": "King of the Dúnedain."
+    "description": "Ruling Queen of Númenor. Her nephew Tar-Minastir succeeded her."
   }
 }

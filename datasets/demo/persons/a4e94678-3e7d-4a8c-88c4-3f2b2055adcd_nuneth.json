@@ -1,0 +1,25 @@
+{
+  "id": "a4e94678-3e7d-4a8c-88c4-3f2b2055adcd",
+  "name": "Núneth",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Númenor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/N%C3%BAneth"
+    }
+  ],
+  "metadata": {
+    "description": "Wife of Beregar and mother of Erendis. The family lived in Andustar.",
+    "canonicity": "canonical"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "6961c542-c86c-4e31-bd36-e44698d0f37e",
+  "type": "biological_parent",
+  "from": "8cf5f5c9-3d67-4311-8d85-a9a9ff76ef11",
+  "to": "41f04f66-87c6-4aca-baa2-5dac1b404a2d",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": null
+    },
+    "source": "https://tolkiengateway.net/wiki/Manwendil"
+  }
+}

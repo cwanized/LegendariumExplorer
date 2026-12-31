@@ -1,0 +1,13 @@
+{
+  "id": "0be3d52f-4712-4188-a3e1-ffd5d395ab65",
+  "type": "biological_parent",
+  "from": "ac1d0067-7a57-40a5-ab77-c2b7f99b485d",
+  "to": "a173ab2e-3095-443a-a327-134c1cfab22a",
+  "attributes": {
+    "date": {
+      "era": "Fourth Age",
+      "year": null
+    },
+    "source": "https://tolkiengateway.net/wiki/Elfwine"
+  }
+}

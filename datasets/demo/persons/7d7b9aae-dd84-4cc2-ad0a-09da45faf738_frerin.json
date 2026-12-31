@@ -1,0 +1,27 @@
+{
+  "id": "7d7b9aae-dd84-4cc2-ad0a-09da45faf738",
+  "name": "Frerin",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2751
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2799
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Younger brother of Thorin Oakenshield, killed at the Battle of Azanulbizar.",
+    "canonicity": "canonical"
+  }
+}

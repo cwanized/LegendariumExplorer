@@ -1,0 +1,24 @@
+{
+  "id": "1b45ea3d-af81-4c93-8c54-da940ea37b19",
+  "name": "Baranor (son of Baran)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 317
+  },
+  "death": null,
+  "houses": [
+    "House of Bëor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Baranor_(son_of_Baran)"
+    }
+  ],
+  "metadata": {
+    "description": "Younger son of Baran and brother of Boron.",
+    "canonicity": "canonical"
+  }
+}

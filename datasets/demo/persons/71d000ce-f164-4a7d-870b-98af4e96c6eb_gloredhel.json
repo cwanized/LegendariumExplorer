@@ -1,0 +1,27 @@
+{
+  "id": "71d000ce-f164-4a7d-870b-98af4e96c6eb",
+  "name": "Glóredhel",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 415
+  },
+  "death": {
+    "era": "First Age",
+    "year": 472
+  },
+  "houses": [
+    "House of Hador"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Gl%C3%B3redhel"
+    }
+  ],
+  "metadata": {
+    "description": "Eldest child of Hador and Gildis, wife of Haldir and mother of Handir.",
+    "canonicity": "canonical"
+  }
+}

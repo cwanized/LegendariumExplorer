@@ -1,0 +1,24 @@
+{
+  "id": "6467dcda-4178-45f7-b041-3dce30bee257",
+  "name": "Magor",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 341
+  },
+  "death": null,
+  "houses": [
+    "House of Hador"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Magor"
+    }
+  ],
+  "metadata": {
+    "description": "Father of Hathol and third head of the House of Marach.",
+    "canonicity": "canonical"
+  }
+}

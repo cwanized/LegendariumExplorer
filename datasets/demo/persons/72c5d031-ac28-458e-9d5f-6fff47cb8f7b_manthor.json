@@ -1,0 +1,27 @@
+{
+  "id": "72c5d031-ac28-458e-9d5f-6fff47cb8f7b",
+  "name": "Manthor",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 469
+  },
+  "death": {
+    "era": "First Age",
+    "year": 501
+  },
+  "houses": [
+    "House of Haleth"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Manthor"
+    }
+  ],
+  "metadata": {
+    "description": "Younger son of Agathor and Meleth and Master of the North-march of Brethil.",
+    "canonicity": "canonical"
+  }
+}

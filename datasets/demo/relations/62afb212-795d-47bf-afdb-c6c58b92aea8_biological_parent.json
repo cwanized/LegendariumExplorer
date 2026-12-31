@@ -1,0 +1,13 @@
+{
+  "id": "62afb212-795d-47bf-afdb-c6c58b92aea8",
+  "type": "biological_parent",
+  "from": "038cee85-eac9-43ca-88ea-1310dcf9b64e",
+  "to": "52840d02-7684-44b8-afcf-4d6644b7573b",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 1577
+    },
+    "source": "https://tolkiengateway.net/wiki/Tarondor_(King_of_Gondor)"
+  }
+}

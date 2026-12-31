@@ -1,0 +1,26 @@
+{
+  "id": "7afdc27f-a025-4067-b9b7-a844d0a2bf4b",
+  "name": "Tindómiel",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Númenor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Tind%C3%B3miel"
+    }
+  ],
+  "metadata": {
+    "order": 2,
+    "description": "Only daughter of Elros and younger sister of Vardamir Nólimon.",
+    "canonicity": "canonical"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "9d481b87-aa32-44b9-84fa-c9bbf23571a9",
+  "name": "Gimilzagar",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 2630
+  },
+  "death": null,
+  "houses": [
+    "Númenor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Gimilzagar"
+    }
+  ],
+  "metadata": {
+    "description": "Younger son of Tar-Calmacil and ancestor of Inzilbêth.",
+    "canonicity": "canonical"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "32c3fe96-23ee-4a55-8780-2cc38fdc9d86",
+  "name": "Gilbarad",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Gilbarad"
+    }
+  ],
+  "metadata": {
+    "description": "Father of Ivorwen and maternal great-grandfather of Aragorn II.",
+    "canonicity": "canonical"
+  }
+}

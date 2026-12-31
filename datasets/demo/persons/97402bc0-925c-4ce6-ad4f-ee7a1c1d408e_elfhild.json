@@ -1,0 +1,27 @@
+{
+  "id": "97402bc0-925c-4ce6-ad4f-ee7a1c1d408e",
+  "name": "Elfhild",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": null
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2978
+  },
+  "houses": [
+    "House of Eorl"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Elfhild"
+    }
+  ],
+  "metadata": {
+    "description": "Wife of Théoden. She died giving birth to their son Théodred.",
+    "canonicity": "canonical"
+  }
+}

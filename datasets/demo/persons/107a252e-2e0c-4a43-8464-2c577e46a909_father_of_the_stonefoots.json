@@ -1,0 +1,23 @@
+{
+  "id": "107a252e-2e0c-4a43-8464-2c577e46a909",
+  "name": "Father of the Stonefoots",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Stonefoots",
+    "Seven Fathers of the Dwarves"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Fathers_of_the_Dwarves"
+    }
+  ],
+  "metadata": {
+    "order": 6,
+    "description": "The unnamed founder of the Stonefoots, one of the Seven Fathers of the Dwarves. He was laid to rest in Rhûn.",
+    "canonicity": "canonical"
+  }
+}

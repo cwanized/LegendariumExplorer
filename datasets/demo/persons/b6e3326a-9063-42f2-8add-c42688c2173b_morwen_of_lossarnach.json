@@ -1,0 +1,24 @@
+{
+  "id": "b6e3326a-9063-42f2-8add-c42688c2173b",
+  "name": "Morwen of Lossarnach",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "House of Eorl"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Morwen_Steelsheen"
+    }
+  ],
+  "metadata": {
+    "description": "Known as Morwen Steelsheen, she married Thengel in Gondor and became Queen of Rohan. Their five children included Théoden and Théodwyn.",
+    "canonicity": "canonical"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "c0f74c5f-2e30-4faa-ac50-2585bd7b078f",
+  "type": "biological_parent",
+  "from": "7e2dfb20-8599-43bf-8b85-7fcccbccdc14",
+  "to": "9966d30e-119c-4251-86a4-26d313515ae3",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Meleth",
+    "date": {
+      "era": "First Age",
+      "year": null
+    }
+  }
+}

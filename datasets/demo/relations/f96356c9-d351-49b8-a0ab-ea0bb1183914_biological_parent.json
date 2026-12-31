@@ -1,0 +1,13 @@
+{
+  "id": "f96356c9-d351-49b8-a0ab-ea0bb1183914",
+  "type": "biological_parent",
+  "from": "520baeea-f5f1-4ab1-bc68-8ca4d306698d",
+  "to": "e605ad95-020f-4949-b119-abbb933872ce",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2410
+    },
+    "source": "https://tolkiengateway.net/wiki/Boromir_(Steward_of_Gondor)"
+  }
+}

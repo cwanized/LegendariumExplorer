@@ -1,0 +1,24 @@
+{
+  "id": "f594891f-0710-410f-aef3-2263f883fa58",
+  "name": "Amlach",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 337
+  },
+  "death": null,
+  "houses": [
+    "House of Hador"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Amlach"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Imlach and grandson of Marach.",
+    "canonicity": "canonical"
+  }
+}

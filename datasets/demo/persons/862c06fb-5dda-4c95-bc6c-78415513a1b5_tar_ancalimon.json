@@ -5,16 +5,17 @@
   "species": "Man",
   "birth": {
     "era": "Second Age",
-    "year": 1730
+    "year": 1986
   },
   "death": null,
   "houses": [
+    "Númenor",
     "Dunedain"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Tar-Ancalimon"
+      "url": "https://tolkiengateway.net/wiki/Tar-Ancalimon"
     }
   ],
   "metadata": {

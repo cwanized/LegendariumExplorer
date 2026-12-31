@@ -5,16 +5,17 @@
   "species": "Man",
   "birth": {
     "era": "Second Age",
-    "year": 2210
+    "year": 2516
   },
   "death": null,
   "houses": [
+    "Númenor",
     "Dunedain"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Tar-Calmacil"
+      "url": "https://tolkiengateway.net/wiki/Tar-Calmacil"
     }
   ],
   "metadata": {

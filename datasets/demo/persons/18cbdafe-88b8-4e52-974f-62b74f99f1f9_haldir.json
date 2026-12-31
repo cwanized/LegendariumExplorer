@@ -5,7 +5,7 @@
   "species": "Man",
   "birth": {
     "era": "First Age",
-    "year": 410
+    "year": 414
   },
   "death": {
     "era": "First Age",
@@ -17,7 +17,7 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Haldir_of_Brethil"
+      "url": "https://tolkiengateway.net/wiki/Haldir_(Chieftain_of_the_Haladin)"
     },
     {
       "label": "Fandom",
@@ -25,7 +25,7 @@
     }
   ],
   "metadata": {
-    "description": "Son of Halmir and chieftain of the House of Haleth. Father of Hareth (wife of Galdor of the House of Hador) and Hundar. He fell in the Battle of Tumhalad during the War of Wrath, defending Brethil against the forces of Morgoth.",
+    "description": "Son of Halmir, brother of Hareth, Hundar and Hiril. Husband of Glóredhel and father of Handir.",
     "order": 100
   }
 }

@@ -1,0 +1,12 @@
+{
+  "id": "2f6536c1-ad66-483e-b5bf-1a615d9467f8",
+  "type": "biological_parent",
+  "from": "0272a552-06d3-44ff-9ddd-703bb32f66a6",
+  "to": "a9dc7c58-1749-40a4-8a7e-54d34aabd02b",
+  "attributes": {
+    "date": {
+      "era": "Years of the Trees",
+      "year": null
+    }
+  }
+}

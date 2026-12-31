@@ -1,0 +1,24 @@
+{
+  "id": "2734de7f-1c1c-458c-a974-5d32dbfe8403",
+  "name": "Dís",
+  "gender": "female",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2760
+  },
+  "death": null,
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Sister of Thorin Oakenshield and mother of Fíli and Kíli.",
+    "canonicity": "canonical"
+  }
+}

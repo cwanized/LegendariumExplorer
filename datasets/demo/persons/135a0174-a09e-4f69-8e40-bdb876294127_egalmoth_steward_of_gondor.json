@@ -1,0 +1,28 @@
+{
+  "id": "135a0174-a09e-4f69-8e40-bdb876294127",
+  "name": "Egalmoth (Steward of Gondor)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2626
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2743
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Egalmoth_(Steward_of_Gondor)"
+    }
+  ],
+  "metadata": {
+    "description": "Grandson of Morwen and father of Beren. The intervening parent is unnamed.",
+    "canonicity": "canonical"
+  }
+}

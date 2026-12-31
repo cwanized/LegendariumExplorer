@@ -1,0 +1,22 @@
+{
+  "id": "a6b4aa11-9c58-4702-a390-2209e3a4b339",
+  "name": "Estë",
+  "gender": "female",
+  "species": "Vala",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Est%C3%AB"
+    }
+  ],
+  "metadata": {
+    "order": 4,
+    "description": "The Gentle, healer of hurts and weariness.",
+    "canonicity": "canonical"
+  }
+}

@@ -5,19 +5,20 @@
   "species": "Man",
   "birth": {
     "era": "Third Age",
-    "year": 290
+    "year": 372
   },
   "death": null,
   "houses": [
+    "Arnor",
     "Dunedain"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Tarondor"
+      "url": "https://tolkiengateway.net/wiki/Tarondor_(King_of_Arnor)"
     }
   ],
   "metadata": {
-    "description": "Chieftain of the Dúnedain."
+    "description": "King of Arnor."
   }
 }

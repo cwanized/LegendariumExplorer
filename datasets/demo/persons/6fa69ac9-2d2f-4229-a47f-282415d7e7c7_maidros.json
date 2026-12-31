@@ -1,0 +1,28 @@
+{
+  "id": "6fa69ac9-2d2f-4229-a47f-282415d7e7c7",
+  "name": "Maidros",
+  "gender": "male",
+  "species": "Elf",
+  "birth": {
+    "era": "Years of the Trees",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Tatyar",
+    "Noldor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Notion Club Archives",
+      "url": "https://notionclubarchives.fandom.com/wiki/Maidros"
+    },
+    {
+      "label": "Fenopaedia",
+      "url": "https://www.elfenomeno.com/en/fenopaedia/genealogy/1637"
+    }
+  ],
+  "metadata": {
+    "description": "The identity and parentage of this Maidros are uncertain. The name also appears in an early account of the family of Fëanor."
+  }
+}

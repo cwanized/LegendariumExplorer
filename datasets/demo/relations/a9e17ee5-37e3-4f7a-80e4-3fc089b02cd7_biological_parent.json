@@ -1,0 +1,13 @@
+{
+  "id": "a9e17ee5-37e3-4f7a-80e4-3fc089b02cd7",
+  "type": "biological_parent",
+  "from": "6786cc54-ad62-4c57-a5cf-71ce4260e9ba",
+  "to": "a159575f-89e7-419d-84c8-f511a2b668df",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2628
+    },
+    "source": "https://tolkiengateway.net/wiki/Arassuil"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "72805b46-3d77-4039-93d0-0ea736ea1519",
+  "type": "biological_parent",
+  "from": "7767bc60-9f62-4209-aecf-3dbb3ea6f8a7",
+  "to": "9d14e3f7-500d-4865-8147-2401204b7cb1",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 512
+    },
+    "source": "https://tolkiengateway.net/wiki/Caliondo"
+  }
+}

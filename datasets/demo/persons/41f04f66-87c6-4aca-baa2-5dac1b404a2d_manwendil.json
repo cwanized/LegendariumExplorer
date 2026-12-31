@@ -1,0 +1,26 @@
+{
+  "id": "41f04f66-87c6-4aca-baa2-5dac1b404a2d",
+  "name": "Manwendil",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Númenor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Manwendil"
+    }
+  ],
+  "metadata": {
+    "order": 3,
+    "description": "Second son of Elros, the first King of Númenor.",
+    "canonicity": "canonical"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "b686823f-99e8-4859-b6a2-a4944de309c7",
+  "name": "Belecthor I",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2545
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2655
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Belecthor_I"
+    }
+  ],
+  "metadata": {
+    "description": "Ruling Steward of Gondor and son of Húrin II.",
+    "canonicity": "canonical"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "c580f687-d6f5-402e-b8b0-f29c63d2d4a1",
+  "name": "Hirwen",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 389
+  },
+  "death": null,
+  "houses": [
+    "House of Bëor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Hirwen"
+    }
+  ],
+  "metadata": {
+    "description": "Second daughter of Bregor.",
+    "canonicity": "canonical"
+  }
+}

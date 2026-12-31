@@ -1,0 +1,21 @@
+{
+  "id": "afcfd9fb-261e-46b1-a96a-e6e7dd48144a",
+  "name": "Durin VII",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Durin the Last, a descendant of Thorin Stonehelm. Tradition tells of his return to Khazad-dûm in the Fourth Age.",
+    "canonicity": "canonical"
+  }
+}

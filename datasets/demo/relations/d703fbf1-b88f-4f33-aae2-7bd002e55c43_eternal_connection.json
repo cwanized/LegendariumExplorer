@@ -1,0 +1,11 @@
+{
+  "id": "d703fbf1-b88f-4f33-aae2-7bd002e55c43",
+  "type": "eternal_connection",
+  "from": "eae5f28b-9050-48ec-ac23-90e98345a7b4",
+  "to": "9aa3b640-efc8-43c8-9f64-1a0f87d5c3d3",
+  "attributes": {
+    "role": "formed",
+    "source": "https://tolkiengateway.net/wiki/Fathers_of_the_Dwarves",
+    "date": null
+  }
+}

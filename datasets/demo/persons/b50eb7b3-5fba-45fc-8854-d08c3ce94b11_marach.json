@@ -1,0 +1,27 @@
+{
+  "id": "b50eb7b3-5fba-45fc-8854-d08c3ce94b11",
+  "name": "Marach",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 282
+  },
+  "death": {
+    "era": "First Age",
+    "year": 376
+  },
+  "houses": [
+    "House of Hador"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Marach"
+    }
+  ],
+  "metadata": {
+    "description": "Founder of the House of Marach, later known as the House of Hador.",
+    "canonicity": "canonical"
+  }
+}

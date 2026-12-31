@@ -1,0 +1,13 @@
+{
+  "id": "990b816d-4fc0-4106-bc52-481e3bb395d2",
+  "type": "biological_parent",
+  "from": "c24eaf45-dd2e-42ae-9379-39407c014657",
+  "to": "7e7c5954-b1a3-421e-876b-f6c0e584eaaf",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Ilion",
+    "date": {
+      "era": "Years of the Trees",
+      "year": null
+    }
+  }
+}

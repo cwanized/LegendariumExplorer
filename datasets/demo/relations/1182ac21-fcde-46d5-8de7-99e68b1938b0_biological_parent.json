@@ -1,0 +1,13 @@
+{
+  "id": "1182ac21-fcde-46d5-8de7-99e68b1938b0",
+  "type": "biological_parent",
+  "from": "eb61cb23-e697-4d19-8144-1bbbb50e1e14",
+  "to": "a0ea3b75-56f3-4331-8a9b-26b7b94985e7",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 1684
+    },
+    "source": "https://tolkiengateway.net/wiki/Narmacil_II"
+  }
+}

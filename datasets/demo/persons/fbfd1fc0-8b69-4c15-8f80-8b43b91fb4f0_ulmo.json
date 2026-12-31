@@ -1,0 +1,22 @@
+{
+  "id": "fbfd1fc0-8b69-4c15-8f80-8b43b91fb4f0",
+  "name": "Ulmo",
+  "gender": "male",
+  "species": "Vala",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Ulmo"
+    }
+  ],
+  "metadata": {
+    "order": 13,
+    "description": "Lord of Waters, who dwells in the depths of the sea.",
+    "canonicity": "canonical"
+  }
+}

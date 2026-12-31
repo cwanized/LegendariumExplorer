@@ -1,0 +1,25 @@
+{
+  "id": "ea2a7042-6536-42c1-9c3e-b829b6e44520",
+  "name": "Soronto",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 799
+  },
+  "death": null,
+  "houses": [
+    "Númenor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Soronto"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Ailinel and Orchaldor and nephew of Tar-Aldarion.",
+    "canonicity": "canonical"
+  }
+}

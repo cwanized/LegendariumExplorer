@@ -1,0 +1,28 @@
+{
+  "id": "18159bcc-86db-4a38-b565-63cc7844ea43",
+  "name": "Vorondil",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1919
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2029
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Vorondil_the_Hunter"
+    }
+  ],
+  "metadata": {
+    "description": "Vorondil inherited the office of Steward from his father Pelendur in T.A. 1998. He served King Eärnil II until his son Mardil succeeded him in T.A. 2029.",
+    "canonicity": "canonical"
+  }
+}

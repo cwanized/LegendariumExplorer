@@ -5,16 +5,17 @@
   "species": "Man",
   "birth": {
     "era": "Second Age",
-    "year": 2450
+    "year": 2798
   },
   "death": null,
   "houses": [
+    "Númenor",
     "Dunedain"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Ar-Zimrathôn"
+      "url": "https://tolkiengateway.net/wiki/Ar-Zimrath%C3%B4n"
     }
   ],
   "metadata": {

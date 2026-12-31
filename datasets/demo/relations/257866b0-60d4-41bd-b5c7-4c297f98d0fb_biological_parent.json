@@ -1,0 +1,13 @@
+{
+  "id": "257866b0-60d4-41bd-b5c7-4c297f98d0fb",
+  "type": "biological_parent",
+  "from": "d39d5159-148d-49b6-acf1-ff69c18fb499",
+  "to": "9fbd19ed-cf59-4ec3-a498-4ad9c87284ee",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 3399
+    },
+    "source": "https://tolkiengateway.net/wiki/Cemendur_(King_of_Gondor)"
+  }
+}

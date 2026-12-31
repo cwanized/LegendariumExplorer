@@ -1,0 +1,13 @@
+{
+  "id": "a5529459-532f-46ff-9a3d-8323c57f597d",
+  "type": "biological_parent",
+  "from": "98df1ba1-e385-4ec8-9b82-2c1a17203323",
+  "to": "f1d82cd3-819e-46c1-9672-1f509c2e21eb",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2227
+    },
+    "source": "https://tolkiengateway.net/wiki/Aragorn_I"
+  }
+}

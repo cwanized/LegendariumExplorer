@@ -1,0 +1,13 @@
+{
+  "id": "6e1ff210-e09d-4cf3-ab49-b74baf99d478",
+  "type": "biological_parent",
+  "from": "06879d58-72eb-4dc1-b271-97687564ad61",
+  "to": "06876c1a-d53b-4a00-8ddb-551e42fef3f4",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 480
+    },
+    "source": "https://tolkiengateway.net/wiki/Atanatar_I"
+  }
+}

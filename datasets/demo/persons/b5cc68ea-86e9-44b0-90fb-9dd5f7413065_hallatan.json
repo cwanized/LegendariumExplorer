@@ -1,0 +1,25 @@
+{
+  "id": "b5cc68ea-86e9-44b0-90fb-9dd5f7413065",
+  "name": "Hallatan",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 711
+  },
+  "death": null,
+  "houses": [
+    "Númenor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Hallatan"
+    }
+  ],
+  "metadata": {
+    "description": "Lord of Hyarastorni, son of Cemendur of Númenor and father of Hallacar and Nessanië.",
+    "canonicity": "canonical"
+  }
+}

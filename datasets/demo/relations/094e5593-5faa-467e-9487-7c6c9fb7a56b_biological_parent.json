@@ -1,0 +1,13 @@
+{
+  "id": "094e5593-5faa-467e-9487-7c6c9fb7a56b",
+  "type": "biological_parent",
+  "from": "0179e577-22cf-4194-976f-80586818dfea",
+  "to": "e7bfe2d1-5931-4679-b6a5-fa55366845a8",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 310
+    },
+    "source": "https://tolkiengateway.net/wiki/R%C3%B3mendacil_I"
+  }
+}

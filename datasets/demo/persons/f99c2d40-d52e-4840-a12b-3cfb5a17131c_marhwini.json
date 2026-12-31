@@ -1,0 +1,25 @@
+{
+  "id": "f99c2d40-d52e-4840-a12b-3cfb5a17131c",
+  "name": "Marhwini",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Rhovanion",
+    "Éothéod"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Marhwini"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Marhari and first Lord of the Éothéod. He led the survivors of the Northmen into the Vales of Anduin.",
+    "canonicity": "canonical"
+  }
+}

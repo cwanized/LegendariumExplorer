@@ -1,0 +1,12 @@
+{
+  "id": "72e1eb3b-2cfe-469f-8a4b-05837eabcb63",
+  "type": "marriage",
+  "from": "dc27e613-00f5-42e4-95c6-8a3c96d1adf1",
+  "to": "97402bc0-925c-4ce6-ad4f-ee7a1c1d408e",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": null
+    }
+  }
+}

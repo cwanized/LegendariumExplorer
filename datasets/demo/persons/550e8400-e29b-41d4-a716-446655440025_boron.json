@@ -2,7 +2,10 @@
   "id": "550e8400-e29b-41d4-a716-446655440025",
   "name": "Boron",
   "gender": "male",
-  "birth": null,
+  "birth": {
+    "era": "First Age",
+    "year": 315
+  },
   "death": null,
   "houses": [
     "House of Bëor"
@@ -10,7 +13,7 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Boron"
+      "url": "https://tolkiengateway.net/wiki/Boron"
     }
   ],
   "metadata": {

@@ -1,0 +1,13 @@
+{
+  "id": "736e211d-fab4-4127-8909-ea589cd7aa54",
+  "type": "marriage",
+  "from": "18cbdafe-88b8-4e52-974f-62b74f99f1f9",
+  "to": "71d000ce-f164-4a7d-870b-98af4e96c6eb",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/First_Age_436",
+    "date": {
+      "era": "First Age",
+      "year": 436
+    }
+  }
+}

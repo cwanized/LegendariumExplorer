@@ -1,0 +1,23 @@
+{
+  "id": "624dfd79-6eb4-4fb9-8777-5d4fed2c88a8",
+  "name": "Uinen",
+  "gender": "female",
+  "species": "Maia",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Maiar",
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Uinen"
+    }
+  ],
+  "metadata": {
+    "order": 3,
+    "description": "Lady of the Seas and wife of Ossë. She protected sea life and calmed the waves.",
+    "canonicity": "canonical"
+  }
+}

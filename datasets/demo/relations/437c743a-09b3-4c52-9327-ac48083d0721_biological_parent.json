@@ -1,0 +1,13 @@
+{
+  "id": "437c743a-09b3-4c52-9327-ac48083d0721",
+  "type": "biological_parent",
+  "from": "26755fb9-c587-4737-8fe7-d1edfcf108d0",
+  "to": "f1f42b57-ea18-4d82-a7ad-014fbb57a99e",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 1999
+    },
+    "source": "https://tolkiengateway.net/wiki/Eradan"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "c440ce1a-f833-4b31-8b2b-305943491b67",
+  "type": "ancestor",
+  "from": "5ad71986-042e-43c8-a4a4-0b41f9445dd8",
+  "to": "2846b473-637d-4239-b880-dd4d2c47c16c",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/L%C3%A9od",
+    "date": null,
+    "layout": {
+      "rowSpan": 6
+    }
+  }
+}

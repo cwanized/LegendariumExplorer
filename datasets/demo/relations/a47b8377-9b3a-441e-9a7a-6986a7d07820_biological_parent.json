@@ -1,0 +1,13 @@
+{
+  "id": "a47b8377-9b3a-441e-9a7a-6986a7d07820",
+  "type": "biological_parent",
+  "from": "d0912ec6-dbb7-42e5-83a2-0b040fddabd5",
+  "to": "6786cc54-ad62-4c57-a5cf-71ce4260e9ba",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2563
+    },
+    "source": "https://tolkiengateway.net/wiki/Arahad_II"
+  }
+}

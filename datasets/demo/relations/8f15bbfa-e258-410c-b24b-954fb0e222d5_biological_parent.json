@@ -1,0 +1,7 @@
+{
+  "id": "8f15bbfa-e258-410c-b24b-954fb0e222d5",
+  "type": "biological_parent",
+  "from": "b54bcde3-2071-4cf3-ae70-a571ff6534f3",
+  "to": "03afd469-0c89-482b-9744-175a3db0f63a",
+  "attributes": { "source": "https://tolkiengateway.net/wiki/Folcred_and_Fastred", "date": { "era": "Third Age", "year": 2858 } }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "aeb344d0-d9e3-420e-9701-a2c174346aad",
+  "name": "Frór",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2552
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2589
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Second son of Dáin I, slain with his father by a cold-drake.",
+    "canonicity": "canonical"
+  }
+}

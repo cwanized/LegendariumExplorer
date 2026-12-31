@@ -1,0 +1,13 @@
+{
+  "id": "b7219a5f-c3f7-4d04-b617-2d57be5523c6",
+  "type": "biological_parent",
+  "from": "3b08f30a-1c34-4047-891d-b01f9871697c",
+  "to": "f2359730-efdb-4932-b11e-3a0cffd1873f",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 820
+    },
+    "source": "https://tolkiengateway.net/wiki/Ciryandil"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "22c1f8bb-087b-4f5b-94d3-b30f51eb543c",
+  "name": "Elendur (King of Arnor)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 552
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 777
+  },
+  "houses": [
+    "Arnor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Elendur_(King_of_Arnor)"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Valandur and father of Eärendur, the last king of undivided Arnor.",
+    "canonicity": "canonical"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "84070e9f-f8fe-462b-b44a-8aee7b0ee33a",
+  "type": "biological_parent",
+  "from": "8cf5f5c9-3d67-4311-8d85-a9a9ff76ef11",
+  "to": "d40dea93-09ac-4950-8051-0556ad3c40a1",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 61
+    }
+  }
+}

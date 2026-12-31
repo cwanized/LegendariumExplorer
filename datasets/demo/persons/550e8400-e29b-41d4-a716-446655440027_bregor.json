@@ -2,7 +2,10 @@
   "id": "550e8400-e29b-41d4-a716-446655440027",
   "name": "Bregor",
   "gender": "male",
-  "birth": null,
+  "birth": {
+    "era": "First Age",
+    "year": 359
+  },
   "death": null,
   "houses": [
     "House of Bëor"
@@ -10,11 +13,11 @@
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Bregor"
+      "url": "https://tolkiengateway.net/wiki/Bregor"
     }
   ],
   "metadata": {
-    "description": "Son of Beren (the Elder)"
+    "description": "Second Lord of Ladros, son of Boromir and father of Barahir and Bregolas."
   },
   "species": "Man"
 }

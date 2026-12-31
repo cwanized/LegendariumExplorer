@@ -1,0 +1,13 @@
+{
+  "id": "4dedb418-179f-4cb2-9891-751bc8648944",
+  "type": "biological_parent",
+  "from": "18159bcc-86db-4a38-b565-63cc7844ea43",
+  "to": "26755fb9-c587-4737-8fe7-d1edfcf108d0",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 1960
+    },
+    "source": "https://tolkiengateway.net/wiki/Mardil"
+  }
+}

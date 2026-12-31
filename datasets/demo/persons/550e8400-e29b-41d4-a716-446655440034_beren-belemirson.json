@@ -1,10 +1,10 @@
 {
   "id": "550e8400-e29b-41d4-a716-446655440034",
-  "name": "Beren",
+  "name": "Beren (son of Belemir)",
   "gender": "male",
   "birth": {
     "era": "First Age",
-    "year": 380
+    "year": 374
   },
   "death": null,
   "houses": [
@@ -17,7 +17,8 @@
     }
   ],
   "metadata": {
-    "description": "Son of Belemir, father of Emeldir and Hiril. Grandfather of Beren Erchamion.",
+    "description": "Son of Belemir and Adanel, father of Emeldir and maternal grandfather of Beren Erchamion.",
+    "canonicity": "canonical",
     "yOffset": 72
   },
   "species": "Man"

@@ -1,0 +1,13 @@
+{
+  "id": "95cf1736-ca12-46ea-b442-0b16389fe407",
+  "type": "biological_parent",
+  "from": "b50eb7b3-5fba-45fc-8854-d08c3ce94b11",
+  "to": "1937f861-3209-4b6d-be7b-b3f128ba24d6",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Malach_Aradan",
+    "date": {
+      "era": "First Age",
+      "year": 307
+    }
+  }
+}

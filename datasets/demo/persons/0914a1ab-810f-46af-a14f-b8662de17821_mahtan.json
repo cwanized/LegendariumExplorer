@@ -1,0 +1,21 @@
+{
+  "id": "0914a1ab-810f-46af-a14f-b8662de17821",
+  "name": "Mahtan",
+  "gender": "male",
+  "species": "Elf",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Noldor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Mahtan"
+    }
+  ],
+  "metadata": {
+    "description": "A smith of Valinor who learned from Aulë. His daughter Nerdanel married Fëanor.",
+    "canonicity": "canonical"
+  }
+}

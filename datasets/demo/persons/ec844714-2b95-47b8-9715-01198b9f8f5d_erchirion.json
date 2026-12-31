@@ -1,0 +1,25 @@
+{
+  "id": "ec844714-2b95-47b8-9715-01198b9f8f5d",
+  "name": "Erchirion",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2990
+  },
+  "death": null,
+  "houses": [
+    "House of Dol Amroth",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Erchirion"
+    }
+  ],
+  "metadata": {
+    "description": "Second son of Imrahil, Prince of Dol Amroth.",
+    "canonicity": "canonical"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "7eb54269-5d30-4a0d-b5ce-733852721fcd",
+  "name": "Valacar",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1194
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1432
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Valacar"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Rómendacil II.",
+    "canonicity": "canonical"
+  }
+}

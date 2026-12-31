@@ -2,19 +2,25 @@
   "id": "550e8400-e29b-41d4-a716-446655440017",
   "name": "Galdor",
   "gender": "male",
-  "birth": null,
-  "death": null,
+  "birth": {
+    "era": "First Age",
+    "year": 417
+  },
+  "death": {
+    "era": "First Age",
+    "year": 462
+  },
   "houses": [
     "House of Hador"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Galdor"
+      "url": "https://tolkiengateway.net/wiki/Galdor_(Lord_of_Dor-l%C3%B3min)"
     }
   ],
   "metadata": {
-    "description": "Father of Huor and Hurin"
+    "description": "Son of Hador and Gildis, husband of Hareth and father of Húrin and Huor."
   },
   "species": "Man"
 }

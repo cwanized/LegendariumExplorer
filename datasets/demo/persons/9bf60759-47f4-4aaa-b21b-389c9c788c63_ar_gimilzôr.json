@@ -5,16 +5,17 @@
   "species": "Man",
   "birth": {
     "era": "Second Age",
-    "year": 2690
+    "year": 2960
   },
   "death": null,
   "houses": [
+    "Númenor",
     "Dunedain"
   ],
   "sourceLinks": [
     {
       "label": "Tolkien Gateway",
-      "url": "https://tolkiengateway.net/wiki/Special:Search?search=Ar-Gimilzôr"
+      "url": "https://tolkiengateway.net/wiki/Ar-Gimilz%C3%B4r"
     }
   ],
   "metadata": {

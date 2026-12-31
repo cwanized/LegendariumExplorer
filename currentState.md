@@ -1,6 +1,72 @@
 # Current State
 
-**Last Updated: 30 December 2026 (Preview4 panels modernized; accent-insensitive ranked search; Illustrated tiles accepted; source/variant work remains design only)**
+**Last Updated: 31 December 2026 (Phase 8 review: Edain sibling spacing and generation alignment)**
+
+## R3C Edain double wedding (31 December 2026)
+
+Galdor now has siblings and is no longer docked at Hareth. The two marriages Galdor–Hareth and Glóredhel–Haldir use reciprocal projections. The Edain are ordered Bëor (60), Hador (65), Haleth (68), with vertical offsets 10, 11 and 12 respectively. Hador starts with Marach. This places Elwing just left of Eärendil, one generation above him, while keeping both double-wedding couples aligned. Huor and Húrin remain on the same row as Rían and Morwen. Offset roots share horizontal space across different generations, reserving cards, partner slots and connector corridors where rows overlap.
+
+For R3C houses starting below the first row, `layout.xOffset` adds non-negative tile widths to the automatic minimum clearance (default 0). Bëor uses 5. `anchor.order` only controls packing order; it is not a distance.
+
+## R3C late start houses (30 December 2026)
+
+Offset start houses reserve the occupied right edge from the row above their founders downward, including partner projections and crossing family axes. Founder order and the incoming tree's left extent remain reserved. The Éothéod branch starts with Frumgar at offset 60. Eorl remains at offset 68 to align Éowyn and Éomer with Faramir and Lothíriel; Dol Amroth stays at 81.
+
+R3 generation planning accepts `attributes.layout.rowSpan` on `ancestor` relations (positive integer, default 1). It specifies a minimum visual distance, not a count of known generations. Vidugavia → Marhari spans 9 rows and Fram → Léod spans 6. Rhovanion is packed after the Éothéod with 11 extra tile widths to align Forthwini above Frumgar without asserting a genealogical link.
+
+R3C centres creation rows above the original founders. Negative house offsets place Eru at −11, the Valar and Melkor at −5 and the Maiar at −2 above the founders at 0. Only endpoints of `eternal_connection` without genealogical parents or children use these separate rows. Couples occupy adjacent slots. `created` is a non-genealogical overlay from the creator's bottom edge to each recipient's top edge, not a parent link.
+
+R3C places the upper rows from top to bottom. A `served` relation points from Maia to Vala. Maiar with one visible patron form a vertical stack on the right of a single patron or outside a couple, linked by blue side branches. Each card's measured height sets the next position. Shared attendants keep their seeded row and dashed links below their patrons, e.g. Olórin between Manwë and Varda. Istari is a secondary house without an anchor. Selection-only links (including Sauron's earlier service to Aulë and the Maiar's `created` links) do not determine placement. Melian retains her Doriath card.
+
+The seven Dwarf-fathers start separate houses after the human branches at the same height as the Elf-fathers. R3C aligns the rightmost creator with the centre of its `formed` targets, expanding gaps between groups rather than spouses and leaving extra space after Melkor. Eru remains centred above the row. Aulë's `formed` paths fan out directly beneath his card to the seven headings. Dashed `gave_life` links appear only when Eru or the corresponding Dwarf-father is selected.
+
+Eru's three `created` links to Imin, Tata and Enel end at the top centre of their respective shared house headings in R3C. Only the named founder is the relation target. Without a visible heading, the line ends at the card.
+
+R3C renders every `eternal_connection` with the same cubic curve, independent of role, selection and endpoint kind. The light grey strokes are 13 SVG units wide with vertical tangents at both ends. Aligned endpoints stay vertical. `gave_life` retains its dashed pattern.
+
+**Layout follow-up (accepted for now):** Revisit the paths from Eru to Imin and Enel. In Simple, they cross Estë and Varda respectively. In Illustrated, Imin's path also crosses Irmo and Gothmog, and Enel's crosses Manwë and Eönwë. Tata's path is clear in both designs. Prefer a layout adjustment that preserves the shared curve. Discuss any exception or new relation type before implementation.
+
+## Dataset startup (30 December 2026)
+
+Concurrent requests for the same dataset share only the in-flight load. Indexed records load in batches of up to 16 across persons, relations and events. Network errors identify the requested path; a later load fetches fresh data even after an error.
+
+## R3C sibling spacing (30 December 2026)
+
+For siblings with exactly one local family owner, R3C spaces the visible cards including partners and projections, rather than counting children placed under a partner elsewhere. The complete descendant bounds remain reserved against other subtrees. Planning and placement use the same calculation. Multiple local branches or a docked parent branch retain full footprint spacing.
+
+Elros's children use `metadata.order` independently of placement: Vardamir, Tindómiel, Manwendil, Atanalcar. The three gaps measure 44 px in Simple and 80 px at Illustrated width 320.
+
+### Deferred: nearby partner projections — Ar-Gimilzôr and Inzilbêth
+
+Their real cards were three rows apart. Inzilbêth's father was a great-grandson of Gimilzagar, so four steps are documented where `ancestor` currently occupies one. Consider spanning additional rows before placement to align real partners when the route is clear and the shared child branch fits. Suppress reciprocal projections only when both originals can serve as parents. Otherwise retain current projections. Do not infer generation counts from office succession or stretch every `ancestor` edge.
+
+### Deferred test case: Arvedui, Fíriel and Aranarth
+
+In the Phase 6 demo, Fíriel's original card in Gondor is five rows below Arvedui's in Arthedain. Both have reciprocal projections. R3C places Aranarth one row below the lower original, six rows below Arvedui (1,152 px in Simple). No generations are missing.
+
+Compare with Ar-Gimilzôr and Inzilbêth above, but neither branch from Elendil to this couple has an `ancestor` gap to stretch. Evaluate connecting the originals directly instead of using reciprocal projections. Separately, compare continuing immediately below the leading Arvedui branch with keeping children below both originals: the former would put Aranarth four rows above Fíriel's original. Check both tile designs for clear parentage and connector collisions before deciding. No placement change approved.
+
+## R3C Compact Parent Branches (30 December 2026)
+
+- Phase 10a: A closed branch may include one grandparent with one child, no recorded parents and no overlay links when the host lineage extends further. Gilbarad sits directly above Ivorwen, keeping Gilraen beside Arathorn II. The additional row is assigned before measuring card heights.
+
+- [Compact branch planning](app/src/tree/r3c/compactBranches.ts) runs on the validated graph before projection and placement. A couple with shared children may attach one partner and their one or two otherwise unconnected founder parents to the other partner's deeper or branching lineage. Ties, competing attachments on the same sibling row, additional partnerships and conflicting explicit continuation choices keep normal projections.
+- The shared R3C engine assigns attached generations before reserving measured row heights. Both Simple and Illustrated use the same attachment decisions.
+- The host moves to the left edge of its sibling row, preserving the relative order of the remaining siblings. The partner's parents occupy reserved space one generation above the couple. Neither genealogy nor other layout modes change.
+- Phase 2 demo review: Gilraen with Arathorn II, Nerdanel with Fëanor, Galdor with Hareth. Preview4 showed 188 real cards and 23 projections (previously 29), with no overlapping cards. All 18 R3C smoke tests passed, including fallback when a sibling is added.
+
+### Deferred: Host-independent branch eligibility
+
+The three reviewed placements are accepted. Keep the current rule unchanged pending a separate design review. Today, an additional marriage on the host side can prevent attachment even when the small branch has not changed.
+
+Consider evaluating eligibility solely from the small branch before placement, separately from choosing the host and reserving space. Shared descendants would not count toward branch size. Review how to choose a host when both sides qualify.
+
+Regression case for that proposal: adding a marriage to Hareth alone should leave Galdor and his parents attached. Adding a sibling to Galdor would instead expand the small branch beyond the current limit.
+
+## Dataset Relationship Policy (30 December 2026)
+
+- Use `marriage` for documented marriages. If sources establish only shared parenthood, record the `biological_parent` relations without inferring a marriage or partnership.
+- The relation schema accepts `marriage` as used by the application and authoring tools. Leave `spouse` unused. Only consider renaming `spouse` to `partner` if research identifies an explicitly documented unmarried partnership that needs separate representation.
 
 ## Preview4 Panel Modernization and Person Search (30 December 2026)
 

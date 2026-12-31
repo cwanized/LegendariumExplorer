@@ -1,0 +1,24 @@
+{
+  "id": "a9dc7c58-1749-40a4-8a7e-54d34aabd02b",
+  "name": "Írimë (Lalwen)",
+  "gender": "female",
+  "species": "Elf",
+  "birth": {
+    "era": "Years of the Trees",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Noldor",
+    "Vanyar"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Lalwen"
+    }
+  ],
+  "metadata": {
+    "description": "Also known as Lalwen, Írimë was the second daughter of Finwë and Indis and a sister of Fingolfin."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "f1d82cd3-819e-46c1-9672-1f509c2e21eb",
+  "name": "Aragorn I",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2227
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2327
+  },
+  "houses": [
+    "Chieftains of the Dúnedain",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Aragorn_I"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Aravir and fifth Chieftain of the Dúnedain of the North.",
+    "canonicity": "canonical"
+  }
+}

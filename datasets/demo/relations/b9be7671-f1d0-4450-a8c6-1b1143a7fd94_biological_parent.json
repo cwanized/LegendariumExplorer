@@ -1,0 +1,13 @@
+{
+  "id": "b9be7671-f1d0-4450-a8c6-1b1143a7fd94",
+  "type": "biological_parent",
+  "from": "191af85e-5edb-443c-9f7b-5890f273ac13",
+  "to": "a7b9f152-68e2-4645-b1be-4f1c33e6dd7a",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": null
+    },
+    "source": "https://tolkiengateway.net/wiki/Gilmith"
+  }
+}

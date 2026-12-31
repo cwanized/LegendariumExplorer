@@ -1,0 +1,27 @@
+{
+  "id": "66adb166-3a46-4c06-ad0c-3afdbbc71f82",
+  "name": "Farin",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2560
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2803
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Borin and father of Fundin and Gróin.",
+    "canonicity": "canonical"
+  }
+}

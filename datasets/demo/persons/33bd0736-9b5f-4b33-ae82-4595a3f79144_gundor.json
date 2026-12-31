@@ -1,0 +1,27 @@
+{
+  "id": "33bd0736-9b5f-4b33-ae82-4595a3f79144",
+  "name": "Gundor",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 419
+  },
+  "death": {
+    "era": "First Age",
+    "year": 455
+  },
+  "houses": [
+    "House of Hador"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Gundor"
+    }
+  ],
+  "metadata": {
+    "description": "Younger son of Hador and Gildis. He fell with his father at Eithel Sirion.",
+    "canonicity": "canonical"
+  }
+}

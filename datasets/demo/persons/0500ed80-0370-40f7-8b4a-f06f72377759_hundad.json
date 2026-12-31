@@ -1,0 +1,24 @@
+{
+  "id": "0500ed80-0370-40f7-8b4a-f06f72377759",
+  "name": "Hundad",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 447
+  },
+  "death": null,
+  "houses": [
+    "House of Haleth"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Hundad"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Hundar and father of Hardang.",
+    "canonicity": "canonical"
+  }
+}

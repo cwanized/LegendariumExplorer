@@ -1,0 +1,27 @@
+{
+  "id": "cada3c6e-9123-47c2-8a86-2af116392bd5",
+  "name": "Hunthor",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": 467
+  },
+  "death": {
+    "era": "First Age",
+    "year": 499
+  },
+  "houses": [
+    "House of Haleth"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Hunthor"
+    }
+  ],
+  "metadata": {
+    "description": "Elder son of Agathor and Meleth. He died in the Ravines of Taeglin.",
+    "canonicity": "canonical"
+  }
+}

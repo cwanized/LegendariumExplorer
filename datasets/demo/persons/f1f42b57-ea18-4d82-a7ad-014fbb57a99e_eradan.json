@@ -1,0 +1,28 @@
+{
+  "id": "f1f42b57-ea18-4d82-a7ad-014fbb57a99e",
+  "name": "Eradan",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1999
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2116
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Eradan"
+    }
+  ],
+  "metadata": {
+    "description": "Ruling Steward of Gondor and son of Mardil Voronwë.",
+    "canonicity": "canonical"
+  }
+}

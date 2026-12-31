@@ -1,0 +1,27 @@
+{
+  "id": "358ea7d0-71b3-4875-a9be-dd46d1853393",
+  "name": "Kíli",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2864
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2941
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Younger son of Dís. Fell defending his uncle Thorin in the Battle of Five Armies.",
+    "canonicity": "canonical"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "7a6726a6-0c4f-4863-b5b5-7ee0ec4361bb",
+  "type": "biological_parent",
+  "from": "f99c2d40-d52e-4840-a12b-3cfb5a17131c",
+  "to": "81cfcec5-3049-4f12-a829-22f8d0ac12be",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Forthwini",
+    "date": {
+      "era": "Third Age",
+      "year": null
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "d39d5159-148d-49b6-acf1-ff69c18fb499",
+  "name": "Meneldil",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 3318
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 158
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Meneldil"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Anárion.",
+    "canonicity": "canonical"
+  }
+}

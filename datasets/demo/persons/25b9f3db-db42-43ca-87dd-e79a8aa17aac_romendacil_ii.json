@@ -1,0 +1,28 @@
+{
+  "id": "25b9f3db-db42-43ca-87dd-e79a8aa17aac",
+  "name": "Rómendacil II",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1126
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1366
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/R%C3%B3mendacil_II"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Calmacil.",
+    "canonicity": "canonical"
+  }
+}

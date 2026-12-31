@@ -1,0 +1,13 @@
+{
+  "id": "59a9caa1-77e0-4d0e-9389-03654ea11155",
+  "type": "biological_parent",
+  "from": "550e8400-e29b-41d4-a716-446655440016",
+  "to": "33bd0736-9b5f-4b33-ae82-4595a3f79144",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Gundor",
+    "date": {
+      "era": "First Age",
+      "year": 419
+    }
+  }
+}

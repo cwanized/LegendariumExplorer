@@ -1,0 +1,28 @@
+{
+  "id": "33925feb-1eaf-42da-b4da-9152c5a53957",
+  "name": "Curumo (Saruman)",
+  "gender": "male",
+  "species": "Maia",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Maiar",
+    "Istari",
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Saruman"
+    },
+    {
+      "label": "Wizards",
+      "url": "https://tolkiengateway.net/wiki/Wizards"
+    }
+  ],
+  "metadata": {
+    "order": 5,
+    "description": "Curumo, a Maia of Aulë, was known as Curunír or Saruman the White. He led the order of the Istari before betraying its purpose.",
+    "canonicity": "canonical"
+  }
+}

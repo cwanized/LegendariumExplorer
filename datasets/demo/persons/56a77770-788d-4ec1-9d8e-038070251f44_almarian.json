@@ -1,0 +1,24 @@
+{
+  "id": "56a77770-788d-4ec1-9d8e-038070251f44",
+  "name": "Almarian",
+  "gender": "female",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Almarian"
+    }
+  ],
+  "metadata": {
+    "description": "Daughter of Vëantur, wife of Tar-Meneldur and mother of Tar-Aldarion, Ailinel and Almiel.",
+    "canonicity": "canonical"
+  }
+}

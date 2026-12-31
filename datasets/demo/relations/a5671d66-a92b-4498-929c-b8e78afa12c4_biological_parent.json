@@ -1,0 +1,13 @@
+{
+  "id": "a5671d66-a92b-4498-929c-b8e78afa12c4",
+  "type": "biological_parent",
+  "from": "b2484e16-a37e-43bd-a522-0e2906c7b0f0",
+  "to": "22c1f8bb-087b-4f5b-94d3-b30f51eb543c",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 552
+    },
+    "source": "https://tolkiengateway.net/wiki/Elendur_(King_of_Arnor)"
+  }
+}

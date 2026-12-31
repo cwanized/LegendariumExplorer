@@ -1,0 +1,13 @@
+{
+  "id": "f25e1358-6316-4190-a9c9-47bd0c724341",
+  "type": "biological_parent",
+  "from": "550e8400-e29b-41d4-a716-446655440027",
+  "to": "c580f687-d6f5-402e-b8b0-f29c63d2d4a1",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Hirwen",
+    "date": {
+      "era": "First Age",
+      "year": 389
+    }
+  }
+}

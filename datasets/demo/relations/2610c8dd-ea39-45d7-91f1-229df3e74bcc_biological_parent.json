@@ -1,0 +1,13 @@
+{
+  "id": "2610c8dd-ea39-45d7-91f1-229df3e74bcc",
+  "type": "biological_parent",
+  "from": "81d6d1c5-c886-44ab-89dc-df18828ba820",
+  "to": "7535551d-8e8f-4565-b1a8-037ec859401f",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2124
+    },
+    "source": "https://tolkiengateway.net/wiki/H%C3%BArin_I"
+  }
+}

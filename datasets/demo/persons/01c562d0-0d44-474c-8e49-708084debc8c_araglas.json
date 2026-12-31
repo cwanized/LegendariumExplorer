@@ -1,0 +1,28 @@
+{
+  "id": "01c562d0-0d44-474c-8e49-708084debc8c",
+  "name": "Araglas",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2296
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2455
+  },
+  "houses": [
+    "Chieftains of the Dúnedain",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Araglas"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Aragorn I and sixth Chieftain of the Dúnedain of the North.",
+    "canonicity": "canonical"
+  }
+}

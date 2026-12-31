@@ -1,0 +1,13 @@
+{
+  "id": "05b55280-8723-4fbc-b2bc-402075f233ac",
+  "type": "biological_parent",
+  "from": "2a1625e1-cb80-4180-8dc3-0a707dc7bf17",
+  "to": "096ed771-bdf2-46fe-b3ca-e93ff5a70d69",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2950
+    },
+    "source": "https://tolkiengateway.net/wiki/Finduilas_(wife_of_Denethor)"
+  }
+}

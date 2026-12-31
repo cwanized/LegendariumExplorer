@@ -1,0 +1,28 @@
+{
+  "id": "276b9e47-901e-492e-8576-a8381539ce72",
+  "name": "Turgon (Steward of Gondor)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2855
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2953
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Turgon_(Steward_of_Gondor)"
+    }
+  ],
+  "metadata": {
+    "description": "Ruling Steward of Gondor and son of Túrin II.",
+    "canonicity": "canonical"
+  }
+}

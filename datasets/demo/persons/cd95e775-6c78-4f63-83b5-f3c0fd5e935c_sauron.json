@@ -1,0 +1,27 @@
+{
+  "id": "cd95e775-6c78-4f63-83b5-f3c0fd5e935c",
+  "name": "Mairon (Sauron)",
+  "gender": "male",
+  "species": "Maia",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Maiar",
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Sauron"
+    },
+    {
+      "label": "Maiar",
+      "url": "https://tolkiengateway.net/wiki/Maiar"
+    }
+  ],
+  "metadata": {
+    "order": 12,
+    "description": "Originally known as Mairon, he belonged to the people of Aulë before becoming Melkor’s lieutenant. Later he forged the One Ring.",
+    "canonicity": "canonical"
+  }
+}

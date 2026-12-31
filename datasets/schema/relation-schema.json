@@ -5,6 +5,16 @@
   "description": "Schema for validating relationship records in LegendariumExplorer datasets",
   "type": "object",
   "required": ["id", "type", "from", "to"],
+  "if": { "properties": { "type": { "const": "eternal_connection" } } },
+  "then": {
+    "required": ["attributes"],
+    "properties": {
+      "attributes": {
+        "required": ["role"],
+        "properties": { "role": { "enum": ["created", "formed", "gave_life"] } }
+      }
+    }
+  },
   "properties": {
     "id": {
       "type": "string",
@@ -20,6 +30,7 @@
         "biological_child",
         "adoptive_parent",
         "adoptive_child",
+        "marriage",
         "spouse",
         "sibling",
         "half_sibling",
@@ -33,6 +44,8 @@
         "niece",
         "cousin",
         "ancestor",
+        "eternal_connection",
+        "served",
         "descendant",
         "teacher",
         "student",
@@ -60,6 +73,20 @@
       "type": "object",
       "description": "Optional additional attributes for the relationship",
       "properties": {
+        "layout": {
+          "type": "object",
+          "properties": {
+            "selectionOnly": {
+              "type": "boolean",
+              "description": "Show the overlay only when either endpoint is selected."
+            },
+            "rowSpan": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Minimum visual row distance for an ancestor link, not a generation count."
+            }
+          }
+        },
         "notes": {
           "type": "string",
           "description": "Additional notes about this relationship"

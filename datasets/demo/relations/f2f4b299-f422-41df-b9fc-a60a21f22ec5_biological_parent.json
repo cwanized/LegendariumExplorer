@@ -1,0 +1,13 @@
+{
+  "id": "f2f4b299-f422-41df-b9fc-a60a21f22ec5",
+  "type": "biological_parent",
+  "from": "8eec7e88-703a-4923-9b76-aec719663678",
+  "to": "8ead4666-0110-43d0-b848-32054af3c0dd",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 1058
+    },
+    "source": "https://tolkiengateway.net/wiki/Calmacil_(King_of_Gondor)"
+  }
+}

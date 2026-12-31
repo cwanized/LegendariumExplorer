@@ -1,0 +1,22 @@
+{
+  "id": "77702928-f324-40ed-a7bd-b8d531dda4e3",
+  "name": "Enthor",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Enthor"
+    }
+  ],
+  "metadata": {
+    "description": "Husband of Hiril and father of Meleth. His ancestry is uncertain.",
+    "canonicity": "canonical"
+  }
+}

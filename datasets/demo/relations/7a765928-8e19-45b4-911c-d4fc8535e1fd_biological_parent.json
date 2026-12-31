@@ -1,0 +1,13 @@
+{
+  "id": "7a765928-8e19-45b4-911c-d4fc8535e1fd",
+  "type": "biological_parent",
+  "from": "2fc74ce5-9de1-4c9d-beef-ffa482e1d6ea",
+  "to": "6ef5d5ff-c5a1-486d-9502-15a167d4ff47",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 532
+    },
+    "source": "https://tolkiengateway.net/wiki/Isilm%C3%AB"
+  }
+}

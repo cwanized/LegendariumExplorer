@@ -1,0 +1,28 @@
+{
+  "id": "06876c1a-d53b-4a00-8ddb-551e42fef3f4",
+  "name": "Atanatar I",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 480
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 748
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Atanatar_I"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Turambar.",
+    "canonicity": "canonical"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "bef9f2c6-528b-4e53-936f-c40b5e5d9502",
+  "type": "biological_parent",
+  "from": "e605ad95-020f-4949-b119-abbb933872ce",
+  "to": "c5aaae87-ed66-489b-ab7c-79a9982a6c18",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2449
+    },
+    "source": "https://tolkiengateway.net/wiki/Cirion"
+  }
+}

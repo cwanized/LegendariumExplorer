@@ -1,0 +1,13 @@
+{
+  "id": "926d7057-3fb1-4a0c-b1b4-d5f4615abcc3",
+  "type": "biological_parent",
+  "from": "b4b86340-5fe3-4bd1-94df-8100378d998c",
+  "to": "aa8908d6-de1d-45ad-bf63-cff230021047",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2515
+    },
+    "source": "https://tolkiengateway.net/wiki/H%C3%BArin_II"
+  }
+}

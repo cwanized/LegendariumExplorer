@@ -1,0 +1,13 @@
+{
+  "id": "4811a4d5-d0df-467b-b2ea-2ba895468e48",
+  "type": "biological_parent",
+  "from": "56a77770-788d-4ec1-9d8e-038070251f44",
+  "to": "9d138da2-b762-4efc-97eb-97773344a581",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 712
+    },
+    "source": "https://tolkiengateway.net/wiki/Ailinel"
+  }
+}

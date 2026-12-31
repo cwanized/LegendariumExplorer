@@ -1,0 +1,25 @@
+{
+  "id": "e9389944-e683-4e94-a556-a7b6dae3fba2",
+  "name": "Amrothos",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2994
+  },
+  "death": null,
+  "houses": [
+    "House of Dol Amroth",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Amrothos"
+    }
+  ],
+  "metadata": {
+    "description": "Third son of Imrahil, Prince of Dol Amroth.",
+    "canonicity": "canonical"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "c1a10f52-47cc-4d6c-9066-ae6d029ff66c",
+  "name": "Grór",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2563
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2805
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Led a branch of the Longbeards to the Iron Hills. Grandfather of Dáin Ironfoot.",
+    "canonicity": "canonical"
+  }
+}

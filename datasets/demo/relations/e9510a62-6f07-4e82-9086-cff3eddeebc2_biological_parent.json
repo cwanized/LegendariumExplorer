@@ -1,0 +1,13 @@
+{
+  "id": "e9510a62-6f07-4e82-9086-cff3eddeebc2",
+  "type": "biological_parent",
+  "from": "550e8400-e29b-41d4-a716-446655440030",
+  "to": "e8a62947-0509-4782-8db0-f15098cf9a16",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Beleth",
+    "date": {
+      "era": "First Age",
+      "year": 417
+    }
+  }
+}

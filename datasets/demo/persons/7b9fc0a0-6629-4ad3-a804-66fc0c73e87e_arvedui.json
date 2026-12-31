@@ -1,0 +1,28 @@
+{
+  "id": "7b9fc0a0-6629-4ad3-a804-66fc0c73e87e",
+  "name": "Arvedui",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1864
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1974
+  },
+  "houses": [
+    "Arthedain",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Arvedui"
+    }
+  ],
+  "metadata": {
+    "description": "Last King of Arthedain, son of Araphant and father of Aranarth.",
+    "canonicity": "canonical"
+  }
+}

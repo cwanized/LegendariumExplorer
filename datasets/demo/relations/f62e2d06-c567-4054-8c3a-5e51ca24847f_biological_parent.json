@@ -1,0 +1,13 @@
+{
+  "id": "f62e2d06-c567-4054-8c3a-5e51ca24847f",
+  "type": "biological_parent",
+  "from": "7280d12f-0dc8-489c-bffc-e0d239837025",
+  "to": "6f355d1a-3a8b-4fb7-88ec-f695a2e4d650",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 2406
+    },
+    "source": "https://tolkiengateway.net/wiki/Herucalmo"
+  }
+}

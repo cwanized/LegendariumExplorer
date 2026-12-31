@@ -1,0 +1,22 @@
+{
+  "id": "8e7b6834-3c49-4ec0-ad55-f98f22043960",
+  "name": "Arachon",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "First Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Arachon"
+    }
+  ],
+  "metadata": {
+    "description": "Husband of Bregil and father of Brandir and Beldis.",
+    "canonicity": "canonical"
+  }
+}

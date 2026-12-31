@@ -1,0 +1,27 @@
+{
+  "id": "7c8703fa-b8d0-4212-a9c2-eb55a2f9847a",
+  "name": "Durin VI",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 1731
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1980
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "King of Khazad-dûm slain by the Balrog that became known as Durin’s Bane.",
+    "canonicity": "canonical"
+  }
+}

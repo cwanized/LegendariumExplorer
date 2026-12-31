@@ -1,0 +1,13 @@
+{
+  "id": "02350f46-e965-483f-ba01-b3a070e9cd18",
+  "type": "biological_parent",
+  "from": "ab3c0367-0271-4cdf-b91e-4c6f062eac3c",
+  "to": "f7e85c17-8b5b-402f-80e6-d663d1feb5d8",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Lind%C3%B3ri%C3%AB",
+    "date": {
+      "era": "Second Age",
+      "year": null
+    }
+  }
+}

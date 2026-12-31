@@ -1,0 +1,13 @@
+{
+  "id": "a9bd9bb6-5212-45f4-8166-12202ea14171",
+  "type": "biological_parent",
+  "from": "4cabbe55-ccdd-46fa-960b-c0650606fe8e",
+  "to": "59c6ac92-fea6-4570-98da-191d812ecfe3",
+  "attributes": {
+    "date": {
+      "era": "Second Age",
+      "year": 1003
+    },
+    "source": "https://tolkiengateway.net/wiki/Hallacar"
+  }
+}

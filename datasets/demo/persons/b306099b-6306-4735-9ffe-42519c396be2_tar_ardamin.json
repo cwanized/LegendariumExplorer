@@ -1,0 +1,28 @@
+{
+  "id": "b306099b-6306-4735-9ffe-42519c396be2",
+  "name": "Tar-Ardamin",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 2618
+  },
+  "death": {
+    "era": "Second Age",
+    "year": 2899
+  },
+  "houses": [
+    "Númenor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Tar-Ardamin"
+    }
+  ],
+  "metadata": {
+    "description": "Nineteenth ruler of Númenor, son of Tar-Calmacil and father of Ar-Adûnakhôr.",
+    "canonicity": "canonical"
+  }
+}

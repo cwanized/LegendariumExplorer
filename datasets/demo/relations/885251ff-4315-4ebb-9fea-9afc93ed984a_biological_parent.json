@@ -1,0 +1,13 @@
+{
+  "id": "885251ff-4315-4ebb-9fea-9afc93ed984a",
+  "type": "biological_parent",
+  "from": "2fae4851-e1e3-402c-803a-f7e97956bd74",
+  "to": "d0912ec6-dbb7-42e5-83a2-0b040fddabd5",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2497
+    },
+    "source": "https://tolkiengateway.net/wiki/Aravorn"
+  }
+}

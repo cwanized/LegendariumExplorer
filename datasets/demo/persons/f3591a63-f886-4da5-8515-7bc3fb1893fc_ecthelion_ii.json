@@ -1,0 +1,28 @@
+{
+  "id": "f3591a63-f886-4da5-8515-7bc3fb1893fc",
+  "name": "Ecthelion II",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2886
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2984
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Ecthelion_II"
+    }
+  ],
+  "metadata": {
+    "description": "Ruling Steward of Gondor and son of Turgon.",
+    "canonicity": "canonical"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "069e9c88-ab1e-49fe-bd98-8fb307b9ff78",
+  "name": "Arahad I",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2365
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2523
+  },
+  "houses": [
+    "Chieftains of the Dúnedain",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Arahad_I"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Araglas and seventh Chieftain of the Dúnedain of the North.",
+    "canonicity": "canonical"
+  }
+}

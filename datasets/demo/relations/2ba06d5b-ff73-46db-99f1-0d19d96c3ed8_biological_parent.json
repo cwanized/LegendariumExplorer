@@ -1,0 +1,13 @@
+{
+  "id": "2ba06d5b-ff73-46db-99f1-0d19d96c3ed8",
+  "type": "biological_parent",
+  "from": "35810b0a-c269-454a-a166-ed499db9de04",
+  "to": "f3754c31-986f-4282-a4ac-7f2ce3a40de1",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2987
+    },
+    "source": "https://tolkiengateway.net/wiki/Elphir"
+  }
+}

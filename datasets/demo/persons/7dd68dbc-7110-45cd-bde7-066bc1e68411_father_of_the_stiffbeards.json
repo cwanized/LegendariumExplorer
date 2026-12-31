@@ -1,0 +1,23 @@
+{
+  "id": "7dd68dbc-7110-45cd-bde7-066bc1e68411",
+  "name": "Father of the Stiffbeards",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Stiffbeards",
+    "Seven Fathers of the Dwarves"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Fathers_of_the_Dwarves"
+    }
+  ],
+  "metadata": {
+    "order": 4,
+    "description": "The unnamed founder of the Stiffbeards, one of the Seven Fathers of the Dwarves. He was laid to rest in Rhûn.",
+    "canonicity": "canonical"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "e42890a5-b189-4a22-9acf-7dc4e316931f",
+  "name": "Anárion",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Second Age",
+    "year": 3219
+  },
+  "death": {
+    "era": "Second Age",
+    "year": 3440
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/An%C3%A1rion"
+    }
+  ],
+  "metadata": {
+    "description": "Younger son of Elendil and joint ruler of Gondor with his brother Isildur.",
+    "canonicity": "canonical"
+  }
+}

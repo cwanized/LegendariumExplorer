@@ -1,0 +1,13 @@
+{
+  "id": "95490bf2-784a-4e20-941c-b3bdb0b33ee9",
+  "type": "biological_parent",
+  "from": "0fa088b2-5f2c-4cb1-be08-83223b3042cf",
+  "to": "b6dd90ca-6c77-48e2-a627-77d0a0a7ff6a",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 136
+    },
+    "source": "https://tolkiengateway.net/wiki/Anardil_(King_of_Gondor)"
+  }
+}

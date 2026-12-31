@@ -1,0 +1,7 @@
+{
+  "id": "3573019b-06e6-46c3-a0ef-5ae7c1042152",
+  "type": "biological_parent",
+  "from": "4fb75996-fb5d-41e1-9028-7b61405b0623",
+  "to": "042f4e39-dfe9-47bf-9598-5a76c4f04bb1",
+  "attributes": { "source": "https://tolkiengateway.net/wiki/Baldor", "date": { "era": "Third Age", "year": null } }
+}

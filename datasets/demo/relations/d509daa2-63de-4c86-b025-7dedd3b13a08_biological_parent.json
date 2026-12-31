@@ -1,0 +1,13 @@
+{
+  "id": "d509daa2-63de-4c86-b025-7dedd3b13a08",
+  "type": "biological_parent",
+  "from": "b6a1aba9-9ae4-42d3-8e8e-e7fa2c2c8c57",
+  "to": "8eec7e88-703a-4923-9b76-aec719663678",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 977
+    },
+    "source": "https://tolkiengateway.net/wiki/Atanatar_II"
+  }
+}

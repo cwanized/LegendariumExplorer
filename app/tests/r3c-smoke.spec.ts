@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import type { HouseDefinitions, ValidationResult } from '../src/graph'
+import { validateDataset, type HouseDefinitions, type ValidationResult } from '../src/graph'
 import { areBiologicalSiblings } from '../src/tree/r3c/familyRelationships'
 import { buildModeR3CLayout, getModeR3CLayoutArtifacts } from '../src/tree/r3c/placement'
 import type { BiologicalChildGroup } from '../src/tree/treeCore'
@@ -70,9 +70,267 @@ async function findCanonicalNode(page: import('@playwright/test').Page, name: st
   }, name)
 }
 
+test('shares descendant space with a sibling and their partner but not a second local branch', () => {
+  function gap(extra: 'none' | 'child' | 'partner') {
+    const edges = [['root', 'a'], ['root', 'b'], ['a', 'c'], ['a', 'd'], ['a', 'e']]
+    if (extra === 'child') edges.push(['b', 'f'])
+    const houseDefinitions = { version: 1, houses: [] }
+    const validation = validateDataset({
+      persons: [...new Set([...edges.flat(), 'partner'])].map((id) => ({ id, name: id, birth: null, death: null })),
+      relations: [
+        ...edges.map(([from, to]) => ({ from, to, id: `${from}-${to}`, type: 'biological_parent' as const })),
+        ...(extra === 'partner' ? [{ id: 'pair', from: 'b', to: 'partner', type: 'marriage' as const }] : []),
+      ],
+      houseDefinitions, events: [], manifest: { scenarios: [] },
+    })
+    const { nodes } = buildModeR3CLayout(validation, houseDefinitions)
+    const a = nodes.get('a')!
+    const b = nodes.get('b')!
+    expect(nodes.get('root')!.x).toBeCloseTo((a.x + b.x) / 2)
+    return b.x - a.x - a.width
+  }
+  expect(gap('none')).toBeCloseTo(44)
+  expect(gap('child')).toBeGreaterThan(44)
+  expect(gap('partner')).toBeCloseTo(44)
+})
+
+test('creation does not imply shared ancestry or siblinghood', () => {
+  const validation = validateDataset({
+    persons: ['creator', 'a', 'b'].map((id) => ({ id, name: id, birth: null, death: null })),
+    relations: ['a', 'b'].map((to) => ({
+      id: `creates-${to}`, from: 'creator', to, type: 'eternal_connection', attributes: { role: 'created' },
+    })),
+    houseDefinitions: { version: 1, houses: [] }, events: [], manifest: { scenarios: [] },
+  })
+  expect(validation.validOverlayRelations).toHaveLength(2)
+  expect(validation.validBiologicalRelations).toHaveLength(0)
+  expect(validation.parentsByChild.size).toBe(0)
+})
+
+test('places an ancestor gap as one parent step without changing the relation type', () => {
+  function build(type: 'ancestor' | 'biological_parent') {
+    const houseDefinitions = { version: 1, houses: [] }
+    const validation = validateDataset({
+      persons: ['a', 'b', 'c'].map((id) => ({ id, name: id, birth: null, death: null })),
+      relations: [
+        { id: 'ab', type, from: 'a', to: 'b' },
+        { id: 'bc', type: 'biological_parent', from: 'b', to: 'c' },
+      ],
+      houseDefinitions, events: [], manifest: { scenarios: [] },
+    })
+    expect(validation.validBiologicalRelations.find((r) => r.id === 'ab')?.type).toBe(type)
+    const { nodes } = buildModeR3CLayout(validation, houseDefinitions)
+    expect(nodes.get('a')!.y).toBeLessThan(nodes.get('b')!.y)
+    return ['a', 'b', 'c'].map((id) => [nodes.get(id)!.x, nodes.get(id)!.y])
+  }
+  expect(build('ancestor')).toEqual(build('biological_parent'))
+})
+
+test('docks a short lineage but restores both projections for a sibling or a tie', () => {
+  function build(extra: 'none' | 'sibling' | 'tie') {
+    const edges = [['parent', 'host'], ['left', 'partner'], ['right', 'partner'], ['host', 'child'], ['partner', 'child']]
+    if (extra !== 'tie') edges.push(['ancestor', 'parent'])
+    if (extra === 'sibling') edges.push(['left', 'sibling'])
+    const houseDefinitions = { version: 1, houses: [] }
+    const validation = validateDataset({
+      persons: [...new Set(edges.flat())].map((id) => ({ id, name: id, birth: null, death: null })),
+      relations: [
+        ...edges.map(([from, to]) => ({ from, to, id: `${from}-${to}`, type: 'biological_parent' as const })),
+        { id: 'pair', type: 'marriage', from: 'partner', to: 'host' },
+        { id: 'parents', type: 'marriage', from: 'left', to: 'right' },
+      ],
+      houseDefinitions, events: [], manifest: { scenarios: [] },
+    })
+    const layout = buildModeR3CLayout(validation, houseDefinitions)
+    const artifacts = getModeR3CLayoutArtifacts(layout)!
+    return { nodes: layout.nodes, projections: [...artifacts.finalProjectionSlotsByContext.values()].map((slot) => slot.personId).sort() }
+  }
+  const { nodes, projections } = build('none')
+  expect(projections).toEqual([])
+  expect(nodes.get('partner')!.y).toBe(nodes.get('host')!.y)
+  expect(nodes.get('child')!.y).toBeGreaterThan(nodes.get('host')!.y)
+  for (const id of ['left', 'right']) {
+    const node = nodes.get(id)!
+    expect(node.y).toBe(nodes.get('parent')!.y)
+    expect(node.x + node.width).toBeLessThan(nodes.get('parent')!.x)
+  }
+  expect(build('sibling').projections).toEqual(['host', 'partner'])
+  expect(build('tie').projections).toEqual(['host', 'partner'])
+})
+
 test.describe('Mode R3C smoke', () => {
   test.beforeEach(async ({ page }) => {
     await gotoR3C(page)
+  })
+
+  test('centres Eru over the Ainur and uses the same double bend for all eternal connections', async ({ page }) => {
+    const eru = await findCanonicalNode(page, 'Eru Ilúvatar')
+    const manwe = await findCanonicalNode(page, 'Manwë')
+    await page.locator('g[data-person-id]').filter({ has: page.getByText('Eru Ilúvatar', { exact: true }) }).dispatchEvent('click')
+    await expect(page.locator('path[data-eternal-role="created"]')).toHaveCount(36)
+    await expect(page.locator('path[data-eternal-role="gave_life"]')).toHaveCount(7)
+    const curves = await page.locator('path[data-eternal-role]').evaluateAll((links) => links.map((element) => {
+      const path = element as SVGPathElement
+      const { x, y } = path.getPointAtLength(0)
+      const length = path.getTotalLength()
+      const end = path.getPointAtLength(length)
+      const mid = path.getPointAtLength(length / 2)
+      return { role: path.dataset.eternalRole, x, y, target: end.x, top: end.y, midX: mid.x, midY: mid.y }
+    }))
+    const lines = curves.filter((line) => line.role === 'created' && Math.abs(line.top - manwe!.y) < 0.01)
+    expect(lines).toHaveLength(15)
+    const targets = lines.map((line) => line.target)
+    expect(new Set(targets).size).toBe(15)
+    const center = eru!.x + eru!.width / 2
+    expect((Math.min(...targets) + Math.max(...targets)) / 2).toBeCloseTo(center)
+    for (const line of lines) {
+      expect(line.x).toBeCloseTo(center)
+      expect(line.y).toBeGreaterThan(eru!.y)
+      expect(line.y).toBeLessThan(line.top)
+    }
+    const formed = curves.filter((line) => line.role === 'formed')
+    expect(formed).toHaveLength(7)
+    for (const line of curves) {
+      if (line.target !== line.x) {
+        const progressX = (line.midX - line.x) / (line.target - line.x)
+        const progressY = (line.midY - line.y) / (line.top - line.y)
+        expect(progressY).toBeGreaterThan(progressX + 0.1)
+      }
+    }
+    for (const pair of [['Manwë', 'Varda'], ['Aulë', 'Yavanna'], ['Oromë', 'Vána'], ['Námo', 'Vairë'], ['Irmo', 'Estë'], ['Tulkas', 'Nessa']]) {
+      const [a, b] = await Promise.all(pair.map((name) => findCanonicalNode(page, name)))
+      expect(a!.y).toBe(b!.y)
+      expect(Math.abs(a!.x - b!.x)).toBeLessThan(a!.width * 1.25)
+    }
+  })
+
+  test('connects Eru to each Elf-father and Edain representative at the centre of the house heading', async ({ page }) => {
+    const graph = page.locator('svg.workspace-graph')
+    const eru = await findCanonicalNode(page, 'Eru Ilúvatar')
+    for (const [name, label] of [
+      ['Imin', 'Minyar and Vanyar line'], ['Tata', 'Tatyar and Noldor line'], ['Enel', 'Nelyar and Teleri line'],
+      ['Beor', 'House of Beor'], ['Marach', 'House of Hador'], ['Haldad', 'House of Haleth'],
+    ]) {
+      const id = await graph.locator('g[data-person-id]').filter({ has: page.getByText(name, { exact: true }) }).getAttribute('data-person-id')
+      const line = graph.locator(`path[data-eternal-role="created"][data-eternal-to="${id}"]`)
+      await expect(line).toHaveCount(1)
+      const heading = await graph.getByText(label, { exact: true }).evaluate((text) => {
+        const rect = text.parentElement!.querySelector('rect')!
+        const box = rect.getBBox()
+        const point = new DOMPoint(box.x + box.width / 2, box.y).matrixTransform(rect.getScreenCTM()!)
+        return { x: point.x, y: point.y }
+      })
+      const end = await line.evaluate((element) => {
+        const link = element as SVGPathElement
+        const point = link.getPointAtLength(link.getTotalLength()).matrixTransform(link.getScreenCTM()!)
+        return { x: point.x, y: point.y, startX: link.getPointAtLength(0).x }
+      })
+      expect(end.startX).toBeCloseTo(eru!.x + eru!.width / 2)
+      expect(end.x).toBeCloseTo(heading.x)
+      expect(end.y).toBeCloseTo(heading.y)
+    }
+  })
+
+  test('aligns Maiar with their Valar and reveals creation separately from service', async ({ page }) => {
+    const [manwe, varda, ulmo, eonwe, ilmare, osse, uinen, salmar, gandalf] = await Promise.all(
+      ['Manwë', 'Varda', 'Ulmo', 'Eönwë', 'Ilmarë', 'Ossë', 'Uinen', 'Salmar', 'Olórin (Gandalf)'].map((name) => findCanonicalNode(page, name)),
+    )
+    expect(eonwe!.y).toBeGreaterThan(manwe!.y)
+    expect(gandalf!.x).toBeCloseTo((manwe!.x + varda!.x) / 2)
+    expect(eonwe!.x + eonwe!.width).toBeLessThan(manwe!.x)
+    expect(ilmare!.x).toBeGreaterThan(varda!.x + varda!.width)
+    expect(osse!.x).toBeGreaterThan(ulmo!.x + ulmo!.width)
+    expect(osse!.x).toBeCloseTo(uinen!.x)
+    expect(uinen!.x).toBeCloseTo(salmar!.x)
+    expect(osse!.y).toBeLessThan(uinen!.y)
+    expect(uinen!.y).toBeLessThan(salmar!.y)
+    const service = page.locator('[data-served]')
+    await expect(page.locator('path[data-served]')).toHaveCount(14)
+    await expect(service).toHaveCount(16)
+    const card = page.locator('g[data-person-id]').filter({ has: page.getByText('Eönwë', { exact: true }) })
+    const creation = page.locator(`path[data-eternal-to="${await card.getAttribute('data-person-id')}"]`)
+    await expect(creation).toHaveCount(0)
+    await card.dispatchEvent('click')
+    await expect(creation).toHaveCount(1)
+    await expect(service).toHaveCount(16)
+  })
+
+  test('reveals Nienna as Olórin’s teacher without adding a third patron', async ({ page }) => {
+    const cards = page.locator('g[data-person-id]')
+    const teacher = cards.filter({ has: page.getByText('Nienna', { exact: true }) })
+    const student = cards.filter({ has: page.getByText('Olórin (Gandalf)', { exact: true }) })
+    const studentId = await student.getAttribute('data-person-id')
+    const link = page.locator(`line[data-teacher="${await teacher.getAttribute('data-person-id')}"][data-student="${studentId}"]`)
+    await expect(link).toHaveCount(0)
+    await student.dispatchEvent('click')
+    await expect(link).toHaveCount(1)
+    await expect(page.locator(`line[data-served-by="${studentId}"]`)).toHaveCount(2)
+  })
+
+  test('keeps the Istari with their patrons instead of a separate order anchor', async ({ page }) => {
+    const [yavanna, aule, radagast, saruman, orome, alatar, pallando] = await Promise.all(
+      ['Yavanna', 'Aulë', 'Aiwendil (Radagast)', 'Curumo (Saruman)', 'Oromë', 'Alatar', 'Pallando'].map((name) => findCanonicalNode(page, name)),
+    )
+    expect(radagast!.x + radagast!.width).toBeLessThan(yavanna!.x)
+    expect(saruman!.x).toBeGreaterThan(aule!.x + aule!.width)
+    expect(saruman!.x - aule!.x).toBeLessThan(2 * aule!.width)
+    for (const wizard of [alatar!, pallando!]) {
+      expect(Math.abs(wizard.x - orome!.x)).toBeLessThan(2 * orome!.width)
+    }
+    await expect(page.locator('svg.workspace-graph').getByText('Istari', { exact: true })).toHaveCount(0)
+  })
+
+  test('places the seven clans beyond Rohan with Aulë above Durin and Melkor apart', async ({ page }) => {
+    const [melkor, namo, vaire, irmo, aule, durin, eowyn] = await Promise.all(
+      ['Melkor', 'Námo', 'Vairë', 'Irmo', 'Aulë', 'Durin I', 'Éowyn'].map((name) => findCanonicalNode(page, name)),
+    )
+    expect(aule!.x).toBeCloseTo(durin!.x)
+    const imin = await findCanonicalNode(page, 'Imin')
+    expect(durin!.y).toBe(imin!.y)
+    expect(namo!.x - melkor!.x).toBeGreaterThan(irmo!.x - vaire!.x)
+    const ends = await page.locator('path[data-eternal-role="formed"]').evaluateAll((lines) =>
+      lines.map((element) => {
+        const path = element as SVGPathElement
+        return path.getPointAtLength(path.getTotalLength()).x
+      }).sort((a, b) => a - b))
+    expect(ends[0]).toBeGreaterThan(eowyn!.x + eowyn!.width)
+    expect(ends[3]).toBeCloseTo(durin!.x + durin!.width / 2)
+    for (const clan of ['Broadbeams', 'Firebeards', 'Ironfists', 'Longbeards', 'Stiffbeards', 'Blacklocks', 'Stonefoots']) {
+      await expect(page.locator('svg.workspace-graph').getByText(clan, { exact: true }).first()).toBeVisible()
+    }
+  })
+
+  test('shows formation continuously and the gift of life only for selected endpoints', async ({ page }) => {
+    const formed = page.locator('path[data-eternal-role="formed"]')
+    const life = page.locator('path[data-eternal-role="gave_life"]')
+    await expect(formed).toHaveCount(7)
+    await expect(life).toHaveCount(0)
+    const cards = page.locator('g[data-person-id]')
+    const durin = cards.filter({ has: page.getByText('Durin I', { exact: true }) })
+    await durin.dispatchEvent('click')
+    await expect(life).toHaveCount(1)
+    await expect(life).toHaveAttribute('data-eternal-to', (await durin.getAttribute('data-person-id'))!)
+    await cards.filter({ has: page.getByText('Eru Ilúvatar', { exact: true }) }).dispatchEvent('click')
+    await expect(life).toHaveCount(7)
+    await expect(formed).toHaveCount(7)
+  })
+
+  test('marks the ancestor gap with a small zigzag ending at Eärendur', async ({ page }) => {
+    const gap = page.locator('svg.workspace-graph path[data-ancestor-to="96e5fbf0-86e7-4fea-914b-d3b0c9eed8bb"]')
+    await expect(gap).toHaveCount(1)
+    const points = await gap.evaluate((element) => {
+      const path = element as SVGPathElement
+      const card = document.querySelector<SVGRectElement>(`g[data-person-id="${path.dataset.ancestorTo}"] rect[rx="18"]`)!.getBBox()
+      const box = path.getBBox()
+      const end = path.getPointAtLength(path.getTotalLength())
+      const tail = path.parentElement!.lastElementChild!
+      const bottom = tail === path ? end.y : Number(tail.getAttribute('y2'))
+      return { left: end.x - box.x, right: box.x + box.width - end.x, offset: bottom - card.y }
+    })
+    expect(points.left).toBeGreaterThan(0)
+    expect(points.right).toBeCloseTo(points.left)
+    expect(points.left).toBeLessThanOrEqual(6)
+    expect(points.offset).toBeCloseTo(0)
   })
 
   test('renders as an independently selectable mode', async ({ page }) => {
@@ -219,7 +477,7 @@ test.describe('Mode R3C smoke', () => {
     expect(artifacts?.finalProjectionSlotsByContext.has(`${marriage.id}:${ownerId}:${spouseId}`)).toBe(false)
   })
 
-  test('routes Gidlis and Hador into Galdor through a vertical centered child ingress', () => {
+  test('routes Gildis and Hador into Galdor through a vertical centered child ingress', () => {
     const childGroup: BiologicalChildGroup = {
       key: 'gidlis-hador-galdor',
       parentIds: ['gidlis', 'hador'],
@@ -274,6 +532,103 @@ test.describe('Mode R3C smoke', () => {
     expect(connectorState).toEqual({ verticalIngress: true, horizontalIngress: false })
   })
 
+  test('keeps docked couples together and their parent connectors outside the host sibling bar', async ({ page }) => {
+    const projections = await page.locator('g[data-projection-context] text.workspace-svg-name').allTextContents()
+    expect(projections).toContain('Arwen')
+    for (const [partner, host, parent, hostParent] of [
+      ['Gilraen', 'Arathorn II', 'Dírhael', 'Arador'],
+      ['Nerdanel', 'Fëanor', 'Mahtan', 'Finwë'],
+    ]) {
+      const [a, b, c, d] = await Promise.all([partner, host, parent, hostParent].map((name) => findCanonicalNode(page, name)))
+      expect(projections).not.toContain(partner)
+      expect(projections).not.toContain(host)
+      expect(a!.y).toBe(b!.y)
+      expect(a!.x + a!.width).toBeLessThan(b!.x)
+      expect(c!.y).toBe(d!.y)
+      expect(c!.y).toBeLessThan(a!.y)
+    }
+  })
+
+  test('keeps a single grandparent above the docked Gilraen branch', async ({ page }) => {
+    const [gilbarad, ivorwen, gilraen] = await Promise.all(
+      ['Gilbarad', 'Ivorwen', 'Gilraen'].map((name) => findCanonicalNode(page, name)),
+    )
+    expect(ivorwen!.y - gilbarad!.y).toBe(192)
+    expect(gilraen!.y - ivorwen!.y).toBe(192)
+    expect(gilbarad!.x).toBeCloseTo(ivorwen!.x)
+  })
+
+  test('keeps both sibling groups independent at the Edain double wedding', async ({ page }) => {
+    const couples = ['Galdor', 'Hareth', 'Glóredhel', 'Haldir']
+    const projections = await page.locator('g[data-projection-context] text.workspace-svg-name').allTextContents()
+    expect(projections).toEqual(expect.arrayContaining(couples))
+    const originals = await Promise.all(couples.map((name) => findCanonicalNode(page, name)))
+    expect(new Set(originals.map((node) => node!.y)).size).toBe(1)
+    const [galdor, , gloredhel] = originals
+    const gundor = await findCanonicalNode(page, 'Gundor')
+    expect(galdor!.x - gloredhel!.x).toBeCloseTo(620)
+    expect(gundor!.x - galdor!.x).toBeCloseTo(220)
+  })
+
+  test('aligns the Edain parents one row above their children', async ({ page }) => {
+    for (const [father, mother, ...children] of [['Huor', 'Rían', 'Tuor'], ['Hurin', 'Morwen', 'Turin', 'Nienor']]) {
+      const [a, b, ...descendants] = await Promise.all([father, mother, ...children].map((name) => findCanonicalNode(page, name)))
+      expect(a!.y).toBe(b!.y)
+      for (const child of descendants) expect(child!.y - a!.y).toBe(192)
+    }
+  })
+
+  test('packs Bëor, Hador and Haleth so Elwing and Eärendil meet without displacing the later Stewards', async ({ page }) => {
+    const [beor, hador, haleth, haldir, gloredhel, elwing, earendil, king, steward] = await Promise.all(
+      ['Beor', 'Marach', 'Haldad', 'Haldir', 'Glóredhel', 'Elwing', 'Eärendil', 'Ondoher', 'Pelendur']
+        .map((name) => findCanonicalNode(page, name)),
+    )
+    expect(beor!.x).toBeLessThan(hador!.x)
+    expect(hador!.x).toBeLessThan(haleth!.x)
+    expect(Math.abs(gloredhel!.x - haldir!.x)).toBeLessThan(haldir!.width * 18)
+    expect(elwing!.x).toBeLessThan(earendil!.x)
+    expect(earendil!.x - elwing!.x).toBeLessThan(elwing!.width * 4)
+    expect(steward!.x - king!.x).toBeLessThan(king!.width * 5)
+  })
+
+  test('aligns the two Éothéod branches without closing the gap before Frumgar', async ({ page }) => {
+    const [vidugavia, vidumavi, valacar, marhari, forthwini, frumgar, fram, leod, eorl] = await Promise.all(
+      ['Vidugavia', 'Vidumavi', 'Valacar', 'Marhari', 'Forthwini', 'Frumgar', 'Fram', 'Léod', 'Eorl the Young']
+        .map((name) => findCanonicalNode(page, name)),
+    )
+    const step = vidumavi!.y - vidugavia!.y
+    expect(vidumavi!.y).toBe(valacar!.y)
+    expect(marhari!.y - vidugavia!.y).toBeGreaterThan(step)
+    expect(Math.abs(forthwini!.x - frumgar!.x)).toBeLessThan(frumgar!.width / 4)
+    expect(frumgar!.y - forthwini!.y).toBe(2 * step)
+    expect(leod!.y - fram!.y).toBeGreaterThan(step)
+    expect(eorl!.y - leod!.y).toBe(step)
+  })
+
+  test('packs late houses beside Gondor and aligns the Rohan marriages', async ({ page }) => {
+    await gotoR3C(page)
+    const [king, steward, faramir, eowyn, eomer, lothiriel] = await Promise.all(
+      ['Ondoher', 'Pelendur', 'Faramir', 'Éowyn', 'Éomer', 'Lothíriel'].map((name) => findCanonicalNode(page, name)),
+    )
+    expect(steward!.y).toBe(king!.y)
+    expect(steward!.x - king!.x).toBeGreaterThan(king!.width)
+    expect(steward!.x - king!.x).toBeLessThan(king!.width * 8)
+    expect(eowyn!.y).toBe(faramir!.y)
+    expect(eomer!.y).toBe(lothiriel!.y)
+    expect(lothiriel!.x).toBeGreaterThan(faramir!.x)
+    expect(eomer!.x).toBeGreaterThan(lothiriel!.x)
+  })
+
+  test('centres Elros above equally spaced children in birth order', async ({ page }) => {
+    const [parent, ...children] = await Promise.all(
+      ['Elros', 'Vardamir Nólimon', 'Tindómiel', 'Manwendil', 'Atanalcar'].map((name) => findCanonicalNode(page, name)),
+    )
+    for (const [index, child] of children.entries()) {
+      expect(child!.y).toBe(children[0]!.y)
+      expect(child!.x).toBeCloseTo(parent!.x + (index - 1.5) * child!.width * 1.25)
+    }
+  })
+
   test('keeps biological siblings on one row without overlap', async ({ page }) => {
     const elrond = await findCanonicalNode(page, 'Elrond')
     const elros = await findCanonicalNode(page, 'Elros')
@@ -315,45 +670,32 @@ test.describe('Mode R3C smoke', () => {
 
       const tata = personBounds('Tata')
       const tatie = personBounds('Tatië')
-      const childBounds = ['Finwë', 'Maidros', 'Nurwe']
-        .map(personBounds)
-        .filter((bounds): bounds is NonNullable<typeof bounds> => bounds !== null)
-      if (!tata || !tatie || childBounds.length !== 3) {
+      const finwe = personBounds('Finwë')
+      const descent = svg.querySelector<SVGPathElement>('path[data-ancestor-to="a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c01"]')
+      if (!tata || !tatie || !finwe || !descent) {
         return null
       }
       const tataCenter = tata.x + tata.width / 2
       const tatieCenter = tatie.x + tatie.width / 2
       const founderPairCenter = (tataCenter + tatieCenter) / 2
-      const childCenters = childBounds.map((bounds) => bounds.x + bounds.width / 2)
-      const childTopY = Math.min(...childBounds.map((bounds) => bounds.y))
-      const parentBottomY = Math.max(tata.y + tata.height, tatie.y + tatie.height)
-      const junctionY = Math.min(childTopY - 52, parentBottomY + 48)
-      const siblingY = Math.max(junctionY + 18, childTopY - 20)
-      const lines = Array.from(svg.querySelectorAll('line')).map((line) => ({
-        x1: Number(line.getAttribute('x1')),
-        y1: Number(line.getAttribute('y1')),
-        x2: Number(line.getAttribute('x2')),
-        y2: Number(line.getAttribute('y2')),
-      }))
+      const start = descent.getPointAtLength(0)
+      const end = descent.getPointAtLength(descent.getTotalLength())
       return {
         founderPairCenter,
         anchorCenter: Number(transform[1]) + Number(anchorRect.getAttribute('width')) / 2,
-        childBandCenter: (Math.min(...childCenters) + Math.max(...childCenters)) / 2,
-        connectorJoined: lines.some((line) => Math.abs(line.x1 - founderPairCenter) < 0.5
-          && Math.abs(line.x2 - founderPairCenter) < 0.5
-          && Math.abs(line.y1 - junctionY) < 0.5
-          && Math.abs(line.y2 - siblingY) < 0.5)
-          && lines.some((line) => Math.abs(line.y1 - siblingY) < 0.5
-            && Math.abs(line.y2 - siblingY) < 0.5
-            && line.x1 <= founderPairCenter
-            && line.x2 >= founderPairCenter),
+        descendantCenter: finwe.x + finwe.width / 2,
+        connectorJoined: Math.abs(start.x - founderPairCenter) < 0.5
+          && Math.abs(end.x - founderPairCenter) < 0.5
+          && (Math.abs(end.y - finwe.y) < 0.5 || Array.from(svg.querySelectorAll('line')).some((line) =>
+            Math.abs(line.x1.baseVal.value - end.x) < 0.5 && Math.abs(line.y1.baseVal.value - end.y) < 0.5
+            && Math.abs(line.x2.baseVal.value - end.x) < 0.5 && Math.abs(line.y2.baseVal.value - finwe.y) < 0.5)),
       }
     })
 
-    expect(geometry).not.toBeNull()
-    expect(Math.abs((geometry as { founderPairCenter: number }).founderPairCenter - (geometry as { anchorCenter: number }).anchorCenter), JSON.stringify(geometry)).toBeLessThanOrEqual(1)
-    expect(Math.abs((geometry as { founderPairCenter: number }).founderPairCenter - (geometry as { childBandCenter: number }).childBandCenter), JSON.stringify(geometry)).toBeLessThanOrEqual(1)
-    expect((geometry as { connectorJoined: boolean }).connectorJoined).toBe(true)
+    if (!geometry) throw new Error('Missing Tatyar founders, anchor or Finwë ancestry connector')
+    expect(Math.abs(geometry.founderPairCenter - geometry.anchorCenter)).toBeLessThanOrEqual(1)
+    expect(Math.abs(geometry.founderPairCenter - geometry.descendantCenter)).toBeLessThanOrEqual(1)
+    expect(geometry.connectorJoined).toBe(true)
   })
 
   test('keeps the Minyar anchor on actual top-row founders, not spouse-placed Indis', async ({ page }) => {
@@ -479,12 +821,12 @@ test.describe('Mode R3C smoke', () => {
       findCanonicalNode(page, 'Elrohir'),
       findCanonicalNode(page, 'Arwen'),
     ])
-    const vardame = await findCanonicalNode(page, 'Vardamë Nólimon')
+    const vardamir = await findCanonicalNode(page, 'Vardamir Nólimon')
 
     expect(elrondChildren.every((node) => node !== null)).toBe(true)
-    expect(vardame).not.toBeNull()
+    expect(vardamir).not.toBeNull()
     const children = elrondChildren as Array<{ x: number; y: number; width: number }>
-    const singleChild = vardame as { x: number; y: number; width: number }
+    const singleChild = vardamir as { x: number; y: number; width: number }
     expect(children.every((node) => Math.abs(node.y - singleChild.y) <= 1)).toBe(true)
 
     const siblingsLeft = Math.min(...children.map((node) => node.x))

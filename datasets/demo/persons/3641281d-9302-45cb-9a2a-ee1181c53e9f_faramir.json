@@ -1,0 +1,28 @@
+{
+  "id": "3641281d-9302-45cb-9a2a-ee1181c53e9f",
+  "name": "Faramir",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2983
+  },
+  "death": {
+    "era": "Fourth Age",
+    "year": 82
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Faramir"
+    }
+  ],
+  "metadata": {
+    "description": "Younger son of Denethor II and Finduilas. Steward of Gondor under King Elessar and first Prince of Ithilien.",
+    "canonicity": "canonical"
+  }
+}

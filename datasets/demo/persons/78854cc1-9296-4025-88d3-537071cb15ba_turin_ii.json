@@ -1,0 +1,28 @@
+{
+  "id": "78854cc1-9296-4025-88d3-537071cb15ba",
+  "name": "Túrin II",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2815
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2914
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/T%C3%BArin_II"
+    }
+  ],
+  "metadata": {
+    "description": "Ruling Steward of Gondor and son of Thorondir.",
+    "canonicity": "canonical"
+  }
+}

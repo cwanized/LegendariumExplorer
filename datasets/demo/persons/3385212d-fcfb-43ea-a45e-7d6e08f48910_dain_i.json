@@ -1,0 +1,27 @@
+{
+  "id": "3385212d-fcfb-43ea-a45e-7d6e08f48910",
+  "name": "Dáin I",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2440
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2589
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "King in the Grey Mountains, killed by a cold-drake alongside his son Frór.",
+    "canonicity": "canonical"
+  }
+}

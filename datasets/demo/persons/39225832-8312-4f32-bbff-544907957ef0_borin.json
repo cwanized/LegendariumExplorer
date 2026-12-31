@@ -1,0 +1,27 @@
+{
+  "id": "39225832-8312-4f32-bbff-544907957ef0",
+  "name": "Borin",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 2450
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 2711
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Younger brother of Dáin I and ancestor of Balin, Dwalin, Óin, Glóin and Gimli.",
+    "canonicity": "canonical"
+  }
+}

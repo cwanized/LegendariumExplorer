@@ -1,0 +1,13 @@
+{
+  "id": "a236d1fb-3cfe-43a6-9221-2c1ff8f0c8a0",
+  "type": "biological_parent",
+  "from": "2a1625e1-cb80-4180-8dc3-0a707dc7bf17",
+  "to": "6e8961ab-93b0-4e65-8c26-391eb2c26933",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2947
+    },
+    "source": "https://tolkiengateway.net/wiki/Ivriniel"
+  }
+}

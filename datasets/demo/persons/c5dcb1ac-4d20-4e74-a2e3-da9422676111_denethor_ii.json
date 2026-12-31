@@ -1,0 +1,28 @@
+{
+  "id": "c5dcb1ac-4d20-4e74-a2e3-da9422676111",
+  "name": "Denethor II",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 2930
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 3019
+  },
+  "houses": [
+    "House of Húrin",
+    "Gondor"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Denethor"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Ecthelion II and father of Boromir and Faramir. He ruled Gondor during the War of the Ring.",
+    "canonicity": "canonical"
+  }
+}

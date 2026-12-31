@@ -1,0 +1,13 @@
+{
+  "id": "c08f4011-8735-4cbf-81e8-a5ed265d554a",
+  "type": "biological_parent",
+  "from": "4b72111a-fc35-4b3f-9059-da35b7f8b32e",
+  "to": "77528a2f-6a96-4347-b75e-ef7a69f6549b",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2752
+    },
+    "source": "https://tolkiengateway.net/wiki/Belecthor_II"
+  }
+}

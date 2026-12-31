@@ -1,5 +1,5 @@
 import type { LayoutResult, UUID, ValidationResult } from '../../graph'
-import { resolveContinuationOwner } from '../continuation'
+import type { CompactBranch } from './compactBranches'
 import type { R3FamilyGroup } from '../r3/types'
 import type { SpouseProjectionState } from '../treeCore'
 import type { R3CLayoutArtifacts, R3CProjectionPlan, R3CProjectionRequirement } from './types'
@@ -8,6 +8,7 @@ import type { R3CNodeSize } from './geometry'
 export function buildR3CProjectionPlan(
   validation: ValidationResult,
   families: R3FamilyGroup[],
+  branches: ReadonlyMap<string, CompactBranch>,
   sizes?: Map<UUID, R3CNodeSize>,
 ): R3CProjectionPlan {
   const requirementsByMarriageId = new Map<UUID, R3CProjectionRequirement>()
@@ -63,7 +64,7 @@ export function buildR3CProjectionPlan(
       continue
     }
 
-    const ownerId = resolveContinuationOwner({ relation, validation })
+    const ownerId = relationFamilies[0].ownerId
     const companionId = relation.from === ownerId ? relation.to : relation.from
     const sharedChildren = [...new Set(relationFamilies.flatMap((family) => family.childIds))]
     const requirement = {
@@ -90,7 +91,8 @@ export function buildR3CProjectionPlan(
     const relationId = family.marriage?.id
     const ownerUsesProjection = Boolean(relationId && primaryMarriageIdByPersonId.get(ownerId) !== relationId)
     const ownerHasLineage = (validation.parentsByChild.get(ownerId) ?? []).length > 0
-    const companionHasLineage = (validation.parentsByChild.get(companionId) ?? []).length > 0
+    const companionHasLineage = !branches.has(family.key)
+      && (validation.parentsByChild.get(companionId) ?? []).length > 0
     const companionUsesProjection = companionHasLineage
       || Boolean(relationId && primaryMarriageIdByPersonId.get(companionId) !== relationId)
     slotsByFamilyKey.set(family.key, [

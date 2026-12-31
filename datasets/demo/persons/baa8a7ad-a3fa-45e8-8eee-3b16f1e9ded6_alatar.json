@@ -1,0 +1,28 @@
+{
+  "id": "baa8a7ad-a3fa-45e8-8eee-3b16f1e9ded6",
+  "name": "Alatar",
+  "gender": "male",
+  "species": "Maia",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Maiar",
+    "Istari",
+    "Ainur"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Alatar"
+    },
+    {
+      "label": "Wizards",
+      "url": "https://tolkiengateway.net/wiki/Wizards"
+    }
+  ],
+  "metadata": {
+    "order": 7,
+    "description": "One of the Blue Wizards. In the account in Unfinished Tales, Oromë chose him for the mission and he took Pallando as his companion.",
+    "canonicity": "canonical"
+  }
+}

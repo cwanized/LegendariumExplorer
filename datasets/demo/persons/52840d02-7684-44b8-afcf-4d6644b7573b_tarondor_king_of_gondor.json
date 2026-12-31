@@ -1,0 +1,28 @@
+{
+  "id": "52840d02-7684-44b8-afcf-4d6644b7573b",
+  "name": "Tarondor (King of Gondor)",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": 1577
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1798
+  },
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Tarondor_(King_of_Gondor)"
+    }
+  ],
+  "metadata": {
+    "description": "King of Gondor and son of Minastan.",
+    "canonicity": "canonical"
+  }
+}

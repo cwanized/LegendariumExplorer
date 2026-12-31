@@ -1,0 +1,21 @@
+{
+  "id": "cefb6b64-ab3a-4ba0-805b-a465486f4c59",
+  "name": "Durin IV",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": null,
+  "death": null,
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Fourth king of Khazad-dûm named Durin. His immediate parentage is unknown.",
+    "canonicity": "canonical"
+  }
+}

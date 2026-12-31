@@ -1,0 +1,13 @@
+{
+  "id": "df66e309-3137-4443-ab00-ca3f24017218",
+  "type": "biological_parent",
+  "from": "135a0174-a09e-4f69-8e40-bdb876294127",
+  "to": "f3b8f7b4-58c5-436d-bf0b-2a2a8dcf9dd8",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 2655
+    },
+    "source": "https://tolkiengateway.net/wiki/Beren_(Steward_of_Gondor)"
+  }
+}

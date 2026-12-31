@@ -1,0 +1,25 @@
+{
+  "id": "038cee85-eac9-43ca-88ea-1310dcf9b64e",
+  "name": "Minastan",
+  "gender": "male",
+  "species": "Man",
+  "birth": {
+    "era": "Third Age",
+    "year": null
+  },
+  "death": null,
+  "houses": [
+    "Gondor",
+    "Dunedain"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Minastan"
+    }
+  ],
+  "metadata": {
+    "description": "Second son of Minardil, brother of Telemnar and father of Tarondor.",
+    "canonicity": "canonical"
+  }
+}

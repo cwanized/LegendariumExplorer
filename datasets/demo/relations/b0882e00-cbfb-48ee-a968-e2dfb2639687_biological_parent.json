@@ -1,0 +1,13 @@
+{
+  "id": "b0882e00-cbfb-48ee-a968-e2dfb2639687",
+  "type": "biological_parent",
+  "from": "25b9f3db-db42-43ca-87dd-e79a8aa17aac",
+  "to": "7eb54269-5d30-4a0d-b5ce-733852721fcd",
+  "attributes": {
+    "date": {
+      "era": "Third Age",
+      "year": 1194
+    },
+    "source": "https://tolkiengateway.net/wiki/Valacar"
+  }
+}

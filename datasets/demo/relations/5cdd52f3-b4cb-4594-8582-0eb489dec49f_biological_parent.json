@@ -1,0 +1,13 @@
+{
+  "id": "5cdd52f3-b4cb-4594-8582-0eb489dec49f",
+  "type": "biological_parent",
+  "from": "550e8400-e29b-41d4-a716-446655440025",
+  "to": "103e192e-93c2-47d7-9b90-7adebd4a0630",
+  "attributes": {
+    "date": {
+      "era": "First Age",
+      "year": 338
+    },
+    "source": "https://tolkiengateway.net/wiki/Boromir_(Lord_of_Ladros)"
+  }
+}

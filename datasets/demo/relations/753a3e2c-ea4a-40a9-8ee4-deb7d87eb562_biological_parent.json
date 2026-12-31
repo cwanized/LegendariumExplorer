@@ -1,0 +1,13 @@
+{
+  "id": "753a3e2c-ea4a-40a9-8ee4-deb7d87eb562",
+  "type": "biological_parent",
+  "from": "3385212d-fcfb-43ea-a45e-7d6e08f48910",
+  "to": "aeb344d0-d9e3-420e-9701-a2c174346aad",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/House_of_Durin",
+    "date": {
+      "era": "Third Age",
+      "year": 2552
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fe8d08c6-8516-4530-99b9-b8108d828861",
+  "name": "Náin I",
+  "gender": "male",
+  "species": "Dwarf",
+  "birth": {
+    "era": "Third Age",
+    "year": 1832
+  },
+  "death": {
+    "era": "Third Age",
+    "year": 1981
+  },
+  "houses": [
+    "Longbeards"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway – House of Durin",
+      "url": "https://tolkiengateway.net/wiki/House_of_Durin"
+    }
+  ],
+  "metadata": {
+    "description": "Son of Durin VI, slain by the Balrog a year after his father.",
+    "canonicity": "canonical"
+  }
+}
