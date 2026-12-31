@@ -4,9 +4,9 @@
 
 ## R3C Edain double wedding (31 December 2026)
 
-Galdor now has siblings and is no longer docked at Hareth. The two marriages Galdor–Hareth and Glóredhel–Haldir use reciprocal projections. Hador starts with Hathol at offset 14 and Haleth at 12, aligning both sibling groups and placing Huor and Húrin on the same row as Rían and Morwen. The Edain are ordered Haleth (60), Hador (65), Bëor (67). Offset roots share horizontal space across different generations, reserving cards, partner slots and connector corridors where rows overlap. Bëor need not push the later Stewards beyond its founder.
+Galdor now has siblings and is no longer docked at Hareth. The two marriages Galdor–Hareth and Glóredhel–Haldir use reciprocal projections. The Edain are ordered Bëor (60), Hador (65), Haleth (68), with vertical offsets 10, 11 and 12 respectively. Hador starts with Marach. This places Elwing just left of Eärendil, one generation above him, while keeping both double-wedding couples aligned. Huor and Húrin remain on the same row as Rían and Morwen. Offset roots share horizontal space across different generations, reserving cards, partner slots and connector corridors where rows overlap.
 
-For R3C houses starting below the first row, `layout.xOffset` adds non-negative tile widths to the automatic minimum clearance (default 0). Bëor uses 1. `anchor.order` only controls packing order; it is not a distance. Bëor's trial order is now 120, after Eorl, but their branches occupy different generations.
+For R3C houses starting below the first row, `layout.xOffset` adds non-negative tile widths to the automatic minimum clearance (default 0). Bëor uses 5. `anchor.order` only controls packing order; it is not a distance.
 
 ## R3C late start houses (30 December 2026)
 
