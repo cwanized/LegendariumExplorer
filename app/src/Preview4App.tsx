@@ -1,8 +1,7 @@
 import type { CSSProperties, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react'
-import { lazy, startTransition, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { lazy, startTransition, Suspense, useCallback, useEffect, useEffectEvent, useId, useMemo, useRef, useState } from 'react'
 import { Rnd } from 'react-rnd'
 import type {
-  CameraView,
   DatasetName,
   Person,
   UUID
@@ -17,7 +16,7 @@ import { Preview4Header } from './preview4/Preview4Header'
 import { Preview4Toolbar } from './preview4/Preview4Toolbar'
 import { Preview4Workspace } from './preview4/Preview4Workspace'
 import './Preview4App.css'
-import { getPannedCamera, type PanState } from './tree/camera'
+import { createCameraStore, getPannedCamera, type PanState } from './tree/camera'
 import { treeModeOptions } from './tree/modes'
 import { downloadText, exportSvgAsPng, exportSvgWithViewBoxAsPng } from './tree/svgExport'
 import {
@@ -91,9 +90,11 @@ export default function Preview4App() {
   const [fadeMode, setFadeMode] = useState<FadeMode>(storedState?.fadeMode ?? 'dim')
   const [filters, setFilters] = useState<FilterState>(storedState?.filters ?? emptyFilters)
   const [searchQuery, setSearchQuery] = useState(storedState?.searchQuery ?? '')
+  const deletingSearchText = useRef(false)
   const [filtersExpanded, setFiltersExpanded] = useState(() => isFilterActive(storedState?.filters ?? emptyFilters))
 
-  const [camera, setCamera] = useState<CameraView | null>(null)
+  const [cameraStore] = useState(createCameraStore)
+  const { ref: latestCameraRef, setCamera } = cameraStore
 
   const [selectionA, setSelectionA] = useState<UUID | null>(null)
   const [selectionB, setSelectionB] = useState<UUID | null>(null)
@@ -113,7 +114,6 @@ export default function Preview4App() {
   const pinchDistanceRef = useRef<number | null>(null)
   const touchPanRef = useRef<PanState | null>(null)
   const searchInputRef = useRef<HTMLInputElement | null>(null)
-  const latestCameraRef = useRef<CameraView | null>(null)
   const preferredFocusIdRef = useRef<UUID | null>(null)
   const panelId = useId().replace(/:/g, '-')
 
@@ -150,7 +150,7 @@ export default function Preview4App() {
     setInspectedPersonId(null)
   }, [datasetName])
 
-  const zoomCanvasWithFactor = useCallback((factor: number, clientX: number, clientY: number) => {
+  const zoomCanvasWithFactor = useCallback((factor: number, clientX: number, clientY: number, gesture?: 'wheel' | 'touch') => {
     const rect = (svgRef.current)?.getBoundingClientRect()
     if (!rect) return
 
@@ -189,16 +189,8 @@ export default function Preview4App() {
         x: focusX - nextWidth * ratioX,
         y: focusY - nextHeight * ratioY,
       }
-    })
-  }, [illustratedEnabled, sceneBounds])
-
-  const zoomCanvas = useCallback((delta: number, clientX: number, clientY: number) => {
-    zoomCanvasWithFactor(delta > 0 ? 1.08 : 0.92, clientX, clientY)
-  }, [zoomCanvasWithFactor])
-
-  useEffect(() => {
-    latestCameraRef.current = camera
-  }, [camera])
+    }, gesture)
+  }, [illustratedEnabled, sceneBounds, setCamera])
 
   useEffect(() => {
     preferredFocusIdRef.current = focusedPersonId ?? inspectedPersonId ?? selectionA ?? selectionB
@@ -280,7 +272,7 @@ export default function Preview4App() {
     return () => {
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [activePage, compactLayout, graphState, selectionA, selectionB])
+  }, [activePage, compactLayout, graphState, selectionA, selectionB, setCamera])
 
   useEffect(() => {
     if (typeof window === 'undefined') {
@@ -396,21 +388,24 @@ export default function Preview4App() {
         return
       }
 
-      setCamera(getPannedCamera(panState, event.clientX, event.clientY, rect))
+      setCamera(getPannedCamera(panState, event.clientX, event.clientY, rect), 'drag')
     }
 
     const stopPanning = () => {
+      cameraStore.endGesture()
       setPanState(null)
     }
 
     window.addEventListener('pointermove', handlePointerMove)
     window.addEventListener('pointerup', stopPanning)
+    window.addEventListener('pointercancel', stopPanning)
 
     return () => {
       window.removeEventListener('pointermove', handlePointerMove)
       window.removeEventListener('pointerup', stopPanning)
+      window.removeEventListener('pointercancel', stopPanning)
     }
-  }, [panState])
+  }, [cameraStore, panState, setCamera])
 
   useEffect(() => {
     if (isLoading || activePage !== 'family-tree') {
@@ -427,7 +422,7 @@ export default function Preview4App() {
         return false
       }
 
-      return Boolean(target.closest('.workspace-primary-panel, .workspace-legend, .preview4-dialog'))
+      return Boolean(target.closest('.workspace-primary-panel, .workspace-legend, .preview4-dialog, .preview4-zoom-controls'))
     }
 
     const isInsideTreeShell = (clientX: number, clientY: number) => {
@@ -436,13 +431,29 @@ export default function Preview4App() {
       return clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom
     }
 
+    let wheelFrame: number | null = null
+    let wheelSteps = 0
+    let wheelX = 0
+    let wheelY = 0
     const handleWheel = (event: WheelEvent) => {
-      if (isPanelInteraction(event.target) || !isInsideTreeShell(event.clientX, event.clientY)) {
+      const mode = event.deltaMode
+      if (!event.deltaY || isPanelInteraction(event.target) || !isInsideTreeShell(event.clientX, event.clientY)) {
         return
       }
 
       event.preventDefault()
-      zoomCanvas(event.deltaY, event.clientX, event.clientY)
+      // One notch is typically 100 CSS pixels or three lines. Keep fractional trackpad input.
+      const units = mode === WheelEvent.DOM_DELTA_LINE ? 3 : mode === WheelEvent.DOM_DELTA_PAGE ? 1 : 100
+      wheelSteps += clamp(event.deltaY / units, -4, 4)
+      wheelX = event.clientX
+      wheelY = event.clientY
+      if (wheelFrame !== null) return
+      wheelFrame = requestAnimationFrame(() => {
+        wheelFrame = null
+        const steps = wheelSteps
+        wheelSteps = 0
+        if (steps) zoomCanvasWithFactor(0.92 ** -steps, wheelX, wheelY, 'wheel')
+      })
     }
 
     const handleTouchMove = (event: TouchEvent) => {
@@ -454,7 +465,7 @@ export default function Preview4App() {
         const rect = svgRef.current?.getBoundingClientRect()
         if (rect) {
           event.preventDefault()
-          setCamera(getPannedCamera(touchPanRef.current, event.touches[0].clientX, event.touches[0].clientY, rect))
+          setCamera(getPannedCamera(touchPanRef.current, event.touches[0].clientX, event.touches[0].clientY, rect), 'touch')
         }
         return
       }
@@ -487,10 +498,11 @@ export default function Preview4App() {
       }
 
       const factor = clamp(previousDistance / distance, 0.92, 1.08)
-      zoomCanvasWithFactor(factor, centerX, centerY)
+      zoomCanvasWithFactor(factor, centerX, centerY, 'touch')
     }
 
     const resetPinch = () => {
+      cameraStore.endGesture()
       pinchDistanceRef.current = null
       touchPanRef.current = null
     }
@@ -511,12 +523,13 @@ export default function Preview4App() {
 
     return () => {
       window.removeEventListener('wheel', handleWheel, { capture: true })
+      if (wheelFrame !== null) cancelAnimationFrame(wheelFrame)
       shell.removeEventListener('touchmove', handleTouchMove)
       shell.removeEventListener('touchstart', handleTouchStart)
       shell.removeEventListener('touchend', resetPinch)
       shell.removeEventListener('touchcancel', resetPinch)
     }
-  }, [activePage, isLoading, zoomCanvas, zoomCanvasWithFactor])
+  }, [activePage, cameraStore, isLoading, latestCameraRef, setCamera, zoomCanvasWithFactor])
 
   const pagePalette = getActivePalette('page', pageTheme)
   const treePalette = getActivePalette('tree', treeTheme)
@@ -571,8 +584,8 @@ export default function Preview4App() {
     }
   }, [rootStyle])
 
-  useEffect(() => {
-    if (!graphState || !viewState || !showInTree || activePage !== 'family-tree') {
+  const fitSearchResults = useEffectEvent(() => {
+    if (!graphState || !viewState) {
       return
     }
 
@@ -588,8 +601,24 @@ export default function Preview4App() {
       return
     }
 
-    setCamera(getGraphBounds(matchedNodes))
-  }, [activePage, graphState, showInTree, viewState])
+    setCamera(getGraphBounds(matchedNodes), 'search')
+  })
+
+  useEffect(() => {
+    // Deleting text broadens the results without requesting a new camera position.
+    if (deletingSearchText.current) {
+      deletingSearchText.current = false
+      return
+    }
+    if (showInTree && activePage === 'family-tree') {
+      fitSearchResults()
+    }
+  }, [activePage, filterLogic, filters, graphState, searchQuery, showInTree])
+
+  // The initial search fit belongs to the new layout, not its navigation history.
+  useEffect(() => {
+    cameraStore.clearHistory()
+  }, [cameraStore, graphState])
 
   if (errorMessage) {
     return (
@@ -603,7 +632,7 @@ export default function Preview4App() {
     )
   }
 
-  if (isLoading || !graphState || !camera || !renderedTree) {
+  if (isLoading || !graphState || !renderedTree) {
     return (
       <main className={`${rootClassName} workspace-loading`} style={rootStyle}>
         <section className="workspace-loading-card">
@@ -615,7 +644,6 @@ export default function Preview4App() {
     )
   }
 
-  const cameraView = camera
   const { validation, layout } = graphState
   const resolvedViewState = viewState!
   const houseOptions = Array.from(new Set(validation.persons.flatMap((person) => person.houses ?? []))).sort((left, right) => left.localeCompare(right))
@@ -674,17 +702,15 @@ export default function Preview4App() {
     }
   }
 
-  function centerPerson(personId: UUID, shouldInspect = true) {
+  function centerPerson(personId: UUID, framing: 'close' | 'wide' = 'close') {
     const node = layout.nodes.get(personId)
     if (!node) {
       return
     }
 
     setFocusedPersonId(personId)
-    if (shouldInspect) {
-      setInspectedPersonId(personId)
-      revealInspector()
-    }
+    setInspectedPersonId(personId)
+    revealInspector()
 
     setCamera((current) => {
       if (!current) {
@@ -693,8 +719,9 @@ export default function Preview4App() {
 
       const viewport = svgRef.current?.getBoundingClientRect()
       const aspect = viewport?.width ? viewport.height / viewport.width : current.height / current.width
-      const baseWidth = Math.min(current.width, Math.max(node.width * 3, 600))
-      const width = illustratedEnabled ? Math.max(baseWidth, node.height * 1.3 / aspect) : baseWidth
+      const minWidth = illustratedEnabled ? node.height * 1.3 / aspect : 0
+      const targetWidth = Math.max(node.width * 3, 600, minWidth) * (framing === 'wide' ? 1.8 : 1)
+      const width = Math.max(minWidth, Math.min(current.width, targetWidth))
       const height = viewport?.width ? width * viewport.height / viewport.width : current.height
       return {
         ...current,
@@ -850,7 +877,8 @@ export default function Preview4App() {
       return
     }
 
-    setPanState({ startX: event.clientX, startY: event.clientY, origin: cameraView })
+    const origin = latestCameraRef.current
+    if (origin) setPanState({ startX: event.clientX, startY: event.clientY, origin })
   }
 
   async function toggleBrowserFullscreen() {
@@ -984,8 +1012,13 @@ export default function Preview4App() {
           </div>
           <div className="preview4-search-field">
             <WorkspaceIcon name="search" />
-            <input ref={searchInputRef} className="workspace-search-input" aria-label="Search people" aria-describedby={`${panelId}-search-help`} spellCheck={false} autoComplete="off" autoCapitalize="none" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Name, house, species, era..." />
+            <input ref={searchInputRef} className="workspace-search-input" aria-label="Search people" aria-describedby={`${panelId}-search-help`} spellCheck={false} autoComplete="off" autoCapitalize="none" value={searchQuery} onChange={(event) => {
+              const { value } = event.currentTarget
+              deletingSearchText.current = !value.trim() || (event.nativeEvent instanceof InputEvent && event.nativeEvent.inputType.startsWith('delete'))
+              setSearchQuery(value)
+            }} placeholder="Name, house, species, era..." />
             {searchQuery ? <IconButton icon="close" label="Clear search" subtle onClick={() => {
+              deletingSearchText.current = true
               setSearchQuery('')
               searchInputRef.current?.focus()
             }} /> : null}
@@ -1253,8 +1286,12 @@ export default function Preview4App() {
     )
   }
 
+  function fitTree() {
+    setCamera(expandCameraBounds(getGraphBounds(layout.nodes), overlayEnabled ? spouseProjection.nodes : [], houseAnchors))
+  }
+
   function renderTreeCanvas() {
-    if (!cameraView || !graphState) {
+    if (!graphState) {
       return <section className="tree-workspace" />
     }
 
@@ -1271,7 +1308,7 @@ export default function Preview4App() {
             onLeftToggle={() => togglePanelCollapse('left')}
             onRightToggle={() => togglePanelCollapse('right')}
             onAppearance={() => setThemeEditorScope('tree')}
-            onFit={() => setCamera(expandCameraBounds(getGraphBounds(layout.nodes), overlayEnabled ? spouseProjection.nodes : [], houseAnchors))}
+            onFit={fitTree}
             onFullscreen={() => setContentFullscreen((current) => !current)}
             onBrowserFullscreen={toggleBrowserFullscreen}
             onFocusMode={() => setWideMode((current) => !current)}
@@ -1284,6 +1321,12 @@ export default function Preview4App() {
           '--preview4-right-width': !rightPanel.collapsed && !rightPanel.undocked && !wideMode ? `${rightPanel.width}px` : '0px',
         } as CSSProperties)}
         atmospheric={treeTheme.mode === 'thematic' && treeTheme.preset === 'tolkien'}
+        onFit={fitTree}
+        onPan={(dx, dy) => setCamera((view) => view && ({
+          ...view,
+          x: view.x + dx * view.width / 5,
+          y: view.y + dy * view.height / 5,
+        }))}
         onZoom={(factor) => {
           const rect = svgRef.current?.getBoundingClientRect()
           if (rect) zoomCanvasWithFactor(factor, rect.left + rect.width / 2, rect.top + rect.height / 2)
@@ -1298,10 +1341,12 @@ export default function Preview4App() {
         houseAnchors={houseAnchors}
         debugData={treeDebugData}
         debugOverlaysEnabled={debugOverlaysEnabled}
-        cameraView={cameraView}
+        cameraView={cameraStore}
+        strongConnectors={treeTheme.mode === 'dark'}
         layout={layout}
         lcaAnalysis={lcaAnalysis}
         legendMinimized={legendMinimized}
+        searchOrFilterActive={hasActiveFilters || searchQuery.trim().length > 0}
         matchingNodeIds={matchingNodeIds}
         panelId={panelId}
         rightPanelShift={(!rightPanel.collapsed && !rightPanel.undocked && !wideMode && !compactLayout ? rightPanel.width : 0)}
@@ -1337,6 +1382,7 @@ export default function Preview4App() {
         onOpenSpouseContinuation={openSpouseContinuation}
         onClearSelection={clearSelection}
         onNodeSelect={handleNodeSelect}
+        onNodeDoubleClick={(personId) => centerPerson(personId, 'wide')}
       />
     )
   }

@@ -1,4 +1,6 @@
-import type { ReactNode, RefObject } from 'react'
+import { useLayoutEffect, useSyncExternalStore, type ReactNode, type RefObject } from 'react'
+import { applyConnectorScale, dashPatterns } from './connectorStyles'
+import type { CameraSource } from './camera'
 import type { CameraView, LayoutResult, Person, PositionedNode, UUID, ValidationResult } from '../graph'
 import type { FadeMode } from '../ui/workspaceTypes'
 import type { TreeModeDefinition } from './modes'
@@ -11,6 +13,8 @@ type LcaAnalysis = { edgeIds: Set<UUID> } | null
 
 export type TreeSvgRendererProps = {
   interactive?: boolean
+  strongConnectors?: boolean
+  adaptiveConnectors?: boolean
   renderPersonTile?: (person: Person, node: Pick<PositionedNode, 'width' | 'height'>, selected: boolean) => ReactNode
   fadeMode: FadeMode
   focusedPersonId: UUID | null
@@ -19,7 +23,7 @@ export type TreeSvgRendererProps = {
   houseAnchors: HouseAnchor[]
   debugData: TreeDebugData | null
   debugOverlaysEnabled: boolean
-  cameraView: CameraView
+  cameraView: CameraView | CameraSource
   layout: LayoutResult
   lcaAnalysis: LcaAnalysis
   matchingNodeIds: Set<UUID>
@@ -42,11 +46,40 @@ export type TreeSvgRendererProps = {
   onOpenSpouseContinuation: (relationId: UUID, ownerId: UUID) => void
   onClearSelection: () => void
   onNodeSelect: (event: Pick<React.MouseEvent<SVGGElement>, 'stopPropagation' | 'shiftKey'>, personId: UUID) => void
+  onNodeDoubleClick?: (personId: UUID) => void
 }
 
-export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMode, focusedPersonId, filteredOutNodeIds, highlightedEdgeIds, houseAnchors, debugData, debugOverlaysEnabled, cameraView, layout, lcaAnalysis, matchingNodeIds, panelId, selectionA, selectionB, selectedSet, shouldDimNode, shouldHideNode, startCanvasPan, modeDefinition, overlayEnabled, validation, svgRef, biologicalChildGroups, groupParentAnchorsByKey, r3ConnectorModelByKey, overlayRelations, spouseProjection, onOpenSpouseContinuation, onClearSelection, onNodeSelect }: TreeSvgRendererProps) {
-  const ancestorTargets = new Set(validation.validBiologicalRelations.filter((r) => r.type === 'ancestor').map((r) => r.to))
-  const renderedProjectionBacklinkKeys = new Set<string>()
+export function TreeSvgRenderer(props: TreeSvgRendererProps) {
+  return (
+    <TreeViewport {...props}>
+      <TreeScene {...props} />
+    </TreeViewport>
+  )
+}
+
+const subscribeStaticCamera = () => () => {}
+
+// Only the viewport subscribes: the scene keeps its React identity during pan and zoom.
+function TreeViewport({ cameraView: source, adaptiveConnectors, interactive, modeDefinition, panelId, svgRef, startCanvasPan, onClearSelection, children }: TreeSvgRendererProps & { children: ReactNode }) {
+  const cameraView = useSyncExternalStore(
+    'subscribe' in source ? source.subscribe : subscribeStaticCamera,
+    'getSnapshot' in source ? source.getSnapshot : () => source,
+  )
+  const ready = Boolean(cameraView)
+  useLayoutEffect(() => {
+    const svg = svgRef.current
+    if (!adaptiveConnectors || !svg) return
+    const observer = new ResizeObserver(([entry]) => {
+      applyConnectorScale(svg, entry.contentRect.width, entry.contentRect.height)
+    })
+    observer.observe(svg)
+    return () => observer.disconnect()
+  }, [adaptiveConnectors, ready, svgRef])
+  useLayoutEffect(() => {
+    const svg = svgRef.current
+    if (adaptiveConnectors && svg) applyConnectorScale(svg, svg.clientWidth, svg.clientHeight)
+  }, [adaptiveConnectors, cameraView?.width, cameraView?.height, svgRef])
+  if (!cameraView) return null
   const showR2HelperGrid = modeDefinition.id === 'modeR2'
   const helperGridMinX = cameraView.x - 800
   const helperGridMaxX = cameraView.x + cameraView.width + 800
@@ -86,6 +119,7 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
   return (
     <svg
       ref={svgRef}
+      data-adaptive-connectors={adaptiveConnectors}
       className="workspace-graph"
       viewBox={`${cameraView.x} ${cameraView.y} ${cameraView.width} ${cameraView.height}`}
       role={interactive ? 'group' : 'img'}
@@ -119,6 +153,26 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
         </g>
       )}
       <rect x={cameraView.x - 800} y={cameraView.y - 800} width={cameraView.width + 1600} height={cameraView.height + 1600} fill="transparent" onPointerDown={startCanvasPan} />
+      {children}
+    </svg>
+  )
+}
+
+function TreeScene({ interactive = false, strongConnectors = false, renderPersonTile, fadeMode, focusedPersonId, filteredOutNodeIds, highlightedEdgeIds, houseAnchors, debugData, debugOverlaysEnabled, layout, lcaAnalysis, matchingNodeIds, selectionA, selectionB, selectedSet, shouldDimNode, shouldHideNode, modeDefinition, overlayEnabled, validation, biologicalChildGroups, groupParentAnchorsByKey, r3ConnectorModelByKey, overlayRelations, spouseProjection, onOpenSpouseContinuation, onNodeSelect, onNodeDoubleClick }: TreeSvgRendererProps) {
+  const familyWidth = 'var(--connector-family, 2.2)'
+  const pathWidth = 'var(--connector-path, 3.6)'
+  const secondaryWidth = 'var(--connector-secondary, 1.8)'
+  const ancestorTargets = new Set(validation.validBiologicalRelations.filter((r) => r.type === 'ancestor').map((r) => r.to))
+  const renderedProjectionBacklinkKeys = new Set<string>()
+  const pathEdges = new Map<UUID, { from: UUID; to: UUID }>()
+  if (highlightedEdgeIds.size) {
+    for (const relation of validation.validBiologicalRelations) {
+      if (!highlightedEdgeIds.has(relation.id)) continue
+      pathEdges.set(relation.id, relation)
+    }
+  }
+  return (
+    <>
       {debugOverlaysEnabled && debugData ? debugData.houseAnchors.map((entry) => {
         const rootNodes = entry.rootNodeIds
           .map((nodeId) => layout.nodes.get(nodeId))
@@ -167,10 +221,10 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
 
         return (
           <g key={anchor.houseId}>
-            <line x1={anchorCenterX} y1={anchorBottomY} x2={anchorCenterX} y2={junctionY} stroke="var(--workspace-tree-overlay)" strokeWidth={1.8} strokeOpacity={0.72} />
-            <line x1={connectorLineMinX} y1={junctionY} x2={connectorLineMaxX} y2={junctionY} stroke="var(--workspace-tree-overlay)" strokeWidth={1.8} strokeOpacity={0.72} />
+            <line x1={anchorCenterX} y1={anchorBottomY} x2={anchorCenterX} y2={junctionY} stroke="var(--workspace-tree-overlay)" strokeWidth={secondaryWidth} strokeOpacity={0.72} />
+            <line x1={connectorLineMinX} y1={junctionY} x2={connectorLineMaxX} y2={junctionY} stroke="var(--workspace-tree-overlay)" strokeWidth={secondaryWidth} strokeOpacity={0.72} />
             {rootNodes.map((node) => (
-              <line key={`${anchor.houseId}:${node.id}`} x1={node.x + node.width / 2} y1={junctionY} x2={node.x + node.width / 2} y2={node.y} stroke="var(--workspace-tree-overlay)" strokeWidth={1.8} strokeOpacity={0.72} />
+              <line key={`${anchor.houseId}:${node.id}`} x1={node.x + node.width / 2} y1={junctionY} x2={node.x + node.width / 2} y2={node.y} stroke="var(--workspace-tree-overlay)" strokeWidth={secondaryWidth} strokeOpacity={0.72} />
             ))}
             <g transform={`translate(${anchorRenderX} ${anchorRenderY})`}>
               <rect
@@ -222,13 +276,13 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
             return (
               <path key={relation.id} data-served-by={relation.from} data-served={relation.to}
                 d={`M ${targetX} ${y2} H ${(sourceX + targetX) / 2} V ${y1} H ${sourceX}`}
-                fill="none" stroke="#12658a" strokeWidth={2} strokeOpacity={isDimmed ? 0.22 : 1} />
+                fill="none" stroke={strongConnectors ? '#8edfff' : '#12658a'} strokeWidth="var(--connector-secondary, 2)" strokeOpacity={isDimmed ? 0.22 : 1} />
             )
           }
           return (
             <line key={relation.id} data-served-by={relation.from} data-served={relation.to}
               x1={x1} y1={fromNode.y} x2={x2} y2={toNode.y + toNode.height}
-              stroke="var(--workspace-tree-overlay)" strokeWidth={1.8} strokeDasharray="4 5"
+              stroke="var(--workspace-tree-overlay)" strokeWidth={secondaryWidth} strokeDasharray={`var(--dash-served, ${dashPatterns.served})`}
               strokeOpacity={isDimmed ? 0.22 : 0.85} />
           )
         }
@@ -236,7 +290,7 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
           return (
             <line key={relation.id} data-teacher={relation.from} data-student={relation.to}
               x1={x1} y1={fromNode.y + fromNode.height} x2={x2} y2={toNode.y}
-              stroke="var(--workspace-tree-overlay)" strokeWidth={2} strokeDasharray="10 4 2 4"
+              stroke="var(--workspace-tree-overlay)" strokeWidth="var(--connector-secondary, 2)" strokeDasharray={`var(--dash-teacher, ${dashPatterns.teacher})`}
               strokeOpacity={isDimmed ? 0.22 : 0.9} />
           )
         }
@@ -252,8 +306,8 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
             <path key={relation.id} data-eternal-to={relation.to} data-eternal-role={eternalRole}
               d={`M ${x1} ${startY} C ${x1} ${bendY} ${endX} ${bendY} ${endX} ${endY}`}
               fill="none" pointerEvents="none"
-              strokeDasharray={eternalRole === 'gave_life' ? '7 7' : undefined}
-              stroke="#c4c3c3" strokeWidth={13} strokeLinejoin="round" strokeOpacity={isDimmed ? 0.22 : 1} />
+              strokeDasharray={eternalRole === 'gave_life' ? `var(--dash-social, ${dashPatterns.social})` : undefined}
+              stroke="#c4c3c3" strokeWidth="var(--connector-eternal, 13)" strokeLinejoin="round" strokeOpacity={isDimmed ? 0.22 : 1} />
           )
         }
 
@@ -265,17 +319,29 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
             x2={x2}
             y2={y2}
             stroke="var(--workspace-tree-overlay)"
-            strokeWidth={isRigidMarriage ? 2.2 : 1.6}
-            strokeDasharray={isRigidMarriage ? undefined : '7 7'}
+            strokeWidth={isRigidMarriage ? familyWidth : relation.type === 'marriage' ? 'var(--connector-family, 1.6)' : 'var(--connector-secondary, 1.6)'}
+            strokeDasharray={isRigidMarriage ? undefined : `var(--dash-social, ${dashPatterns.social})`}
             strokeOpacity={isDimmed ? 0.22 : isRigidMarriage ? 0.9 : 0.74}
           />
         )
       })}
 
       {biologicalChildGroups.map((group) => {
-        const highlighted = group.relationIds.some((relationId) => highlightedEdgeIds.has(relationId))
+        const edges = group.relationIds.map((id) => pathEdges.get(id)).filter((edge) => edge !== undefined)
+        const highlighted = edges.length > 0
+        const pathChildren = new Set(edges.map((edge) => edge.to))
+        const pathParents = new Set(edges.map((edge) => edge.from))
+        const strokeWidth = highlighted ? pathWidth : familyWidth
         const groupFiltered = [...group.parentIds, ...group.childIds].some((nodeId) => filteredOutNodeIds.has(nodeId))
-        const faded = (lcaAnalysis && fadeMode === 'dim' && !highlighted) || groupFiltered
+        const dimBranch = Boolean(lcaAnalysis && fadeMode === 'dim') || groupFiltered
+        const faded = !highlighted && dimBranch
+        function branchStyle(active: boolean) {
+          return {
+            stroke: active ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-edge)',
+            strokeWidth: active ? pathWidth : familyWidth,
+            strokeOpacity: !active && dimBranch ? 0.22 : 0.92,
+          }
+        }
         const parentAnchors = groupParentAnchorsByKey.get(group.key) ?? []
         if (parentAnchors.length === 0) {
           return null
@@ -294,13 +360,12 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
             ? parentCenters[0]
             : (Math.min(...parentCenters) + Math.max(...parentCenters)) / 2
         const isSingleChildGroup = group.childNodes.length === 1
+        const pathXs = highlighted
+          ? [renderedJunctionX, ...group.childNodes.filter((node) => pathChildren.has(node.id)).map((node) => node.x + node.width / 2)]
+          : []
         function childSegment(childId: string, x1: number, y1: number, x2: number, y2: number, index = 0) {
           const key = `${group.key}:${childId}:segment:${index}`
-          const style = {
-            stroke: highlighted ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-edge)',
-            strokeWidth: highlighted ? 3.6 : 2.2,
-            strokeOpacity: faded ? 0.22 : 0.92,
-          }
+          const style = branchStyle(highlighted && pathChildren.has(childId))
           // R3C splits the drop at the card approach. Mark only the initial descent.
           if (index !== 0 || !ancestorTargets.has(childId) || x1 !== x2 || y1 === y2) {
             return <line key={key} x1={x1} y1={y1} x2={x2} y2={y2} {...style} />
@@ -324,9 +389,7 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
                   y1={segment.y1}
                   x2={segment.x2}
                   y2={segment.y2}
-                  stroke={highlighted ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-edge)'}
-                  strokeWidth={highlighted ? 3.6 : 2.2}
-                  strokeOpacity={faded ? 0.22 : 0.92}
+                  {...branchStyle(highlighted && (!segment.parentId || pathParents.has(segment.parentId)))}
                 />
               ))
               : parentAnchors.map((anchor) => {
@@ -342,9 +405,7 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
                       y1={parentBottomY}
                       x2={parentCenterX}
                       y2={targetY}
-                      stroke={highlighted ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-edge)'}
-                      strokeWidth={highlighted ? 3.6 : 2.2}
-                      strokeOpacity={faded ? 0.22 : 0.92}
+                      {...branchStyle(pathParents.has(anchor.parentId))}
                     />
                     {Math.abs(parentCenterX - targetX) <= 0.5 ? null : (
                       <line
@@ -352,9 +413,7 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
                         y1={targetY}
                         x2={targetX}
                         y2={targetY}
-                        stroke={highlighted ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-edge)'}
-                        strokeWidth={highlighted ? 3.6 : 2.2}
-                        strokeOpacity={faded ? 0.22 : 0.92}
+                        {...branchStyle(pathParents.has(anchor.parentId))}
                       />
                     )}
                   </g>
@@ -381,6 +440,7 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
               const originalCenterY = originalParentNode.y + originalParentNode.height / 2
               const projectionCenterX = anchor.x + anchor.width / 2
               const projectionCenterY = anchor.y + anchor.height / 2
+              const onPath = pathParents.has(anchor.parentId) && highlighted
 
               return (
                 <line
@@ -389,10 +449,10 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
                   y1={originalCenterY}
                   x2={projectionCenterX}
                   y2={projectionCenterY}
-                  stroke="var(--workspace-tree-overlay)"
-                  strokeDasharray="5 7"
-                  strokeWidth={1.4}
-                  strokeOpacity={faded ? 0.2 : 0.62}
+                  stroke={onPath ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-overlay)'}
+                  strokeDasharray={`var(--dash-backlink, ${dashPatterns.backlink})`}
+                  strokeWidth={onPath ? pathWidth : 'var(--connector-secondary, 1.4)'}
+                  strokeOpacity={onPath ? 0.92 : dimBranch ? 0.2 : 0.62}
                 />
               )
             })}
@@ -407,20 +467,12 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
                       x2={connectorModel.trunkSegment.x2}
                       y2={connectorModel.trunkSegment.y2}
                       stroke={highlighted ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-edge)'}
-                      strokeWidth={highlighted ? 3.6 : 2.2}
+                      strokeWidth={strokeWidth}
                       strokeOpacity={faded ? 0.22 : 0.92}
                     />
                   )}
-                  {!connectorModel.siblingSegment ? null : (
-                    <line
-                      x1={connectorModel.siblingSegment.x1}
-                      y1={connectorModel.siblingSegment.y1}
-                      x2={connectorModel.siblingSegment.x2}
-                      y2={connectorModel.siblingSegment.y2}
-                      stroke={highlighted ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-edge)'}
-                      strokeWidth={highlighted ? 3.6 : 2.2}
-                      strokeOpacity={faded ? 0.22 : 0.92}
-                    />
+                  {connectorModel.siblingSegment && (
+                    <line {...connectorModel.siblingSegment} {...branchStyle(false)} />
                   )}
                   {connectorModel.childConnectors.map((childConnector) => (
                     <g key={`${group.key}:${childConnector.childId}:child`}>
@@ -432,9 +484,9 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
               )
               : (
                 <>
-                  {!isSingleChildGroup && group.siblingY > group.junctionY ? <line x1={renderedJunctionX} y1={group.junctionY} x2={renderedJunctionX} y2={group.siblingY} stroke={highlighted ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-edge)'} strokeWidth={highlighted ? 3.6 : 2.2} strokeOpacity={faded ? 0.22 : 0.92} /> : null}
+                  {!isSingleChildGroup && group.siblingY > group.junctionY ? <line x1={renderedJunctionX} y1={group.junctionY} x2={renderedJunctionX} y2={group.siblingY} stroke={highlighted ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-edge)'} strokeWidth={strokeWidth} strokeOpacity={faded ? 0.22 : 0.92} /> : null}
 
-                  {group.childNodes.length > 1 ? <line x1={siblingMinX} y1={group.siblingY} x2={siblingMaxX} y2={group.siblingY} stroke={highlighted ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-edge)'} strokeWidth={highlighted ? 3.6 : 2.2} strokeOpacity={faded ? 0.22 : 0.92} /> : null}
+                  {group.childNodes.length > 1 ? <line x1={siblingMinX} y1={group.siblingY} x2={siblingMaxX} y2={group.siblingY} {...branchStyle(false)} /> : null}
 
                   {group.childNodes.map((node) => {
                     const childCenterX = node.x + node.width / 2
@@ -447,13 +499,16 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
                       <g key={`${group.key}:${node.id}:child`}>
                         {childSegment(node.id, renderedJunctionX, group.junctionY, renderedJunctionX, childTopY)}
                         {Math.abs(childCenterX - renderedJunctionX) <= 0.5 ? null : (
-                          <line x1={renderedJunctionX} y1={childTopY} x2={childCenterX} y2={childTopY} stroke={highlighted ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-edge)'} strokeWidth={highlighted ? 3.6 : 2.2} strokeOpacity={faded ? 0.22 : 0.92} />
+                          <line x1={renderedJunctionX} y1={childTopY} x2={childCenterX} y2={childTopY} stroke={highlighted ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-edge)'} strokeWidth={strokeWidth} strokeOpacity={faded ? 0.22 : 0.92} />
                         )}
                       </g>
                     )
                   })}
                 </>
               )}
+            {highlighted && !isSingleChildGroup && (
+              <line x1={Math.min(...pathXs)} y1={group.siblingY} x2={Math.max(...pathXs)} y2={group.siblingY} {...branchStyle(true)} />
+            )}
           </g>
         )
       })}
@@ -467,15 +522,18 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
         }
 
         const isSelected = selectedSet.has(projection.companionId)
-        const isHighlighted = highlightedEdgeIds.has(projection.ownerId) || highlightedEdgeIds.has(projection.companionId)
-        const isFaded = (lcaAnalysis && fadeMode === 'dim' && !isHighlighted) || filteredOutNodeIds.has(projection.ownerId) || filteredOutNodeIds.has(projection.companionId)
+        const isHighlighted = projection.sharedChildren.some((childId) => {
+          const id = validation.bioRelationByEndpoints.get(`${projection.companionId}|${childId}`)
+          return id !== undefined && highlightedEdgeIds.has(id)
+        })
+        const isFaded = !isHighlighted && ((lcaAnalysis && fadeMode === 'dim') || filteredOutNodeIds.has(projection.ownerId) || filteredOutNodeIds.has(projection.companionId))
         const linkStartX = projection.side === 'right' ? ownerNode.x + ownerNode.width : ownerNode.x
         const linkEndX = projection.side === 'right' ? projection.x : projection.x + projection.width
         const linkY = ownerNode.y + ownerNode.height / 2
 
         return (
           <g key={`${projection.relationId}:${projection.ownerId}:${projection.companionId}`} opacity={isFaded ? 0.28 : 1}>
-            <line x1={linkStartX} y1={linkY} x2={linkEndX} y2={projection.y + projection.height / 2} stroke="var(--workspace-tree-overlay)" strokeDasharray="6 6" strokeOpacity={0.68} />
+            <line x1={linkStartX} y1={linkY} x2={linkEndX} y2={projection.y + projection.height / 2} stroke="var(--workspace-tree-overlay)" strokeWidth="var(--connector-secondary, 1)" strokeDasharray={`var(--dash-spouse, ${dashPatterns.spouse})`} strokeOpacity={0.68} />
             <g
               transform={`translate(${projection.x} ${projection.y})`}
               data-projection-context={`${projection.relationId}:${projection.ownerId}:${projection.companionId}`}
@@ -495,7 +553,7 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
               } : undefined}
             >
               {renderPersonTile ? renderPersonTile(companionPerson, projection, isSelected) : <>
-                <rect width={projection.width} height={projection.height} rx="16" ry="16" fill="color-mix(in srgb, var(--workspace-tree-accent-soft) 42%, var(--workspace-tree-node-fill) 58%)" stroke={isSelected ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-border)'} strokeWidth={isSelected ? 2.6 : 1.6} />
+                <rect width={projection.width} height={projection.height} rx="16" ry="16" fill="color-mix(in srgb, var(--workspace-tree-accent-soft) 42%, var(--workspace-tree-node-fill) 58%)" stroke={isSelected ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-border)'} strokeWidth={isSelected ? 'var(--connector-selection, 2.6)' : 1.6} />
                 <text x={14} y={22} className="workspace-svg-name">{companionPerson.name}</text>
                 <text x={14} y={40} className="workspace-svg-meta">{companionPerson.species ?? companionPerson.houses?.[0] ?? 'Spouse branch'}</text>
               </>}
@@ -522,6 +580,7 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
             key={person.id}
             data-person-id={person.id}
             onClick={(event) => onNodeSelect(event, person.id)}
+            onDoubleClick={onNodeDoubleClick && (() => onNodeDoubleClick(person.id))}
             className="workspace-node-group"
             role={interactive ? 'button' : undefined}
             tabIndex={interactive ? 0 : undefined}
@@ -538,7 +597,7 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
             {renderPersonTile ? <g transform={`translate(${node.x} ${node.y})`} opacity={isDimmed ? 0.28 : 1}>
               {renderPersonTile(person, node, isSelected || isFocused)}
             </g> : <>
-              <rect x={node.x} y={node.y} rx={18} ry={18} width={node.width} height={node.height} fill="var(--workspace-tree-node-fill)" stroke={isSelected ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-border)'} strokeWidth={isFocused || isSelected ? 3.5 : 1.6} opacity={isDimmed ? 0.28 : 1} />
+              <rect x={node.x} y={node.y} rx={18} ry={18} width={node.width} height={node.height} fill="var(--workspace-tree-node-fill)" stroke={isSelected ? 'var(--workspace-tree-accent)' : 'var(--workspace-tree-border)'} strokeWidth={isSelected ? 'var(--connector-selection, 3.5)' : isFocused ? 3.5 : 1.6} opacity={isDimmed ? 0.28 : 1} />
               <text x={node.x + 14} y={node.y + 24} className="workspace-svg-name">{person.name}</text>
               <text x={node.x + 14} y={node.y + 44} className="workspace-svg-meta">{[person.species ?? 'unknown', (person.houses ?? [])[0] ?? 'no house'].join(' • ')}</text>
             </>}
@@ -547,6 +606,6 @@ export function TreeSvgRenderer({ interactive = false, renderPersonTile, fadeMod
           </g>
         )
       })}
-    </svg>
+    </>
   )
 }

@@ -32,6 +32,12 @@ export type IconName =
   | 'more'
   | 'plus'
   | 'minus'
+  | 'chevron-up'
+  | 'chevron-down'
+  | 'chevron-left'
+  | 'chevron-right'
+  | 'arrow-left'
+  | 'arrow-right'
 
 export function WorkspaceIcon({ name }: { name: IconName }) {
   const commonProps = {
@@ -46,6 +52,18 @@ export function WorkspaceIcon({ name }: { name: IconName }) {
   }
 
   switch (name) {
+    case 'arrow-left':
+      return <svg {...commonProps}><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+    case 'arrow-right':
+      return <svg {...commonProps}><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+    case 'chevron-up':
+      return <svg {...commonProps}><path d="m6 15 6-6 6 6" /></svg>
+    case 'chevron-down':
+      return <svg {...commonProps}><path d="m6 9 6 6 6-6" /></svg>
+    case 'chevron-left':
+      return <svg {...commonProps}><path d="m15 6-6 6 6 6" /></svg>
+    case 'chevron-right':
+      return <svg {...commonProps}><path d="m9 6 6 6-6 6" /></svg>
     case 'settings':
       return <svg {...commonProps}><path d="M4 7h16M4 17h16" /><circle cx="9" cy="7" r="3" /><circle cx="15" cy="17" r="3" /></svg>
     case 'search':
@@ -107,9 +125,9 @@ export function WorkspaceIcon({ name }: { name: IconName }) {
   }
 }
 
-export function IconButton({ icon, label, active, onClick, title, subtle = false, className = '', iconOnly = true, disabled = false }: { icon: IconName, label: string, active?: boolean, onClick?: () => void, title?: string, subtle?: boolean, className?: string, iconOnly?: boolean, disabled?: boolean }) {
+export function IconButton({ icon, label, active, expanded, onClick, title, subtle = false, className = '', iconOnly = true, disabled = false }: { icon: IconName, label: string, active?: boolean, expanded?: boolean, onClick?: () => void, title?: string, subtle?: boolean, className?: string, iconOnly?: boolean, disabled?: boolean }) {
   return (
-    <button type="button" className={`workspace-toolbar-button ${subtle ? 'subtle' : ''} ${active ? 'active' : ''} ${iconOnly ? 'icon-only' : ''} ${className}`.trim()} onClick={onClick} title={title ?? label} aria-label={title ?? label} aria-pressed={active} disabled={disabled}>
+    <button type="button" className={`workspace-toolbar-button ${subtle ? 'subtle' : ''} ${active ? 'active' : ''} ${iconOnly ? 'icon-only' : ''} ${className}`.trim()} onClick={onClick} title={title ?? label} aria-label={title ?? label} aria-pressed={active} aria-expanded={expanded} disabled={disabled}>
       <WorkspaceIcon name={icon} />
       {iconOnly ? <span className="workspace-sr-only">{label}</span> : <span>{label}</span>}
     </button>

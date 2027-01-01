@@ -156,7 +156,7 @@ export function buildModeR3CConnectorModel(
     const renderedJunctionX = parentCenters.length === 1
       ? parentCenters[0]
       : (Math.min(...parentCenters) + Math.max(...parentCenters)) / 2
-    const parentSegments: R3ConnectorSegment[] = parentAnchors.flatMap((anchor) => {
+    const parentSegments = parentAnchors.flatMap((anchor) => {
       const parentCenterX = anchor.x + anchor.width / 2
       const segments: R3ConnectorSegment[] = [{
         x1: parentCenterX,
@@ -172,7 +172,7 @@ export function buildModeR3CConnectorModel(
           y2: group.junctionY,
         })
       }
-      return segments
+      return segments.map((segment) => ({ ...segment, parentId: anchor.parentId }))
     })
 
     const hasMultipleChildren = group.childNodes.length > 1
