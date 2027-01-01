@@ -472,8 +472,9 @@ export function buildRenderedTree({
         verticalAlignment: modeDefinition.pipeline.houseAnchorVerticalAlignment,
       })
 
-  const biologicalRelations = validation.validBiologicalRelations
+  const visibleRelations = validation.validBiologicalRelations
     .filter((relation) => !shouldHideNode(relation.from) && !shouldHideNode(relation.to))
+  const biologicalRelations = visibleRelations
     .filter((relation) => !spouseProjectionPolicy.enabled || !spouseProjection.hiddenChildEdgeKeys.has(`${relation.from}|${relation.to}`))
 
   const overlayRelations = modeDefinition.render.showOverlayRelations
@@ -487,7 +488,8 @@ export function buildRenderedTree({
     : modeDefinition.id === 'modeR3B'
     ? buildModeR3BBiologicalChildGroups(validation, biologicalRelations, layout, { allowFallback: false })
     : modeDefinition.id === 'modeR3C'
-    ? buildModeR3CBiologicalChildGroups(biologicalRelations, layout)
+    // R3C draws one connector per placement, but needs both parents' IDs for path highlighting.
+    ? buildModeR3CBiologicalChildGroups(visibleRelations, layout)
     : buildBiologicalChildGroups(biologicalRelations, layout)
   const groupParentAnchorsByKey = modeDefinition.id === 'modeR3B'
     ? buildModeR3BParentAnchorsByKey({

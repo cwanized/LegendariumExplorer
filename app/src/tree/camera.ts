@@ -1,5 +1,10 @@
 import type { CameraView, GraphMvpState, UUID } from '../graph'
-import { clamp } from '../ui/numbers'
+import { clamp } from '../math/numbers'
+
+export type CameraSource = {
+  getSnapshot: () => CameraView | null
+  subscribe: (listener: () => void) => () => void
+}
 
 export type PanState = {
   startX: number

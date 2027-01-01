@@ -834,6 +834,239 @@ test('reserves docked panel space, supports zoom and restores the canvas in focu
   await expect(page.locator('.workspace-primary-panel-right')).toBeVisible()
 })
 
+test('A/B highlights both child branches and follows the projected parent without lighting siblings', async ({ page }) => {
+  await gotoPreview4(page)
+  const person = (name: string) => page.locator(`g[data-person-id][aria-label="${name}"]`)
+  const lines = page.locator('.workspace-graph line[stroke="var(--workspace-tree-accent)"]')
+  const highlightedChildren = async () => lines.evaluateAll((segments) => {
+    const cards = document.querySelectorAll<SVGGElement>('g[data-person-id]')
+    return [...cards].filter((card) => {
+      const rect = card.querySelector<SVGRectElement>('rect[fill="var(--workspace-tree-node-fill)"]')!
+      const x = rect.x.baseVal.value + rect.width.baseVal.value / 2
+      const y = rect.y.baseVal.value
+      return segments.some((line) => Math.abs(Number(line.getAttribute('x2')) - x) < 0.1 &&
+        Number(line.getAttribute('y2')) === y && Number(getComputedStyle(line).strokeOpacity) > 0.8)
+    }).map((card) => card.getAttribute('aria-label')).sort()
+  })
+  await person('Elrond').press('Enter')
+  await person('Elros').press('Shift+Enter')
+  await expect.poll(highlightedChildren).toEqual(['Elrond', 'Elros'])
+  await person('Arwen').press('Shift+Enter')
+  await person('Elwing').press('Enter')
+  await expect.poll(highlightedChildren).toEqual(['Arwen', 'Elrond'])
+  await expect(lines.and(page.locator('[stroke-dasharray]')).first()).toBeAttached()
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Search people' }).fill('Arwen')
+  await expect.poll(highlightedChildren).toEqual(['Arwen', 'Elrond'])
+})
+
+test('keeps the A/B path readable from full tree to close-up in both themes', async ({ page }) => {
+  await gotoPreview4(page)
+  const graph = page.locator('.workspace-graph')
+  const measure = () => graph.evaluate((svg) => {
+    const scale = (svg as SVGSVGElement).getScreenCTM()!.a
+    const style = (selector: string) => getComputedStyle(svg.querySelector(selector)!)
+    const width = (selector: string) => parseFloat(style(selector).strokeWidth) * scale
+    const path = 'line[stroke="var(--workspace-tree-accent)"]'
+    const dash = style(`${path}[stroke-dasharray]`).strokeDasharray.split(',').map((n) => parseFloat(n) * scale)
+    return {
+      scale, dash, path: width(path),
+      family: width('line[stroke="var(--workspace-tree-edge)"]'),
+      secondary: width('line[stroke="var(--workspace-tree-overlay)"][stroke-dasharray]'),
+      selection: width('g[aria-pressed="true"][data-person-id] rect[fill="var(--workspace-tree-node-fill)"]'),
+    }
+  })
+  await graph.getByRole('button', { name: 'Elwing', exact: true }).press('Enter')
+  await graph.getByRole('button', { name: 'Arwen', exact: true }).press('Shift+Enter')
+  for (const theme of ['Light', 'Dark'] as const) {
+    await setMode(page, 'tree', theme)
+    await page.getByRole('button', { name: 'Fit tree', exact: true }).click()
+    const far = await measure()
+    expect(far.path).toBeCloseTo(2.8, 2)
+    expect(far.family).toBeCloseTo(1.2, 2)
+    expect(far.secondary).toBeCloseTo(0.8, 2)
+    expect(far.selection).toBeGreaterThan(1)
+    expect(far.dash.length).toBe(2)
+    expect(Math.min(...far.dash)).toBeGreaterThan(2)
+    const zoom = page.getByRole('button', { name: 'Zoom in', exact: true })
+    const steps = Math.round(Math.log(1 / far.scale) / Math.log(1.25))
+    await zoom.click({ clickCount: steps })
+    const middle = await measure()
+    expect(middle.family).toBeGreaterThan(far.family)
+    expect(middle.path).toBeGreaterThan(middle.family)
+    expect(middle.secondary / middle.family).toBeCloseTo(2 / 3, 2)
+    await zoom.click({ clickCount: 5 })
+    const near = await measure()
+    expect(near.path).toBeCloseTo(7.5, 2)
+    expect(near.family).toBeCloseTo(4.5, 2)
+    expect(near.secondary).toBeCloseTo(3, 2)
+    expect(near.selection).toBeCloseTo(3.6, 2)
+    expect(near.dash[0] / far.dash[0]).toBeCloseTo(near.family / far.family, 2)
+  }
+})
+
+test('legend uses the selected card frame and distinct relationship lines', async ({ page }) => {
+  await gotoPreview4(page)
+  const person = page.locator('g[data-person-id]').first()
+  await person.press('Enter')
+  await expect(person).toHaveAttribute('aria-pressed', 'true')
+  const legend = page.locator('.workspace-legend')
+  const toggle = legend.getByRole('button', { name: 'Legend', exact: true })
+  const zoom = page.getByRole('button', { name: 'Zoom in', exact: true })
+  await expect(toggle).toHaveCSS('font-family', await zoom.evaluate((button) => getComputedStyle(button).fontFamily))
+  await expect(toggle).toHaveCSS('height', await zoom.evaluate((button) => getComputedStyle(button).height))
+  await toggle.click()
+  const frame = legend.getByText('Selected', { exact: true }).locator('rect')
+  await expect(frame).toBeVisible()
+  const card = person.locator('rect[fill="var(--workspace-tree-node-fill)"]')
+  await expect(frame).toHaveCSS('stroke', await card.evaluate((element) => getComputedStyle(element).stroke))
+  await expect(frame).toHaveCSS('fill', await card.evaluate((element) => getComputedStyle(element).fill))
+  const sample = (label: string) => legend.getByText(label, { exact: true }).locator('path')
+  await expect(sample('Biological parent')).toHaveCSS('stroke-dasharray', 'none')
+  await expect(sample('Ancestor')).toHaveAttribute('d', /l/)
+  await expect(sample('Marriage')).toHaveCSS('stroke-dasharray', 'none')
+  await expect(sample('Served')).toHaveAttribute('d', /V/)
+  await expect(sample('Teacher')).toHaveAttribute('stroke-dasharray', '10 4 2 4')
+  await expect(sample('Eternal: created / formed')).toHaveCSS('stroke-dasharray', 'none')
+  await expect(sample('Eternal: gave life')).toHaveAttribute('stroke-dasharray', '7 7')
+  await expect(legend.getByText(/Mentor, step-parent, membership, custom/)).toBeVisible()
+  await toggle.click()
+  await expect(frame).toBeHidden()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+})
+
+test('legend follows partner links, active matches and A/B highlighting', async ({ page }) => {
+  await gotoPreview4(page)
+  const legend = page.locator('.workspace-legend')
+  await legend.getByRole('button', { name: 'Legend', exact: true }).click()
+  const match = legend.getByText('Search or filter match')
+  const path = legend.getByText('Path to common ancestor')
+  const dimmed = legend.getByText('Outside current focus')
+  await expect(page.locator('[data-projection-context]').first()).toBeAttached()
+  await expect(legend.getByText('Spouse link', { exact: false })).toBeVisible()
+  await expect(match).toBeHidden()
+  await expect(path).toBeHidden()
+  await expect(dimmed).toBeHidden()
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  const search = page.getByRole('textbox', { name: 'Search people' })
+  await search.fill('Elrond')
+  await expect(match.locator('rect')).toHaveCount(2)
+  await search.clear()
+  await expect(match).toBeHidden()
+  await page.getByRole('button', { name: 'Fëanor', exact: true }).press('Enter')
+  await page.getByRole('button', { name: 'Fingolfin', exact: true }).press('Shift+Enter')
+  await expect(page.locator('.workspace-graph :is(line,path)[stroke="var(--workspace-tree-accent)"]').first()).toBeAttached()
+  await expect(path).toBeVisible()
+  await expect(dimmed).toBeVisible()
+})
+
+test('camera history groups wheel bursts and replaces forward views after a new move', async ({ page }) => {
+  await gotoPreview4(page)
+  const graph = page.locator('.workspace-graph')
+  const back = page.getByRole('button', { name: 'Previous view', exact: true })
+  const forward = page.getByRole('button', { name: 'Next view', exact: true })
+  await expect(back).toBeDisabled()
+  await expect(forward).toBeDisabled()
+  const initial = await graph.getAttribute('viewBox')
+  await graph.evaluate(async (svg) => {
+    const box = svg.getBoundingClientRect()
+    for (let i = 0; i < 3; i++) {
+      svg.dispatchEvent(new WheelEvent('wheel', {
+        deltaY: -100, clientX: box.left + box.width / 2, clientY: box.top + box.height / 2,
+        bubbles: true, cancelable: true,
+      }))
+      await new Promise(requestAnimationFrame)
+    }
+  })
+  const zoomed = await graph.getAttribute('viewBox')
+  expect(zoomed).not.toBe(initial)
+  await back.click()
+  await expect(graph).toHaveAttribute('viewBox', initial!)
+  await expect(back).toBeDisabled()
+  await forward.click()
+  await expect(graph).toHaveAttribute('viewBox', zoomed!)
+  await back.click()
+  await page.getByRole('button', { name: 'Zoom in', exact: true }).click()
+  await expect(forward).toBeDisabled()
+})
+
+test('camera history retains only the last 20 previous views', async ({ page }) => {
+  await gotoPreview4(page)
+  await page.getByRole('button', { name: 'Expand navigation' }).click()
+  const right = page.getByRole('button', { name: 'Pan right', exact: true })
+  const back = page.getByRole('button', { name: 'Previous view', exact: true })
+  const graph = page.locator('.workspace-graph')
+  await right.click()
+  const oldest = await graph.getAttribute('viewBox')
+  for (let i = 0; i < 20; i++) await right.click()
+  for (let i = 0; i < 20; i++) await back.click()
+  await expect(back).toBeDisabled()
+  await expect(graph).toHaveAttribute('viewBox', oldest!)
+})
+
+test('expands the compact zoom controls to pan and fit the tree', async ({ page }) => {
+  await gotoPreview4(page)
+  const controls = page.getByRole('group', { name: 'Tree zoom' })
+  const button = (name: string) => controls.getByRole('button', { name, exact: true })
+  const camera = async () => (await page.locator('.workspace-graph').getAttribute('viewBox'))!.split(/\s+/).map(Number)
+  await expect(button('Pan up')).toBeHidden()
+  await page.getByRole('button', { name: 'Fit tree', exact: true }).click()
+  const fitted = await camera()
+  await button('Zoom in').click()
+  const zoomed = await camera()
+  const zoomPosition = await button('Zoom in').boundingBox()
+  await button('Expand navigation').click()
+  expect(await button('Zoom in').boundingBox()).toEqual(zoomPosition)
+  expect(await camera()).toEqual(zoomed)
+  await button('Pan up').click()
+  expect((await camera())[1]).toBeLessThan(zoomed[1])
+  await button('Pan down').click()
+  expect((await camera())[1]).toBeCloseTo(zoomed[1])
+  await button('Pan right').click()
+  expect((await camera())[0]).toBeGreaterThan(zoomed[0])
+  await button('Pan left').click()
+  expect((await camera())[0]).toBeCloseTo(zoomed[0])
+  await button('Fit whole tree').click()
+  expect(await camera()).toEqual(fitted)
+  await button('Collapse navigation').click()
+  await expect(button('Pan up')).toBeHidden()
+  await expect(button('Zoom out')).toBeVisible()
+})
+
+test('combines fractional wheel input into one camera update per frame', async ({ page }) => {
+  await gotoPreview4(page)
+  await page.getByRole('button', { name: 'Fit tree', exact: true }).click()
+  const result = await page.locator('.workspace-graph').evaluate(async (svg) => {
+    const rect = svg.getBoundingClientRect()
+    const width = () => Number(svg.getAttribute('viewBox')!.split(/\s+/)[2])
+    const initial = width()
+    let updates = 0
+    const observer = new MutationObserver((records) => { updates += records.length })
+    observer.observe(svg, { attributeFilter: ['viewBox'] })
+    const wheel = (deltaY: number, deltaMode = 0) => svg.dispatchEvent(new WheelEvent('wheel', {
+      deltaY, deltaMode, clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2,
+      bubbles: true, cancelable: true,
+    }))
+    const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+    wheel(-25)
+    wheel(-75)
+    await frame()
+    const first = width()
+    const firstUpdates = updates
+    wheel(-3, WheelEvent.DOM_DELTA_LINE)
+    await frame()
+    const second = width()
+    wheel(100)
+    await frame()
+    observer.disconnect()
+    return { initial, first, second, restored: width(), firstUpdates }
+  })
+  expect(result.firstUpdates).toBe(1)
+  expect(result.first).toBeLessThan(result.initial)
+  expect(result.second / result.first).toBeCloseTo(result.first / result.initial, 6)
+  expect(result.restored).toBeCloseTo(result.first, 5)
+})
+
 test('zooms smoothly from the full scene and returns to it with the wheel without changing aspect ratio', async ({ page }) => {
   await gotoPreview4(page)
   await page.getByRole('button', { name: 'Fit tree', exact: true }).click()
@@ -867,6 +1100,31 @@ test('zooms smoothly from the full scene and returns to it with the wheel withou
   expect(zoomed[2] / zoomed[3]).toBeCloseTo(focused[2] / focused[3], 8)
 })
 
+test('preserves the camera when deleting search text or clearing a person', async ({ page }) => {
+  await gotoPreview4(page)
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  const search = page.getByRole('textbox', { name: 'Search people' })
+  const graph = page.locator('.workspace-graph')
+  await search.fill('Elrond')
+  await page.locator('.workspace-result-main strong').filter({ hasText: /^Elrond$/ }).click()
+  await page.getByRole('button', { name: 'Zoom out', exact: true }).click()
+  const before = await graph.getAttribute('viewBox')
+  await search.press('End')
+  await search.press('Backspace')
+  await expect(search).toHaveValue('Elron')
+  await expect(graph).toHaveAttribute('viewBox', before!)
+  await search.clear()
+  await expect(search).toHaveValue('')
+  await expect(page.locator('.workspace-result-main')).toHaveCount(40)
+  await expect(graph).toHaveAttribute('viewBox', before!)
+  await search.fill('Elros')
+  await expect(graph).not.toHaveAttribute('viewBox', before!)
+  const next = await graph.getAttribute('viewBox')
+  await page.getByRole('button', { name: 'Clear search' }).click()
+  await expect(search).toHaveValue('')
+  await expect(graph).toHaveAttribute('viewBox', next!)
+})
+
 test('focuses a search result at a readable scale without moving its tree coordinates', async ({ page }) => {
   await gotoPreview4(page)
   await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
@@ -877,6 +1135,34 @@ test('focuses a search result at a readable scale without moving its tree coordi
   expect((await person.boundingBox())!.width).toBeGreaterThanOrEqual(150)
   await expect(page.locator('.workspace-primary-panel-right .workspace-person-name')).toHaveText('Elrond')
   expect(await geometry(page)).toEqual(before)
+})
+
+test('keeps zoom and position on single click and centers the person on double click', async ({ page }) => {
+  await gotoPreview4(page)
+  await page.getByRole('button', { name: 'Find & filter', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Search people' }).fill('Elrond')
+  await page.locator('.workspace-result-main').filter({ has: page.locator('strong', { hasText: /^Elrond$/ }) }).click()
+  const graph = page.locator('.workspace-graph')
+  const focused = await graph.getAttribute('viewBox')
+  const box = (await graph.boundingBox())!
+  await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.3)
+  await page.mouse.wheel(0, 300)
+  await expect(graph).not.toHaveAttribute('viewBox', focused!)
+  await page.getByRole('button', { name: 'Zoom out', exact: true }).click({ clickCount: 2 })
+  const before = await graph.getAttribute('viewBox')
+  const person = graph.locator('g[data-person-id]').filter({ has: page.locator('text', { hasText: /^Elrond$/ }) })
+  await person.click()
+  await expect(person).toHaveAttribute('aria-pressed', 'true')
+  expect(await graph.getAttribute('viewBox')).toBe(before)
+  await person.dblclick()
+  const viewport = (await graph.boundingBox())!
+  const card = (await person.locator('rect').first().boundingBox())!
+  expect(Math.abs(card.x + card.width / 2 - viewport.x - viewport.width / 2)).toBeLessThan(1)
+  expect(Math.abs(card.y + card.height / 2 - viewport.y - viewport.height / 2)).toBeLessThan(1)
+  const width = Number((await graph.getAttribute('viewBox'))!.split(' ')[2])
+  expect(width / Number(focused!.split(' ')[2])).toBeCloseTo(1.8, 5)
+  expect(width).toBeLessThan(Number(before!.split(' ')[2]))
+  await expect(page.locator('.workspace-primary-panel-right .workspace-person-name')).toHaveText('Elrond')
 })
 
 test('keeps diagnostics available, handles empty production data, and resets only Preview4', async ({ page }) => {

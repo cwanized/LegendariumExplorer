@@ -25,7 +25,7 @@ export type R3ChildConnectorModel = {
 
 export type R3ConnectorGroupModel = {
   renderedJunctionX: number
-  parentSegments: R3ConnectorSegment[]
+  parentSegments: (R3ConnectorSegment & { parentId?: UUID })[]
   trunkSegment: R3ConnectorSegment | null
   siblingSegment: R3ConnectorSegment | null
   childConnectors: R3ChildConnectorModel[]

@@ -23,7 +23,7 @@ import {
 } from './tree/treeCore'
 import { useTreeModel } from './tree/useTreeModel'
 import { AppSelect, IconButton, WorkspaceIcon } from './ui/controls'
-import { clamp } from './ui/numbers'
+import { clamp } from './math/numbers'
 import { UiThemeScope } from './ui/themeScope'
 import { fontOptions, formatTimeLabel, getActivePalette, isFilterActive, readStoredState } from './ui/workspace'
 import {
