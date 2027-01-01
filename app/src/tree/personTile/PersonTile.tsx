@@ -38,7 +38,7 @@ export default function PersonTile({ model, palette, selected = false }: { model
           <rect width={width} height={height} fill={`url(#${fadeId})`} />
         </mask>
       </defs>
-      <rect x={1} y={1} width={width - 2} height={height - 2} rx={18} fill={background} stroke={selected ? primary : palette.border} strokeWidth={selected ? 3 : 1.6} data-tile-background />
+      <rect x={1} y={1} width={width - 2} height={height - 2} rx={18} fill={background} stroke={selected ? primary : palette.border} strokeWidth={selected ? 'var(--connector-selection, 3)' : 1.6} data-tile-background />
       {model.design === 'simple' ? (
         <g clipPath={`url(#${clipId})`}>
           <text x={14} y={24} fontFamily={model.fontDisplay} fontSize={13} fontWeight={600} fill={palette.text}>{model.nameLines[0]}</text>

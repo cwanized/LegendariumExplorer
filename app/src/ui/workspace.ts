@@ -1,5 +1,5 @@
 import type { DatasetName, Person } from '../graph'
-import { clamp } from './numbers'
+import { clamp } from '../math/numbers'
 import { emptyFilters, type FadeMode, type FilterLogic, type FilterState, type PageKey, type PanelState, type PersistedState, type ThemeMode, type ThemePalette, type ThemePreset, type ThemeScope, type ThemeState, type TreeModeId, type WorkspaceDefaults } from './workspaceTypes'
 
 export const fontOptions = [
@@ -89,7 +89,7 @@ function getNeutralPalette(scope: ThemeScope, mode: Extract<ThemeMode, 'light' |
 
   return mode === 'dark'
     ? {
-      background: '#182028',
+      background: '#484a4d',
       surface: '#242f3a',
       surfaceStrong: '#2f3c49',
       border: '#607080',
@@ -98,8 +98,8 @@ function getNeutralPalette(scope: ThemeScope, mode: Extract<ThemeMode, 'light' |
       accent: '#94b8d8',
       accentSoft: '#3b4d60',
       nodeFill: '#374657',
-      edge: '#90b8db',
-      overlay: '#b7cbe0',
+      edge: '#d2eaff',
+      overlay: '#ffe2b5',
       shadow: 'rgba(0, 0, 0, 0.28)',
     }
     : {
@@ -118,31 +118,32 @@ function getNeutralPalette(scope: ThemeScope, mode: Extract<ThemeMode, 'light' |
     }
 }
 
-function getCustomPalette(theme: ThemeState): ThemePalette {
+function getCustomPalette(scope: ThemeScope, theme: ThemeState): ThemePalette {
   if (theme.mode !== 'dark') {
     return theme.custom
   }
 
   const source = theme.custom
+  const tree = scope === 'tree'
   return {
-    background: `color-mix(in srgb, ${source.background} 18%, black 82%)`,
+    background: tree ? `color-mix(in srgb, ${source.background} 29%, #000205)` : `color-mix(in srgb, ${source.background} 18%, black 82%)`,
     surface: `color-mix(in srgb, ${source.surface} 22%, black 78%)`,
     surfaceStrong: `color-mix(in srgb, ${source.surfaceStrong} 30%, black 70%)`,
     border: `color-mix(in srgb, ${source.border} 48%, white 52%)`,
-    text: `color-mix(in srgb, ${source.text} 12%, white 88%)`,
-    muted: `color-mix(in srgb, ${source.muted} 28%, white 72%)`,
-    accent: `color-mix(in srgb, ${source.accent} 68%, white 32%)`,
+    text: `color-mix(in srgb, ${source.text} ${tree ? 4 : 12}%, white)`,
+    muted: `color-mix(in srgb, ${source.muted} ${tree ? 14 : 28}%, white)`,
+    accent: `color-mix(in srgb, ${source.accent} ${tree ? 50 : 68}%, white)`,
     accentSoft: `color-mix(in srgb, ${source.accentSoft} 38%, black 62%)`,
-    nodeFill: source.nodeFill ? `color-mix(in srgb, ${source.nodeFill} 30%, black 70%)` : `color-mix(in srgb, ${source.surfaceStrong} 30%, black 70%)`,
-    edge: source.edge ? `color-mix(in srgb, ${source.edge} 70%, white 30%)` : `color-mix(in srgb, ${source.accent} 70%, white 30%)`,
-    overlay: source.overlay ? `color-mix(in srgb, ${source.overlay} 68%, white 32%)` : `color-mix(in srgb, ${source.border} 68%, white 32%)`,
+    nodeFill: `color-mix(in srgb, ${source.nodeFill || source.surfaceStrong} ${tree ? '34%, #0a1726' : '30%, black'})`,
+    edge: tree ? `color-mix(in srgb, ${source.edge || source.accent} 18%, #eff9ff)` : `color-mix(in srgb, ${source.edge || source.accent} 70%, white)`,
+    overlay: tree ? `color-mix(in srgb, ${source.overlay || source.border} 16%, #fff3d4)` : `color-mix(in srgb, ${source.overlay || source.border} 68%, white)`,
     shadow: 'rgba(0, 0, 0, 0.38)',
   }
 }
 
 export function getActivePalette(scope: ThemeScope, theme: ThemeState) {
   if (theme.preset === 'custom') {
-    return getCustomPalette(theme)
+    return getCustomPalette(scope, theme)
   }
 
   if (theme.mode === 'thematic') {

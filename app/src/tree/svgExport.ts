@@ -1,3 +1,5 @@
+import { applyConnectorScale } from './connectorStyles'
+
 const PNG_EXPORT_SCALE = 4
 const PNG_EXPORT_MAX_EDGE = 6400
 const PNG_EXPORT_MIN_EDGE = 1800
@@ -66,6 +68,7 @@ export async function exportSvgAsPng(svgElement: SVGSVGElement, filename: string
   }
   clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
   clone.setAttribute('style', collectSvgThemeVariables(svgElement))
+  if (clone.dataset.adaptiveConnectors) applyConnectorScale(clone, svgElement.clientWidth, svgElement.clientHeight)
   const serialized = new XMLSerializer().serializeToString(clone)
   const blob = new Blob([serialized], { type: 'image/svg+xml;charset=utf-8' })
   const url = URL.createObjectURL(blob)
@@ -123,6 +126,7 @@ export async function exportSvgWithViewBoxAsPng(svgElement: SVGSVGElement, filen
   clone.setAttribute('width', String(exportWidth))
   clone.setAttribute('height', String(exportHeight))
   clone.setAttribute('style', collectSvgThemeVariables(svgElement))
+  if (clone.dataset.adaptiveConnectors) applyConnectorScale(clone, exportWidth, exportHeight)
 
   const serialized = new XMLSerializer().serializeToString(clone)
   const blob = new Blob([serialized], { type: 'image/svg+xml;charset=utf-8' })
