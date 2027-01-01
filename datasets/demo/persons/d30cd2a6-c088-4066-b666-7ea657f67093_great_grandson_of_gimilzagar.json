@@ -1,0 +1,19 @@
+{
+  "id": "d30cd2a6-c088-4066-b666-7ea657f67093",
+  "name": "Unnamed great-grandson of Gimilzagar",
+  "gender": "male",
+  "species": "Man",
+  "birth": { "era": "Second Age", "year": null },
+  "death": null,
+  "houses": ["Númenor", "Dunedain"],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Inzilb%C3%AAth"
+    }
+  ],
+  "metadata": {
+    "description": "Great-grandson of Gimilzagar and father of Inzilbêth by Lindórië. His personal name is unknown.",
+    "canonicity": "canonical"
+  }
+}

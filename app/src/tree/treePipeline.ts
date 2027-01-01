@@ -109,6 +109,7 @@ export async function buildTreePipeline(
   options?: {
     followRulerLine?: boolean
     getNodeSize?: (person: Person) => { width: number; height: number }
+    illustratedBanners?: boolean
   },
 ): Promise<TreePipelineResult> {
   const followRulerLine = options?.followRulerLine ?? false
@@ -362,6 +363,17 @@ export async function buildTreePipeline(
         verticalAlignment: modeDefinition.pipeline.houseAnchorVerticalAlignment,
       })
 
+  if (useModeR3CLayout && options?.illustratedBanners) {
+    const bannerHeight = 252
+    const banners = new Map(dataset.houseDefinitions.houses.map((house) => [house.id, house.banner]))
+    houseAnchors = houseAnchors.map((anchor) => ({
+      ...anchor,
+      banner: banners.get(anchor.houseId) ?? {},
+      y: anchor.y + anchor.height - bannerHeight,
+      height: bannerHeight,
+    }))
+  }
+
   if (useModeRLayout) {
     if (houseAnchors.length > 0) {
       const targetTopAnchorY = 52
@@ -421,6 +433,7 @@ export function buildRenderedTree({
   validation,
   layout,
   houseDefinitions,
+  preparedHouseAnchors,
   selectedIds,
   spouseOwnerOverrides,
   shouldHideNode,
@@ -430,6 +443,7 @@ export function buildRenderedTree({
   validation: ValidationResult
   layout: LayoutResult
   houseDefinitions: HouseDefinitions
+  preparedHouseAnchors?: HouseAnchor[]
   selectedIds: UUID[]
   spouseOwnerOverrides: Record<string, UUID>
   shouldHideNode: (personId: UUID) => boolean
@@ -458,7 +472,7 @@ export function buildRenderedTree({
         projectedMarriageIds: new Set<UUID>(),
         nodes: [],
       }
-  const houseAnchors = modeDefinition.id === 'modeR3'
+  const houseAnchors = preparedHouseAnchors ?? (modeDefinition.id === 'modeR3'
     ? buildModeR3HouseAnchors(validation, layout, houseDefinitions, { allowFallback: false })
     : modeDefinition.id === 'modeR3B'
     ? buildModeR3BHouseAnchors(validation, layout, houseDefinitions, { allowFallback: false })
@@ -470,7 +484,7 @@ export function buildRenderedTree({
         houseYOffsetUnit: effectiveHouseYOffsetUnit,
         preserveIdealCenterX: modeDefinition.pipeline.strictAnchorCentering,
         verticalAlignment: modeDefinition.pipeline.houseAnchorVerticalAlignment,
-      })
+      }))
 
   const visibleRelations = validation.validBiologicalRelations
     .filter((relation) => !shouldHideNode(relation.from) && !shouldHideNode(relation.to))

@@ -1,5 +1,6 @@
 import { useLayoutEffect, useSyncExternalStore, type ReactNode, type RefObject } from 'react'
 import { applyConnectorScale, dashPatterns } from './connectorStyles'
+import { HouseBanner } from './HouseBanner'
 import type { CameraSource } from './camera'
 import type { CameraView, LayoutResult, Person, PositionedNode, UUID, ValidationResult } from '../graph'
 import type { FadeMode } from '../ui/workspaceTypes'
@@ -226,7 +227,9 @@ function TreeScene({ interactive = false, strongConnectors = false, renderPerson
             {rootNodes.map((node) => (
               <line key={`${anchor.houseId}:${node.id}`} x1={node.x + node.width / 2} y1={junctionY} x2={node.x + node.width / 2} y2={node.y} stroke="var(--workspace-tree-overlay)" strokeWidth={secondaryWidth} strokeOpacity={0.72} />
             ))}
-            <g transform={`translate(${anchorRenderX} ${anchorRenderY})`}>
+            {anchor.banner ? (
+              <HouseBanner anchor={anchor} banner={anchor.banner} />
+            ) : <g transform={`translate(${anchorRenderX} ${anchorRenderY})`}>
               <rect
                 width={anchorRenderWidth}
                 height={anchorRenderHeight}
@@ -244,7 +247,7 @@ function TreeScene({ interactive = false, strongConnectors = false, renderPerson
               ) : (
                 <text x={anchorRenderWidth / 2} y={23} textAnchor="middle" className="workspace-svg-meta">{anchor.displayName}</text>
               )}
-            </g>
+            </g>}
           </g>
         )
       }) : null}

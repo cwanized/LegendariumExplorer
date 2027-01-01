@@ -378,6 +378,33 @@ async function illustratedGeometry(page: Page) {
   }))
 }
 
+test('Illustrated house banners showcase distinct emblems without covering cards', async ({ page }) => {
+  await gotoPreview4(page)
+  const banners = page.locator('.workspace-graph [data-house-banner]')
+  await expect(banners).toHaveCount(0)
+  await setTileDesign(page, 'Illustrated (R3C)')
+  await expect(banners).toHaveCount(18)
+  const motifs = await banners.evaluateAll((groups) => groups.map((group) => {
+    const emblem = group.querySelector<SVGPathElement>('path[fill-rule="evenodd"]')!
+    return { shape: group.getAttribute('data-shape'), path: emblem.getAttribute('d'), length: emblem.getTotalLength() }
+  }))
+  expect(new Set(motifs.map((m) => m.shape)).size).toBe(13)
+  expect(new Set(motifs.map((m) => m.path)).size).toBe(motifs.length)
+  expect(motifs.every((m) => m.length > 0)).toBe(true)
+  const cards = await illustratedGeometry(page)
+  const problems = await banners.evaluateAll((groups, cards) => groups.flatMap((group) => {
+    const banner = group.getBoundingClientRect()
+    const label = group.querySelector('text')!.getBoundingClientRect()
+    const { e: x, f: y } = (group as SVGGElement).transform.baseVal.consolidate()!.matrix
+    const { width, height } = (group as SVGGElement).getBBox()
+    const overlaps = cards.some((c) => x < c.x + c.width && x + width > c.x && y < c.y + c.height && y + height > c.y)
+    return height < 3 * 76 || height > 4 * 76 || overlaps || label.left < banner.left || label.right > banner.right ? [group.textContent] : []
+  }), cards)
+  expect(problems).toEqual([])
+  await setTileDesign(page, 'Simple')
+  await expect(banners).toHaveCount(0)
+})
+
 test('integrated Illustrated design persists, restricts other modes and restores Simple exactly', async ({ page }) => {
   await gotoPreview4(page)
   const baseline = await geometry(page)

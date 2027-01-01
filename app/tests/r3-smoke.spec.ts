@@ -130,7 +130,7 @@ test.describe('Mode R3 smoke', () => {
     expect(tarElendilY).toBeLessThan(silmarienY)
   })
 
-  test('keeps downstream heirs on a stable axis (Valandil/Eärendur/Numendil)', async ({ page }) => {
+  test('places the 14th Lord of Andúnië between his children and preserves the downstream axis', async ({ page }) => {
     const findNodeXById = async (personId: string) => {
       const x = await page.locator('svg.workspace-graph').evaluate((svg, id) => {
         const group = svg.querySelector(`g[data-person-id="${id}"]`)
@@ -152,11 +152,15 @@ test.describe('Mode R3 smoke', () => {
       return x as number
     }
 
-    const valandilX = await findNodeXById('d19f8ab1-491c-49ec-9ef0-593adda1ffbf')
+    const fourteenthX = await findNodeXById('7da5d831-da4a-4b92-847b-980329130cbb')
+    const lindorieX = await findNodeXById('ab3c0367-0271-4cdf-b91e-4c6f062eac3c')
     const earendurX = await findNodeXById('96e5fbf0-86e7-4fea-914b-d3b0c9eed8bb')
+    const sixteenthX = await findNodeXById('927808f6-5e34-4705-8a86-0c72bedbdc1c')
     const numendilX = await findNodeXById('5c25ed30-f137-4dcd-9c69-9d8354e00c76')
 
-    expect(Math.abs(valandilX - earendurX)).toBeLessThanOrEqual(1)
+    expect(fourteenthX).toBeGreaterThan(Math.min(lindorieX, earendurX))
+    expect(fourteenthX).toBeLessThan(Math.max(lindorieX, earendurX))
+    expect(Math.abs(earendurX - sixteenthX)).toBeLessThanOrEqual(1)
     expect(Math.abs(earendurX - numendilX)).toBeLessThanOrEqual(1)
   })
 

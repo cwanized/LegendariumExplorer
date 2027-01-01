@@ -11,12 +11,12 @@ Lebendes Dokument: Todo-Liste für den Demo-Datensatz. Nach jedem Batch Status, 
 - Matching per Name (ohne Diakritika, ohne Klammerzusatz). Mehrdeutige Namen (Haleth, Beren, Númendil, Valandil, Eärendur) sind **nicht** automatisch verglichen → manuell prüfen.
 - Stand der Analyse: 2026-12-30. Online ist nicht Wahrheit, nur Referenz; Abweichungen gegen Tolkien-Quellen (Tolkien Gateway) gegenprüfen.
 
-## Kennzahlen (Stand 2026-12-31)
+## Kennzahlen (lokal 2027-01-01, Online-Abgleich 2026-12-31)
 
 | | Lokal | Online |
 |---|---|---|
-| Personen | 433 | 992 |
-| Relationen | 562 (412 Eltern, 22 Vorfahren, 57 Ehen, 3 Geschwister, 50 Schöpfungsverbindungen, 17 Dienstverhältnisse, 1 Lehrbeziehung) | nur `parents` |
+| Personen | 435 | 992 |
+| Relationen | 565 (415 Eltern, 22 Vorfahren, 58 Ehen, 2 Geschwister, 50 Schöpfungsverbindungen, 17 Dienstverhältnisse, 1 Lehrbeziehung) | nur `parents` |
 | Eindeutig matchbar | 332 | |
 | Eltern identisch | 307 | |
 | Eltern abweichend | 25 | |
@@ -81,7 +81,7 @@ Legende: `[ ]` offen, `[x]` erledigt, `[?]` Entscheidung nötig.
 ### E. Fehlende Personen (41 mit eindeutigem Anschluss, Auswahl)
 
 - [x] E1 Elros-Linie / Númenor: Manwendil, Atanalcar, Tindómiel, Isilmë, Mairen, Gimilzagar, Inzilbêth, Tar-Míriel, Almiel, Ailinel, Hallacar, Herucalmo, Almarian, Erendis.
-- [x] E1 Folgeprüfung: Vëantur → Almarian, Beregar und Núneth → Erendis, Hallatan → Hallacar, Lindórië → [Inzilbêth](https://tolkiengateway.net/wiki/Inzilb%C3%AAth). Der unbenannte Vater Inzilbêths ist nicht als Person angelegt. Gimilzagar bleibt `ancestor`, nicht Vater. Für Herucalmo keinen Online-Platzhalter „?“ übernehmen.
+- [x] E1 Folgeprüfung: Vëantur → Almarian, Beregar und Núneth → Erendis, Hallatan → Hallacar, Lindórië → [Inzilbêth](https://tolkiengateway.net/wiki/Inzilb%C3%AAth). Inzilbêths unbenannter Vater ist als Urenkel Gimilzagars erfasst. Für Herucalmo keinen Online-Platzhalter „?“ übernehmen.
 - [ ] E1 Weitere Anschlüsse separat prüfen: Orchaldor als Vater Sorontos, Cemendur (Sohn Axanturs) als Vater Hallatans und Beleth → [Beregar](https://tolkiengateway.net/wiki/Beregar) als indirekte Abstammung über die Zeitalter hinweg.
 - [x] E2 vorgezogen: Elendil → [Isildur](https://tolkiengateway.net/wiki/Isildur) → [Valandil](https://tolkiengateway.net/wiki/Valandil_(King_of_Arnor)) und Elendil → [Anárion](https://tolkiengateway.net/wiki/An%C3%A1rion).
 - [x] E2 Arnor: [Elendur, Sohn Isildurs](https://tolkiengateway.net/wiki/Elendur_(son_of_Isildur)), Aratan und Ciryon ergänzt. Davon getrennt Valandur → [Elendur, König von Arnor](https://tolkiengateway.net/wiki/Elendur_(King_of_Arnor)) → Eärendur. Geburtsjahre der betroffenen Nordlinie und Elternrelationen abgeglichen.
@@ -158,6 +158,8 @@ Empfohlene Reihenfolge: 3 → 4 (risikoarm, schneller Gewinn) → 1 → 2 → 5�
 - Analyse (Vergleich mit Online-Referenz) neu laufen lassen; Kennzahlen oben aktualisieren.
 
 ## Changelog
+
+- 2027-01-01: Der 14. Herr von Andúnië ist nun das Ziel von Valandils `ancestor`-Relation und direkter Vater von [Lindórië](https://tolkiengateway.net/wiki/Lind%C3%B3ri%C3%AB) und Eärendur. Die separate `sibling`-Relation entfällt, da beide denselben Vater haben. Gimilzagars `ancestor`-Relation führt zu seinem unbenannten Urenkel, dem Vater [Inzilbêths](https://tolkiengateway.net/wiki/Inzilb%C3%AAth). Tolkien Gateway nennt ihn als Lindóriës Ehemann, markiert die Angabe aber mit „source?“. Dieser Hinweis steht im Kommentarfeld `attributes.notes` der Ehe.
 
 - 2026-12-31: Drei `eternal_connection` mit Rolle `created` von Eru zu den Häusern der [Edain](https://tolkiengateway.net/wiki/Edain). Bëor, Marach und Haldad stehen stellvertretend für Bëor, Hador und Haleth. Die Bögen zeigen die Erschaffung der [Menschen](https://tolkiengateway.net/wiki/Men), keine individuelle Erschaffung oder Elternschaft.
 

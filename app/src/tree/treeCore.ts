@@ -79,6 +79,7 @@ export type SpouseProjectionState = {
 }
 
 export type HouseAnchor = {
+  banner?: HouseDefinition['banner']
   houseId: string
   displayName: string
   memberIds: UUID[]

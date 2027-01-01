@@ -6,7 +6,7 @@ import type { FadeMode, FilterLogic, FilterState, TreeModeId } from '../ui/works
 import { buildTreeViewState } from './analysis'
 import { preserveCameraForTreeRebuild } from './camera'
 import { getTreeModeDefinition } from './modes'
-import { expandCameraBounds } from './treeCore'
+import { expandCameraBounds, type HouseAnchor } from './treeCore'
 import { buildRenderedTree, buildTreePipeline, type TreeDebugData } from './treePipeline'
 
 type TreeModelOptions = {
@@ -14,6 +14,7 @@ type TreeModelOptions = {
   treeMode: TreeModeId
   followRulerLine: boolean
   getNodeSize?: (person: Person) => { width: number; height: number }
+  illustratedBanners?: boolean
   overlayEnabled: boolean
   filters: FilterState
   filterLogic: FilterLogic
@@ -27,10 +28,10 @@ type TreeModelOptions = {
   setCamera: Dispatch<SetStateAction<CameraView | null>>
 }
 
-export function useTreeModel({ datasetName, treeMode, followRulerLine, getNodeSize, overlayEnabled, filters, filterLogic, searchQuery, selectionA, selectionB, fadeMode, spouseOwnerOverrides, latestCameraRef, preferredFocusIdRef, setCamera }: TreeModelOptions) {
+export function useTreeModel({ datasetName, treeMode, followRulerLine, getNodeSize, illustratedBanners, overlayEnabled, filters, filterLogic, searchQuery, selectionA, selectionB, fadeMode, spouseOwnerOverrides, latestCameraRef, preferredFocusIdRef, setCamera }: TreeModelOptions) {
   const [loadedDataset, setLoadedDataset] = useState<LoadedDataset | null>(null)
 
-  const [graphState, setGraphState] = useState<GraphMvpState | null>(null)
+  const [graphState, setGraphState] = useState<(GraphMvpState & { houseAnchors: HouseAnchor[] }) | null>(null)
 
   const [treeDebugData, setTreeDebugData] = useState<TreeDebugData | null>(null)
 
@@ -62,6 +63,7 @@ export function useTreeModel({ datasetName, treeMode, followRulerLine, getNodeSi
       validation: graphState.validation,
       layout: graphState.layout,
       houseDefinitions: graphState.dataset.houseDefinitions,
+      preparedHouseAnchors: graphState.houseAnchors,
       selectedIds: viewState.selectedIds,
       spouseOwnerOverrides,
       shouldHideNode: viewState.shouldHideNode,
@@ -122,16 +124,17 @@ export function useTreeModel({ datasetName, treeMode, followRulerLine, getNodeSi
       setErrorMessage(null)
 
       try {
-        const { graphState: nextGraphState, initialCamera, debugData } = await buildTreePipeline(loadedDataset, activeModeDefinition, {
+        const { graphState: nextGraphState, initialCamera, debugData, houseAnchors } = await buildTreePipeline(loadedDataset, activeModeDefinition, {
           followRulerLine,
           getNodeSize,
+          illustratedBanners,
         })
 
         if (!isMounted) {
           return
         }
 
-        setGraphState(nextGraphState)
+        setGraphState({ ...nextGraphState, houseAnchors })
         setTreeDebugData(debugData)
         setCamera(
           preserveCameraForTreeRebuild({
@@ -157,6 +160,6 @@ export function useTreeModel({ datasetName, treeMode, followRulerLine, getNodeSi
     return () => {
       isMounted = false
     }
-  }, [activeModeDefinition, followRulerLine, getNodeSize, latestCameraRef, loadedDataset, preferredFocusIdRef, setCamera])
+  }, [activeModeDefinition, followRulerLine, getNodeSize, illustratedBanners, latestCameraRef, loadedDataset, preferredFocusIdRef, setCamera])
   return { graphState, treeDebugData, errorMessage, isLoading, activeModeDefinition, viewState, renderedTree, sceneBounds }
 }

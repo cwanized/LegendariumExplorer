@@ -31,6 +31,7 @@
     },
     {
       "id": "minyar",
+      "banner": { "shape": "lozenge", "color": "#182c56", "emblem": "sun", "emblemColor": "#ffda68" },
       "displayName": "Minyar and Vanyar line",
       "aliases": ["Minyar"],
       "tier": "start",
@@ -51,6 +52,7 @@
     },
     {
       "id": "tatyar",
+      "banner": { "shape": "cartouche", "color": "#493463", "emblem": "crystal", "emblemColor": "#e3d9ff" },
       "displayName": "Tatyar and Noldor line",
       "aliases": ["Tatyar"],
       "tier": "start",
@@ -71,6 +73,7 @@
     },
     {
       "id": "nelyar",
+      "banner": { "shape": "sail", "color": "#12605e", "emblem": "swanShip", "emblemColor": "#f0fffa" },
       "displayName": "Nelyar and Teleri line",
       "aliases": ["Nelyar"],
       "tier": "start",
@@ -97,35 +100,43 @@
     },
     {
       "id": "broadbeams", "displayName": "Broadbeams", "tier": "start",
+      "banner": { "shape": "gate", "color": "#4a3740", "emblem": "mountain", "emblemColor": "#efbc8d" },
       "anchor": { "enabled": true, "order": 200 }
     },
     {
       "id": "firebeards", "displayName": "Firebeards", "tier": "start",
+      "banner": { "shape": "stoneTablet", "color": "#742b20", "emblem": "flame", "emblemColor": "#ff9854" },
       "anchor": { "enabled": true, "order": 210 }
     },
     {
       "id": "ironfists", "displayName": "Ironfists", "tier": "start",
+      "banner": { "shape": "shield", "color": "#344553", "emblem": "anvil", "emblemColor": "#d0e5ef" },
       "anchor": { "enabled": true, "order": 220 }
     },
     {
       "id": "longbeards", "displayName": "Longbeards", "tier": "start",
+      "banner": { "shape": "stoneTablet", "color": "#302d33", "emblem": "hammer", "emblemColor": "#ffd579" },
       "aliases": ["Durin's Folk", "Durin’s Folk"],
       "anchor": { "enabled": true, "order": 230 }
     },
     {
       "id": "stiffbeards", "displayName": "Stiffbeards", "tier": "start",
+      "banner": { "shape": "roundel", "color": "#5e3921", "emblem": "helm", "emblemColor": "#f2bf83" },
       "anchor": { "enabled": true, "order": 240 }
     },
     {
       "id": "blacklocks", "displayName": "Blacklocks", "tier": "start",
+      "banner": { "shape": "swallowtail", "color": "#242238", "emblem": "raven", "emblemColor": "#bdc2ef" },
       "anchor": { "enabled": true, "order": 250 }
     },
     {
       "id": "stonefoots", "displayName": "Stonefoots", "tier": "start",
+      "banner": { "shape": "gate", "color": "#254942", "emblem": "gem", "emblemColor": "#7ee4c1" },
       "anchor": { "enabled": true, "order": 260 }
     },
     {
       "id": "petty-dwarves",
+      "banner": { "shape": "scroll", "color": "#514639", "emblem": "crescent", "emblemColor": "#e4ded2" },
       "displayName": "Petty-dwarves",
       "tier": "start",
       "layout": { "yOffset": 17 },
@@ -139,6 +150,7 @@
     },
     {
       "id": "house-of-beor",
+      "banner": { "shape": "shield","color": "#32533c", "emblem": "leaf" },
       "displayName": "House of Beor",
       "aliases": ["House of Beor", "House of Bëor"],
       "tier": "start",
@@ -153,6 +165,7 @@
     },
     {
       "id": "house-of-hador",
+      "banner": { "shape": "shield", "color": "#23467a", "emblem": "wolf" },
       "displayName": "House of Hador",
       "aliases": ["Hador", "House of Hador"],
       "tier": "start",
@@ -166,6 +179,7 @@
     },
     {
       "id": "house-of-haleth",
+      "banner": { "shape": "pennant", "color": "#653153", "emblem": "spear", "emblemColor": "#ffcda8" },
       "displayName": "House of Haleth",
       "aliases": ["House of Haleth"],
       "tier": "start",
@@ -199,6 +213,7 @@
     },
     {
       "id": "eotheod",
+      "banner": { "shape": "kiteShield", "color": "#215137", "emblem": "horseHead", "emblemColor": "#fff9de" },
       "displayName": "Éothéod",
       "aliases": ["Éothéod"],
       "tier": "start",
@@ -309,6 +324,7 @@
     },
     {
       "id": "rhovanion",
+      "banner": { "shape": "ribbon", "color": "#3f4c23", "emblem": "star" },
       "displayName": "Rhovanion/Éothéod(Eorlingas)/Rohan-Line",
       "aliases": ["Rhovanion"],
       "tier": "start",
@@ -323,6 +339,7 @@
     },
     {
       "id": "house-of-hurin",
+      "banner": { "shape": "gonfalon", "color": "#282f3b", "emblem": "tower", "emblemColor": "#f0f4ff" },
       "displayName": "House of Húrin",
       "aliases": ["House of Húrin", "House of Hurin"],
       "tier": "start",
@@ -336,6 +353,7 @@
     },
     {
       "id": "house-of-dol-amroth",
+      "banner": { "shape": "sail", "color": "#14396c", "emblem": "swan", "emblemColor": "#edf7ff" },
       "displayName": "House of Dol Amroth",
       "aliases": ["House of Dol Amroth", "Dol Amroth"],
       "tier": "start",

@@ -1,0 +1,10 @@
+{
+  "id": "b00f522f-cda2-4c4b-bcf7-a647b27bc1ff",
+  "type": "biological_parent",
+  "from": "d30cd2a6-c088-4066-b666-7ea657f67093",
+  "to": "f7e85c17-8b5b-402f-80e6-d663d1feb5d8",
+  "attributes": {
+    "source": "https://tolkiengateway.net/wiki/Inzilb%C3%AAth",
+    "date": { "era": "Second Age", "year": null }
+  }
+}

@@ -315,8 +315,13 @@ test.describe('Mode R3C smoke', () => {
     await expect(formed).toHaveCount(7)
   })
 
-  test('marks the ancestor gap with a small zigzag ending at Eärendur', async ({ page }) => {
-    const gap = page.locator('svg.workspace-graph path[data-ancestor-to="96e5fbf0-86e7-4fea-914b-d3b0c9eed8bb"]')
+  test('marks the ancestor gap above the shared father of Eärendur and Lindórië', async ({ page }) => {
+    const gap = page.locator('svg.workspace-graph path[data-ancestor-to="7da5d831-da4a-4b92-847b-980329130cbb"]')
+    const [father, brother, sister] = await Promise.all(
+      ['14th Lord of Andúnië', 'Eärendur (Lord of Andúnië)', 'Lindórië'].map((name) => findCanonicalNode(page, name)),
+    )
+    expect(brother!.y).toBe(sister!.y)
+    expect(sister!.y).toBeGreaterThan(father!.y)
     await expect(gap).toHaveCount(1)
     const points = await gap.evaluate((element) => {
       const path = element as SVGPathElement

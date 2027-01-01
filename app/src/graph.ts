@@ -17,6 +17,14 @@ export type LayoutStrategy = 'legacy' | 'enhanced'
 export type HouseTier = 'start' | 'later'
 
 export type HouseDefinition = {
+  banner?: {
+    shape?: 'ribbon' | 'shield' | 'pennant' | 'lozenge' | 'roundel' | 'stoneTablet' | 'gate'
+      | 'swallowtail' | 'gonfalon' | 'kiteShield' | 'sail' | 'scroll' | 'cartouche'
+    color?: string
+    emblemColor?: string
+    emblem?: 'star' | 'mountain' | 'leaf' | 'sun' | 'crystal' | 'swanShip' | 'flame' | 'hammer'
+      | 'anvil' | 'helm' | 'raven' | 'gem' | 'crescent' | 'wolf' | 'spear' | 'horseHead' | 'tower' | 'swan'
+  }
   id: string
   displayName: string
   aliases?: string[]

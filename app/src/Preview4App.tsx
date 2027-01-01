@@ -135,7 +135,7 @@ export default function Preview4App() {
     const { width, height } = createIllustratedModel(person)
     return { width, height }
   } : undefined, [createIllustratedModel, illustratedEnabled])
-  const { graphState, treeDebugData, errorMessage, isLoading, activeModeDefinition, viewState, renderedTree, sceneBounds } = useTreeModel({ datasetName, treeMode, followRulerLine, overlayEnabled, filters, filterLogic, searchQuery, selectionA, selectionB, fadeMode, spouseOwnerOverrides, latestCameraRef, preferredFocusIdRef, setCamera, getNodeSize })
+  const { graphState, treeDebugData, errorMessage, isLoading, activeModeDefinition, viewState, renderedTree, sceneBounds } = useTreeModel({ datasetName, treeMode, followRulerLine, overlayEnabled, filters, filterLogic, searchQuery, selectionA, selectionB, fadeMode, spouseOwnerOverrides, latestCameraRef, preferredFocusIdRef, setCamera, getNodeSize, illustratedBanners: illustratedEnabled })
   const { startCanvasPan, panByStep, zoomAtCenter } = useCameraGestures({
     cameraStore, canvasViewportRef, svgRef, sceneBounds, illustratedEnabled,
     enabled: !isLoading && activePage === 'family-tree',

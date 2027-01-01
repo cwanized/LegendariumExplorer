@@ -24,6 +24,11 @@ Eru's three `created` links to Imin, Tata and Enel end at the top centre of thei
 
 R3C renders every `eternal_connection` with the same cubic curve, independent of role, selection and endpoint kind. The light grey strokes are 13 SVG units wide with vertical tangents at both ends. Aligned endpoints stay vertical. `gave_life` retains its dashed pattern.
 
+Preview4 Illustrated reserves 252 SVG units above each R3C heading's original bottom edge. In [house-definitions.json](datasets/demo/house-definitions.json), add `"banner": { "shape": "stoneTablet", "color": "#302d33", "emblem": "hammer", "emblemColor": "#ffd579" }` alongside a house's `displayName`. All fields are independent and optional. The defaults are a gold star (`#e9c37a`) on a dark ribbon (`#174456`). Use a dark background for contrast with the ivory text. These are decorative choices, not claims about canonical heraldry. Simple retains the original labels.
+
+- Shapes: `ribbon`, `shield`, `pennant`, `lozenge`, `cartouche`, `sail`, `gate`, `stoneTablet`, `roundel`, `swallowtail`, `scroll`, `kiteShield`, `gonfalon`.
+- Emblems: `star`, `mountain`, `leaf`, `sun`, `crystal`, `swanShip`, `flame`, `hammer`, `anvil`, `helm`, `raven`, `gem`, `crescent`, `wolf`, `spear`, `horseHead`, `tower`, `swan`.
+
 **Layout follow-up (accepted for now):** Revisit the paths from Eru to Imin and Enel. In Simple, they cross Estë and Varda respectively. In Illustrated, Imin's path also crosses Irmo and Gothmog, and Enel's crosses Manwë and Eönwë. Tata's path is clear in both designs. Prefer a layout adjustment that preserves the shared curve. Discuss any exception or new relation type before implementation.
 
 ## Dataset startup (30 December 2026)
@@ -38,7 +43,9 @@ Elros's children use `metadata.order` independently of placement: Vardamir, Tind
 
 ### Deferred: nearby partner projections — Ar-Gimilzôr and Inzilbêth
 
-Their real cards were three rows apart. Inzilbêth's father was a great-grandson of Gimilzagar, so four steps are documented where `ancestor` currently occupies one. Consider spanning additional rows before placement to align real partners when the route is clear and the shared child branch fits. Suppress reciprocal projections only when both originals can serve as parents. Otherwise retain current projections. Do not infer generation counts from office succession or stretch every `ancestor` edge.
+Their real cards are now two rows apart. Gimilzagar's unnamed great-grandson is Inzilbêth's direct father. The `ancestor` link to him spans one visual row rather than three generations. Consider spanning additional rows before placement to align real partners when the route is clear and the shared child branch fits. Suppress reciprocal projections only when both originals can serve as parents. Otherwise retain current projections. Do not infer generation counts from office succession or stretch every `ancestor` edge.
+
+Lindórië's original stands beside Eärendur under the 14th Lord of Andúnië. The marriage relation uses `attributes.notes` to record that Tolkien Gateway lists Inzilbêth's father as Lindórië's spouse without citing a source for the marriage. R3C renders both projections as for any marriage. Without this relation, the backlink ends in an empty slot; projection logic is unchanged.
 
 ### Deferred test case: Arvedui, Fíriel and Aranarth
 

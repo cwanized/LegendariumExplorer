@@ -1,0 +1,19 @@
+{
+  "id": "7da5d831-da4a-4b92-847b-980329130cbb",
+  "name": "14th Lord of Andúnië",
+  "gender": "male",
+  "species": "Man",
+  "birth": { "era": "Second Age", "year": null },
+  "death": null,
+  "houses": ["Andúnië", "Dunedain"],
+  "sourceLinks": [
+    {
+      "label": "Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Lind%C3%B3ri%C3%AB"
+    }
+  ],
+  "metadata": {
+    "description": "Father of Lindórië and Eärendur, the fifteenth Lord of Andúnië. His personal name is unknown.",
+    "canonicity": "canonical"
+  }
+}
