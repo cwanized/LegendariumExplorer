@@ -17,6 +17,7 @@ export type LayoutStrategy = 'legacy' | 'enhanced'
 export type HouseTier = 'start' | 'later'
 
 export type HouseDefinition = {
+  color?: string
   banner?: {
     shape?: 'ribbon' | 'shield' | 'pennant' | 'lozenge' | 'roundel' | 'stoneTablet' | 'gate'
       | 'swallowtail' | 'gonfalon' | 'kiteShield' | 'sail' | 'scroll' | 'cartouche'

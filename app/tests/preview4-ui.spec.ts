@@ -378,6 +378,35 @@ async function illustratedGeometry(page: Page) {
   }))
 }
 
+test('Illustrated tiles use the first house colour and preserve it on projections', async ({ page }) => {
+  await gotoPreview4(page)
+  await setTileDesign(page, 'Illustrated (R3C)')
+  const elros = page.locator('[data-person-id="8cf5f5c9-3d67-4311-8d85-a9a9ff76ef11"] [data-tile-background]')
+  await expect(elros).toBeAttached()
+  const fills = new Set<string>()
+  for (const theme of ['Light', 'Dark'] as const) {
+    await setMode(page, 'tree', theme)
+    const { actual, expected } = await elros.evaluate((rect) => {
+      const probe = rect.cloneNode() as SVGRectElement
+      probe.setAttribute('fill', 'color-mix(in srgb, #E5AD20 38%, var(--workspace-tree-node-fill))')
+      rect.after(probe)
+      const expected = getComputedStyle(probe).fill
+      probe.remove()
+      return { actual: getComputedStyle(rect).fill, expected }
+    })
+    expect(actual).toBe(expected)
+    fills.add(actual)
+    const pairs = await page.locator('[data-projection-context]').evaluateAll((nodes) => nodes.map((node) => {
+      const id = node.getAttribute('data-projection-context')!.split(':').at(-1)
+      const original = document.querySelector(`[data-person-id="${id}"] [data-tile-background]`)!
+      return [getComputedStyle(original).fill, getComputedStyle(node.querySelector('[data-tile-background]')!).fill]
+    }))
+    expect(pairs.length).toBeGreaterThan(0)
+    for (const [original, projection] of pairs) expect(projection).toBe(original)
+  }
+  expect(fills.size).toBe(2)
+})
+
 test('Illustrated house banners showcase distinct emblems without covering cards', async ({ page }) => {
   await gotoPreview4(page)
   const banners = page.locator('.workspace-graph [data-house-banner]')

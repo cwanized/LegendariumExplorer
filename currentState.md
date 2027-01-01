@@ -1,5 +1,9 @@
 # Current State
 
+## Illustrated house colours (1 January 2027)
+
+Preview4 R3C Illustrated backgrounds mix 38% of the first matching house `color` (`#RRGGBB`) in person membership order with 62% of the active tile background. IDs, names and aliases resolve through the existing house lookup. Uncoloured memberships are skipped; without a match the theme background remains. Projections use the same person colour. Simple tiles and `banner.color` are independent.
+
 ## Preview4 zoom (1 January 2027)
 
 The percentage between the zoom buttons shows the live SVG scale (100% = one CSS pixel per scene unit), not a percentage of the Fit view.

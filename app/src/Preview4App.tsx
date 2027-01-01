@@ -21,6 +21,7 @@ import { useCameraGestures } from './preview4/useCameraGestures'
 import { treeModeOptions } from './tree/modes'
 import { downloadText, exportSvgAsPng, exportSvgWithViewBoxAsPng } from './tree/svgExport'
 import {
+  createHouseColorResolver,
   expandCameraBounds,
 } from './tree/treeCore'
 import { useTreeModel } from './tree/useTreeModel'
@@ -140,9 +141,13 @@ export default function Preview4App() {
     cameraStore, canvasViewportRef, svgRef, sceneBounds, illustratedEnabled,
     enabled: !isLoading && activePage === 'family-tree',
   })
-  const tileModels = useMemo(() => illustratedEnabled && graphState
-    ? new Map(graphState.validation.persons.map((person) => [person.id, createIllustratedModel(person)]))
-    : undefined, [createIllustratedModel, graphState, illustratedEnabled])
+  const tileModels = useMemo(() => {
+    if (!illustratedEnabled || !graphState) return undefined
+    const houseColor = createHouseColorResolver(graphState.dataset.houseDefinitions)
+    return new Map(graphState.validation.persons.map((person) => [
+      person.id, { model: createIllustratedModel(person), color: houseColor(person) },
+    ]))
+  }, [createIllustratedModel, graphState, illustratedEnabled])
 
   useEffect(() => {
     setSelectionA(null)
@@ -1149,11 +1154,11 @@ export default function Preview4App() {
         overlayEnabled={overlayEnabled}
         validation={validation}
         renderPersonTile={tileModels ? (person, node, selected) => {
-          const model = tileModels.get(person.id)
-          if (!model) throw new Error(`Missing person-tile model for ${person.id}.`)
+          const tile = tileModels.get(person.id)
+          if (!tile) throw new Error(`Missing person-tile model for ${person.id}.`)
           return (
             <Suspense fallback={<rect width={node.width} height={node.height} rx={18} fill={treePalette.nodeFill} stroke={treePalette.border} />}>
-              <IllustratedPersonTile model={model} palette={treePalette} selected={selected} />
+              <IllustratedPersonTile model={tile.model} houseColor={tile.color} palette={treePalette} selected={selected} />
             </Suspense>
           )
         } : undefined}

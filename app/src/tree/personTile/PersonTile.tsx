@@ -17,13 +17,14 @@ function SymbolIcon({ symbol, x, y, size, color }: { symbol: TileSymbol; x: numb
   )
 }
 
-export default function PersonTile({ model, palette, selected = false }: { model: PersonTileModel; palette: ThemePalette; selected?: boolean }) {
+export default function PersonTile({ model, palette, houseColor, selected = false }: { model: PersonTileModel; palette: ThemePalette; houseColor?: string; selected?: boolean }) {
   const clipId = useId()
   const fadeId = useId()
   const imageMaskId = useId()
   const { width, height, person } = model
   const primary = palette.accent
-  const background = palette.nodeFill ?? palette.surfaceStrong
+  const base = palette.nodeFill ?? palette.surfaceStrong
+  const background = houseColor ? `color-mix(in srgb, ${houseColor} 38%, ${base})` : base
   return (
     <g data-tile-design={model.design} data-species-key={model.species} data-tile-width={width} data-tile-height={height}>
       <title>{[person.name, person.species, ...(person.houses ?? []), person.metadata?.description].filter(Boolean).join(' - ')}</title>

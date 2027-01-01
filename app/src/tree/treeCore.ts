@@ -425,6 +425,15 @@ export function resolveHouseOrderXConflicts(
   }
 }
 
+export function createHouseColorResolver(definitions: HouseDefinitions) {
+  const houses = definitions.houses.filter((house) => house.color !== undefined)
+  for (const house of houses) {
+    if (!/^#[0-9a-f]{6}$/i.test(house.color ?? '')) throw new Error(`Invalid tile color for house ${house.id}: ${house.color}`)
+  }
+  const lookup = buildHouseDefinitionLookup({ ...definitions, houses })
+  return (person: Person) => getPrimaryHouse(person.houses, lookup)?.color
+}
+
 function buildHouseDefinitionLookup(houseDefinitions: HouseDefinitions) {
   const lookup = new Map<string, HouseDefinition>()
 
