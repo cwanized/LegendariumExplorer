@@ -1,5 +1,5 @@
 import { useLayoutEffect, useSyncExternalStore, type ReactNode, type RefObject } from 'react'
-import { applyConnectorScale, dashPatterns } from './connectorStyles'
+import { applyConnectorScale, dashPatterns, eternalOpacity, eternalStroke, serviceStroke } from './connectorStyles'
 import { HouseBanner } from './HouseBanner'
 import type { CameraSource } from './camera'
 import type { CameraView, LayoutResult, Person, PositionedNode, UUID, ValidationResult } from '../graph'
@@ -14,7 +14,6 @@ type LcaAnalysis = { edgeIds: Set<UUID> } | null
 
 export type TreeSvgRendererProps = {
   interactive?: boolean
-  strongConnectors?: boolean
   adaptiveConnectors?: boolean
   renderPersonTile?: (person: Person, node: Pick<PositionedNode, 'width' | 'height'>, selected: boolean) => ReactNode
   fadeMode: FadeMode
@@ -154,12 +153,13 @@ function TreeViewport({ cameraView: source, adaptiveConnectors, interactive, mod
         </g>
       )}
       <rect x={cameraView.x - 800} y={cameraView.y - 800} width={cameraView.width + 1600} height={cameraView.height + 1600} fill="transparent" onPointerDown={startCanvasPan} />
+      {adaptiveConnectors && <style>{'svg[data-tree-overview] text { visibility: hidden; }'}</style>}
       {children}
     </svg>
   )
 }
 
-function TreeScene({ interactive = false, strongConnectors = false, renderPersonTile, fadeMode, focusedPersonId, filteredOutNodeIds, highlightedEdgeIds, houseAnchors, debugData, debugOverlaysEnabled, layout, lcaAnalysis, matchingNodeIds, selectionA, selectionB, selectedSet, shouldDimNode, shouldHideNode, modeDefinition, overlayEnabled, validation, biologicalChildGroups, groupParentAnchorsByKey, r3ConnectorModelByKey, overlayRelations, spouseProjection, onOpenSpouseContinuation, onNodeSelect, onNodeDoubleClick }: TreeSvgRendererProps) {
+function TreeScene({ interactive = false, renderPersonTile, fadeMode, focusedPersonId, filteredOutNodeIds, highlightedEdgeIds, houseAnchors, debugData, debugOverlaysEnabled, layout, lcaAnalysis, matchingNodeIds, selectionA, selectionB, selectedSet, shouldDimNode, shouldHideNode, modeDefinition, overlayEnabled, validation, biologicalChildGroups, groupParentAnchorsByKey, r3ConnectorModelByKey, overlayRelations, spouseProjection, onOpenSpouseContinuation, onNodeSelect, onNodeDoubleClick }: TreeSvgRendererProps) {
   const familyWidth = 'var(--connector-family, 2.2)'
   const pathWidth = 'var(--connector-path, 3.6)'
   const secondaryWidth = 'var(--connector-secondary, 1.8)'
@@ -279,22 +279,21 @@ function TreeScene({ interactive = false, strongConnectors = false, renderPerson
             return (
               <path key={relation.id} data-served-by={relation.from} data-served={relation.to}
                 d={`M ${targetX} ${y2} H ${(sourceX + targetX) / 2} V ${y1} H ${sourceX}`}
-                fill="none" stroke={strongConnectors ? '#8edfff' : '#12658a'} strokeWidth="var(--connector-secondary, 2)" strokeOpacity={isDimmed ? 0.22 : 1} />
+                fill="none" stroke={serviceStroke} strokeWidth={secondaryWidth} strokeOpacity={isDimmed ? 0.22 : 1} />
             )
           }
           return (
             <line key={relation.id} data-served-by={relation.from} data-served={relation.to}
               x1={x1} y1={fromNode.y} x2={x2} y2={toNode.y + toNode.height}
-              stroke="var(--workspace-tree-overlay)" strokeWidth={secondaryWidth} strokeDasharray={`var(--dash-served, ${dashPatterns.served})`}
-              strokeOpacity={isDimmed ? 0.22 : 0.85} />
+              stroke={serviceStroke} strokeWidth={secondaryWidth} strokeOpacity={isDimmed ? 0.22 : 1} />
           )
         }
         if (relation.type === 'teacher' && modeDefinition.id === 'modeR3C') {
           return (
             <line key={relation.id} data-teacher={relation.from} data-student={relation.to}
               x1={x1} y1={fromNode.y + fromNode.height} x2={x2} y2={toNode.y}
-              stroke="var(--workspace-tree-overlay)" strokeWidth="var(--connector-secondary, 2)" strokeDasharray={`var(--dash-teacher, ${dashPatterns.teacher})`}
-              strokeOpacity={isDimmed ? 0.22 : 0.9} />
+              stroke={serviceStroke} strokeWidth={secondaryWidth} strokeDasharray={`var(--dash-teacher, ${dashPatterns.teacher})`}
+              strokeOpacity={isDimmed ? 0.22 : 1} />
           )
         }
         if (eternalRole && modeDefinition.id === 'modeR3C') {
@@ -310,7 +309,7 @@ function TreeScene({ interactive = false, strongConnectors = false, renderPerson
               d={`M ${x1} ${startY} C ${x1} ${bendY} ${endX} ${bendY} ${endX} ${endY}`}
               fill="none" pointerEvents="none"
               strokeDasharray={eternalRole === 'gave_life' ? `var(--dash-social, ${dashPatterns.social})` : undefined}
-              stroke="#c4c3c3" strokeWidth="var(--connector-eternal, 13)" strokeLinejoin="round" strokeOpacity={isDimmed ? 0.22 : 1} />
+              stroke={eternalStroke} strokeWidth="var(--connector-eternal, 13)" strokeLinejoin="round" strokeOpacity={isDimmed ? 0.22 : eternalOpacity} />
           )
         }
 

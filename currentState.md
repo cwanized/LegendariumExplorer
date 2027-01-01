@@ -1,5 +1,13 @@
 # Current State
 
+## Preview4 zoom (1 January 2027)
+
+The percentage between the zoom buttons shows the live SVG scale (100% = one CSS pixel per scene unit), not a percentage of the Fit view.
+
+R3C uses the tree overlay colour at 60% opacity for eternal curves (22% when dimmed). Service links use the tree edge colour and a solid secondary stroke regardless of placement. Teaching uses the same stroke with a dash-dot pattern. The legend shares these styles.
+
+Adaptive connectors are 25% thicker across overview, normal and close-up scales. Eternal curves match family width up to 20% zoom and gradually reach twice that width at 50%. Selection frames are unchanged. Tree text (including banner labels) is visible from 10% zoom, without changing layout. PNG exports use their own render scale.
+
 **Last Updated: 31 December 2026 (Phase 8 review: Edain sibling spacing and generation alignment)**
 
 ## R3C Edain double wedding (31 December 2026)

@@ -1132,7 +1132,6 @@ export default function Preview4App() {
         debugData={treeDebugData}
         debugOverlaysEnabled={debugOverlaysEnabled}
         cameraView={cameraStore}
-        strongConnectors={treeTheme.mode === 'dark'}
         layout={layout}
         lcaAnalysis={lcaAnalysis}
         legendMinimized={legendMinimized}

@@ -898,8 +898,10 @@ test('keeps the A/B path readable from full tree to close-up in both themes', as
     const dash = style(`${path}[stroke-dasharray]`).strokeDasharray.split(',').map((n) => parseFloat(n) * scale)
     return {
       scale, dash, path: width(path),
-      family: width('line[stroke="var(--workspace-tree-edge)"]'),
-      secondary: width('line[stroke="var(--workspace-tree-overlay)"][stroke-dasharray]'),
+      eternal: width('path[data-eternal-role="created"]'),
+      visibleLabels: [...svg.querySelectorAll('text')].filter((text) => getComputedStyle(text).visibility === 'visible').length,
+      family: width('line[stroke="var(--workspace-tree-edge)"]:not([data-served]):not([data-teacher])'),
+      secondary: width('line[data-served]'),
       selection: width('g[aria-pressed="true"][data-person-id] rect[fill="var(--workspace-tree-node-fill)"]'),
     }
   })
@@ -909,24 +911,40 @@ test('keeps the A/B path readable from full tree to close-up in both themes', as
     await setMode(page, 'tree', theme)
     await page.getByRole('button', { name: 'Fit tree', exact: true }).click()
     const far = await measure()
-    expect(far.path).toBeCloseTo(2.8, 2)
-    expect(far.family).toBeCloseTo(1.2, 2)
-    expect(far.secondary).toBeCloseTo(0.8, 2)
+    const zoomLevel = page.getByLabel('Zoom level', { exact: true })
+    await expect(zoomLevel).toHaveText(`${(far.scale * 100).toFixed(1)}%`)
+    expect(far.path).toBeCloseTo(3.5, 2)
+    expect(far.family).toBeCloseTo(1.5, 2)
+    expect(far.secondary).toBeCloseTo(1, 2)
+    expect(far.visibleLabels).toBe(0)
     expect(far.selection).toBeGreaterThan(1)
     expect(far.dash.length).toBe(2)
     expect(Math.min(...far.dash)).toBeGreaterThan(2)
     const zoom = page.getByRole('button', { name: 'Zoom in', exact: true })
     const steps = Math.round(Math.log(1 / far.scale) / Math.log(1.25))
-    await zoom.click({ clickCount: steps })
+    const labelSteps = Math.ceil(Math.log(0.1 / far.scale) / Math.log(1.25))
+    await zoom.click({ clickCount: labelSteps - 1 })
+    expect((await measure()).visibleLabels).toBe(0)
+    await zoom.click()
+    const labelled = await measure()
+    await expect(zoomLevel).toHaveText(`${(labelled.scale * 100).toFixed(1)}%`)
+    expect(labelled.visibleLabels).toBeGreaterThan(0)
+    expect(labelled.family).toBeCloseTo(far.family, 2)
+    await zoom.click({ clickCount: steps - labelSteps })
     const middle = await measure()
+    expect(middle.visibleLabels).toBeGreaterThan(0)
     expect(middle.family).toBeGreaterThan(far.family)
     expect(middle.path).toBeGreaterThan(middle.family)
     expect(middle.secondary / middle.family).toBeCloseTo(2 / 3, 2)
     await zoom.click({ clickCount: 5 })
     const near = await measure()
-    expect(near.path).toBeCloseTo(7.5, 2)
-    expect(near.family).toBeCloseTo(4.5, 2)
-    expect(near.secondary).toBeCloseTo(3, 2)
+    expect(near.visibleLabels).toBe(middle.visibleLabels)
+    expect(far.eternal).toBeCloseTo(far.family, 2)
+    expect(labelled.eternal).toBeCloseTo(labelled.family, 2)
+    for (const level of [middle, near]) expect(level.eternal).toBeCloseTo(level.family * 2, 2)
+    expect(near.path).toBeCloseTo(9.375, 2)
+    expect(near.family).toBeCloseTo(5.625, 2)
+    expect(near.secondary).toBeCloseTo(3.75, 2)
     expect(near.selection).toBeCloseTo(3.6, 2)
     expect(near.dash[0] / far.dash[0]).toBeCloseTo(near.family / far.family, 2)
   }
@@ -956,6 +974,19 @@ test('legend uses the selected card frame and distinct relationship lines', asyn
   await expect(sample('Teacher')).toHaveAttribute('stroke-dasharray', '10 4 2 4')
   await expect(sample('Eternal: created / formed')).toHaveCSS('stroke-dasharray', 'none')
   await expect(sample('Eternal: gave life')).toHaveAttribute('stroke-dasharray', '7 7')
+  for (const theme of ['Light', 'Dark'] as const) {
+    await setMode(page, 'tree', theme)
+    const edge = await sample('Biological parent').evaluate((node) => getComputedStyle(node).stroke)
+    const overlay = await sample('Marriage').evaluate((node) => getComputedStyle(node).stroke)
+    for (const link of [sample('Served'), page.locator('path[data-served]').first(), page.locator('line[data-served]').first()]) {
+      await expect(link).toHaveCSS('stroke', edge)
+      await expect(link).toHaveCSS('stroke-dasharray', 'none')
+    }
+    for (const link of [sample('Eternal: created / formed'), sample('Eternal: gave life'), page.locator('path[data-eternal-role]').first()]) {
+      await expect(link).toHaveCSS('stroke', overlay)
+      await expect(link).toHaveCSS('stroke-opacity', '0.6')
+    }
+  }
   await expect(legend.getByText(/Mentor, step-parent, membership, custom/)).toBeVisible()
   await toggle.click()
   await expect(frame).toBeHidden()

@@ -1,6 +1,6 @@
-import { useState, useSyncExternalStore, type CSSProperties, type ReactElement, type RefObject } from 'react'
+import { useLayoutEffect, useState, useSyncExternalStore, type CSSProperties, type ReactElement, type RefObject } from 'react'
 import type { CameraStore } from './cameraStore'
-import { connectorWidths, dashPatterns } from '../tree/connectorStyles'
+import { connectorWidths, dashPatterns, eternalOpacity, eternalStroke, serviceStroke } from '../tree/connectorStyles'
 import { TreeSvgRenderer, type TreeSvgRendererProps } from '../tree/TreeSvgRenderer'
 
 import { IconButton, WorkspaceIcon } from '../ui/controls'
@@ -27,24 +27,24 @@ type Preview4WorkspaceProps = Omit<TreeSvgRendererProps, 'interactive' | 'camera
   onLegendToggle: () => void
 }
 
-type RelationLegendProps = Pick<Preview4WorkspaceProps, 'modeDefinition' | 'strongConnectors' | 'overlayEnabled'> & {
+type RelationLegendProps = Pick<Preview4WorkspaceProps, 'modeDefinition' | 'overlayEnabled'> & {
   hasMatch: boolean
   hasPartner: boolean
   hasPath: boolean
   hasDimmed: boolean
 }
 
-function RelationLegend({ modeDefinition, strongConnectors, overlayEnabled, hasMatch, hasPartner, hasPath, hasDimmed }: RelationLegendProps) {
+function RelationLegend({ modeDefinition, overlayEnabled, hasMatch, hasPartner, hasPath, hasDimmed }: RelationLegendProps) {
   const widths = connectorWidths(1)
   const edge = 'var(--workspace-tree-edge)'
   const overlay = 'var(--workspace-tree-overlay)'
   const rigid = modeDefinition.render.marriageOverlayStyle === 'rigid'
   const r3c = modeDefinition.id === 'modeR3C'
-  function sample(label: string, stroke: string, width: number, dash?: string, path = 'M0 7H35') {
+  function sample(label: string, stroke: string, width: number, dash?: string, path = 'M0 7H35', opacity = 1) {
     return (
       <p>
         <svg width="35" height="14" aria-hidden="true">
-          <path d={path} fill="none" stroke={stroke} strokeWidth={width} strokeLinejoin="round" strokeDasharray={dash} />
+          <path d={path} fill="none" stroke={stroke} strokeOpacity={opacity} strokeWidth={width} strokeLinejoin="round" strokeDasharray={dash} />
         </svg>
         {label}
       </p>
@@ -93,11 +93,10 @@ function RelationLegend({ modeDefinition, strongConnectors, overlayEnabled, hasM
           {sample('Marriage', overlay, widths.family, rigid ? undefined : dashPatterns.social)}
           {r3c ? (
             <>
-              {sample('Served', strongConnectors ? '#8edfff' : '#12658a', widths.secondary, undefined, 'M0 3H17V11H35')}
-              {sample('Served (alternate)', overlay, widths.secondary, dashPatterns.served)}
-              {sample('Teacher', overlay, widths.secondary, dashPatterns.teacher)}
-              {sample('Eternal: created / formed', '#c4c3c3', widths.eternal)}
-              {sample('Eternal: gave life', '#c4c3c3', widths.eternal, dashPatterns.social)}
+              {sample('Served', serviceStroke, widths.secondary, undefined, 'M0 3H17V11H35')}
+              {sample('Teacher', serviceStroke, widths.secondary, dashPatterns.teacher)}
+              {sample('Eternal: created / formed', eternalStroke, widths.eternal, undefined, undefined, eternalOpacity)}
+              {sample('Eternal: gave life', eternalStroke, widths.eternal, dashPatterns.social, undefined, eternalOpacity)}
             </>
           ) : sample('Served, teacher, eternal connection', overlay, widths.secondary, dashPatterns.social)}
           {sample('Mentor, step-parent, membership, custom', overlay, widths.secondary, dashPatterns.social)}
@@ -107,7 +106,26 @@ function RelationLegend({ modeDefinition, strongConnectors, overlayEnabled, hasM
   )
 }
 
-function ZoomControls({ cameraView, onZoom, onPan, onFit }: Pick<Preview4WorkspaceProps, 'cameraView' | 'onZoom' | 'onPan' | 'onFit'>) {
+function ZoomLevel({ cameraView, svgRef }: Pick<Preview4WorkspaceProps, 'cameraView' | 'svgRef'>) {
+  const view = useSyncExternalStore(cameraView.subscribe, cameraView.getSnapshot)
+  const [size, setSize] = useState<DOMRectReadOnly>()
+  const ready = Boolean(view)
+  useLayoutEffect(() => {
+    const svg = svgRef.current
+    if (!ready || !svg) return
+    const observer = new ResizeObserver(([entry]) => setSize(entry.contentRect))
+    observer.observe(svg)
+    return () => observer.disconnect()
+  }, [ready, svgRef])
+  const scale = view && size && Math.min(size.width / view.width, size.height / view.height)
+  return (
+    <output className="preview4-zoom-level" aria-label="Zoom level" aria-live="off">
+      {scale ? `${(scale * 100).toFixed(1)}%` : '–'}
+    </output>
+  )
+}
+
+function ZoomControls({ cameraView, svgRef, onZoom, onPan, onFit }: Pick<Preview4WorkspaceProps, 'cameraView' | 'svgRef' | 'onZoom' | 'onPan' | 'onFit'>) {
   const canGoBack = useSyncExternalStore(cameraView.subscribe, cameraView.canGoBack)
   const canGoForward = useSyncExternalStore(cameraView.subscribe, cameraView.canGoForward)
   const [expanded, setExpanded] = useState(false)
@@ -117,6 +135,7 @@ function ZoomControls({ cameraView, onZoom, onPan, onFit }: Pick<Preview4Workspa
       <IconButton icon="arrow-left" label="Previous view" disabled={!canGoBack} onClick={cameraView.back} />
       <IconButton icon="arrow-right" label="Next view" disabled={!canGoForward} onClick={cameraView.forward} />
       <IconButton icon="plus" label="Zoom in" onClick={() => onZoom(0.8)} />
+      <ZoomLevel cameraView={cameraView} svgRef={svgRef} />
       <IconButton icon="minus" label="Zoom out" onClick={() => onZoom(1.25)} />
       <IconButton icon={expanded ? 'chevron-down' : 'chevron-up'} label={label} expanded={expanded} onClick={() => setExpanded(!expanded)} />
       {expanded && (
@@ -143,7 +162,6 @@ export function Preview4Workspace({
   exportMessage,
   exportState,
   fadeMode,
-  strongConnectors,
   focusedPersonId,
   filteredOutNodeIds,
   highlightedEdgeIds,
@@ -198,7 +216,6 @@ export function Preview4Workspace({
           <TreeSvgRenderer
             adaptiveConnectors
             fadeMode={fadeMode}
-            strongConnectors={strongConnectors}
             focusedPersonId={focusedPersonId}
             filteredOutNodeIds={filteredOutNodeIds}
             highlightedEdgeIds={highlightedEdgeIds}
@@ -232,13 +249,12 @@ export function Preview4Workspace({
             onNodeDoubleClick={onNodeDoubleClick}
             interactive={true}
           />
-          <ZoomControls cameraView={cameraView} onZoom={onZoom} onPan={onPan} onFit={onFit} />
+          <ZoomControls cameraView={cameraView} svgRef={svgRef} onZoom={onZoom} onPan={onPan} onFit={onFit} />
           <section className={`workspace-legend ${legendMinimized ? 'minimized' : ''}`} style={{ right: `${16 + rightPanelShift}px` }}>
             <IconButton icon={legendMinimized ? 'chevron-up' : 'chevron-down'} label="Legend" iconOnly={false} expanded={!legendMinimized} onClick={onLegendToggle} />
             {legendMinimized ? null : (
               <RelationLegend
                 modeDefinition={modeDefinition}
-                strongConnectors={strongConnectors}
                 overlayEnabled={overlayEnabled}
                 hasMatch={searchOrFilterActive && [...matchingNodeIds].some((id) => layout.nodes.has(id) && !shouldHideNode(id))}
                 hasPartner={overlayEnabled && spouseProjection.nodes.length > 0}

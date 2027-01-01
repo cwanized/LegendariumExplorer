@@ -839,7 +839,7 @@
   left: calc(var(--preview4-left-width, 0px) + 16px);
   bottom: 16px;
   display: grid;
-  grid-template-columns: repeat(5, auto);
+  grid-template-columns: repeat(6, auto);
   gap: 2px;
   padding: 3px;
   border: 1px solid var(--p4-border);
@@ -847,6 +847,14 @@
   background: var(--p4-raised);
   box-shadow: 0 3px 14px var(--p4-shadow);
   z-index: 12;
+}
+
+.preview4-zoom-level {
+  align-self: center;
+  min-width: 6ch;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 
 .preview4-pan-pad {
