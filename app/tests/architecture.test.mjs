@@ -19,7 +19,7 @@ function owner(file) {
   const relative = path.relative(sourceRoot, file).split(path.sep)
   if (relative[0] === 'Preview3App.tsx' || relative[0] === 'Preview3App.css' || relative[0] === 'preview3') return 'preview3'
   if (relative[0] === 'Preview4App.tsx' || relative[0] === 'Preview4App.css' || relative[0] === 'preview4') return 'preview4'
-  if (relative[0] === 'tree' || relative[0] === 'ui') return 'shared'
+  if (relative[0] === 'tree' || relative[0] === 'ui' || relative[0] === 'math') return 'shared'
   return null
 }
 

@@ -1,4 +1,4 @@
-import { clamp } from '../ui/numbers'
+import { clamp } from '../math/numbers'
 
 export const dashPatterns = {
   served: '4 5',

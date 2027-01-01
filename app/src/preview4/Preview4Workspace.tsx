@@ -1,5 +1,5 @@
 import { useState, useSyncExternalStore, type CSSProperties, type ReactElement, type RefObject } from 'react'
-import type { CameraStore } from '../tree/camera'
+import type { CameraStore } from './cameraStore'
 import { connectorWidths, dashPatterns } from '../tree/connectorStyles'
 import { TreeSvgRenderer, type TreeSvgRendererProps } from '../tree/TreeSvgRenderer'
 

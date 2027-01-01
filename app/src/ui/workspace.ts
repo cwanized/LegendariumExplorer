@@ -1,5 +1,5 @@
 import type { DatasetName, Person } from '../graph'
-import { clamp } from './numbers'
+import { clamp } from '../math/numbers'
 import { emptyFilters, type FadeMode, type FilterLogic, type FilterState, type PageKey, type PanelState, type PersistedState, type ThemeMode, type ThemePalette, type ThemePreset, type ThemeScope, type ThemeState, type TreeModeId, type WorkspaceDefaults } from './workspaceTypes'
 
 export const fontOptions = [
